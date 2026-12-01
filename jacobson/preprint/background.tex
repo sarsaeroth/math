@@ -1,0 +1,128 @@
+%============================================================================
+\section{Preliminaries}\label{sec:prelim}
+%============================================================================
+
+\subsection{Conventions}
+Rings have identity, modules are unital, and ``noetherian'' means noetherian on both sides unless a side is named. $J=J(R)$ is the Jacobson radical, $\Jw=\bigcap_nJ^n$, and for a right module $W$ we write $W_\omega=\bigcap_nWJ^n$. A ring is \emph{semilocal} if $R/J$ is semisimple artinian, and \emph{local} if $R/J$ is a division ring. For a prime ideal $P$, $\mathcal C(P)$ is the set of elements regular modulo $P$. A module is \emph{subdirectly irreducible} (s.i.) if it is an essential extension of a simple module, and \emph{finitely annihilated} if its annihilator is the annihilator of finitely many of its elements. $\rK$ and $\lK$ denote right and left Gabriel--Rentschler Krull dimension, and $\Kd$ the Krull dimension of a module. Whether $\rK=\lK$ for noetherian rings is open in general \cite[Appendix]{GW04}; we never assume it. ``Krull dimension $d$'' for a ring means right and left Krull dimension $d$. Since $J(R^{\mathrm{op}})=J(R)^{\mathrm{op}}$, JC holds for $R$ if and only if it holds for $R^{\mathrm{op}}$, and every one-sided statement below has a mirror form obtained by passing to the opposite ring; we use mirrors without comment.
+
+\begin{definition}
+A ring $B$ satisfies \emph{right module JC} if $\bigcap_n MJ(B)^n=0$ for every finitely generated right $B$-module $M$. Left module JC is defined symmetrically. A \emph{witness} (to the failure of right module JC) is a finitely generated right module $W$ that is an essential extension of a simple module $V$ and has $WJ^n\neq0$ for all $n$.
+\end{definition}
+
+\begin{lemma}\label{lem:witness}
+Let $B$ be right noetherian. Then $B$ fails right module JC if and only if a witness exists. If $W$ is a witness with socle $V$, then $V\subseteq\bigcap_nWJ^n$.
+\end{lemma}
+\begin{proof}
+If $W$ is a witness, each $WJ^n$ is a nonzero submodule of the essential extension $W$ of the simple module $V$, so $V\subseteq WJ^n$. Conversely, let $0\ne x\in\bigcap_n MJ^n$ and let $K\subseteq M$ be maximal with $x\notin K$. Every nonzero submodule of $M/K$ contains $\bar x$, so $W=M/K$ is an essential extension of the simple module $\bar xB$. Moreover $\bar x\in WJ^n$ for all $n$.
+\end{proof}
+
+A module $W$ satisfies $(\diamond)$ if every finitely generated essential extension of a simple submodule of $W$ is artinian; a ring satisfies \emph{right $(\diamond)$} if every finitely generated essential extension of a simple right module is artinian, i.e.\ if injective hulls of simple right modules are locally artinian.
+
+\begin{definition}
+An ideal $I$ of $B$ has the \emph{right Artin--Rees (AR) property} if for every right ideal $K$ there is $n$ with $K\cap I^n\subseteq KI$.
+\end{definition}
+
+\begin{lemma}[Module AR from ideal AR]\label{lem:ARmod}
+Let $I$ have the right AR property. Then:
+\begin{enumerate}[label=(\arabic*)]
+\item for every right ideal $K$ and every $t\ge1$ there is $n$ with $K\cap I^n\subseteq KI^t$;
+\item for every finitely generated free right module $F$ and every submodule $Z\subseteq F$ there is $n$ with $Z\cap FI^n\subseteq ZI$.
+\end{enumerate}
+If moreover $B$ is right noetherian and $I\subseteq J(B)$, then $\bigcap_n MI^n=0$ for every finitely generated right module $M$. In particular, right AR for $J$ implies right module JC.
+\end{lemma}
+\begin{proof}
+(1) Induct on $t$. Suppose $K\cap I^n\subseteq KI^{t-1}$. Applying AR to the right ideal $KI^{t-1}$ gives $n'$ with $KI^{t-1}\cap I^{n'}\subseteq KI^t$. Then $K\cap I^{\max(n,n')}\subseteq KI^t$.
+
+(2) Induct on the rank $g$ of $F$; the case $g=1$ is the hypothesis. Write $F=F'\oplus B$ with $\pi$ the last coordinate. Put $K_\pi=\pi(Z)$ and $Z_0=Z\cap F'$. By induction choose $t_0$ with $Z_0\cap F'I^{t_0}\subseteq Z_0I$. By (1) choose $n\ge t_0$ with $K_\pi\cap I^n\subseteq K_\pi I^{t_0}$.
+
+Let $z\in Z\cap FI^n$. Then $\pi(z)\in K_\pi\cap I^n$, so $\pi(z)=\sum_j\pi(z_j)y_j$ with $z_j\in Z$ and $y_j\in I^{t_0}$. Now $z-\sum z_jy_j\in Z\cap F'\cap FI^{t_0}=Z_0\cap F'I^{t_0}\subseteq Z_0I$. Hence $z\in ZI$.
+
+For the last statement, write $M=F/Z$, let $N=\bigcap_n MI^n$, and let $N'\supseteq Z$ be its preimage. Choose $n$ with $N'\cap FI^n\subseteq N'I$. Since $N'\subseteq Z+FI^n$, the modular law gives $N'=Z+(N'\cap FI^n)\subseteq Z+N'I$. So $N=NI$, and $N=0$ by Nakayama, because $N$ is finitely generated.
+\end{proof}
+
+\paragraph{Triangular rings.} Let $A,B$ be rings and $M$ an $A$-$B$-bimodule, and put $\Lambda=\tri AMB$. If $A$ and $B$ are right (resp.\ left) noetherian and $M_B$ (resp.\ ${}_AM$) is finitely generated, then $\Lambda$ is right (resp.\ left) noetherian, and $J(\Lambda)=\tri{J(A)}{M}{J(B)}$; see \cite[Ch.~1]{GW04}, \cite[1.1.7]{MR01}. Induction on $n$ shows that the $(1,2)$-entry of $J(\Lambda)^n$ is
+\begin{equation}\label{eq:tri}
+E_n=\sum_{i+j=n-1}J(A)^iMJ(B)^j\ \supseteq\ MJ(B)^{n-1}+J(A)^{n-1}M .
+\end{equation}
+
+\paragraph{Krull dimension.}
+\begin{lemma}\label{lem:drop}
+Let $M$ be a module with Krull dimension, and $\phi:M\to M$ an injective endomorphism with $\phi(M)\neq M$. Then $\Kd(M/\phi M)<\Kd M$.
+\end{lemma}
+\begin{proof}
+Every factor of the chain $M\supsetneq\phi M\supsetneq\phi^2M\supsetneq\cdots$ is isomorphic to $M/\phi M$. By the definition of Krull dimension, these factors cannot all have dimension $\ge\Kd M$.
+\end{proof}
+
+\paragraph{Semilocal rings.} Let $R$ be right noetherian with $R/J$ right artinian. Each $J^i/J^{i+1}$ is a finitely generated module over the semisimple ring $R/J$, so every $R/J^n$ is a right module of finite length, and a finitely generated right module has finite length if and only if it is killed by a power of $J$. A factor ring of a semilocal ring is semilocal.
+
+\begin{theorem}[Ginn--Moss \cite{GM75}]\label{thm:gm}
+A noetherian ring whose right socle is essential as a right ideal is artinian.
+\end{theorem}
+The statement is as restated in \cite{Fai91}; by \cite{War24}, Ginn and Moss also showed that a right socle which is only left essential suffices. For completeness we sketch a proof from two standard facts: Lenagan's theorem that an ideal of a noetherian ring that is artinian on one side is artinian on the other \cite{Len75}, and nilpotence of the right singular ideal of a right noetherian ring \cite[Ch.~3]{GW04}. Theorem~\ref{thm:gm}, Lenagan's theorem, Theorem~\ref{thm:finann} and Corollary~\ref{cor:fbn} are formalized in Lean (Appendix~\ref{app:lean}).
+\begin{proof}
+$S=\Soc(R_R)$ is an ideal of finite length on the right, so by \cite{Len75} (applied to $R^{\mathrm{op}}$) it is artinian, hence of finite length, on the left too. Write $S=\sum_{i\le u}s_iR$. Then $r\mapsto(rs_i)_i$ embeds $R/Y$ in $({}_RS)^u$, where $Y=\lann(S)$, so $R/Y$ is left artinian. For $y\in Y$, $\rann(y)\supseteq S$ is essential, so $Y$ lies in the right singular ideal and is nilpotent. Each $Y^i/Y^{i+1}$ is a finitely generated left $R/Y$-module, so ${}_RR$ has finite length. Hence $J$ is nilpotent, and $R$ is right artinian as well.
+\end{proof}
+
+\begin{theorem}\label{thm:finann}
+Let $B$ be noetherian and $W$ a finitely generated right $B$-module with essential socle (for instance, a simple essential socle). If $\ann(W)=\bigcap_{i=1}^t\rann(w_i)$ for some $w_1,\dots,w_t\in W$, then $W$ has finite length and $WJ^k=0$ for some $k$. In particular a witness is never finitely annihilated.
+\end{theorem}
+\begin{proof}
+$B'=B/\ann(W)$ is noetherian, and $b\mapsto(w_1b,\dots,w_tb)$ embeds $B'_{B'}$ in $W^t$. $W^t$ has essential socle, so the submodule $B'_{B'}$ has essential socle. By the Ginn--Moss theorem (Theorem~\ref{thm:gm}), $B'$ is artinian. So $W$ is a finitely generated module over an artinian ring, hence of finite length, and $WJ^k\subseteq WJ(B')^k=0$ for some $k$.
+\end{proof}
+
+This is essentially contained in Ginn--Moss \cite{GM75}, and in Cauchon's treatment of Gabriel's condition (H).
+
+\begin{corollary}\label{cor:fbn}
+\begin{enumerate}[label=(\alph*)]
+\item If $W$ is a witness and a ring $A$ acts on $W$ on the left by $B$-endomorphisms, then ${}_AW$ is not finitely generated.
+\item If $B$ is noetherian, $A$ is any ring, and $M$ is an $A$-$B$-bimodule, finitely generated on both sides, whose right socle is essential in $M_B$, then $MJ(B)^k=0$ for some $k$.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+If $W=\sum Aw_i$ then $\ann_B(W)=\bigcap_i\rann(w_i)$, so (a) follows from Theorem~\ref{thm:finann}. For (b), write $M=\sum Am_i$ and repeat the proof of Theorem~\ref{thm:finann}.
+\end{proof}
+
+By Gabriel's condition (H), finitely generated modules over right FBN rings are finitely annihilated \cite{Cau74}. Theorem~\ref{thm:finann} therefore recovers Jategaonkar's module JC for FBN rings. Cauchon's theorem, for rings noetherian on both sides, and this deduction are formalized in Lean (Appendix~\ref{app:lean}).
+
+\subsection{Completions of semilocal rings}\label{sec:completion}
+Let $R$ be right noetherian with $R/J$ right artinian, so that every $R/J^n$ has finite length as a right $R$-module. Put $\hat R=\varprojlim R/J^n$, $\hat J_m=\ker(\hat R\to R/J^m)$ (a two-sided ideal), and $\hat M=\varprojlim M/MJ^n$ for a right module $M$. We give $\hat R^b$ the topology with basis of neighbourhoods of $0$ the submodules $(\hat J_m)^b$; it is Hausdorff.
+
+\begin{lemma}[Closed images]\label{lem:closedimage}
+In this setting let $z$ be a $b\times a$ matrix over $R$, acting on columns by left multiplication. Then $z\hat R^a$ is closed in $\hat R^b$: if $y\in\hat R^b$ and for every $m$ there is $r\in\hat R^a$ with $y-zr\in(\hat J_m)^b$, then $y\in z\hat R^a$.
+\end{lemma}
+\begin{proof}
+For $r\in\hat R^a$ write $r_k$ for its image in $(R/J^k)^a$; since the entries of $z$ lie in $R$, $(zr)_k=zr_k$, and $y-zr\in(\hat J_m)^b$ depends only on $r_m$. Put $S_m=\{r:y-zr\in(\hat J_m)^b\}$. It is nonempty by hypothesis, $S_{m+1}\subseteq S_m$, and $S_m=r^{(m)}+\{r:zr\in(\hat J_m)^b\}$ is a coset of a right $\hat R$-submodule. Fix $k$. The images of the $S_m$ in $(R/J^k)^a$ are cosets of $R$-submodules of a module of finite length, decreasing in $m$, so they stabilize at a nonempty coset $T_k$. Taking $m$ large enough for both $k$ and $k+1$ shows that $T_{k+1}$ maps onto $T_k$. Choose $t_1\in T_1$, and inductively $t_{k+1}\in T_{k+1}$ over $t_k$; this defines $r\in\hat R^a$ with $r_k\in T_k$ for every $k$. Given $m$, pick $m'\ge m$ with $T_m$ equal to the image of $S_{m'}$; then $r_m=s_m$ for some $s\in S_{m'}\subseteq S_m$, so $(y-zr)_m=(y-zs)_m=0$ and $r\in S_m$. Hence $y-zr\in\bigcap_m(\hat J_m)^b=0$.
+\end{proof}
+Lemma~\ref{lem:closedimage} is an instance of linear compactness of $\hat R^a$, an inverse limit of modules of finite length \cite{Gab62}; the direct argument avoids the general theory.
+
+\begin{theorem}[Completion is a tensor product]\label{thm:completetensor}
+Let $R$ be right noetherian with $R/J$ right artinian. For every finitely generated right $R$-module $M$, the natural map $M\otimes_R\hat R\to\hat M$ is an isomorphism. No AR hypothesis is needed.
+\end{theorem}
+\begin{proof}
+Choose a presentation $0\to Z\to F\to M\to0$ with $F=R^b$ and $Z=z_1R+\dots+z_aR$, and let $z$ be the $b\times a$ matrix with columns $z_i$. For each $n$ the sequence $0\to K_n\to F/FJ^n\to M/MJ^n\to0$, with $K_n=(Z+FJ^n)/FJ^n$, is exact, and the maps $K_{n+1}\to K_n$ are surjective; by Mittag-Leffler, $0\to\varprojlim K_n\to\hat R^b\to\hat M\to0$ is exact. Here $\varprojlim K_n$ is the set of $x\in\hat R^b$ with $x_n$ in the image of $Z$ for every $n$, i.e.\ the closure $\overline Z$ of $Z$ in $\hat R^b$. On the other side, $M\otimes\hat R=\hat R^b/Z\hat R$ with $Z\hat R=z\hat R^a$. If $\hat r_i\in\hat R$ and $r_i\in R$ with $\hat r_i-r_i\in\hat J_n$, then $\sum z_i\hat r_i-\sum z_ir_i\in(\hat J_n)^b$ and $\sum z_ir_i\in Z$; so $Z\hat R\subseteq\overline Z$. Conversely $Z\hat R$ is closed by Lemma~\ref{lem:closedimage} and contains $Z$, so $\overline Z\subseteq Z\hat R$. Thus both sides are $\hat R^b/Z\hat R$, and the identification is the natural map, which sends $m\otimes1$ to the class of $m$ on both sides.
+\end{proof}
+For commutative noetherian rings, $\hat M=M\otimes\hat R$ is usually deduced from the Artin--Rees lemma. Here semilocality supplies linear compactness instead, so the identification holds even when $J$ is not AR; what AR controls is the exactness of completion, that is, flatness of $\hat R$ (Theorem~\ref{thm:semilocalAR}).
+
+We call a ring $R$ \emph{(right) pseudo-compact} if it carries a complete Hausdorff topology with a basis of neighbourhoods of $0$ consisting of two-sided ideals $U$ such that $R/U$ is right artinian. Gabriel's original notion \cite{Gab62} is of this kind; only the right-sided version is needed.
+
+\begin{theorem}[Gabriel, Brumer]\label{thm:pc}
+A right noetherian pseudo-compact ring satisfies right module JC. In particular, so does every semilocal right noetherian ring that is $J$-adically complete and separated.
+\end{theorem}
+\begin{proof}
+$R=\varprojlim R/U$ with $R/U$ right artinian, so $R^h$ is linearly compact. Let $M=R^g/K$ be finitely generated, with $K$ finitely generated since $R$ is right noetherian. If $K=\sum k_iR\subseteq R^g$ and $x\in\bigcap_U(K+U^g)$, the cosets $\{r: x-\sum k_ir_i\in U^g\}$ have the finite intersection property, so some $r$ lies in all of them, and $x\in K$. Each $U$ contains a power of $J$, since $J(R/U)$ is nilpotent. So $\bigcap_n(K+(J^n)^g)\subseteq K$, that is, $\bigcap_nMJ^n=0$. For the last sentence, take $U=J^n$: $R/J^n$ is right artinian because each $J^i/J^{i+1}$ is a finitely generated module over the semisimple ring $R/J$.
+\end{proof}
+This is classical: finitely generated modules over pseudo-compact rings are pseudo-compact, and finitely generated submodules are closed \cite{Gab62,Bru66}.
+
+\subsection{Cited inputs}\label{sec:inputs}
+Results we use without proof are listed here. Those formalized in Lean (Appendix~\ref{app:lean}) are not marked; the others are marked \inp\ where they are used. They are:
+\begin{itemize}[leftmargin=2em]
+\item \textbf{Goldie theory.} Goldie's theorem (an essential right ideal of a semiprime right noetherian ring contains a regular element; a prime noetherian ring has a simple artinian classical quotient ring) and the Ore condition in prime noetherian rings: formalized in Lean, see Appendix~\ref{app:lean}. Small's theorem \cite{Sma66} (used only in remarks) is not formalized.
+\item \textbf{Lenagan's theorems.} An ideal of a noetherian ring that is artinian on one side is artinian on the other \cite{Len75}; its bimodule form \cite{Bel,Hub19}: a bimodule, finitely generated on both sides over noetherian rings, of finite length on one side has finite length on the other; and Lenagan's lemma that linked primes have artinian factor rings together \cite[Thm.~7.11]{GW04} (Lemma~\ref{lem:artclique}). All three are formalized in Lean, see Appendix~\ref{app:lean}.
+\item \textbf{(L)} Lenagan's theorem \cite{Len77}: noetherian rings of right Krull dimension $1$ satisfy JC. It is not formalized; in Lean it is a hypothesis. The side is known to us only from the zbMATH review; Sato \cite{Sat79} quotes another theorem of \cite{Len77} with a left-sided hypothesis. (L) is used only in Theorems~\ref{thm:semiprime} and~\ref{thm:essential}(e); for semilocal rings it is replaced by Corollary~\ref{cor:semilocalS}.
+\item \textbf{FBN rings.} Gabriel's condition (H): finitely generated modules over right FBN rings are finitely annihilated \cite{Cau74}; Jategaonkar's module form of JC for FBN rings \cite{Jat74}. Both are formalized in Lean for rings noetherian on both sides, the case used here; see Appendix~\ref{app:lean}. Not formalized: matrix rings and subquotients of PI rings are PI \cite[Ch.~13]{MR01}.
+\item \textbf{Links and localization.} Jategaonkar's Main Lemma \cite[Thm.~12.1]{GW04} and its consequence Theorem~\ref{thm:slcfinite} \cite[Prop.~3.3]{BCM17}: formalized in Lean when the first layer is torsion-free, with the second layer condition in the form ``case (b) of the Main Lemma never occurs''; the identification of that form with the definition in \cite{GW04} rests on the full Main Lemma, which is not formalized, so Theorem~\ref{thm:slcfinite} keeps its mark (Appendix~\ref{app:lean}). Not formalized: the form \cite[Lemma~4.1(b)]{Bel} of the Main Lemma (Theorem~\ref{thm:primered} only); standard facts on Ore localization \cite[Ch.~10]{GW04}, \cite[Ch.~2]{MR01}; the facts (C1)--(C4) on classical localization \cite[Chs.~10, 14]{GW04}, \cite[Chs.~7--8]{Jat86} in \S\ref{sec:localize} and \S\ref{sec:bell}; Jategaonkar's clique invariance of classical Krull dimension (one remark).
+\item \textbf{Normal elements.} Ideals generated by a normal element, and more generally by a normalizing sequence, have the AR property \cite{McC67}, \cite[\S4.2]{MR01}.
+\item \textbf{Specific rings.} Levitzki's theorem (nil one-sided ideals of a right noetherian ring are nilpotent) \cite{GW04}; noetherianity and Krull dimension of skew power series rings \cite{LVO96,SV10}; the structure of $U(\mathfrak{sl}_2)$ (\S\ref{sec:usl2}) \cite{Dix77}; the Artin--Van den Bergh equivalence \cite{AV90,Rog14} and projective simplicity \cite{RRZ04} (Proposition~\ref{prop:thcr} only).
+\item \textbf{(BH)} The Braun--Hajarnavis ring \cite{BH11}, known to us from the abstract and review; its base field is unknown to us. Used only in Proposition~\ref{prop:BHskew}.
+\end{itemize}
+No other result depends on an unverified input.

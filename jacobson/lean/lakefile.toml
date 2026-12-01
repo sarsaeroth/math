@@ -1,0 +1,18 @@
+name = "JacobsonConjecture"
+version = "0.1.0"
+defaultTargets = ["JacobsonConjecture"]
+
+[leanOptions]
+pp.unicode.fun = true
+relaxedAutoImplicit = false
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.37.0-rc1"
+
+[[lean_lib]]
+name = "JacobsonConjecture"
+srcDir = "."
+roots = ["Basic", "Central", "Reductions", "Triangular", "Witness", "Symmetry", "Sandwich", "Heart", "Deviation", "Essential", "Uniform", "PrimeIdeals", "Semilocal", "KrullDim", "Singular", "Goldie", "SemilocalAR", "ZeroSocle", "ResidualJT", "HeartAnn", "KdimTools", "SemiprimeKdim", "Bounded", "HeartTorsion", "MinimalKdim", "DimFree", "Lenagan", "GinnMoss", "FinAnn", "FBN", "Closers", "MinimalPrimes", "TorsionFreeEmbed", "Links", "EssentialPrimes", "Kdim2", "SemilocalDimFree", "GoldieSimple", "ArtClique", "SLC", "Cauchon", "Sanity"]

@@ -1,0 +1,146 @@
+%============================================================================
+\section{The Lean formalization}\label{app:lean}
+%============================================================================
+
+The formalization is in the directory \file{lean/} of the accompanying repository: a flat Lake project with library \file{JacobsonConjecture} and $42$ root files. It builds with Lean \texttt{v4.37.0-rc1} and the pinned Mathlib, and all declarations are in the namespace \texttt{JacobsonConjecture}. Most of the noncommutative ring theory that the paper uses is not in Mathlib, so the library first builds that infrastructure and then formalizes the paper's results on top of it.
+
+\paragraph{Axioms.} The file \file{Axioms.lean} imports all $42$ roots and runs \texttt{\#print axioms} on $712$ declarations, which include every theorem in the table below; the few auxiliary lemmas not printed (private and simp lemmas) enter through the theorems that use them. Each printed declaration reports a subset of \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}: $594$ use all three, $55$ use \texttt{propext} and \texttt{Quot.sound}, $28$ use only \texttt{propext}, and $35$, such as \lean{eq_zero_of_mem_inter_mul}, use no axiom at all. There is no \texttt{sorry}, no \texttt{native\_decide} and no new axiom.
+
+\subsection{Infrastructure}
+The following theories are built in the library; none of them is in Mathlib in the form needed.
+\begin{itemize}[leftmargin=2em]
+\item \emph{Essential submodules, socle, uniform modules} (\file{Essential}, \file{Uniform}): essential submodules and extensions, the socle as the largest semisimple submodule, subdirectly irreducible modules, and, for noetherian modules, a finite independent family of uniform submodules with essential sum.
+\item \emph{Noncommutative prime and semiprime ideals} (\file{PrimeIdeals}, \file{MinimalPrimes}): ideal-wise definitions with their elementwise forms ($aRb\subseteq P\Rightarrow a\in P$ or $b\in P$), prime and semiprime rings, one-sided annihilators, the prime radical; every semiprime ideal is an intersection of primes; minimal primes exist, are finite in number in a left noetherian ring, and intersect to the prime radical, which is nilpotent.
+\item \emph{Semilocal rings} (\file{Semilocal}): $R/J$ semisimple; noetherian modules have finite length if and only if a power of $J$ kills them; factor rings of semilocal rings are semilocal.
+\item \emph{Deviation and Krull dimension} (\file{Deviation}, \file{KrullDim}, \file{KdimTools}): the Gabriel--Rentschler deviation of an interval in a partial order, defined by well-founded recursion on ordinals, with existence under ACC, the exact-sequence formula $\Kd M=\max(\Kd N,\Kd M/N)$ in modular lattices and Lemma~\ref{lem:drop}; $\lK$, $\rK$ and the bookkeeping for factor rings and for ideals with $H^2=0$.
+\item \emph{Goldie theory} (\file{Singular}, \file{Goldie}, \file{GoldieSimple}, \file{TorsionFreeEmbed}): the singular ideal is nil; Goldie's theorem in left and right form (an essential one-sided ideal of a semiprime noetherian ring contains a regular element, and the classical quotient ring, built as a Mathlib Ore localization, is semisimple; simple if the ring is prime); finitely generated torsion-free modules over a semiprime noetherian ring embed in free modules.
+\item \emph{Lenagan and Ginn--Moss} (\file{Lenagan}, \file{GinnMoss}): Lenagan's theorem \cite{Len75} that an ideal is artinian on one side if and only if it is on the other, proved in its bimodule form by induction on $\lK$; the Ginn--Moss theorem (Theorem~\ref{thm:gm}).
+\item \emph{Bounded and FBN rings, Cauchon's theorem} (\file{Bounded}, \file{FinAnn}, \file{FBN}, \file{Cauchon}): bounded and FBN rings, finite annihilation, Gabriel's condition (H), and Cauchon's theorem \cite{Cau74} that finitely generated modules over FBN rings noetherian on both sides are finitely annihilated, proved by noetherian induction along affiliated prime series; hence Jategaonkar's module JC and JC for FBN rings \cite{Jat74,Cau74}.
+\item \emph{Links and the second layer} (\file{Links}, \file{ArtClique}, \file{SLC}): linking ideals, links and cliques, associated and affiliated primes and affiliated series, Jategaonkar's Main Lemma \cite[Thm.~12.1]{GW04} in the case where the first layer is torsion-free, the second layer condition, Lemma~\ref{lem:artclique} \cite[Thm.~7.11]{GW04}, and Theorem~\ref{thm:slcfinite} \cite[Prop.~3.3]{BCM17}.
+\end{itemize}
+Sanity checks in \file{Sanity.lean} show that the definitions are not degenerate: a simple ring is prime, $M_2(\mathbb Q)$ is prime but not a domain, and $\Kd(\mathbb Z)=1$ (\lean{kdim_int}).
+
+\subsection{Conventions}
+In Mathlib, \texttt{Ideal R} is a left ideal, so \texttt{IsNoetherianRing R} means left noetherian and \texttt{IsNoetherianRing R\textsuperscript{mop}} means right noetherian. Right ideals and right modules are left ideals and left modules over $R^{\mathrm{op}}$ (\texttt{R\textsuperscript{mop}}), and a two-sided ideal $I$ is an \texttt{Ideal R} with \texttt{I.IsTwoSided}. $J$ is \texttt{Ring.jacobson R}, the intersection of the maximal left ideals, which is two-sided, and $\Jw$ is \lean{jOmega} applied to $R$. For two-sided ideals the Mathlib product is the usual product. $\rK(R)$ is \lean{rK}, the Krull dimension of $R^{\mathrm{op}}$ as a left module over itself, and $\lK(R)$ is \lean{lK}; ``$\le d-1$'' is written ``$<d$''. ``Regular modulo $I$'' is \lean{RegMod}.
+
+Most results are formalized in their \emph{left-module mirror} form: the paper's right modules, right annihilators and right AR property become left modules, left annihilators and \lean{LeftAR}, and right module JC and right $(\diamond)$ become \lean{LeftModuleJC} and \lean{LeftDiamond}. By $J(R^{\mathrm{op}})=J(R)^{\mathrm{op}}$ (\lean{mem_jacobson_op_iff}, \lean{jOmega_op_eq_bot_iff}) the right forms follow by applying the theorem to $R^{\mathrm{op}}$; where the paper's right form is needed elsewhere in the library, it is stated through \texttt{R\textsuperscript{mop}} (for example, the right AR property of $J(T)$ is \texttt{LeftAR T\textsuperscript{mop}}). A minimal counterexample is not packaged as a structure; the theorems about it assume the properties they use ($H\ne0$, $H\subseteq J^n$ for all $n$, $JH=HJ=0$, and, where needed, $\Rb$ semiprime and JC for $\Rb$), which makes them more general than the paper's statements. Predicates that quantify over modules or rings (module JC, $(\diamond)$, (H), the second layer condition, ``JC for rings of $\rK<d$'') quantify over the universe of $R$.
+
+\subsection{Paper results and Lean names}
+The table lists every formalized result of the paper, including the cited classical inputs that are now formalized. File names are relative to \file{lean/} and omit \file{.lean}.
+
+\medskip
+{\small
+\begin{xltabular}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.27\textwidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{0.20\textwidth}@{}}
+\toprule
+Paper & Lean name & File\\
+\midrule
+\endfirsthead
+\toprule
+Paper & Lean name & File\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\multicolumn{3}{@{}l}{\emph{Statement, known cases, preliminaries (\S\S\ref{sec:intro}--\ref{sec:prelim})}}\\
+statement of JC & \lean{JacobsonConjecture}, \lean{jOmega} & \file{Basic}\\
+Nakayama for $\Jw$: $J\Jw=\Jw\Leftrightarrow\Jw=0$ & \lean{jacobson_mul_jOmega_eq_iff}, \lean{jOmega_eq_bot_of_jacobson_mul_eq} & \file{Basic}\\
+JC for $R$ $\Leftrightarrow$ JC for $R^{\mathrm{op}}$ & \lean{mem_jacobson_op_iff}, \lean{op_mem_jOmega_iff}, \lean{jOmega_op_eq_bot_iff} & \file{Symmetry}\\
+Table~\ref{tab:known}, commutative rings & \lean{jacobsonConjecture_comm} & \file{Basic}\\
+Table~\ref{tab:known}, module-finite over a central noetherian subring & \lean{iInf_jacobson_pow_eq_bot_of_finite} & \file{Central}\\
+Table~\ref{tab:known}, FBN rings \cite{Jat74,Cau74} & \lean{IsLeftFBN.jOmega_eq_bot}, \lean{IsRightFBN.jOmega_eq_bot} & \file{Cauchon}\\
+Table~\ref{tab:known}, $J$ has the AR property & \lean{jOmega_eq_bot_of_leftAR} & \file{SemilocalAR}\\
+Lemma~\ref{lem:witness} & \lean{IsLeftWitness}, \lean{not_leftModuleJC_iff_exists_witness}, \lean{IsLeftWitness.soc_le_iInf} & \file{SemilocalAR}\\
+Lemma~\ref{lem:ARmod}; (2) for every f.g.\ module & \lean{LeftAR.exists_pow}, \lean{ModuleAR.of_finite}, \lean{iInf_pow_smul_eq_bot_of_leftAR} & \file{SemilocalAR}\\
+triangular rings, \eqref{eq:tri} & \lean{Tri}, \lean{Tri.isNoetherianRing}, \lean{Tri.isNoetherianRing_op}, \lean{Tri.mem_jacobson_of}, \lean{Tri.inM_mem_jacobson_pow} & \file{Triangular}\\
+Lemma~\ref{lem:drop} & \lean{kdim_quotient_range_lt}, \lean{lK_quotient_span_lt}, \lean{rK_quotient_span_lt} & \file{KrullDim}\\
+semilocal rings: finite length $\Leftrightarrow$ killed by $J^n$; factor rings & \lean{IsSemilocalRing.isFiniteLength_iff_exists_jacobson_pow_le}, \lean{isSemilocalRing_quotient} & \file{Semilocal}, \file{Bounded}\\
+Theorem~\ref{thm:gm} (Ginn--Moss), left mirror & \lean{ginnMoss} & \file{GinnMoss}\\
+Theorem~\ref{thm:finann} & \lean{finann}, \lean{not_isFinitelyAnnihilated_of_witness} & \file{FinAnn}\\
+Corollary~\ref{cor:fbn} & \lean{not_isFinitelyAnnihilated_of_witness}, \lean{exists_jacobson_pow_smul_eq_bot_of_bimodule} & \file{FinAnn}\\
+\multicolumn{3}{@{}l}{\emph{Cited classical inputs (\S\ref{sec:inputs})}}\\
+Goldie's theorem (left and right forms) & \lean{exists_mem_nonZeroDivisors_of_isEssential}, \lean{isSemisimpleRing_oreLocalization}, \lean{isSemisimpleRing_rightQuotientRing}, \lean{isSimpleRing_oreLocalization}, \lean{IsPrimeRing.exists_mem_nonZeroDivisors} & \file{Goldie}\\
+Ore condition in semiprime noetherian rings & \lean{exists_oreCondition}, \lean{exists_rightOreCondition} & \file{Goldie}\\
+Lenagan's theorem \cite{Len75} and its bimodule form & \lean{lenagan}, \lean{lenagan_bimodule}, \lean{isArtinianRing_iff_op} & \file{Lenagan}\\
+Gabriel's condition (H) for FBN rings \cite{Cau74} & \lean{IsLeftFBN.gabrielH}, \lean{IsLeftFBN.isFinitelyAnnihilated}, \lean{IsRightFBN.gabrielH_op} & \file{Cauchon}\\
+Jategaonkar's module JC for FBN rings \cite{Jat74} & \lean{IsLeftFBN.leftModuleJC}, \lean{IsLeftFBN.isArtinian_of_isEssential_soc}, \lean{IsRightFBN.leftModuleJC_op} & \file{Cauchon}\\
+f.g.\ torsion-free modules over semiprime noetherian rings embed in free modules & \lean{exists_injective_free_of_torsionFree} & \file{TorsionFreeEmbed}\\
+Jategaonkar's Main Lemma \cite[Thm.~12.1]{GW04}, first layer torsion-free & \lean{mainLemma}, \lean{MainLemmaSetup}, \lean{IsLinkingIdeal} & \file{Links}\\
+Lemma~\ref{lem:artclique} \cite[Thm.~7.11]{GW04} & \lean{isLinked_isArtinian_iff}, \lean{LinkClique.isArtinian_iff} & \file{ArtClique}\\
+Theorem~\ref{thm:slcfinite} \cite[Prop.~3.3]{BCM17} & \lean{slcfinite} (with \lean{LeftSLC}, \lean{SLCAtArtinianPrimes}) & \file{SLC}\\
+\multicolumn{3}{@{}l}{\emph{The minimal counterexample (\S\ref{sec:min})}}\\
+Proposition~\ref{prop:min}(a),(b) & \lean{exists_minimal_counterexample} & \file{Reductions}\\
+Proposition~\ref{prop:min}(c) & \lean{lann_heart_prime}, \lean{isPrimeTwoSided_rann_heart} & \file{Heart}, \file{HeartAnn}\\
+Proposition~\ref{prop:RvsRb}(a), left half & \lean{leftAnn_eq_lann_of_le_heart} & \file{HeartAnn}\\
+Proposition~\ref{prop:RvsRb}(b) & \lean{pow_jacobson_ne_succ} & \file{Symmetry}\\
+$J^n\cap H\in\{0,H\}$ (\S\ref{sec:min}) & \lean{jacobson_pow_inf_dichotomy} & \file{Symmetry}\\
+Proposition~\ref{prop:Htf} & \lean{exists_injective_quotient_leftAnn}, \lean{lann_heart_torsionFree}, \lean{rann_heart_torsionFree}, \lean{kdim_ideal_eq_lK}, \lean{kdim_opIdeal_eq} & \file{HeartAnn}, \file{HeartTorsion}, \file{KdimTools}\\
+Lemma~\ref{lem:Hcr} and the remark after it & \lean{eq_zero_of_mem_inter_mul}, \lean{inf_span_eq_zero_of_rann}, \lean{mul_eq_zero_iff_mem_of_rann} & \file{Witness}, \file{MinimalKdim}\\
+Proposition~\ref{prop:semilocalmin}, $H$ of finite length & \lean{isArtinian_heart} & \file{HeartAnn}\\
+Proposition~\ref{prop:stableann}(a), (b), (d), (e) & \lean{annChain}, \lean{exists_stable_annChain}, \lean{stableAnn_rann_pow}, \lean{exists_mem_jacobson_regular_of_stableAnn} & \file{Witness}, \file{MinimalKdim}\\
+Theorem~\ref{thm:dimfree} (generalized) & \lean{dimfree}, \lean{exists_dimfree_submodule}, \lean{dimfree_witness} & \file{DimFree}\\
+Theorem~\ref{thm:locinherit}, ring-theoretic core & \lean{heart_le_jOmega}, \lean{jOmega_ne_bot_iff_of_heart} & \file{Heart}\\
+\multicolumn{3}{@{}l}{\emph{Reformulations (\S\ref{sec:bimod})}}\\
+Theorem~\ref{thm:transfer}, right form and left mirror & \lean{jOmega_eq_bot_of_annihilator_transfer_right}, \lean{jOmega_eq_bot_of_annihilator_transfer} & \file{Symmetry}, \file{Reductions}\\
+Theorem~\ref{thm:bimod}, (i)$\Leftrightarrow$(ii) & \lean{BimoduleJC}, \lean{jacobsonConjecture_iff_bimoduleJC} & \file{Triangular}\\
+Theorem~\ref{thm:bimod}, the witness in (iii)$\Rightarrow$(i) & \lean{minimal_counterexample_bimodule_witness} & \file{Reductions}\\
+Theorem~\ref{thm:residual} & \lean{jOmega_eq_bot_of_residual} & \file{ResidualJT}\\
+Theorem~\ref{thm:finanncrit} & \lean{finanncrit}, \lean{jOmega_eq_bot_of_JT_si}, \lean{JT_of_FA}, \lean{jOmega_eq_bot_of_JT} & \file{FinAnn}, \file{ResidualJT}, \file{Witness}\\
+Lemma~\ref{lem:embedsi} & \lean{exists_embedding_isSubdirectlyIrreducible_quotient} & \file{ResidualJT}\\
+Theorem~\ref{thm:primeJT}(a) & \lean{JT_iff_leftModuleJC} & \file{ResidualJT}\\
+Theorem~\ref{thm:primeJT}(b),(c) & \lean{FA_iff_isArtinianRing_quotient_annihilator}, \lean{isArtinianRing_quotient_annihilator_of_FA} & \file{Closers}\\
+Corollary~\ref{cor:primeJT} & \lean{IsPrimeRing.JT_iff_leftModuleJC}, \lean{IsPrimeRing.isArtinianRing_quotient_annihilator_of_FA} & \file{Closers}\\
+Proposition~\ref{prop:layers}, first statement & \lean{iInf_pow_smul_eq_bot_of_layers} & \file{ResidualJT}\\
+Proposition~\ref{prop:C} & \lean{propC_class}, \lean{IsSemilocalRing.exists_inf_le_mul_of_jOmega_quotient_eq_bot}, \lean{jOmega_eq_bot_of_twoSided_AR} & \file{Closers}, \file{SemilocalAR}, \file{Symmetry}\\
+\multicolumn{3}{@{}l}{\emph{Semilocal rings (\S\ref{sec:semilocal})}}\\
+Theorem~\ref{thm:semilocalAR}, (a)$\Leftrightarrow$(b)$\Leftrightarrow$(c)$\Leftrightarrow$(d) & \lean{IsSemilocalRing.leftAR_tfae} & \file{SemilocalAR}\\
+Theorem~\ref{thm:semilocalAR}, (d)$\Leftrightarrow$(h) & \lean{IsSemilocalRing.leftDiamond_iff_leftSLC} & \file{SLC}\\
+Remark~\ref{rem:semilocalARattr} & \lean{IsSemilocalRing.leftAR_of_iInf_eq_bot} & \file{SemilocalAR}\\
+Lemma~\ref{lem:semilocalbdd} & \lean{isRightBounded_quotient_of_rK_le_one} & \file{Bounded}\\
+Corollary~\ref{cor:semilocalS}(a) & \lean{isRightFBN_iff}, \lean{isRightFBN_of_rK_le_one} & \file{Bounded}\\
+Corollary~\ref{cor:semilocalS}(b),(c) & \lean{semilocalS_b_uncond}, \lean{semilocalS_c_uncond} & \file{Cauchon}\\
+Theorem~\ref{thm:slcdiamond} & \lean{IsSemilocalRing.slcdiamond} & \file{SLC}\\
+Theorem~\ref{thm:slcequiv} & \lean{IsSemilocalRing.leftDiamond_iff_leftSLC} & \file{SLC}\\
+Lemma~\ref{lem:goldietors} & \lean{exists_smul_eq_zero_of_isEssential_torsion}, \lean{IsPrimeRing.isSemisimpleRing_of_torsionFree_simple} & \file{HeartTorsion}, \file{GoldieSimple}\\
+Proposition~\ref{prop:faithJ} & \lean{IsSemilocalRing.faithJ}, \lean{IsSemilocalRing.lann_jacobson_eq_zero_of_rann} & \file{Closers}\\
+Theorem~\ref{thm:thmA} & \lean{IsSemilocalRing.thmA}, \lean{IsSemilocalRing.jacobson_pow_mul_ne}, \lean{IsSemilocalRing.mul_jacobson_pow_ne} & \file{Closers}, \file{ZeroSocle}\\
+remark after Theorem~\ref{thm:thmA} & \lean{IsPrimeRing.thmA}, \lean{IsPrimeRing.soc_eq_bot_of_not_isArtinianRing} & \file{Closers}\\
+Proposition~\ref{prop:localdegen}, first statement & \lean{eq_bot_of_le_mul_add_mul} & \file{Symmetry}\\
+Proposition~\ref{prop:genA} & \lean{not_genA} & \file{ZeroSocle}\\
+Corollary~\ref{cor:semilocaldimfree}, except the last sentence & \lean{semilocaldimfree} & \file{SemilocalDimFree}\\
+\multicolumn{3}{@{}l}{\emph{Krull dimension two (\S\ref{sec:kdim2})}}\\
+Lemma~\ref{lem:noreg} & \lean{jOmega_eq_bot_of_mem_jOmega_of_rann}, \lean{not_mem_jOmega_of_rann} & \file{SemiprimeKdim}\\
+Theorem~\ref{thm:semiprime}, (L) as a hypothesis & \lean{jOmega_eq_bot_of_isSemiprimeRing}, \lean{jOmega_eq_bot_of_isSemiprimeRing_of_rK_le_two} & \file{SemiprimeKdim}\\
+Proposition~\ref{prop:semiprimeRb}(a),(b) & \lean{exists_regMod_mul_eq_zero_of_heart}, \lean{exists_regMod_mul_eq_zero_of_heart_right}, \lean{exists_mem_lann_regMod}, \lean{exists_mem_rann_regMod} & \file{TorsionFreeEmbed}\\
+Proposition~\ref{prop:semiprimeRb}(c),(d),(e) & \lean{semiprimeRb_c}, \lean{inf_span_eq_zero_of_rann}, \lean{semiprimeRb_e}, \lean{semiprimeRb_e_left} & \file{Kdim2}, \file{MinimalKdim}\\
+Theorem~\ref{thm:kdim2} & \lean{thm_kdim2}, \lean{not_MJC1Quot_of_kdim2} & \file{Kdim2}\\
+Lemma~\ref{lem:essential} & \lean{IsSemiprimeRing.essential_of_not_le_isMinimalPrime} & \file{EssentialPrimes}\\
+Theorem~\ref{thm:essential}(a)--(d),(f) & \lean{thmEssential_a}, \lean{thmEssential_b}, \lean{thmEssential_b_jc}, \lean{thmEssential_c}, \lean{thmEssential_d}, \lean{thmEssential_f} & \file{EssentialPrimes}\\
+Corollary~\ref{cor:principal}, abstract form & \lean{not_principal_cofinal} & \file{Witness}\\
+\multicolumn{3}{@{}l}{\emph{Constructions (\S\ref{sec:nogo})}}\\
+Proposition~\ref{prop:faithsmall} & \lean{IsPrimeRing.faithsmall} & \file{Bounded}\\
+Theorem~\ref{thm:sandwich}, left mirror & \lean{mem_jacobson_subring}, \lean{leftAR_subring} & \file{Sandwich}\\
+\end{xltabular}}
+
+\subsection{How the formal statements differ from the paper}
+The following points, found in an audit of every statement in the table against the paper, are the places where the formal statement is not literally the paper's.
+\begin{enumerate}[label=(\arabic*)]
+\item \emph{Bounded rings.} \lean{IsLeftBounded} says that every essential left ideal contains a \emph{nonzero} two-sided ideal. On prime rings this is the standard notion (an ideal that is essential as a one-sided ideal), and the library applies it only to prime rings and prime factor rings; FBN is defined through prime factors, as usual.
+\item \emph{Main Lemma and second layer condition.} \lean{mainLemma} is the Main Lemma only in the case where the first layer $U/B$ is torsion-free over $R/Q$, which is the case the paper uses; its case (b) records $P\subsetneq Q$ and $PZ\subseteq B$ but not that the second layer is torsion. \lean{LeftSLC} is the second layer condition in the form ``case (b) never occurs'' for normalized affiliated series $B\subset U\subset Z$ of finitely generated modules. By \cite[Thm.~12.1]{GW04} this is equivalent to the usual definition, but that equivalence is not formalized. So Theorems~\ref{thm:slcfinite}, \ref{thm:slcdiamond}, \ref{thm:slcequiv} and \ref{thm:semilocalAR}(h) are formalized for this form of the condition.
+\item \emph{Theorem~\ref{thm:kdim2}} is formalized as an existence statement: \lean{thm_kdim2} produces \emph{some} $d\in P$ regular modulo $H$ and \emph{some} maximal $\mathfrak d$ with (i)--(iii), whereas the paper's ``choose'' reads as ``for any choice''. The conclusion ``hence $\Rb$ violates (MJC$^1_{sp}$)'' needs only existence. The hypotheses are the properties of a minimal counterexample that are used, together with $\rK(R)\le2$.
+\item \emph{Theorem~\ref{thm:bimod}.} \lean{BimoduleJC} lets $M$ carry commuting left actions of $A$ and $C$; with $B=C^{\mathrm{op}}$ it is an $A$-$B$-bimodule, finitely generated on both sides, and the statement $\bigcap_nJ(C)^n\cdot M=0$ is $\bigcap_nMJ(B)^n=0$. Only this half of (ii) is formalized; the other half, $\bigcap_nJ(A)^nM=0$, follows by exchanging $A$ and $C$, and the equivalence does not need it, since \lean{BimoduleJC} $\Rightarrow$ \lean{JacobsonConjecture} takes $A=R^{\mathrm{op}}$, $C=R$, $M=R$.
+\item \emph{Theorem~\ref{thm:dimfree}} is formalized in more generality than stated: \lean{dimfree} holds for any $R$ with the stated properties of $H$, without minimality, without the stable annihilator ideal of Proposition~\ref{prop:stableann} and without $d_0\in P$, and for every $\mathfrak d$ with $d_0J^k\subseteq\mathfrak d\subseteq J^k$ and $\mathfrak d\cap H=0$ (maximality is used only for existence, \lean{exists_dimfree_submodule}). Since $k\ge1$ is not required there, \lean{dimfree} does not assert that $W$ is an $\Rb$-module; \lean{semilocaldimfree} returns $k\ge1$ and $WH=0$.
+\item \emph{Other generalizations.} \lean{jOmega_eq_bot_of_isSemiprimeRing} assumes $\rK(R)\le d$ rather than $=d$, with ``JC for noetherian rings of $\rK<d$'' as the hypothesis \lean{JCBelow}; Theorem~\ref{thm:thmA} is proved for every proper ideal $\mathfrak m$, not only maximal ones; Ginn--Moss concludes that $R$ is artinian on both sides; the bimodule form of Lenagan's theorem needs only one ring left noetherian. Cauchon's theorem is proved for rings noetherian on both sides, which is the case used.
+\end{enumerate}
+
+\subsection{Not formalized}
+A numbered result of the paper that is not in the table is not formalized, and neither are the parts of results that the table excludes. In particular:
+\begin{itemize}[leftmargin=2em]
+\item Completions and Tor: Theorem~\ref{thm:semilocalAR}(e)--(g), Lemma~\ref{lem:closedimage}, Theorems~\ref{thm:completetensor}, \ref{thm:pc}, \ref{thm:tor} and the Tor clause of Theorem~\ref{mt:min}(iii), and all other statements about $\hat R$, $\Tor$, $\operatorname{Ext}$ or injective hulls (Lemma~\ref{lem:A1}, Corollaries~\ref{cor:A2}, \ref{cor:A3}, Proposition~\ref{prop:minflat}).
+\item Lenagan's theorem (L) \cite{Len77} that noetherian rings of Krull dimension one satisfy JC: it remains a hypothesis (\lean{JCBelow}), in Theorem~\ref{thm:semiprime} and in Theorem~\ref{thm:essential}(e), which is not formalized.
+\item The general Main Lemma (without the torsion-free first layer), the equivalence of \lean{LeftSLC} with the usual second layer condition, the strong second layer condition, and Bell's form of the Main Lemma, so Theorem~\ref{thm:primered} is not formalized.
+\item Localization: Theorem~\ref{thm:locinherit} beyond its ring-theoretic core, classical localization (\S\S\ref{sec:localize}, \ref{sec:bell}) and Theorem~\ref{mt:NF}(iii).
+\item The normal form and the bimodule analysis of \S\S\ref{sec:NF}--\ref{sec:bimodkdim2}, AR along corank-one ideals (Lemma~\ref{lem:B}), normal-element descent (Theorem~\ref{thm:normaldescent}), annihilator avoidance and the induction over a central field (\S\ref{sec:avoid}), and \S\ref{sec:mjc1semi}.
+\item In \S\ref{sec:kdim2}: Proposition~\ref{prop:bounded}, Corollary~\ref{cor:bounded} (so Theorem~\ref{mt:kdim2}(i)), Theorems~\ref{thm:boundedsyz} and \ref{thm:syzygy}, Proposition~\ref{prop:gldim}, and the explicit witness of \S\ref{sec:explicit}.
+\item Class-level ``consequently'' sentences, such as the last sentence of Corollary~\ref{cor:semilocaldimfree}.
+\item The examples and constructions of \S\ref{sec:nogo} other than Proposition~\ref{prop:faithsmall} and Theorem~\ref{thm:sandwich}: skew power series rings, Ore localizations, graded rings, $U(\mathfrak{sl}_2)$, the habitat ring, Herstein's ring, and the Braun--Hajarnavis ring.
+\end{itemize}

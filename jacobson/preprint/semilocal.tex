@@ -1,0 +1,653 @@
+%============================================================================
+\section{The semilocal case}\label{sec:semilocal}
+%============================================================================
+
+\subsection{Artin--Rees, the module form and flatness}\label{sec:semilocalAR}
+\begin{theorem}[Artin--Rees, the module form and flatness of the completion]\label{thm:semilocalAR}
+Let $R$ be right noetherian with $R/J$ right artinian, and let $\hat R$ be its $J$-adic completion. The following are equivalent:
+\begin{enumerate}[label=(\alph*)]
+\item $J$ has the right AR property;
+\item $\bigcap_n(R/KJ)J^n=0$ for every right ideal $K$;
+\item right module JC: $\bigcap_nMJ^n=0$ for every finitely generated right module $M$;
+\item right $(\diamond)$: every finitely generated essential extension of a simple right module is artinian;
+\item $\hat R$ is flat as a left $R$-module;
+\item $\hat R$ is faithfully flat as a left $R$-module;
+\item completion is exact on finitely generated right modules: for every exact sequence $0\to N\to M\to C\to0$ of finitely generated right modules, $0\to\hat N\to\hat M\to\hat C\to0$ is exact.
+\end{enumerate}
+If $R$ is noetherian on both sides, (a)--(g) are also equivalent to
+\begin{enumerate}[label=(\alph*),start=8]
+\item every maximal ideal of $R$ satisfies the right second layer condition.
+\end{enumerate}
+Moreover, for every finitely generated right module $M$, $\hat M\cong M\otimes_R\hat R$ (Theorem~\ref{thm:completetensor}).
+\end{theorem}
+\begin{proof}
+(a)$\Rightarrow$(c). Write $M=F/Z$ with $F$ free of finite rank and $\bigcap_nMJ^n=Y/Z$ with $Z\subseteq Y\subseteq F$. By Lemma~\ref{lem:ARmod}(2) there is $n$ with $Y\cap FJ^n\subseteq YJ$. Since $Z\subseteq Y$, the modular law gives $Y\cap(FJ^n+Z)=(Y\cap FJ^n)+Z\subseteq YJ+Z$, that is, $N\cap MJ^n\subseteq NJ$ for $N=Y/Z$. As $N\subseteq MJ^n$, this says $N=NJ$; $N$ is finitely generated, so $N=0$ by Nakayama.
+
+(c)$\Rightarrow$(b) is trivial.
+
+(b)$\Rightarrow$(a). Let $K$ be a right ideal and $M=R/KJ$. The module $K/KJ$ is finitely generated over the right artinian ring $R/J$, so it has finite length. The submodules $C_n=((K\cap J^n)+KJ)/KJ$ of $K/KJ$ form a descending chain with $C_n\subseteq(J^n+KJ)/KJ=MJ^n$, so $\bigcap_nC_n\subseteq\bigcap_nMJ^n=0$. A descending chain of submodules of a module of finite length with zero intersection is eventually $0$; so $C_n=0$ for some $n$, i.e.\ $K\cap J^n\subseteq KJ$.
+
+(c)$\Rightarrow$(d). A finitely generated essential extension $W$ of a simple module $V$ has $WJ^n=0$ for some $n$, since otherwise $V\subseteq\bigcap_nWJ^n$; so $W$ is a finitely generated module over the right artinian ring $R/J^n$ and has finite length. (d)$\Rightarrow$(c). By Lemma~\ref{lem:witness}, a failure of (c) gives a witness $W$; by (d) it is artinian, hence of finite length $\ell$, and $WJ^\ell=0$, a contradiction.
+
+(a)$\Rightarrow$(g). Let $0\to N\to M\to C\to0$ be exact with $M$ finitely generated. Write $M=F/Z$ and let $Y\supseteq Z$ be the preimage of $N$. As in (a)$\Rightarrow$(c), Lemma~\ref{lem:ARmod}(2) and the modular law give $n_1$ with $N\cap MJ^{n_1}\subseteq NJ$. The same argument applied to the submodule $NJ^{i}$ of $M$ gives $n_{i+1}$ with $NJ^i\cap MJ^{n_{i+1}}\subseteq NJ^{i+1}$; hence, for every $m$, $N\cap MJ^n\subseteq NJ^m$ with $n=\max(n_1,\dots,n_m)$. So the filtrations $(N\cap MJ^n)_n$ and $(NJ^n)_n$ of $N$ are cofinal, and $\varprojlim N/(N\cap MJ^n)=\hat N$. The sequences $0\to N/(N\cap MJ^n)\to M/MJ^n\to C/CJ^n\to0$ are exact, with surjective transition maps on the left, so by Mittag-Leffler their limit $0\to\hat N\to\hat M\to\hat C\to0$ is exact.
+
+(g)$\Rightarrow$(e). By Theorem~\ref{thm:completetensor}, $-\otimes_R\hat R$ is naturally isomorphic to completion on finitely generated right modules, so it is exact on them. In particular $I\otimes_R\hat R\to\hat R$ is injective for every right ideal $I$ (all of which are finitely generated), and by the standard ideal criterion a left module $N$ is flat as soon as $I\otimes_RN\to N$ is injective for every right ideal $I$.
+
+(e)$\Rightarrow$(f). A flat left module $N$ is faithfully flat once $M\otimes N\neq0$ for every right module $M\neq0$. Given $M\neq0$, pick a nonzero cyclic submodule $C$; flatness gives $C\otimes\hat R\hookrightarrow M\otimes\hat R$, and $C\otimes\hat R\cong\hat C$ by Theorem~\ref{thm:completetensor}, which maps onto $C/CJ\neq0$ by Nakayama.
+
+(f)$\Rightarrow$(e) is trivial.
+
+(d)$\Leftrightarrow$(h), for $R$ noetherian on both sides, is Theorem~\ref{thm:slcequiv} below, whose proof uses only the equivalence of (a)--(g); its ``if'' direction rests on \cite[Prop.~3.3]{BCM17} (Theorem~\ref{thm:slcdiamond}), and its ``only if'' direction is elementary.
+
+(e)$\Rightarrow$(c). Let $M$ be finitely generated and $K=\bigcap_nMJ^n$, the kernel of $M\to\hat M=M\otimes\hat R$. $K$ is finitely generated, and flatness makes $K\otimes\hat R\to M\otimes\hat R$ injective; its image is spanned by the images of the $k\otimes1$, which are $0$. So $\hat K\cong K\otimes\hat R=0$, hence $K/KJ=0$, and $K=0$ by Nakayama.
+\end{proof}
+
+\begin{remark}[Attribution]\label{rem:semilocalARattr}
+The equivalences (a)$\Leftrightarrow$(c)$\Leftrightarrow$(d) are the classical characterization of classical (semi)local rings (Jategaonkar): Bell calls a right localizable prime $P$ classically right localizable when finitely generated essential extensions of simple $R_P$-modules are artinian, and notes ``One can show that this holds if and only if $J(R_P)$ has the right AR property'' \cite[p.~10]{Bel}; see also \cite[Lemma~3.1]{Bel} for AR versus the module form. The equivalence (a)$\Leftrightarrow$(d) is also close to P.~F.~Smith's description of the AR property through stability of the $J$-torsion theory \cite{Smi71}: over a semilocal ring, finitely generated $J$-torsion modules have finite length. The implication ``AR $\Rightarrow$ the completion is flat'' is classical for ideals with the AR property \cite[\S4.2]{MR01}, \cite[Ch.~13]{GW04}\inp, and for Zariskian filtrations the completion is faithfully flat \cite{LVO96}; the converse (e)$\Rightarrow$(a) for semilocal rings, and the identification of Theorem~\ref{thm:completetensor} without AR, we did not find in print, but expect them to be folklore. In general, AR for $J$ is strictly stronger than module JC: the Braun--Hajarnavis rings are FBN, hence satisfy module JC, but their radical is not AR \cite{BH11}, so they are not semilocal. Semilocality removes exactly this gap: semilocal FBN rings, in particular semilocal noetherian PI rings, have AR radical (Corollary~\ref{cor:semilocalS}; for PI algebras see also \cite[Thms.~3.1.13, 7.2.5]{Jat86}). The equivalence (d)$\Leftrightarrow$(h) is Jategaonkar's theorem in the form \cite[Thm.~5.3]{Bel}; see Theorem~\ref{thm:slcequiv} and the remarks after it. Only (b) for the cyclic modules $R/KJ$, and only on the finite-length submodule $K/KJ$, is used in (b)$\Rightarrow$(a): semilocally, one bad right ideal is the same thing as one bad cyclic module.
+\end{remark}
+
+\begin{lemma}\label{lem:semilocalbdd}
+Let $T$ be semilocal and noetherian on both sides, and let $P$ be a prime ideal with $\rK(T/P)\le1$ (right Krull dimension). Then $T/P$ is right bounded: every essential right ideal of $T/P$ contains a nonzero ideal.
+\end{lemma}
+\begin{proof}
+Put $R=T/P$ and $\bar J=(J(T)+P)/P$. If $J(T)\subseteq P$, then $R$ is a prime factor ring of the semisimple artinian ring $T/J(T)$, hence simple artinian, and its only essential right ideal is $R$. Otherwise $\bar J\neq0$. Let $E$ be an essential right ideal of $R$. By Goldie's theorem $E$ contains a regular element $c$. If $cR=R$ then $E=R$. Otherwise left multiplication by $c$ is an injective endomorphism of $R_R$ with image $cR\neq R$, so $\Kd(R/cR)<\rK(R)\le1$ (Lemma~\ref{lem:drop}); thus $R/cR$ is a noetherian module of Krull dimension $0$, hence of finite length, and so is its quotient $R/E$, say of length $\ell$. Every simple right $R$-module is a simple $T$-module, hence killed by $J(T)$; so $(R/E)\bar J^{\,\ell}=0$, i.e.\ $\bar J^{\,\ell}\subseteq E$. As $R$ is prime and $\bar J\neq0$, the ideal $\bar J^{\,\ell}$ is nonzero.
+\end{proof}
+
+\begin{corollary}\label{cor:semilocalS}
+Let $T$ be semilocal and noetherian on both sides.
+\begin{enumerate}[label=(\alph*)]
+\item $T$ is right FBN if and only if every prime factor ring of $T$ of right Krull dimension $\ge2$ is right bounded. In particular, if $\rK(T)\le1$ then $T$ is right FBN.
+\item If $T$ is right FBN, then every finitely generated right $T$-module is finitely annihilated, $T$ satisfies right module JC and right $(\diamond)$, $J(T)$ has the right AR property, and $T$ satisfies JC.
+\item In particular, if $\rK(T)\le1$, then $T$ is right FBN, $J(T)$ has the right AR property, and $T$ satisfies right module JC and JC.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+(a) Right FBN means that every prime factor ring is right bounded; prime factors of right Krull dimension $\le1$ are right bounded by Lemma~\ref{lem:semilocalbdd}. (b) Finitely generated right modules over a right noetherian right FBN ring are finitely annihilated by Gabriel's condition (H) \cite{Cau74}. If $\bigcap_nMJ^n$ contains $x\neq0$ for a finitely generated $M$, choose a submodule $K$ maximal with $x\notin K$; then $W=M/K$ is finitely generated with essential simple socle containing $\bar x\in\bigcap_nWJ^n$, and $W$ is finitely annihilated, so $WJ^k=0$ for some $k$ by Theorem~\ref{thm:finann}, a contradiction. So $T$ satisfies right module JC, and Theorem~\ref{thm:semilocalAR} gives right $(\diamond)$ and the right AR property. JC follows: right AR gives $\Jw\cap J^n\subseteq\Jw J$ for some $n$, that is $\Jw=\Jw J$, and $\Jw=0$ by Nakayama (or directly from \cite{Jat74,Cau74}). (c) is (a) and (b).
+\end{proof}
+Lemma~\ref{lem:semilocalbdd} is presumably folklore, and (b) is the semilocal case of the theorems of Jategaonkar and Cauchon \cite{Jat74,Cau74}. The point is (c): for semilocal rings, Snider's theorem \cite{Sni08} and Lenagan's theorem (L) are not needed.
+
+\begin{proposition}\label{prop:minflat}
+Let $R$ be a semilocal minimal counterexample and $\Rb=R/H$. Then:
+\begin{enumerate}[label=(\roman*)]
+\item $R/J^n=\Rb/\Jb^n$ for all $n$, so $R$ and $\Rb$ have the same completion $\hat R$ and the same associated graded ring $\gr_JR=\bigoplus_nJ^n/J^{n+1}=\gr_{\Jb}\Rb$;
+\item $\hat R$ is flat over $R$ on neither side;
+\item $\hat R$ is flat over $\Rb$ on neither side.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(i) is Proposition~\ref{prop:RvsRb}(b),(c): $H\subseteq J^{n+1}$ for all $n$, so $J^n/J^{n+1}=\Jb^n/\Jb^{n+1}$ as well. (ii) If $\hat R$ is flat as a left $R$-module, Theorem~\ref{thm:semilocalAR} gives right module JC, hence JC for $R$; similarly on the other side, by the mirror. (iii) $\Rb$ is semilocal (Proposition~\ref{prop:semilocalmin}). If $\hat R$ were flat over $\Rb$ on one side, Theorem~\ref{thm:semilocalAR} or its mirror would give the AR property of $\Jb$ on that side, and Corollary~\ref{cor:ARlift} would give JC for $R$.
+\end{proof}
+Consequently every property of $\hat R$ alone, or of $\gr_JR$ alone (noetherian, of finite global dimension, PI, \dots), is shared by $R$ and $\Rb$. So a hypothesis on $\hat R$ alone cannot distinguish $R$ from $\Rb$; we expect that any criterion of the form ``property of $\hat R$ $\Rightarrow$ JC'' would in effect have to establish flatness of $\hat R$ over $\Rb$, i.e.\ the AR property of $\Jb$, but this is a heuristic, not a theorem.
+
+\subsection{The second layer condition}\label{sec:slc}
+We turn to the second layer condition. Recall \cite[Ch.~12]{GW04} that $Q\rightsquigarrow P$ ($Q$ is linked to $P$) if there is an ideal $A$ with $QP\subseteq A\subsetneq Q\cap P$ such that $(Q\cap P)/A$ is torsion-free as a left $R/Q$-module and as a right $R/P$-module; cliques are the connected components of the resulting graph. We use two known results.
+
+\begin{lemma}[{\cite[Thm.~7.11]{GW04}}]\label{lem:artclique}
+Let $R$ be noetherian. If $Q\rightsquigarrow P$, then $R/Q$ is artinian if and only if $R/P$ is. So the set of primes with artinian factor ring is a union of cliques.
+\end{lemma}
+
+\begin{theorem}[{\cite[Prop.~3.3]{BCM17}}\inp]\label{thm:slcfinite}
+Let $R$ be noetherian, and suppose every prime $Q$ with $R/Q$ artinian satisfies the right second layer condition. Let $V$ be a simple right module with $R/\ann V$ artinian. Then every finitely generated essential extension of $V$ has finite length.
+\end{theorem}
+Brown, Carvalho and Matczuk state Theorem~\ref{thm:slcfinite} as a well-known consequence of Lemma~\ref{lem:artclique} and Jategaonkar's Main Lemma \cite[Thm.~12.1]{GW04}: by the Main Lemma, the second layer of a uniform module whose first layer has artinian annihilator factor has associated primes linked to that annihilator, hence (Lemma~\ref{lem:artclique}) with artinian factor rings again, and one climbs the socle series. The hypothesis is only needed on the clique of $\ann V$. The analogue for polycyclic group algebras in characteristic $0$ is due to Brown \cite{Bro81}. The known $(\diamond)$-failures under the second layer condition occur at infinite-dimensional simple modules, as in Musson's examples \cite[\S2]{Mus82}, whose annihilator factors are not artinian.
+
+\begin{theorem}\label{thm:slcdiamond}
+Let $B$ be semilocal and noetherian on both sides, and suppose every maximal ideal containing $J$ satisfies the right second layer condition. Then every finitely generated essential extension of a simple right module has finite length. So $B$ satisfies $(\diamond)$, right module JC, and $J$ has the right AR property.
+\end{theorem}
+\begin{proof}
+Every simple $V$ has $VJ=0$, so $B/\ann V$ is a factor ring of the artinian ring $B/J$. A prime $Q$ with $B/Q$ artinian is primitive, hence contains $J$, and is maximal; so the primes with artinian factor are exactly the maximal ideals containing $J$. Theorem~\ref{thm:slcfinite} applies, and Theorem~\ref{thm:semilocalAR} converts $(\diamond)$ into module JC and AR.
+\end{proof}
+
+
+\begin{example}\label{ex:slcexamples}
+$U(\mathfrak{sl}_2)$ over $\mathbb C$: the hypothesis of Theorem~\ref{thm:slcfinite} can fail at a maximal ideal of finite codimension. For $\lambda$ dominant integral the dual Verma module $M(\lambda)^\vee$ is finitely generated and uniform with socle the finite-dimensional module $L(\lambda)$; its second layer is the simple Verma module $M(-\lambda-2)$, whose annihilator is the minimal primitive ideal, strictly inside $\ann L(\lambda)$. This is the second case of the Main Lemma, so the right second layer condition fails at $\ann L(\lambda)$. Nevertheless $(\diamond)$ holds for $U(\mathfrak{sl}_2)$ \cite{Dah89}: the second layer condition is sufficient for Theorem~\ref{thm:slcfinite}, not necessary.
+\end{example}
+
+For semilocal rings the converse of Theorem~\ref{thm:slcdiamond} holds, and is elementary.
+
+\begin{theorem}\label{thm:slcequiv}
+Let $T$ be semilocal and noetherian on both sides. Then $T$ satisfies right $(\diamond)$ if and only if every maximal ideal of $T$ satisfies the right second layer condition.
+\end{theorem}
+\begin{proof}
+Every maximal ideal $P$ contains $J=J(T)$: otherwise $P+J=T$, and writing $1=p+j$ makes $p=1-j$ a unit. Hence the maximal ideals are exactly the primes with artinian factor ring, and ``if'' is Theorem~\ref{thm:slcdiamond}.
+
+For ``only if'', let $P$ be maximal, so $T/P$ is simple artinian, and let $M$ be a finitely generated uniform right module with assassinator $P$ and first layer $M_1=\{m\in M:mP=0\}$. Whichever standard formulation of the right second layer condition at $P$ is used \cite[Ch.~12]{GW04}, it can fail only if the first layer is torsion-free over $T/P$ and there is an associated prime $Q'$ of $M/M_1$ such that either $Q'\subsetneq P$ (the second case of the Main Lemma) or a nonzero submodule of $M/M_1$ killed by $Q'$ is torsion over $T/Q'$. We show that neither occurs. A prime submodule of $M$ with annihilator $P$ is a module over $T/P$, so it contains a simple submodule $V$, which is essential because $M$ is uniform. By $(\diamond)$, $M$ has finite length, and so has $M/M_1$. Let $Y/M_1$ be a prime submodule of $M/M_1$ with annihilator $Q'$. It has finite length, so it contains a simple submodule, whose annihilator is $Q'$ because $Y/M_1$ is prime. So $Q'$ is primitive; it contains $J$, and $T/Q'$ is a prime factor of the semisimple artinian ring $T/J$, hence simple artinian, and $Q'$ is maximal. Thus $Q'\subsetneq P$ is impossible, and every $T/Q'$-module is torsion-free because regular elements of an artinian ring are units.
+\end{proof}
+The ``only if'' direction uses neither Jategaonkar's Main Lemma nor any form of Krull symmetry. Semilocality cannot be dropped: $U(\mathfrak{sl}_2)$ satisfies $(\diamond)$ \cite{Dah89} but fails the second layer condition at $\ann L(\lambda)$ (Example~\ref{ex:slcexamples}); there the second-layer prime $Q_{c}$ is primitive with a factor ring that is not artinian, which is exactly what semilocality excludes in the proof.
+
+Theorem~\ref{thm:slcequiv} is Jategaonkar's theorem. In Bell's formulation \cite[Thm.~5.3]{Bel}: ``Theorem 5.3 (Jategaonkar). If $R$ is a Noetherian ring and $X\subseteq\operatorname{Spec}R$, then $X$ is classically right localizable if and only if (i) $X$ is right link-closed, (ii) $X$ satisfies the right second layer condition, (iii) $X$ satisfies the (weak) right intersection condition, and (iv) $X$ satisfies incomparability.'' For a semilocal ring, noetherian on both sides, and $X$ its set of maximal ideals, $\mathcal C(X)$ consists of units and $R_X=R$; Bell's condition for classical right localizability is then right $(\diamond)$; (i) holds by Lenagan's lemma \cite[Thm.~7.11]{GW04}, (iii) because $X$ is finite, and (iv) trivially. So Theorem~\ref{thm:slcequiv} is a special case; the direct proof above of the ``only if'' direction is elementary. Bell also remarks, before his Proposition~5.1, that ``if $X$ is right localizable, then $X$ is classically right localizable if and only if every prime ideal in $X$ satisfies the right second layer condition''. This needs $R_X$ to be noetherian on both sides (as it is in the semilocal case, where Lenagan's lemma forces link-closure), as the next example shows.
+
+\begin{example}\label{ex:T2Z}
+Let $R=\tri{\mathbb Z}{\mathbb Z}{\mathbb Z}$, which is noetherian on both sides, $P_1=\tri{2\mathbb Z}{\mathbb Z}{\mathbb Z}$, $P_2=\tri{\mathbb Z}{\mathbb Z}{0}$ and $X=\{P_1,P_2\}$. Then $\mathcal C(X)=\{\tri abd:a\text{ odd},\ d\ne0\}$ is a right denominator set, and $R\,\mathcal C(X)^{-1}$ is Herstein's ring $H_0=\tri{\mathbb Z_{(2)}}{\mathbb Q}{\mathbb Q}$: given $r$ and $c$, write $c^{-1}r=\tri\alpha\beta\gamma$ with $\alpha\in\mathbb Z_{(2)}$, $\beta,\gamma\in\mathbb Q$, and clear denominators with a diagonal $c'=\operatorname{diag}(a',d')$. The right primitive ideals of $H_0$ are the two maximal ideals $P_1H_0$, $P_2H_0$, with factors $\mathbb F_2$ and $\mathbb Q$ (the ideal $\tri0{\mathbb Q}{\mathbb Q}$ has factor $\mathbb Z_{(2)}$, which is not primitive), so $X$ is right localizable; one checks that $P_1$ and $P_2$ satisfy the right second layer condition. But $H_0$ fails right $(\diamond)$: $e_{11}H_0=(\mathbb Z_{(2)},\mathbb Q)$ is a cyclic essential extension of the simple module $(0,\mathbb Q)$, and it is not artinian. What fails is link-closure: $P_3=\tri0{\mathbb Z}{\mathbb Z}$ is linked to $P_2$, with $(P_3\cap P_2)/P_3P_2=\tri0{\mathbb Z}0$, and $P_3\notin X$. So the one-sided reading of Bell's remark fails, and so does the one-sided semiprime version of the localization question discussed after Question~\ref{q:habitat}; here $R_X=H_0$ is noetherian only on the right.
+\end{example}
+
+\subsection{Bell's localization problem}\label{sec:bell}
+By Theorem~\ref{thm:semilocalAR}, JC for a semilocal ring follows from the right AR property of its radical, and for semilocal rings this property is equivalent to $(\diamond)$ and to the second layer condition at the maximal ideals. This makes the following the central question of the semilocal case.
+
+\begin{question}[The headline question]\label{q:habitat}
+Is there a semilocal ring, noetherian on both sides and of Krull dimension $2$, that fails right $(\diamond)$; equivalently, whose radical fails the right AR property, or whose $J$-adic completion is not flat as a left module, or which fails the right second layer condition at some maximal ideal?
+\end{question}
+
+In Bell's two-sided conventions (``classically localizable'' meaning on both sides) this is the Krull-dimension-$2$ case of the question whether a finite set $X$ of primes of a noetherian ring that is localizable on both sides is classically localizable. Indeed, a semilocal ring is its own localization at its set of maximal ideals ($\mathcal C(X)$ consists of units); conversely $R_X$ is semilocal and noetherian on both sides, of Krull dimension at most that of $R$ (see (C1)--(C3) in \S\ref{sec:localize} and Corollary~\ref{cor:locsemilocal}). The scalar-local case ($R/J$ simple artinian) is the two-sided form of the question Bell records as open \cite[p.~10]{Bel}: ``It is an open question whether right localizability implies classical right localizability for a prime ideal in a Noetherian ring.'' Bell's one-sided question is formally stronger, and its one-sided semiprime version is false (Example~\ref{ex:T2Z}); so Bell's sentence does not by itself show that Question~\ref{q:habitat} is open, but we know of nothing that settles it.
+
+\begin{corollary}\label{cor:noARsemilocal}
+\begin{enumerate}[label=(\roman*)]
+\item If every semilocal ring, noetherian on both sides and of Krull dimension $\le2$ on both sides, has a radical with the right AR property (equivalently, by Theorem~\ref{thm:semilocalAR}, satisfies right $(\diamond)$), then every such ring satisfies JC. No central field is needed, and the Krull-dimension-$1$ input of Theorem~\ref{thm:kinduct} and Corollary~\ref{cor:mjc1semi} is not used.
+\item A semilocal noetherian ring whose radical fails right AR fails right $(\diamond)$; so some maximal ideal containing its radical fails the right second layer condition (Theorem~\ref{thm:slcdiamond}).
+\item Such a ring is not right FBN (in particular not PI), and it is not $J$-adically complete and separated.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+(i) Right AR for $J$ gives $\Jw\cap J^n\subseteq\Jw J$ for some $n$; since $\Jw\subseteq J^n$, this is $\Jw=\Jw J$, and $\Jw$ is a finitely generated right ideal, so $\Jw=0$ by Nakayama. (ii) is Theorem~\ref{thm:semilocalAR} together with Theorem~\ref{thm:slcdiamond}. (iii) A semilocal right FBN ring has a right AR radical (Corollary~\ref{cor:semilocalS}(b)), and noetherian PI rings are FBN (for PI algebras over a field see also \cite[Thms.~3.1.13, 7.2.5]{Jat86}); and a $J$-adically complete and separated semilocal right noetherian ring satisfies right module JC by Theorem~\ref{thm:pc}, hence has a right AR radical by Theorem~\ref{thm:semilocalAR}.
+\end{proof}
+
+A negative answer to Question~\ref{q:habitat} would also settle the non-semilocal case whenever the heart of a minimal counterexample can be localized.
+
+\begin{corollary}\label{cor:locsemilocal}
+Assume (C1)--(C3). Let $R$ be a minimal counterexample and $X$ a finite set of primes, classically localizable on both sides, with $Q\in X$ or $P\in X$, not containing every minimal prime. Then $T=R_X$ is a semilocal noetherian ring that fails JC, with $\rK(T)\le\rK(R)$, $\lK(T)\le\lK(R)$, and $\rK(T),\lK(T)\ge2$. In particular, if $\rK(R),\lK(R)\le2$, a negative answer to Question~\ref{q:habitat} gives a contradiction.
+\end{corollary}
+\begin{proof}
+$T$ is semilocal and noetherian by (C1), (C3). $\mathcal C(X)\subseteq\mathcal C(Q)$ (or $\mathcal C(P)$), so Theorem~\ref{thm:locinherit} applies. $K=\bigcap X\subseteq PT$ for each $P\in X$, so $K\subseteq J(T)$ by (C3), and $K$ is not nilpotent by Lemma~\ref{lem:nilpX}; since $R\subseteq T$, $J(T)$ is not nilpotent, and $T$ fails JC. Right ideals $I$ of $T$ satisfy $I=(I\cap R)T$, so $I\mapsto I\cap R$ embeds the lattice of right ideals of $T$ into that of $R$, and Krull dimension does not increase; similarly on the left. Semilocal rings of right (or left) Krull dimension $\le1$ satisfy JC (Corollary~\ref{cor:semilocalS}), so both dimensions are $\ge2$. For the last statement, a minimal counterexample among the factor rings of $T$ (Proposition~\ref{prop:min}) is semilocal of Krull dimension $2$ and fails right $(\diamond)$ (Corollary~\ref{cor:noARsemilocal}(i)).
+\end{proof}
+
+\begin{corollary}\label{cor:singleton}
+Assume (C1)--(C3). If $\{Q\}$ is classically localizable on both sides, then $Q$ is not a minimal prime of $R$, and $R_Q$ is a local noetherian counterexample with $R_Q/J(R_Q)$ simple artinian. The same holds for $P$.
+\end{corollary}
+\begin{proof}
+Suppose $Q$ is minimal. $Q\supseteq J$ and $J$ is not nilpotent (Proposition~\ref{prop:RvsRb}(b)), so $Q$ is not nilpotent and $\operatorname{Min}(R)\neq\{Q\}$; by Corollary~\ref{cor:locsemilocal}, $J(R_Q)$ is not nilpotent. On the other hand, a prime $\mathfrak P$ of $T=R_Q$ contracts to a prime $p'=\mathfrak P\cap R$ disjoint from $\mathcal C(Q)$\inp; if $p'\not\subseteq Q$, the nonzero ideal $(p'+Q)/Q$ of the prime ring $R/Q$ contains a regular element (Goldie), whose lift in $p'$ lies in $\mathcal C(Q)$, which is impossible. So $p'\subseteq Q$, hence $p'=Q$ by minimality; as $\mathfrak P=(\mathfrak P\cap R)T$, $T$ has the single prime $QT$, so $J(T)=QT$ is the nilpotent prime radical, a contradiction. If $Q$ is not minimal, Corollary~\ref{cor:locsemilocal} applies with $X=\{Q\}$.
+\end{proof}
+
+\begin{corollary}\label{cor:infloc}
+Assume (C1)--(C3). If $X$ is classically localizable on both sides (possibly infinite), contains $Q$ or $P$, and $\bigcap X$ is not nilpotent, then $R_X$ is a noetherian counterexample all of whose primitive factor rings are artinian, and every simple $R_X$-module is finitely annihilated.
+\end{corollary}
+\begin{proof}
+As in Corollary~\ref{cor:locsemilocal}, using $(\bigcap X)^n\neq0$ directly; the last assertions are (C2), (C3).
+\end{proof}
+So, when such an $X$ exists, the non-semilocal case reduces to JC for noetherian rings all of whose primitive factors are artinian; we know this only under full boundedness \cite{Jat74,Cau74}.
+
+\begin{proposition}\label{prop:residual}
+Assume (C1)--(C4). Let $R$ be a minimal counterexample with $\rK(R),\lK(R)\le2$, and suppose Question~\ref{q:habitat} has a negative answer. Then each of $P$ and $Q$ has one of the following properties: (a) its clique is infinite; (b) its clique is finite and the second layer condition (on one side) or the intersection condition fails somewhere on it; (c) its clique is finite, classically localizable, and contains every minimal prime of $R$.
+\end{proposition}
+\begin{proof}
+If the clique of $Q$ is finite, satisfies the second layer condition on both sides and the intersection condition, and misses a minimal prime, it is classically localizable by (C4), and Corollary~\ref{cor:locsemilocal} gives a contradiction. The same for $P$.
+\end{proof}
+In case (c), granted Jategaonkar's theorem that classical Krull dimension is constant on cliques satisfying the second layer condition \cite{Jat86}\inp, every prime in the clique of $Q$ has the classical Krull dimension of a minimal prime $p_0\subseteq Q$ lying in it; since classical Krull dimension drops strictly on proper prime factors of the prime noetherian ring $R/p_0$, this forces $Q=p_0$, so $Q$ is a minimal prime containing $J$, and by Corollary~\ref{cor:singleton} its clique has at least two members.
+
+\paragraph{Semiprime rings.} For semiprime rings $(\diamond)$ is a statement about modules of Krull dimension one less than the ring.
+
+\begin{proposition}\label{prop:semiprimesocle}
+Let $R$ be semiprime and right noetherian, with zero right socle, and let $N$ be a finitely generated right module with essential socle. Then every element of $N$ has an essential right annihilator, and $\Kd N\le\rK(R)-1$.
+\end{proposition}
+\begin{proof}
+Let $u\in N$ and $L=\rann(u)$, and suppose $L$ is not essential: there is a right ideal $K\neq0$ with $K\cap L=0$. Then $k\mapsto uk$ embeds $K$ into $N$, so $uK\cong K$ is a nonzero submodule of $N$. Since $\operatorname{soc}N$ is essential, $uK$ contains a simple submodule, and so does $K$; this contradicts $\operatorname{soc}(R_R)=0$. Hence $L$ is essential, and since $R$ is semiprime right Goldie, $L$ contains a regular element $c$ (Goldie's theorem). So $uR\cong R/L$ is a factor of $R/cR$. If $cR=R$ then $u=0$; otherwise left multiplication by $c$ is an injective endomorphism of $R_R$ with image $cR\neq R$, and Lemma~\ref{lem:drop} gives $\Kd(R/cR)<\rK(R)$. As $N$ is a finite sum of such cyclic modules, $\Kd N\le\rK(R)-1$.
+\end{proof}
+
+\begin{remark}[Splitting off the socle]\label{rem:socsplit}
+We use the following standard fact (cf.\ \cite{GW04}): in a semiprime right noetherian ring the right socle is generated by a central idempotent $f$, so $R=fR\times(1-f)R$ with $fR$ semisimple artinian and $(1-f)R$ of zero right socle. (Sketch: the socle is a finite direct sum of minimal right ideals, each generated by an idempotent because $R$ is semiprime; so it equals $fR$ for an idempotent $f$; it is a two-sided ideal, so $(1-f)Rf=0$, and then $fR(1-f)$ is a square-zero left ideal, hence $0$, and $f$ is central.) The AR property of $J$, module JC, $(\diamond)$ and semilocality hold for $R$ exactly when they hold for both factors.
+\end{remark}
+
+\begin{corollary}\label{cor:semiprimeAR}
+Let $R$ be semiprime and semilocal, noetherian on both sides, with $\rK(R)\le2$. The following are equivalent:
+\begin{enumerate}[label=(\alph*)]
+\item $J$ has the right AR property;
+\item $\bigcap_nWJ^n=0$ for every finitely generated right module $W$ with $\Kd W\le1$.
+\end{enumerate}
+Moreover $R$ satisfies JC (Theorem~\ref{thm:semiprime}; the input (L) is not needed, since the theorem applies JC only to factor rings of $R$ of smaller Krull dimension, which are semilocal, and Corollary~\ref{cor:semilocalS}(c) covers them). The implication (b)$\Rightarrow$(a) uses Remark~\ref{rem:socsplit}.
+\end{corollary}
+\begin{proof}
+(a)$\Rightarrow$(b) is Theorem~\ref{thm:semilocalAR}, (a)$\Rightarrow$(c). For (b)$\Rightarrow$(a), by Remark~\ref{rem:socsplit} we may assume that $R$ has zero right socle (the semisimple factor is harmless, and a module over the other factor satisfies (b) because it is an $R$-module). By Theorem~\ref{thm:semilocalAR} it suffices to show that every finitely generated essential extension $N$ of a simple module $V$ is artinian. By Proposition~\ref{prop:semiprimesocle}, $\Kd N\le1$, so $\bigcap_nNJ^n=0$ by (b). Each $V\cap NJ^n$ is $0$ or $V$, and they cannot all be $V$; so $V\cap NJ^n=0$ for some $n$, hence $NJ^n=0$ because $V$ is essential. Then $N$ is a finitely generated module over the right artinian ring $R/J^n$, so it is artinian.
+\end{proof}
+So, for semiprime semilocal rings of right Krull dimension $2$, ``$J$ is AR'' is equivalent to module JC for modules of Krull dimension $\le1$, which is the input of Theorem~\ref{thm:kinduct} for $d=2$; and the JC hypothesis there is automatic. In the non-semiprime case, bad modules can have Krull dimension $2$: Proposition~\ref{prop:semiprimesocle} needs the semiprime hypothesis to make witnesses torsion.
+
+\paragraph{Reduction to prime rings, and the shape of a failure.} A failure of $(\diamond)$ in a semilocal ring is visible over a prime factor ring of Krull dimension at least $2$, and it has a rigid shape. In the rest of this subsection modules are left modules; all statements have mirror forms. Torsion over a prime noetherian ring $A/Q$ is with respect to its regular elements.
+
+\begin{lemma}\label{lem:goldietors}
+Let $B$ be a prime noetherian ring.
+\begin{enumerate}[label=(\alph*)]
+\item If a module $X$ has an essential torsion submodule $N$, then $X$ is torsion.
+\item If $B$ has a simple torsion-free module, then $B$ is simple artinian.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) Let $x\in X$ and $L=\{b:bx\in N\}$. For a nonzero left ideal $I$, either $Ix=0$, so $I\subseteq L$, or $Ix\cap N\neq0$, giving $i\in I\cap L$ with $ix\ne0$; so $L$ is essential and contains a regular $c$ by Goldie's theorem. Then $cx\in N$ is torsion, $dcx=0$ for a regular $d$, and $dc$ is regular.
+(b) Let $W=Bw$ be simple and torsion-free. Then $\lann(w)$ is not essential, so some nonzero left ideal $L'$ meets it trivially and embeds in $W$; $L'$ is a simple left ideal. The left socle is then a nonzero ideal, so it contains a regular $c$, and $Bc\cong B$ is semisimple; so $B$ is semisimple artinian, hence simple artinian.
+\end{proof}
+
+\begin{proposition}\label{prop:torsionlayer}
+Let $A$ be noetherian, $V_0$ a simple left module with $M=\ann V_0$ and $A/M$ artinian, $K\supseteq V_0$ with $V_0$ essential in $K$, and $Q$ a prime with $Q\subsetneq M$ and $QU=0$, where $U=K/V_0$. Then $U$ is torsion over $A/Q$.
+\end{proposition}
+\begin{proof}
+1. $A/Q$ is not artinian, since otherwise $Q$ would be maximal and equal to $M$. The nonzero ideal $M/Q$ of the prime ring $A/Q$ contains an element $\bar c$ regular modulo $Q$, and $c$ kills $V_0$; so $V_0$ is a torsion $A/Q$-module whenever $Q$ kills it.
+
+2. Suppose $U$ is not torsion. By Lemma~\ref{lem:goldietors}(a) its torsion submodule is not essential, so there is $U'\neq0$ meeting it trivially; $U'$ is torsion-free, and $\ann_A(U')=Q$, since a larger annihilator would contain an element regular modulo $Q$ killing $U'$.
+
+3. Let $K'\subseteq K$ be the preimage of $U'$. Then $V_0$ is essential in $K'$ and $QK'\subseteq V_0$, so $QK'=0$ or $QK'=V_0$. If $QK'=0$, $K'$ is an $A/Q$-module with essential torsion submodule $V_0$ (step 1), so it is torsion by Lemma~\ref{lem:goldietors}(a), and so is $U'$: a contradiction.
+
+4. Let $QK'=V_0$ and $\mathfrak b=\ann_A(K')$. Then $\mathfrak b\subseteq\ann(U')=Q$, $\mathfrak b\neq Q$, and $MQ\subseteq\mathfrak b$ because $MQK'=MV_0=0$. So $X=Q/\mathfrak b$ is a nonzero bimodule, finitely generated on both sides, with $MX=0$. As a left module it is finitely generated over the artinian ring $A/M$, hence of finite length, so $X_A$ has finite length by the bimodule form of Lenagan's theorem \cite{Bel,Hub19}. Let $x_1,\dots,x_n$ generate $X$ as a left module and $I=\{a:Xa=0\}=\bigcap_i\rann(x_i)$. Then $a\mapsto(x_ia)_i$ embeds $A/I$ in $X_A^n$, so $A/I$ is right artinian. If $I\subseteq Q$, then $A/Q$ would be a right artinian prime ring, hence artinian, against step 1; so $I\not\subseteq Q$.
+
+5. Since $QI\subseteq\mathfrak b$, $Q(IK')=0$. The nonzero ideal $(I+Q)/Q$ contains an element $\bar c=\overline{i+q}$ regular modulo $Q$; as $qU'=0$, $iU'=cU'\neq0$ because $U'$ is torsion-free. So $IK'\not\subseteq V_0$, and the nonzero submodule $IK'$ contains $V_0$. Then $IK'$ is an $A/Q$-module with essential torsion submodule $V_0$, hence torsion, and $IK'/V_0$ is a nonzero torsion submodule of the torsion-free module $U'$: a contradiction.
+\end{proof}
+No finite generation of $K$ and no second layer condition is assumed. In the language of the Main Lemma \cite[Thm.~12.1]{GW04}: when the first-layer prime $P$ has $A/P$ artinian, the first case $Q\rightsquigarrow P$ is impossible for $Q\subsetneq P$ (linked primes have artinian factors together, \cite[Thm.~7.11]{GW04}), and in the second case the second layer is torsion. The substance is known: \cite[\S3.1]{BCM17} record, from the Main Lemma, that in its second case both the module and its second layer are torsion; Proposition~\ref{prop:torsionlayer} covers any submodule of the second layer killed by $Q$, without normalization.
+
+\begin{theorem}\label{thm:slcshape}
+Let $T$ be semilocal and noetherian on both sides, $\mathfrak M$ a maximal ideal, $E$ a finitely generated uniform left module with first layer $V_0=\{e\in E:\mathfrak Me=0\}\neq0$ (so $V_0$ is simple and essential), and $W\subseteq E/V_0$ a $Q$-prime submodule (every nonzero submodule has annihilator $Q$) with $Q\subsetneq\mathfrak M$. Then:
+\begin{enumerate}[label=(\roman*)]
+\item $W$ is torsion over $T/Q$;
+\item $Q$ is not primitive, and $\Soc W=0$;
+\item $1\le\Kd W<\lK(T/Q)$, so $\lK(T/Q)\ge2$;
+\item $T/Q$ is not left bounded.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+$T/\mathfrak M$ is artinian, since $\mathfrak M$ contains $J$ (proof of Theorem~\ref{thm:slcequiv}). (i) is Proposition~\ref{prop:torsionlayer} with $K$ the preimage of $W$. (ii) In a semilocal ring every primitive ideal contains $J$ and is maximal; $Q\subsetneq\mathfrak M$ is not maximal, so not primitive, and a simple submodule of $W$ would make $Q$ primitive. (iii) $W\neq0$ is noetherian with zero socle, so not artinian, and $\Kd W\ge1$. Each cyclic $Tw\subseteq W$ is a quotient of $(T/Q)/(T/Q)c$ for some $c$ regular modulo $Q$ (by (i) and Goldie), and right multiplication by $c$ is an injective endomorphism of ${}_{T/Q}(T/Q)$ that is not onto unless $Tw=0$; so $\Kd(Tw)<\lK(T/Q)$ by Lemma~\ref{lem:drop}, and $W$ is a finite sum of such. (iv) $W$ is finitely generated, faithful over $T/Q$ (as $Q$-prime) and torsion; if $T/Q$ were left bounded, each $\lann(w_i)/Q$ of a generator would contain a nonzero ideal $I_i$, and $I_1\cdots I_n\neq0$ would kill $W$.
+\end{proof}
+
+\begin{remark}\label{rem:slcFBN}
+By the Main Lemma \cite[Thm.~12.1]{GW04} and Lenagan's lemma \cite[Thm.~7.11]{GW04}, a failure of the left second layer condition at a maximal ideal $\mathfrak M$ of a semilocal noetherian ring is exactly the configuration of Theorem~\ref{thm:slcshape}: the first layer is automatically torsion-free since $T/\mathfrak M$ is artinian, a second-layer prime linked to $\mathfrak M$ would have artinian factor and so be maximal, and so the failing second-layer prime $Q$ satisfies $Q\subsetneq\mathfrak M$ with a $Q$-prime submodule $W$. Hence a semilocal ring whose prime factors of left Krull dimension $\ge2$ are all left bounded satisfies the left second layer condition at its maximal ideals, and so the left versions of $(\diamond)$, module JC, AR and JC (Theorem~\ref{thm:slcdiamond}). By the mirror of Corollary~\ref{cor:semilocalS}(a) this hypothesis just says that $T$ is left FBN, so this is a second proof of the semilocal case of Jategaonkar's theorem, not a new class. Its content is the converse picture: by Theorem~\ref{thm:slcequiv}, a semilocal ring failing $(\diamond)$ on the left must contain the configuration of Theorem~\ref{thm:slcshape}, with $Q$ a non-primitive prime of left Krull dimension $\ge2$, $T/Q$ not left bounded, and a torsion second layer of Krull dimension $\ge1$ with zero socle; in Krull dimension $2$, $Q$ is a minimal prime. The ring of Corollary~\ref{cor:habitatslc} has these ingredients and still satisfies the condition.
+\end{remark}
+
+\begin{theorem}[Reduction to prime rings]\label{thm:primered}
+Granted the form of the Main Lemma in \cite[Lemma~4.1(b)]{Bel}\inp, the following holds. If a semilocal noetherian ring $R$ fails right $(\diamond)$, then some prime $Q$ that is not maximal has $R/Q$ failing right $(\diamond)$. Hence, for every $d$, right $(\diamond)$ for all prime semilocal noetherian rings of right Krull dimension $\le d$ implies right $(\diamond)$, and so JC, for all semilocal noetherian rings of right Krull dimension $\le d$.
+\end{theorem}
+\begin{proof}
+By Theorem~\ref{thm:slcequiv} some maximal ideal $\mathfrak m$ fails the right second layer condition, and by Remark~\ref{rem:slcFBN} (mirrored) the failure has the configuration of Theorem~\ref{thm:slcshape}, with a prime $Q\subsetneq\mathfrak m$. In the form of the Main Lemma given by Bell, case (b) yields a finitely generated uniform right module $M$ with $\ann(M)=Q$ and simple essential first layer. $M$ is not artinian, since otherwise it would be killed by a power of $J$, and the prime $Q$ would contain $J$ and be maximal. So the prime semilocal ring $R/Q$ fails right $(\diamond)$. The last sentence follows because factor rings do not increase Krull dimension, and right $(\diamond)$ gives JC by Theorem~\ref{thm:semilocalAR} and Corollary~\ref{cor:noARsemilocal}(i).
+\end{proof}
+For prime rings of right Krull dimension $\le2$, right $(\diamond)$ is module JC for modules of Krull dimension $\le1$ (Corollary~\ref{cor:semiprimeAR}). For the purpose of JC in Krull dimension $\le2$ the cited input can be avoided: Theorem~\ref{thm:NF} below produces prime factor rings failing $(\diamond)$ directly.
+
+\subsection{Zero socle: no maximal ideal is invisible to a power of \texorpdfstring{$J$}{J}}\label{sec:thmA}
+For a simple right module $V$ with injective hull $E(V)$ we write $\mathrm E_\infty(V)=\bigcup_n\{e\in E(V):eJ^n=0\}$ for its $J$-torsion part.
+
+\begin{proposition}\label{prop:faithJ}
+Let $B$ be semilocal and noetherian on both sides, with $\rann(J(B))=0$. Then:
+\begin{enumerate}[label=(\alph*)]
+\item $\lann(J(B))=0$;
+\item every ideal $I\supseteq J(B)$ is essential both as a right ideal and as a left ideal of $B$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Put $J=J(B)$. (a) $L=\lann(J)$ is a two-sided ideal with $LJ=0$. It is a finitely generated right module over the semisimple ring $B/J$, so $L_B$ has finite length. By Lenagan's theorem on artinian ideals \cite{Len75}, applied to $B^{\mathrm{op}}$ (the source states the implication from left to right artinian), $L$ is also artinian as a left ideal. If $L\neq0$, it contains a minimal left ideal $S_0$ of $B$. $S_0$ is a simple left module, so $JS_0=0$ and $S_0\subseteq\rann(J)=0$, a contradiction. Hence $L=0$.
+(b) If $K$ is a right ideal with $K\cap I=0$, then $KI\subseteq K\cap I=0$, so $K\subseteq\lann(I)\subseteq\lann(J)=0$ by (a). If $K$ is a left ideal with $K\cap I=0$, then $IK=0$ and $K\subseteq\rann(I)\subseteq\rann(J)=0$.
+\end{proof}
+The left half of (b) uses only $\rann(J)=0$; the right half uses (a), which is where semilocality and \cite{Len75} enter. Proposition~\ref{prop:faithJ} is used again in \S\ref{sec:avoid}.
+
+\begin{theorem}\label{thm:thmA}
+Let $B\neq0$ be semilocal and noetherian on both sides, with $\rann_B(J)=0$. Then $J^k\mathfrak m\neq J^k$ and $\mathfrak mJ^k\neq J^k$ for every maximal ideal $\mathfrak m$ and every $k\ge1$.
+\end{theorem}
+\begin{proof}
+Write $J=J(B)$; by induction $\rann(J^k)=0$ for all $k$. Suppose $J^k=J^k\mathfrak m$, and let $I$ be the intersection of the maximal ideals other than $\mathfrak m$ ($I=B$ if there are none).
+
+If $I=B$, then $\mathfrak m=J$ and $J^k=J^{k+1}$, so $J^k=0$ by Nakayama ($J^k$ is a finitely generated right ideal). Then $J^{k-1}\subseteq\rann(J)=0$, and descending, $B=\rann(J)=0$, a contradiction.
+
+If $I\neq B$, then $I+\mathfrak m=B$; write $1=i+m$ with $i\in I$, $m\in\mathfrak m$.
+\begin{enumerate}[label=(\arabic*)]
+\item For $x\in\mathfrak m$, $x=xi+xm$ with $xi\in\mathfrak mI\subseteq\mathfrak m\cap I=J$; so $\mathfrak m\subseteq J+\mathfrak mm$.
+\item Hence $J^k=J^k\mathfrak m\subseteq J^{k+1}+J^k\mathfrak mm\subseteq J^{k+1}+J^km$.
+\item $J^km$ is a left submodule of the finitely generated left module $J^k$, and $Y=J^k/J^km$ satisfies $JY=Y$ by (2). By (left) Nakayama, $Y=0$: $J^k=J^km$.
+\item Right multiplication by $m$ is a surjective endomorphism of the noetherian left module $J^k$, hence injective. So the left ideal $Z=\lann_B(m)$ satisfies $Z\cap J^k=0$, and $J^kZ\subseteq J^k\cap Z=0$; thus $Z\subseteq\rann(J^k)=0$.
+\item For every $n$, $J^k=J^km^n\subseteq Bm^n$. Since $\lann(m^j)=0$, right multiplication by $m^j$ induces $Bm^j/Bm^{j+1}\cong B/Bm$ (if $bm^j=cm^{j+1}$ then $(b-cm)m^j=0$, so $b\in Bm$). The left module $B/J^k$ has finite length $\ell_0$ (each $J^i/J^{i+1}$ is a finitely generated left module over the semisimple ring $B/J$), and $B/Bm^n$ is a quotient of it; so $n\cdot\ell(B/Bm)\le\ell_0$ for all $n$. Hence $Bm=B$ and $1\in Bm\subseteq\mathfrak m$, a contradiction.
+\end{enumerate}
+The statement $\mathfrak mJ^k\neq J^k$ is the mirror, using right noetherianity and $\lann(J)=0$, which is equivalent to $\rann(J)=0$ by Proposition~\ref{prop:faithJ}(a) and its mirror.
+\end{proof}
+Since $B/J$ is semisimple, $\rann(J)=\{x:Jx=0\}$ is the left socle of $B$; so the hypothesis says that $B$ has zero socle (on either side). It holds for every prime, semilocal, noetherian ring that is not artinian: $\rann(J)$ is an ideal, and if it were nonzero it would contain a regular element $c$ (Goldie); then $Jc=0$ forces $J=0$, and $B$ would be semisimple artinian. Left noetherianity enters in step~(3). In Herstein's ring $B=\tri{\mathbb Z_{(2)}}{\mathbb Q}{\mathbb Q}$, which is only right noetherian, $\rann(J)=0$ but $\lann(J)\neq0$; for $\mathfrak m_2=\tri{\mathbb Z_{(2)}}{\mathbb Q}{0}$ one has $J\mathfrak m_2=J$, and with $m=e_{11}$, $J=J^2+Jm$ while $J/Jm\cong\mathbb Q$ is not finitely generated over $\mathbb Z_{(2)}$. The socle hypothesis is also needed: in $k\times C$ with $C$ local, $J=J\mathfrak m$ for $\mathfrak m=0\times C$. For a local ring ($\mathfrak m=J$) the theorem only says that $J$ is not nilpotent; it has content only when there are at least two maximal ideals (see also Proposition~\ref{prop:localdegen}).
+
+\begin{lemma}\label{lem:A1}
+Let $B$ be semilocal and right noetherian, $V$ a simple right module, $\mathfrak m=\ann V$.
+\begin{enumerate}[label=(\roman*)]
+\item $\operatorname{Ext}^1_B(V',V)=0$ for every simple right module $V'$ if and only if $J=J\mathfrak m$.
+\item If $\mathrm E_\infty(V)J^k=0$, then $J^k=J^k\mathfrak m$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For an ideal $L$ and a right module $X$, the exact sequence $\operatorname{Hom}(B,X)\to\operatorname{Hom}(L,X)\to\operatorname{Ext}^1(B/L,X)\to0$ has first map zero when $XL=0$ (a homomorphism $B\to X$ sends $l\in L$ to $f(1)l\in XL$).
+
+(i) Since $VJ=0$, $\operatorname{Ext}^1(B/J,V)\cong\operatorname{Hom}_B(J,V)=\operatorname{Hom}_B(J/J\mathfrak m,V)$, and $J/J\mathfrak m$ is a module over the simple artinian ring $B/\mathfrak m$, hence a direct sum of copies of $V$. So $\operatorname{Ext}^1(B/J,V)=0$ iff $J=J\mathfrak m$; and every simple right module is a direct summand of $B/J$.
+
+(ii) We first show $\operatorname{Ext}^1(B/J^k,\mathrm E_\infty)=0$, with $\mathrm E_\infty=\mathrm E_\infty(V)$. Let $0\to\mathrm E_\infty\to Y\to B/J^k\to0$ be exact, and $y\in Y$ map to $1$. Then $Y=\mathrm E_\infty+yB$, and $yJ^k$ is a finitely generated submodule of $\mathrm E_\infty$, hence killed by some $J^s$; so $Y$ is $J$-torsion. The inclusion $\mathrm E_\infty\to E(V)$ extends to $g:Y\to E(V)$, whose image is $J$-torsion, hence in $\mathrm E_\infty$; so $g$ splits the sequence. Now if $\mathrm E_\infty J^k=0$, the first map in $\operatorname{Hom}(B,\mathrm E_\infty)\to\operatorname{Hom}(J^k,\mathrm E_\infty)\to\operatorname{Ext}^1(B/J^k,\mathrm E_\infty)=0$ is zero, so $\operatorname{Hom}(J^k,\mathrm E_\infty)=0$, and in particular $\operatorname{Hom}(J^k/J^k\mathfrak m,V)=0$. As $J^k/J^k\mathfrak m$ is a direct sum of copies of $V$, it is $0$.
+\end{proof}
+
+\begin{corollary}\label{cor:A2}
+Let $B$ be as in Theorem~\ref{thm:thmA} (for instance prime, semilocal, noetherian and not artinian), and let $V$ be a simple right module.
+\begin{enumerate}[label=(\alph*)]
+\item $\operatorname{Ext}^1_B(V',V)\neq0$ for some simple right module $V'$; and the mirror statement holds for simple left modules.
+\item $\mathrm E_\infty(V)$ is not killed by any power of $J$: for every $k$ there is a uniform module of finite length with socle $V$ that is not killed by $J^k$, and $\mathrm E_\infty(V)$ has infinite length.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+(a) Theorem~\ref{thm:thmA} with $k=1$ and Lemma~\ref{lem:A1}(i); the mirror uses $\mathfrak mJ\neq J$ and the left-module version of Lemma~\ref{lem:A1}(i). (b) By Lemma~\ref{lem:A1}(ii) and Theorem~\ref{thm:thmA}, for each $k$ some $e\in\mathrm E_\infty(V)$ has $eJ^k\neq0$; the cyclic module $eB$ is killed by some power of $J$, so it has finite length, and it is uniform with socle $V$. A module of finite length $\ell$ over a semilocal ring is killed by $J^\ell$, so $\mathrm E_\infty(V)$ has infinite length.
+\end{proof}
+For maximal ideals with artinian factors, nonvanishing of $\operatorname{Ext}^1$ between the corresponding simple modules is the usual dictionary for links \cite[Ch.~12]{GW04}, so (a) says that every maximal ideal of such a $B$ is the target and the source of a link among maximal ideals (possibly a self-link). So a failure of $(\diamond)$ at $V$ is never caused by the finite-length extension theory of $V$ running out: $\mathrm E_\infty(V)$ is always infinite. In $U(\mathfrak{sl}_2)$, by Weyl's theorem, $\mathrm E_\infty(L(n))=L(n)$; Corollary~\ref{cor:A2}(b) shows that this cannot happen in a semilocal ring with zero socle, which gives the following blocking statement.
+
+\begin{corollary}\label{cor:A3}
+Let $A$ be a prime noetherian ring and $P$ a maximal ideal with $A/P$ artinian. Suppose that no prime $P'$ with $A/P'$ artinian (including $P'=P$) is linked to $P$ in either direction. Let $S$ be a two-sided denominator set of regular elements of $A$ such that $T=AS^{-1}$ is semilocal. Then no maximal ideal of $T$ lies over $P$.
+\end{corollary}
+\begin{proof}
+$T$ is a prime ring, noetherian on both sides, containing $A$, and every element of $T$ can be written as $as^{-1}$ with $a\in A$, $s\in S$ \cite[Ch.~10]{GW04}\inp. Suppose $\mathfrak M$ is a maximal ideal of $T$ with $\mathfrak M\cap A=P$. Then $T$ is not artinian: it is prime, so an artinian $T$ would be simple, but $\mathfrak M\supseteq P\neq0$. So $T$ satisfies the hypotheses of Theorem~\ref{thm:thmA}. The map $A/P\to T/\mathfrak M$ is injective, and each $s\in S$ maps to a unit of $T/\mathfrak M$, hence to a regular element, hence a unit, of the artinian ring $A/P$; so $T/\mathfrak M=A/P$, and a simple right $T/\mathfrak M$-module $V$ is a simple right $A/P$-module.
+
+By Corollary~\ref{cor:A2}(a) there is a non-split extension $0\to V\to Y\to V'\to0$ of right $T$-modules with $V'$ simple; $V$ is essential in $Y$ (a submodule meeting $V$ trivially would split the sequence). $V$ is also essential in $Y$ as a right $A$-module: if $N\subseteq Y$ is an $A$-submodule with $N\cap V=0$, then $NT=\{ns^{-1}:n\in N,\ s\in S\}$, and $ns^{-1}\in V$ forces $n\in VS\subseteq V$; so $NT\cap V=0$ and $N=0$. Let $\mathfrak M'=\ann_T(V')$ and $p'=\mathfrak M'\cap A$, a prime. $T/\mathfrak M'$ is simple artinian and contains $A/p'$; a regular element of $A/p'$ is left regular in $T/\mathfrak M'$ (if $\bar c\,\bar as^{-1}=0$ then $\bar c\bar a=0$), hence a unit there, so $V'$ is torsion-free over $A/p'$.
+
+Pick $y\in Y\setminus V$ and $Y_0=V+yA$. Every nonzero submodule of $Y_0/V\subseteq V'$ is torsion-free over the prime noetherian ring $A/p'$, so its annihilator is exactly $p'$ (a nonzero ideal of $A/p'$ contains a regular element). Choose $Y'$ with $V\subsetneq Y'\subseteq Y_0$ and $\ann_A(Y')$ maximal. Then every submodule $Y''$ with $V\subsetneq Y''\subseteq Y'$ has $\ann(Y'')=\ann(Y')$; the submodule $\{y\in Y':yP=0\}$ is a semisimple module containing the essential simple submodule $V$, so it equals $V$; $V$ is torsion-free over the artinian ring $A/P$; and $Y'/V$ is a nonzero torsion-free $A/p'$-module with annihilator $p'$. These are the hypotheses of Jategaonkar's Main Lemma \cite[Thm.~12.1]{GW04}, \cite[Lemma~4.1]{Bel}: either $p'$ and $P$ are linked, or $p'\subsetneq P$ and $Y'/V$ is torsion over $A/p'$. The second case is excluded, so $p'$ is linked to $P$. By Lenagan's lemma \cite[Thm.~7.11]{GW04}, $A/p'$ is then artinian, contrary to the hypothesis.
+\end{proof}
+
+The mechanism of Theorem~\ref{thm:thmA} is that an equation $L=JL+Lm$, for a two-sided ideal $L$ and $m\in\mathfrak m\setminus J$, is contradictory. The next two results record what this mechanism can and cannot do.
+
+\begin{proposition}\label{prop:localdegen}
+In a ring noetherian on both sides, a two-sided ideal $L$ with $L\subseteq JL+LJ$ is $0$. In particular, if $B$ is local ($\mathfrak m=J$) and $m\in\mathfrak m$, then $L=JL+Lm$ forces $L=0$.
+\end{proposition}
+\begin{proof}
+$JL$ is a sub-bimodule of $L$, and $L/JL$ is a finitely generated right module with $(L/JL)J=(LJ+JL)/JL\supseteq L/JL$; by Nakayama $L=JL$, and as $L$ is a finitely generated left module, $L=0$. For the second statement, $Lm\subseteq LJ$.
+\end{proof}
+So for local rings the target equation carries no information, and any extension of the mechanism must use an element $m\in\mathfrak m\setminus J$, i.e.\ at least two maximal ideals.
+
+\begin{proposition}\label{prop:genA}
+Let $B$ be semilocal and noetherian on both sides, $\mathfrak m\neq J$ a maximal ideal, and $1=i+m$ with $i$ in the intersection of the other maximal ideals and $m\in\mathfrak m$. There is no two-sided ideal $L$ with: (i) $B/L$ of finite left length; (ii) $\rann(L)=0$; (iii) $L=L\mathfrak m$; and (iv) $LJ\subseteq JL+Lm$.
+\end{proposition}
+\begin{proof}
+By step (1) of the proof of Theorem~\ref{thm:thmA}, $L=L\mathfrak m\subseteq LJ+L\mathfrak mm\subseteq LJ+Lm$, so by (iv) $L\subseteq JL+Lm$. Then $Y=L/Lm$ is a finitely generated left module with $JY=Y$, so $L=Lm$. Right multiplication by $m$ is a surjective, hence injective, endomorphism of the noetherian left module $L$, so $Z=\lann(m)$ satisfies $LZ\subseteq L\cap Z=0$, and $Z=0$ by (ii). Then $L\subseteq Bm^n$ for all $n$, and as in step (5), $n\cdot\ell(B/Bm)\le\ell(B/L)<\infty$ for all $n$, so $m$ has a left inverse, contradicting $m\in\mathfrak m$.
+\end{proof}
+For $L=J^k$, (i), (iv) are automatic and (ii) holds when $\rann(J)=0$; this is Theorem~\ref{thm:thmA}. For ideals attached to a bad module, such as $L=J\cap\ann(M\cap\mathrm E_\infty(V))$ or $L=J\cap\ann(N/NJ^n)$, conditions (i)--(iii) can be arranged in a prime ring, but (iv) is exactly what is missing: Lemma~\ref{lem:C1} gives only $LJ^s\subseteq JL$ for some $s$. Condition (iii) alone is not contradictory: in the hereditary order $\begin{pmatrix}D&D\\tD&D\end{pmatrix}$ with $D=k[[t]]$, the maximal ideal $\mathfrak m_2=\begin{pmatrix}D&D\\tD&tD\end{pmatrix}$ is idempotent. See Table~\ref{tab:fail}.
+
+\subsection{Artin--Rees along ideals of corank one, and normal elements}\label{sec:corankone}
+\begin{lemma}\label{lem:B}
+Let $R$ be semilocal and noetherian on both sides, and $\mathfrak a$ an ideal with $\rK(R/\mathfrak a)\le1$. For every finitely generated right module $W$ and every $m$ there is $n$ with
+\[W\mathfrak a\cap WJ^n\subseteq W\mathfrak aJ^m .\]
+Moreover $W_\omega:=\bigcap_nWJ^n\subseteq W\mathfrak a$ and $W_\omega=(W\mathfrak a)_\omega$; and $\mathfrak a\cap J^n\subseteq J^m\mathfrak a$ for $n\gg0$.
+\end{lemma}
+\begin{proof}
+The right module $\mathfrak a/\mathfrak aJ^m$ is finitely generated and killed by $J^m$, so it has finite length, and $\rK(R/\mathfrak aJ^m)\le1$. The ring $R/\mathfrak aJ^m$ is semilocal and noetherian on both sides, so by Corollary~\ref{cor:semilocalS} it is right FBN and satisfies right module JC. The finitely generated $R/\mathfrak aJ^m$-module $W/W\mathfrak aJ^m$ therefore satisfies $\bigcap_n(WJ^n+W\mathfrak aJ^m)=W\mathfrak aJ^m$. The submodules $(W\mathfrak a\cap WJ^n+W\mathfrak aJ^m)/W\mathfrak aJ^m$ of the finite-length module $W\mathfrak a/W\mathfrak aJ^m$ decrease to $0$, so one of them is $0$. Next, $W/W\mathfrak a$ is a module over the semilocal ring $R/\mathfrak a$ of right Krull dimension $\le1$, which satisfies right module JC by Corollary~\ref{cor:semilocalS}; so $W_\omega\subseteq W\mathfrak a$, and then $W_\omega=W_\omega\cap W\mathfrak a\subseteq W\mathfrak a\cap WJ^n\subseteq W\mathfrak aJ^m$ for every $m$. Finally, $\mathfrak a/J^m\mathfrak a$ has finite left length, hence finite right length by the bimodule form of Lenagan's theorem \cite{Bel,Hub19}; so $\rK(R/J^m\mathfrak a)\le1$, and the same argument with $W=R$ and $J^m\mathfrak a$ in place of $\mathfrak aJ^m$ gives $\mathfrak a\cap J^n\subseteq J^m\mathfrak a$.
+\end{proof}
+
+\begin{corollary}\label{cor:Bcons}
+Let $B$ be a prime semilocal noetherian ring with $\rK(B)=2$. Every nonzero ideal $\mathfrak a$ has $\rK(B/\mathfrak a)\le1$ (it contains a regular element $c$, and $B/\mathfrak a$ is a factor of $B/cB$; Lemma~\ref{lem:drop}).
+\begin{enumerate}[label=(B\arabic*)]
+\item For every right ideal $L$, the $J$-adic closure $\bigcap_n(L+J^n)$ equals $\bigcap\{L+\mathfrak a:\mathfrak a\neq0\text{ an ideal}\}$. For every finitely generated right module $W$, $W_\omega=\bigcap_{\mathfrak a\neq0}W\mathfrak a$; so right $(\diamond)$ for $B$ holds iff every finitely generated right module $W$ satisfies $\bigcap_{\mathfrak a\ne0}W\mathfrak a=0$.
+\item Let $M$ be finitely generated and uniform with simple socle $V$, and not artinian. For every nonzero ideal $\mathfrak a$: $V\subseteq M\mathfrak a$; $M/M\mathfrak a\cong(M/V)/(M/V)\mathfrak a$; and $\Tor_1^B(M/V,B/\mathfrak a)$ maps onto $V/V\mathfrak a$. If moreover $M/V$ has no nonzero submodule killed by a nonzero ideal, then $\{x\in M:x\mathfrak a=0\}\subseteq V$.
+\item If $\ann V$ contains a nonzero ideal $\mathfrak a$ with the right AR property, then every finitely generated essential extension of $V$ has finite length.
+\item Hence if $B$ fails right $(\diamond)$ at $V$, then $\ann V$ contains no nonzero right AR ideal; in particular no nonzero normal element of $B$ lies in $\ann V$, and $Z(B)\cap\ann V=0$.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+(B1) Since $J\neq0$ (else $B$ is simple artinian) and $B$ is prime, every $J^n$ is a nonzero ideal; so $\bigcap_{\mathfrak a\ne0}W\mathfrak a\subseteq W_\omega$, and $W_\omega\subseteq W\mathfrak a$ for every $\mathfrak a\neq0$ by Lemma~\ref{lem:B}. Take $W=B/L$ for the first statement, and use Theorem~\ref{thm:semilocalAR}, (c)$\Leftrightarrow$(d), for the last.
+
+(B2) If $V\cap M\mathfrak a=0$ then $M\mathfrak a=0$ since $V$ is essential, and $M$ is a finitely generated module over the semilocal ring $B/\mathfrak a$ of right Krull dimension $\le1$, which is right FBN and satisfies right $(\diamond)$ (Corollary~\ref{cor:semilocalS}); so $M$ would be artinian. Hence $V\subseteq M\mathfrak a$, and $(M/V)\mathfrak a=M\mathfrak a/V$, which gives the isomorphism. In the exact sequence $\Tor_1(M/V,B/\mathfrak a)\to V/V\mathfrak a\to M/M\mathfrak a$ the second map is zero, as $V\subseteq M\mathfrak a$. Under the extra hypothesis, if $x\mathfrak a=0$ then the submodule $(xB+V)/V$ of $M/V$ is killed by $\mathfrak a$, so it is $0$.
+
+(B3) Let $W\supseteq V$ be a finitely generated essential extension. By Lemma~\ref{lem:ARmod}(2) and the modular law (as in the proof of Theorem~\ref{thm:semilocalAR}, (a)$\Rightarrow$(c)), $V\cap W\mathfrak a^n\subseteq V\mathfrak a=0$ for some $n$, so $W\mathfrak a^n=0$. The ring $B/\mathfrak a^n$ is semilocal with right Krull dimension $\le1$ (it is filtered by the $\mathfrak a^i/\mathfrak a^{i+1}$, finitely generated right $B/\mathfrak a$-modules), so it is right FBN and $W$ has finite length by Corollary~\ref{cor:semilocalS}.
+
+(B4) follows from (B3), since ideals generated by a normal element have the AR property \cite[\S4.2]{MR01}\inp.
+\end{proof}
+The clause $\{x:x\mathfrak a=0\}\subseteq V$ of (B2) fails without the extra hypothesis: if $M_0$ is a bad module with socle $V$ and $Y$ a non-split extension of a simple module by $V$ (Corollary~\ref{cor:A2}(a)), then either $Y$ embeds in $M_0$ over $V$ or the amalgam $M_0\oplus_VY$ is uniform; in both cases the second socle strictly contains $V$ and $\mathfrak a=J^2$ violates the clause. (B3) holds in any semilocal noetherian ring $R$ for a right AR ideal $\mathfrak a\subseteq\ann V$ with $\rK(R/\mathfrak a)\le1$, with the same proof. Hence, in any semilocal minimal counterexample $R$ (no Krull dimension or primeness hypothesis), $J(\Rb)$ contains no nonzero right AR ideal $\mathfrak a$ with $\rK(\Rb/\mathfrak a)\le1$: otherwise $\Rb$ satisfies right $(\diamond)$ at every simple module, so $\Jb$ is right AR (Theorem~\ref{thm:semilocalAR}) and $R$ satisfies JC (Corollary~\ref{cor:ARlift}). This contains the semilocal case of Corollary~\ref{cor:bounded}(c).
+
+The next result is a form of Corollary~\ref{cor:bounded}(c) without the minimal-counterexample setting, for semilocal rings of Krull dimension $\le2$.
+
+\begin{theorem}[Normal-element descent]\label{thm:normaldescent}
+Let $T$ be semilocal and noetherian on both sides, and $c\in J(T)$ regular and normal ($cT=Tc$).
+\begin{enumerate}[label=(\roman*)]
+\item If every factor ring $T/c^kT$ satisfies right module JC, then so does $T$.
+\item If $\rK(T)\le2$, the hypothesis of (i) holds. So $T$ satisfies right module JC, right $(\diamond)$, the right AR property for $J(T)$, the right second layer condition at every maximal ideal, and JC.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Define $\sigma$ by $tc=c\sigma(t)$; it is an automorphism, as $c$ is regular and $cT=Tc$, and $tc^k=c^k\sigma^k(t)$. For a right module $M$: $Mc^k$ is a submodule ($mc^kt=m\sigma^{-k}(t)c^k$); $M_c=\{m:mc^j=0\text{ for some }j\}$ is a submodule, and $mc\in M_c$ implies $m\in M_c$. If $M$ is finitely generated, $M_c$ is finitely generated, so $M_cc^{k_0}=0$ for some $k_0$ (for a generator $g$ with $gc^{k_0}=0$, $gtc^{k_0}=gc^{k_0}\sigma^{k_0}(t)=0$), and then $M_c\cap Mc^k=0$ for $k\ge k_0$: if $z=mc^k\in M_c$ then $m\in M_c$ and $z\in M_cc^k=0$. Also $c^kT$ is an ideal, $c^iT/c^{i+1}T\cong T/cT$ as right modules (left multiplication by $c^i$), and $T\supsetneq cT\supsetneq c^2T\supsetneq\cdots$; so $\rK(T/c^kT)=\rK(T/cT)<\rK(T)$ by Lemma~\ref{lem:drop}.
+
+(i) Let $M$ be finitely generated and $N=\bigcap_nMJ^n$. Since $M/Mc^k$ is a finitely generated module over $T/c^kT$, whose radical contains the image of $J$, the hypothesis gives $N\subseteq Mc^k$ for every $k$. Let $\bar M=M/M_c$; right multiplication by $c$ is injective on $\bar M$. If $\ell\in\bar L:=\bigcap_k\bar Mc^k$, write $\ell=m_kc^k$; then $m_1c=(m_kc^{k-1})c$, so $m_1=m_kc^{k-1}$ for all $k$, $m_1\in\bar L$, and $\ell\in\bar Lc\subseteq\bar LJ$. So $\bar L=\bar LJ$ and $\bar L=0$ by Nakayama. Hence $\bigcap_kMc^k\subseteq M_c$, and $N\subseteq M_c\cap Mc^{k_0}=0$.
+
+(ii) $T/c^kT$ is semilocal, noetherian on both sides, of right Krull dimension $\le1$; by Corollary~\ref{cor:semilocalS} it is right FBN and satisfies right module JC. The consequences are Theorem~\ref{thm:semilocalAR} and Theorem~\ref{thm:slcequiv}.
+\end{proof}
+The argument is the classical one behind the intersection theorem for ideals generated by a regular normal element \cite{McC67}, \cite[\S4.2]{MR01}; what is new, as far as we know, is that in a semilocal ring of Krull dimension $\le2$ a single regular normal element of $J$ suffices, because the factor rings $T/c^kT$ are automatically FBN. Consequences:
+\begin{enumerate}[label=(\alph*)]
+\item Semilocal localizations of $k[x]_{(x)}[y;\sigma,\delta]$ (or of any Ore extension of a DVR with $\delta(x)\in xA$) in which the uniformizer $x$ lies in $J$ and stays normal satisfy right module JC, since $x$ is normal in the Ore extension (Proposition~\ref{prop:dvrore}) and regular; this covers the non-complete variants of Theorem~\ref{thm:habitat}, with or without an automorphism twist. (Whether $x$ stays normal depends on the Ore set being stable under the induced automorphism.)
+\item A semilocal ring of right Krull dimension $\le2$ whose radical contains a regular central element satisfies right module JC.
+\item So a semilocal ring of right Krull dimension $2$ failing the right second layer condition at a maximal ideal has no regular normal element in its radical, and the same holds for each of its factor rings of right Krull dimension $2$ that still fail right module JC.
+\end{enumerate}
+Inside a semilocal ring $S$ with right AR radical, pullbacks and idealizers are closed by Corollary~\ref{cor:sandwich}; an escape needs a non-semilocal ambient ring.
+
+\subsection{The normal form of a counterexample in Krull dimension two}\label{sec:NF}
+We now determine the shape of a semilocal minimal counterexample of Krull dimension $\le2$. Unlike the reductions of \S\ref{sec:kdim2}, this covers the case where $\Rb$ is not semiprime.
+
+\begin{theorem}[Normal form]\label{thm:NF}
+The following are equivalent.
+\begin{enumerate}[label=(\alph*)]
+\item Some semilocal ring, noetherian on both sides, with $\rK,\lK\le2$, fails JC.
+\item There are prime semilocal noetherian rings $B'$ and $B$ of Krull dimension exactly $2$ on both sides, and a $B'$-$B$-bimodule $M$, finitely generated on both sides, with a sub-bimodule $H$ such that: $H$ is a simple bimodule; $J(B')H=0=HJ(B)$; $M/H$ is torsion-free as a left $B'$-module and as a right $B$-module; $H\subseteq MJ(B)^m$ for all $m$; and every nonzero sub-bimodule of $M$ contains $H$.
+\end{enumerate}
+Moreover, if $R$ is a semilocal minimal counterexample with $\rK(R),\lK(R)\le2$, then one can take $B'=R/P_2$ and $B=R/Q_2$ for minimal primes $P_2\subseteq P$ and $Q_2\subseteq Q$ of $R$, $M$ an ideal of $R$ and $H$ the heart; and exactly one of the following holds: (I) $M\subseteq P_2\cap Q_2$ and $M^2=0$; or (II) $P_2=Q_2=:\mathfrak p$, $M\cap\mathfrak p=H$, and $M/H\cong(M+\mathfrak p)/\mathfrak p$ is a nonzero ideal of $R/\mathfrak p$.
+\end{theorem}
+\begin{proof}
+(b)$\Rightarrow$(a). $\Lambda=\tri{B'}M{B}$ is semilocal and noetherian on both sides, with $\rK\Lambda=\max(\rK B',\rK B)\le2$ (as in Corollary~\ref{cor:bimodclass}) and likewise on the left, and $J(\Lambda)^{m+1}\supseteq\tri0{MJ(B)^m}00\supseteq\tri0H00$ by \eqref{eq:tri}. Only $0\neq H\subseteq\bigcap_mMJ(B)^m$, the finiteness of $M$ and the Krull dimension bounds are used; the other conditions in (b) are output of the construction below.
+
+(a)$\Rightarrow$(b). A minimal counterexample among the factor rings of a ring as in (a) is a semilocal minimal counterexample $R$ with $\rK(R),\lK(R)\le2$. We work in $R$.
+
+\emph{Step 1 (the torsion ideal).} $F:=\{x:xJ^n=0\text{ for some }n\}$ is an ideal of finite length on both sides, and $F=\{x:J^nx=0\text{ for some }n\}$; fix $n$ with $FJ^n=J^nF=0$. Indeed $F$ is an ideal and a finitely generated right ideal, so $FJ^n=0$ for some $n$ and $F$ has finite right length; by \cite{Len75} it has finite left length, so $J^mF=0$ for some $m$ and $F$ lies in the mirror ideal $F'$. Symmetrically $F'\subseteq F$.
+
+\emph{Step 2 (saturation).} If $A$ is an ideal with $A\not\subseteq F$, then $H\subseteq AJ^m\cap J^mA$ for all $m$, so $\bigcap_mAJ^m=\bigcap_mJ^mA=H$. Indeed, if $A'$ is an ideal with $A'J\neq0$, then $R/A'J$ satisfies JC, so $H\subseteq\bigcap_m(J^m+A'J)=A'J$. Apply this to $A'=AJ^{m-1}$, which has $A'J=AJ^m\neq0$ because $A\not\subseteq F$. The left side is the mirror argument, using $F=F'$. Both intersections lie in $\Jw=H$.
+
+\emph{Step 3 (a cell).} There are an ideal $A\supsetneq F$ and primes $P_2,Q_2$ such that every nonzero sub-bimodule of $A/F$ has left annihilator $P_2$ and right annihilator $Q_2$, and $A/F$ is torsion-free as a left $R/P_2$-module and as a right $R/Q_2$-module. Among the nonzero sub-bimodules of $R/F$ choose $X_1$ with left annihilator $P_2$ maximal; then every nonzero sub-bimodule of $X_1$ has left annihilator $P_2$, and $P_2$ is prime (if $\mathfrak a\mathfrak bX_1=0$ and $\mathfrak bX_1\neq0$, then $\lann(\mathfrak bX_1)=P_2\supseteq\mathfrak a$). Inside $X_1$ choose $X_2\neq0$ with right annihilator $Q_2$ maximal; $Q_2$ is prime by the same argument. The left $R/P_2$-torsion submodule $t$ of $X_2$ is a sub-bimodule (by the left Ore condition in $R/P_2$\inp). It is finitely generated as a right module, by $x_1,\dots,x_r$ say; the left annihilators of the $x_i$ in $R/P_2$ are essential, so their intersection contains a regular element $\bar c$\inp, and $ct=0$. If $t\neq0$ then $c\in\lann(t)=P_2$, which is impossible. So $t=0$; the right side is the mirror argument. Let $A$ be the preimage of $X_2$.
+
+\emph{Step 4.} $J\not\subseteq P_2$, $J\not\subseteq Q_2$, and $\rK(R/Q_2)=2=\lK(R/P_2)$. If $J\subseteq Q_2$, then $AJ\subseteq F$, so $AJ^{n+1}=0$ and $A\subseteq F$, a contradiction. Next $AQ_2\subseteq F$, so $AQ_2J^n=0$. If $\rK(R/Q_2)\le1$, then $\rK(R/Q_2J^n)\le1$, as $Q_2/Q_2J^n$ has finite length; so the semilocal ring $R/Q_2J^n$ satisfies right module JC (Corollary~\ref{cor:semilocalS}), and the finitely generated right $R/Q_2J^n$-module $A$ has $\bigcap_mAJ^m=0$, contradicting Step 2. The left statements are the mirror.
+
+\emph{Step 5 (reduction to $H$).} Put $A_1=J^nAJ^n$ and $M=J^kA_1$ for $k$ large. Then $M$ is an ideal with $P_2M=0=MQ_2$, $M\cap F=H$, $M\not\subseteq F$, $\bigcap_mMJ^m=\bigcap_mJ^mM=H$, and $M/H$ is torsion-free as a left $R/P_2$-module and as a right $R/Q_2$-module. Indeed $P_2A_1\subseteq P_2AJ^n\subseteq FJ^n=0$ and $A_1Q_2\subseteq J^nAQ_2\subseteq J^nF=0$, hence also $P_2M=MQ_2=0$. By Step 4 and Goldie's theorem\inp, $J^n$ contains an element $c$ regular modulo $P_2$ and an element $d$ regular modulo $Q_2$; for $0\neq x\in A/F$, $cxd\neq0$ by torsion-freeness, so $A_1\not\subseteq F$, and likewise $J^kA_1\not\subseteq F$ for every $k$. By Step 2, $\bigcap_kJ^kA_1=H$, so the decreasing chain of sub-bimodules $J^kA_1\cap F$ of the finite-length module $F$ stabilizes at $H$. For such $k$, $M/H=M/(M\cap F)\cong(M+F)/F$ is a nonzero sub-bimodule of $A/F$, hence torsion-free on both sides, and $\bigcap_mMJ^m=\bigcap_mJ^mM=H$ by Step 2. In particular $H\subseteq M$, so $P_2H=0=HQ_2$, that is, $P_2\subseteq P$ and $Q_2\subseteq Q$.
+
+\emph{Step 6 (two-sided dimension).} $\rK(R/P_2)=2$ and $\lK(R/Q_2)=2$; hence $B'=R/P_2$ and $B=R/Q_2$ have Krull dimension exactly $2$ on both sides, and $P_2$, $Q_2$ are minimal primes. Suppose $\rK(B')\le1$. Let $c\in J$ be regular modulo $P_2$. Then $cH=0$, and $cx\in H$ forces $x\in H$ (torsion-freeness of $M/H$), so $cM\cap H=0$. By Lemma~\ref{lem:drop}, $B'/\bar cB'$ has Krull dimension $0$, hence finite length, so $J(B')^m\subseteq\bar cB'$ for some $m$, and $J^mM\subseteq\bar cB'M=cM$. But $J^mM\supseteq H$ by Step 5, so $H\subseteq cM\cap H=0$, a contradiction. The left statement is the mirror. If $p\subsetneq P_2$ were a prime, the nonzero ideal $P_2/p$ of $R/p$ would contain a regular element, and Lemma~\ref{lem:drop} would give $\rK(R/p)>\rK(R/P_2)=2$; so $P_2$ is minimal, and likewise $Q_2$.
+
+\emph{Step 7 (dichotomy).} If $M\subseteq Q_2$, then $M^2\subseteq MQ_2=0$, so $M$ kills the nonzero bimodule $M/H$ on the left and $M\subseteq P_2$; symmetrically $M\subseteq P_2$ implies $M\subseteq Q_2$. This is case (I). Otherwise $M\not\subseteq P_2$ and $M\not\subseteq Q_2$. Put $Y=M\cap Q_2$; then $MY\subseteq MQ_2=0$, and if $Y\not\subseteq H$ then $M$ kills the nonzero sub-bimodule $(Y+H)/H$ of $M/H$ on the left, so $M\subseteq P_2$, which is excluded. So $Y\subseteq H$. Since $HJ=0\subseteq Q_2$ and $J\not\subseteq Q_2$, $H\subseteq Q_2$; hence $M\cap Q_2=H$, and likewise $M\cap P_2=H$. Then $Q_2M\subseteq M\cap Q_2=H$ gives $Q_2\subseteq\lann(M/H)=P_2$, and symmetrically $P_2\subseteq Q_2$. This is case (II).
+
+Finally, the conditions of (b): $B'$, $B$ are prime semilocal noetherian of Krull dimension $2$ on both sides (Step 6); $M$ is a $B'$-$B$-bimodule (Step 5); $H$ is a simple bimodule and $J(B')H=HJ(B)=0$ because $J(B')$, $J(B)$ are the images of $J$ (the factor rings are semilocal); $M/H$ is torsion-free on both sides (Step 5); $H\subseteq MJ^m\subseteq MJ(B)^m$ (Step 5); and the sub-bimodules of $M$ are ideals of $R$, so the nonzero ones contain $H$.
+\end{proof}
+The cell construction of Step 3 and the triangular realization are standard \cite{Jat86}, \cite[Ch.~7]{GW04}; we did not find their combination in the literature.
+
+\begin{proposition}[Properties of the normal form]\label{prop:NFprop}
+Let $(B',B,M,H)$ be as in Theorem~\ref{thm:NF}(b), $N=M/H$, $\mathfrak m'=\lann_{B'}(H)$ and $\mathfrak m=\rann_B(H)$; these are maximal ideals.
+\begin{enumerate}[label=(\roman*)]
+\item For every $c\in\mathfrak m'$ regular in $B'$: $cM\cap H=0$; $cM$ contains no nonzero sub-bimodule of $M$; $cB'$ contains no nonzero ideal of $B'$; and $N/cN$ is a faithful right $B$-module. The mirror statements hold for regular $c\in\mathfrak m$.
+\item $B$ fails right $(\diamond)$ at the simple module $B/\mathfrak m$, and $B'$ fails left $(\diamond)$ at $B'/\mathfrak m'$.
+\item $\mathfrak m$ contains no nonzero right AR ideal of $B$, and $\mathfrak m'$ no nonzero left AR ideal of $B'$; in particular neither contains a nonzero normal element.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+$H$ is a simple bimodule killed by $J(B')$ on the left, so $\mathfrak m'$ is a prime ideal containing $J(B')$, hence maximal; likewise $\mathfrak m$. Note $M\neq H$, since otherwise $H=\bigcap_mHJ(B)^m=0$.
+
+(i) If $cx\in H$ then $c\bar x=0$ in $N$, so $\bar x=0$, $x\in H$ and $cx\in\mathfrak m'H=0$. Hence $cM\cap H=0$, and $cM$ contains no nonzero sub-bimodule, since every such contains $H$. If $\mathfrak a'\neq0$ is an ideal of $B'$, it contains a regular element $d$, and $dN\neq0$ by torsion-freeness, so $\mathfrak a'M$ is a sub-bimodule not contained in $H$; if $\mathfrak a'\subseteq cB'$, then $0\neq\mathfrak a'M\subseteq cM$, which is impossible. If a nonzero ideal $\mathfrak b$ of $B$ killed $N/cN$, then $M\mathfrak b\subseteq cM+H$, and $M\mathfrak bJ(B)\subseteq cMJ(B)+HJ(B)\subseteq cM$; the ideal $\mathfrak bJ(B)$ is nonzero ($B$ is prime and $J(B)\neq0$), so it contains a regular element, and $M\mathfrak bJ(B)$ is a sub-bimodule not contained in $H$, contained in $cM$: impossible. The mirror is the same argument.
+
+(ii) Let $V\subseteq H$ be a simple right $B$-submodule. Then $B'V=H$, so $H\rann_B(V)=0$ and $\rann_B(V)=\mathfrak m$. Choose $L\subseteq M$ maximal among right submodules with $L\cap V=0$. Then $M/L$ is a finitely generated essential extension of $V$, with $V\subseteq(M/L)J(B)^m$ for every $m$; it is not artinian, since an artinian finitely generated module has finite length and is killed by a power of $J(B)$. The mirror gives the left statement.
+
+(iii) By (ii) and Corollary~\ref{cor:Bcons}(B3), as $B$ is prime of right Krull dimension $2$; the left statement is the mirror, using $\lK(B')=2$. A nonzero normal element of a prime ring is regular, and it generates an ideal; so (i) excludes it directly.
+\end{proof}
+So a counterexample has, at the maximal ideal $\mathfrak m'$ of $B'$, a failure of left $(\diamond)$ together with right \emph{principal unboundedness}: every regular $c\in\mathfrak m'$ makes $B'/cB'$ faithful. The mirror pair sits at $\mathfrak m\subseteq B$.
+
+\begin{corollary}[A criterion]\label{cor:NFcrit}
+Let $R$ be semilocal and noetherian with $\rK(R),\lK(R)\le2$. Call a pair $(\mathfrak p,\mathfrak n)$, with $\mathfrak p$ a minimal prime such that $B=R/\mathfrak p$ has Krull dimension $2$ on both sides and $\mathfrak n\supseteq\mathfrak p$ a maximal ideal, \emph{left-good} if $B$ satisfies left $(\diamond)$ at the simple left module of $\mathfrak n/\mathfrak p$, or some regular $c\in\mathfrak n/\mathfrak p$ has $cB$ containing a nonzero ideal of $B$; \emph{right-good} is the mirror condition. If every such pair is left-good, or every such pair is right-good, then every factor ring of $R$ satisfies JC.
+\end{corollary}
+\begin{proof}
+Otherwise some factor ring $R/X$ is a minimal counterexample. Theorem~\ref{thm:NF}, applied to $R/X$, gives primes $P_2\subseteq P$ and $Q_2\subseteq Q$ of $R$ containing $X$, with $R/P_2$ and $R/Q_2$ of Krull dimension $2$ on both sides. They are minimal primes of $R$: a prime $p\subsetneq P_2$ would give $\rK(R/p)>2$ by Lemma~\ref{lem:drop}. By Proposition~\ref{prop:NFprop}(i),(ii), the pair $(P_2,P)$ is not left-good, and by the mirror $(Q_2,Q)$ is not right-good.
+\end{proof}
+Earlier criteria (Theorem~\ref{thm:primered}, Corollary~\ref{cor:noARsemilocal}) needed $(\diamond)$ on one fixed side for every prime factor of Krull dimension $2$. Here the condition is per maximal ideal, and $(\diamond)$ may be replaced by a single bounded principal one-sided ideal generated by a regular element of the maximal ideal (which need not lie in $J$). We know of no ring covered by Corollary~\ref{cor:NFcrit} and not by the earlier criteria. In particular, JC holds for all semilocal noetherian rings of Krull dimension $\le2$ if the following statement holds:
+\begin{itemize}[leftmargin=2.5em]
+\item[\textbf{(U)}] a prime semilocal noetherian ring $B'$ of Krull dimension $2$ that fails left $(\diamond)$ at a maximal ideal $\mathfrak m'$ has a regular $c\in\mathfrak m'$ with $cB'$ containing a nonzero ideal.
+\end{itemize}
+
+\subsection{Bimodules over semilocal rings of Krull dimension two}\label{sec:bimodkdim2}
+In this subsection $\mathcal C$ is the class of semilocal rings $T$, noetherian on both sides, with $\rK(T),\lK(T)\le2$. By Corollary~\ref{cor:bimodclass}, JC holds for all rings in $\mathcal C$ if and only if every $A$-$T$-bimodule $M$ with $A,T\in\mathcal C$ satisfying JC hereditarily, finitely generated on both sides, has $M_\omega:=\bigcap_nMJ(T)^n=0$; by Lemma~\ref{lem:C1}, $M_\omega=\bigcap_nJ(A)^nM$. Call such an $M$ \emph{bad} if $M_\omega\neq0$.
+
+\begin{proposition}[Minimal bad bimodules]\label{prop:minbad}
+Let $A$, $T$ be semilocal and noetherian, and $M$ a bad $A$-$T$-bimodule, finitely generated on both sides. Then some quotient bimodule $M'=M/L$ is bad with $N'=M'_\omega$ the unique minimal nonzero sub-bimodule of $M'$; $N'$ is a simple bimodule with $J(A)N'=N'J(T)=0$, and $\rann_T(N')$ is a maximal ideal.
+\end{proposition}
+\begin{proof}
+$M$ is noetherian as a right module, so it has ACC on sub-bimodules. Choose $L$ maximal among sub-bimodules with $(M/L)_\omega\neq0$ (the set contains $0$), and put $M'=M/L$, $N'=M'_\omega$, a sub-bimodule. If $X\subseteq M'$ is a nonzero sub-bimodule, then $(M'/X)_\omega=0$ by maximality, and the image of $N'$ in $M'/X$ lies in $(M'/X)_\omega$, so $N'\subseteq X$. $N'J(T)$ is a sub-bimodule inside $N'$, so it is $0$ or $N'$; $N'$ is finitely generated as a right module, so $N'J(T)=N'$ would give $N'=0$ by Nakayama. Hence $N'J(T)=0$, and symmetrically $J(A)N'=0$, as $N'$ is finitely generated as a left $A$-module. So $N'$ is a bimodule over $A/J(A)$ and $T/J(T)$, of finite length on each side, and it is simple because it is the unique minimal sub-bimodule. Let $P'=\rann_T(N')\supseteq J(T)$. If $\mathfrak b\mathfrak c\subseteq P'$ for ideals with $\mathfrak b\not\subseteq P'$, then $N'\mathfrak b$ is a nonzero sub-bimodule of $N'$, so $N'\mathfrak b=N'$ and $N'\mathfrak c=N'\mathfrak b\mathfrak c=0$. So $P'$ is a prime containing $J(T)$, hence maximal.
+\end{proof}
+
+\begin{proposition}[Faithfulness]\label{prop:badfaithful}
+Let $A,T\in\mathcal C$ and let $M$ be a bad $A$-$T$-bimodule, finitely generated on both sides.
+\begin{enumerate}[label=(\alph*)]
+\item $\rK(T/\rann_T M)=2$, and $T/\rann_T(M)$ embeds in $M^t$ as a right $T$-module for some $t$; likewise $\lK(A/\lann_A M)=2$.
+\item If $T$ is prime, then $M$ is faithful as a right $T$-module; if $A$ is prime, $M$ is faithful as a left $A$-module.
+\end{enumerate}
+More generally, a bimodule $M$ finitely generated on both sides over semilocal noetherian rings $A,T$ is not bad as soon as $\rK(T/\rann_TM)\le1$ or $\lK(A/\lann_AM)\le1$.
+\end{proposition}
+\begin{proof}
+Put $\mathfrak a_0=\rann_T(M)$. If $\rK(T/\mathfrak a_0)\le1$, then $T/\mathfrak a_0$ is semilocal, noetherian on both sides, of right Krull dimension $\le1$, so it satisfies right module JC (Corollary~\ref{cor:semilocalS}); $M$ is a finitely generated right $T/\mathfrak a_0$-module and $MJ(T)^n\subseteq MJ(T/\mathfrak a_0)^n$, so $M_\omega=0$. If $\lK(A/\lann_AM)\le1$, the mirror argument gives $\bigcap_nJ(A)^nM=0$, which is $M_\omega$ by Lemma~\ref{lem:C1}. This proves the last statement and the dimension claims in (a), since $\rK(T)\le2$. If $m_1,\dots,m_t$ generate $M$ as a left $A$-module, then $r\mapsto(m_ir)_i$ has kernel $\bigcap_i\rann(m_i)=\mathfrak a_0$, which gives the embedding. (b) If $T$ is prime and $\mathfrak a_0\neq0$, then $\mathfrak a_0$ contains a regular element\inp, and $\rK(T/\mathfrak a_0)\le1$ by Lemma~\ref{lem:drop}, contradicting (a).
+\end{proof}
+
+\begin{proposition}[Two-sided saturation]\label{prop:twosat}
+Let $A,T\in\mathcal C$ and let $M'$, $N'$ be as in Proposition~\ref{prop:minbad}. Then $N'\subseteq\bigcap_kM'\mathfrak a^k$ for every ideal $\mathfrak a$ of $T$ with $\rK(T/\mathfrak a)\le1$, and $N'\subseteq\bigcap_k\mathfrak b^kM'$ for every ideal $\mathfrak b$ of $A$ with $\lK(A/\mathfrak b)\le1$. If $\mathfrak a\not\subseteq\rann_T(N')$, the first inclusion is trivial.
+\end{proposition}
+\begin{proof}
+Lemma~\ref{lem:B}, applied to the right $T$-module $M'$, gives $M'_\omega\subseteq M'\mathfrak a$. The ring $T/\mathfrak a^k$ has a finite filtration by the finitely generated right $T/\mathfrak a$-modules $\mathfrak a^i/\mathfrak a^{i+1}$, so $\rK(T/\mathfrak a^k)\le1$ and the inclusion applies to $\mathfrak a^k$. The left statement is Lemma~\ref{lem:B} for $A^{\mathrm{op}}$ together with Lemma~\ref{lem:C1}. If $\mathfrak a\not\subseteq\rann_T(N')$, then $N'\mathfrak a$ is a nonzero sub-bimodule of $N'$, so $N'=N'\mathfrak a\subseteq M'\mathfrak a$.
+\end{proof}
+In particular, for $T\in\mathcal C$ and an ideal $\mathfrak a$ of $T$ with $\rK(T/\mathfrak a)\le1$ and $\lK(T/\mathfrak a)\le1$, the bimodule $\Xi=J(T)\otimes_TJ(T)$ satisfies $\Xi_\omega\subseteq\Xi\mathfrak a\cap\mathfrak a\Xi$; for prime $T$ every nonzero $\mathfrak a$ qualifies (Corollary~\ref{cor:Bcons}).
+
+\begin{remark}[The limits of two-sided arguments]\label{rem:heart}
+In $M'$ every nonzero sub-bimodule contains $N'$ (Proposition~\ref{prop:minbad}). Hence every sub-bimodule obtained from $M'$ by products with ideals, sums, intersections, and two-sided annihilator constructions is $0$ or contains $N'$. For instance, with $A=T$ and $\mathfrak a$ as in Proposition~\ref{prop:twosat}, the iterates $\bigcap_n(M'\mathfrak a+\mathfrak aM')\cap M'J^n$ all contain $N'$. So showing that such iterates vanish is equivalent to, not weaker than, separating $M'$. This is a remark about proof strategies, not an impossibility theorem; it explains why the two-sided route keeps returning to one-sided objects, such as the modules $cM$ of Proposition~\ref{prop:NFprop}(i). It is the bimodule form of Proposition~\ref{prop:saturation}.
+\end{remark}
+
+\begin{proposition}[Two separated cases]\label{prop:twocases}
+Let $M$ be a bimodule, finitely generated on both sides, over semilocal noetherian rings.
+\begin{enumerate}[label=(\alph*)]
+\item $M_\omega=0$ if $\rK(T/\rann_TM)\le1$ or $\lK(A/\lann_AM)\le1$ (Proposition~\ref{prop:badfaithful}); no JC hypothesis is needed.
+\item If $A=T$, every factor ring of $T$ satisfies JC, and $M=mT=Tm$ for one element $m$, then $M_\omega=0$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(b) Let $\mathfrak c=\rann_T(m)$. For $x\in\mathfrak c$ and $t\in T$ write $mt=t'm$; then $m(tx)=t'mx=0$, so $\mathfrak c$ is a two-sided ideal, and $t\mapsto mt$ gives $M\cong T/\mathfrak c$ as right modules. Under this isomorphism $MJ^n$ corresponds to $(J^n+\mathfrak c)/\mathfrak c=J(T/\mathfrak c)^n$ (as $T$ is semilocal), and $T/\mathfrak c$ satisfies JC.
+\end{proof}
+
+\paragraph{Tor$_2$ on bounded modules.} Let $T$ be semilocal and noetherian, $S=T/J$, and $\hat T$ the completion. Call $T$ \emph{rigid} if every ring $R$ with $R/H\cong T$, $H\subseteq J(R)$ and $J(R)H=HJ(R)=0$ satisfies $H\cap J(R)^n=0$ for some $n$. By Theorem~\ref{thm:tor} and Proposition~\ref{prop:levin}, $T$ is rigid as soon as $\Omega(T)=0$ (notation of \S\ref{sec:twosided}); and a semilocal $T$ satisfying JC is $\Rb$ for no minimal counterexample if it is rigid.
+
+\begin{lemma}\label{lem:Tor1bounded}
+Let $\mathfrak a$ be an ideal of $T$ with $\rK(T/\mathfrak a)\le1$. Then $\Tor_1^T(X,\hat T)=0$ for every finitely generated right module $X$ with $X\mathfrak a=0$.
+\end{lemma}
+\begin{proof}
+Write $X=F'/Y$ with $F'$ free of finite rank; then $Y\supseteq F'\mathfrak a$. By Theorem~\ref{thm:completetensor}, $\Tor_1(X,\hat T)=\ker(Y\otimes\hat T\to F'\otimes\hat T)=\ker(\hat Y\to\hat F')$. An element of this kernel is a compatible family $(y_k)$, $y_k\in Y/YJ^k$, whose image in $F'/F'J^n$ vanishes for all $n$; so $y_k\in(Y\cap F'J^n+YJ^k)/YJ^k$ for all $n\ge k$. For fixed $k$, $F'/YJ^k$ is a module over $T/\mathfrak aJ^k$, which is semilocal of right Krull dimension $\le1$ (as $\mathfrak a/\mathfrak aJ^k$ has finite length), so it satisfies right module JC (Corollary~\ref{cor:semilocalS}); and $Y/YJ^k$ has finite length. Hence $Y\cap F'J^n\subseteq YJ^k$ for $n\gg0$, and $y_k=0$.
+\end{proof}
+This is Lemma~\ref{lem:B} in Tor form.
+
+\begin{proposition}\label{prop:Tor2bounded}
+Let $\mathfrak a\subseteq J$ be an ideal of $T$ with $\rK(T/\mathfrak a)\le1$.
+\begin{enumerate}[label=(\alph*)]
+\item The map $\Tor_1^T(\mathfrak a_T,\hat T)\to\Tor_1^T(J_T,\hat T)\cong\Tor_2^T(S,\hat T)$ is surjective.
+\item The image of $\Tor_2^T(S,\hat T)\to\Tor_2^T(S,S)$ is $\Omega(T)$. Hence if $\Tor_1^T(\mathfrak a_T,\hat T)=0$, for instance if $\mathfrak a$ is flat as a right module, then $\Omega(T)=0$ and $T$ is rigid.
+\item If $T$ satisfies JC, then $\Tor_2^T(T/\mathfrak a,\hat T)\cong\varprojlim_n(\mathfrak a\otimes_TJ^n)$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(a) Apply $\Tor(-,\hat T)$ to $0\to\mathfrak a\to J\to J/\mathfrak a\to0$ and use Lemma~\ref{lem:Tor1bounded} for $X=J/\mathfrak a$; and $\Tor_1(J,\hat T)\cong\Tor_2(S,\hat T)$ by the sequence $0\to J\to T\to S\to0$.
+
+(b) With a presentation $0\to Z\to F\to J\to0$, $\Tor_1^T(J,\hat T)=\ker(Z\otimes\hat T\to F\otimes\hat T)=\ker(\widehat Z\to\widehat F)=\mathcal K$ (Theorem~\ref{thm:completetensor}), and the map to $\Tor_1(J,S)\cong\Tor_2(S,S)\cong(Z\cap FJ)/ZJ$ is the projection $\pi$ of Proposition~\ref{prop:levin}; by Proposition~\ref{prop:levin}(b) its image is the stable value $V_\infty$, which is $\Omega(T)$ (proof of Proposition~\ref{prop:C2}).
+
+(c) $\Tor_2^T(T/\mathfrak a,T/J^n)\cong\Tor_1^T(T/\mathfrak a,J^n)\cong\ker(\mathfrak a\otimes J^n\to\mathfrak aJ^n)$. Computing with a resolution $G_\bullet$ of $T/\mathfrak a$ by finitely generated free modules, $G_i\otimes\hat T=\varprojlim G_i/G_iJ^n$, and these inverse systems consist of modules of finite length; inverse limits are exact on such systems (Mittag-Leffler), so homology commutes with the limit and $\Tor_2(T/\mathfrak a,\hat T)=\varprojlim_n\ker(\mathfrak a\otimes J^n\to\mathfrak aJ^n)$. As $\varprojlim$ is left exact and $\varprojlim_n\mathfrak aJ^n=\bigcap_n\mathfrak aJ^n=0$ under JC, this is $\varprojlim_n(\mathfrak a\otimes J^n)$.
+\end{proof}
+For a prime $T$ of Krull dimension $2$ every nonzero ideal $\mathfrak a\subseteq J$ has $\rK(T/\mathfrak a)\le1$, and $T$ satisfies JC (Corollary~\ref{cor:semiprimeAR}). So $(\diamond)$ and JC sit at different places: right $(\diamond)$ for $T$ is the vanishing of $\Tor_1^T(X,\hat T)$ for all finitely generated $X$, known for bounded $X$ by Lemma~\ref{lem:Tor1bounded} and open for unbounded $X$; rigidity of $T$ follows from the vanishing of $\Tor_1^T(\mathfrak a,\hat T)\cong\Tor_2^T(T/\mathfrak a,\hat T)$ for one bounded cyclic module $T/\mathfrak a$. Right $(\diamond)$ implies rigidity (flatness kills $\Tor_2$), but we know no implication in the other direction.
+
+\paragraph{Three closing statements.} Each of the following would settle a case of JC; none is proved.
+\begin{itemize}[leftmargin=2.5em]
+\item[\textbf{(U)}] (stated after Corollary~\ref{cor:NFcrit}) closes JC for all semilocal noetherian rings of Krull dimension $\le2$.
+\item[\textbf{(T2)}] \emph{For a prime semilocal noetherian ring $T$ of Krull dimension $2$, $\varprojlim_n(\mathfrak a\otimes_TJ^n)=0$ for one nonzero ideal $\mathfrak a\subseteq J$.} By Proposition~\ref{prop:Tor2bounded} this makes $T$ rigid, so it closes the case of a semilocal minimal counterexample of Krull dimension $\le2$ with $\Rb$ prime. Since $\Rb$ need not be prime (Theorem~\ref{thm:NF} makes $B'$ and $B$ prime, not $\Rb$), the form that closes the semilocal Krull-dimension-$2$ case is: \emph{for every $T\in\mathcal C$ all of whose factor rings satisfy JC, some ideal $\mathfrak a\subseteq J$ with $\rK(T/\mathfrak a)\le1$ has $\Tor_2^T(T/\mathfrak a,\hat T)\to\Tor_2^T(S,S)$ zero.} With $\mathfrak a=J$ this is the original problem, so the content lies in choosing a small $\mathfrak a$.
+\item[\textbf{(Loc)}] \emph{In a local noetherian ring satisfying JC, no minimal relation lies in the $\hat J$-span of the other minimal relations} (Proposition~\ref{prop:localmech}(b)). This closes the local case of JC, in every Krull dimension.
+\end{itemize}
+
+\subsection{Annihilator avoidance and induction on Krull dimension}\label{sec:avoid}
+The normal form treats Krull dimension $\le2$. In higher Krull dimension we have, besides Theorem~\ref{thm:primered}, an inductive reduction over a large central field. It rests on the stable annihilator ideal and Theorem~\ref{thm:dimfree} of \S\ref{sec:stable}, whose only nontrivial hypothesis in the semilocal case is (s$'$): an element of $P$ whose image in $B'=R/A$ has zero right annihilator.
+
+\begin{corollary}[Semilocal case]\label{cor:semilocaldimfree}
+Let $R$ be a semilocal minimal counterexample with $\rK(R)=d$. Then (a$_d$) and (AR$_A$) hold automatically. Hence, if (s$'$) holds, the semilocal ring $\Rb$, which satisfies JC, fails module JC for a finitely generated module $W$ with $\rK(W)\le d-1$, all of whose quotients $W/W\Jb^n$ have finite length. Consequently JC holds for all semilocal noetherian rings provided (s$'$) holds in every semilocal minimal counterexample and every semilocal noetherian ring satisfying JC satisfies module JC for finitely generated modules of Krull dimension $<\rK$ of the ring.
+\end{corollary}
+\begin{proof}
+$J\subseteq Q$ and $R/J$ is artinian, so $R/Q$ is artinian and $\rK(R/Q)=0\le d-1$ (note $d\ge1$, as $J$ is not nilpotent). For (AR$_A$): the modules $(A\cap J^k)/H$ form a descending chain of left submodules of $A/H$ with intersection $(A\cap\Jw)/H=0$; and $A/H$ is a finitely generated left module over $R/J^m$ (as $J^mA\subseteq H$), which has finite left length, so the chain reaches $0$. Apply Theorem~\ref{thm:dimfree}; finite length of $W/W\Jb^n$ holds over a semilocal ring. Moreover $\rK(\Rb)=\rK(R)=d$: $\Rb$ is a factor ring of $R$, and from $0\to H\to R\to\Rb\to0$ we get $\rK(R)\le\max(\rK(H_R),\rK(\Rb))$ with $\rK(H_R)=\rK(R/Q)=0<d$ (Proposition~\ref{prop:Htf}). So $\rK(W)\le d-1<\rK(\Rb)$. For the last statement, semilocal rings are closed under factor rings, so a semilocal counterexample has a semilocal minimal counterexample as a factor ring (Proposition~\ref{prop:min}), and $\Rb$ is semilocal.
+\end{proof}
+
+\begin{question}[Annihilator avoidance]\label{q:avoid}
+Let $B$ be a semilocal noetherian ring and $I\supseteq J(B)$ a two-sided ideal, and suppose $\rann(J(B))=0$. Must $I$ contain an element with zero right annihilator?
+\end{question}
+The hypothesis $\rann(J(B))=0$ cannot be weakened to $\rann(I)=0$: in $T=\tri kkk$ the minimal prime $Q_2=\tri kk0$ has $\rann(Q_2)=0$, but every $d=\tri ab0\in Q_2$ has a nonzero right annihilator ($\tri0{-b}{a}$ if $a\neq0$, and $\tri100$ if $a=0$); there $J(T)=\tri0k0$ has nonzero right annihilator. Under the hypothesis of Question~\ref{q:avoid}, $I$ is essential on both sides (Proposition~\ref{prop:faithJ}(b)), so the mechanism of this example, a right ideal meeting $I$ in $0$, cannot occur.
+
+For a prime ideal $\mathfrak p$ of a ring $B$ put $\mathcal C(\mathfrak p)=\{b\in B: b+\mathfrak p\text{ is regular in }B/\mathfrak p\}$. A nonzero $B$-bimodule $F$ is \emph{prime} if all its nonzero sub-bimodules have the same left annihilator and the same right annihilator. We use Goldie's theorem in the form: a prime noetherian ring $S$ has a classical quotient ring $Q(S)\cong M_n(D)$, $D$ a division ring and $n$ the uniform dimension of $S_S$; the regular elements of $S$ are exactly the elements of $S$ that are units of $Q(S)$; and every nonzero ideal of $S$ contains a regular element.
+
+\begin{lemma}\label{lem:primeseries}
+Let $B$ be noetherian and $M$ a $B$-bimodule finitely generated on both sides. Then $M$ has a chain $0=M_0\subset M_1\subset\dots\subset M_m=M$ of sub-bimodules whose factors are prime bimodules, and the left and right annihilators of a prime bimodule are prime ideals. If $F$ is a prime bimodule, finitely generated as a right module, with left annihilator $\mathfrak p$, and $c\in\mathcal C(\mathfrak p)$, then $cx=0$ with $x\in F$ forces $x=0$.
+\end{lemma}
+\begin{proof}
+Let $U\neq0$ be a subquotient bimodule of $M$; it is finitely generated on both sides. By ACC on ideals choose a nonzero sub-bimodule $U_1\subseteq U$ with $\lann(U_1)$ maximal among left annihilators of nonzero sub-bimodules of $U$. Every nonzero sub-bimodule $V\subseteq U_1$ has $\lann(V)\supseteq\lann(U_1)$, hence equality. Then choose a nonzero sub-bimodule $U_2\subseteq U_1$ with $\rann(U_2)$ maximal among right annihilators of nonzero sub-bimodules of $U_1$; $U_2$ is a prime bimodule. Its left annihilator $\mathfrak p$ is prime: if $\mathfrak a\mathfrak b\subseteq\mathfrak p$ for ideals with $\mathfrak bU_2\neq0$, then $\mathfrak bU_2$ is a nonzero sub-bimodule, so $\lann(\mathfrak bU_2)=\mathfrak p$ and $\mathfrak a\subseteq\mathfrak p$; similarly on the right. Apply this to $U=M$, then to $M/M_1$, and so on; the chain stops because $M$ is noetherian as a right module.
+
+For the last statement, $F$ is a left module over the prime noetherian ring $\bar B=B/\mathfrak p$. Let $t$ be the set of $x\in F$ whose left annihilator in $\bar B$ is essential, equivalently [Goldie] contains a regular element. It is a left submodule (finite intersections of essential left ideals are essential, and $\lann(bx)\supseteq\{a:ab\in\lann(x)\}$, which is essential) and a right submodule ($\lann(xr)\supseteq\lann(x)$). If $t\neq0$, let $x_1,\dots,x_n$ generate $t$ as a right module (it is a submodule of the noetherian right module $F$). Then $\bigcap_i\lann_{\bar B}(x_i)$ is essential and contains a regular $\bar c$, so $\bar ct=\bar c\sum_ix_iB=0$, and $c\in\lann(t)=\mathfrak p$, which is impossible for a regular element of the nonzero ring $\bar B$. So $t=0$. If $c\in\mathcal C(\mathfrak p)$ and $cx=0$, then $\lann_{\bar B}(x)$ contains the regular element $\bar c$, so $x\in t=0$.
+\end{proof}
+
+\begin{lemma}[Central eigenvalues]\label{lem:eigen}
+Let $V$ be a right vector space of dimension $n$ over a division ring $D$, $q\in\End_D(V)$, and $\Lambda$ a set of central elements of $\End_D(V)$ with pairwise nonzero differences. Then $q+\lambda$ is a non-unit for at most $n$ elements $\lambda\in\Lambda$.
+\end{lemma}
+\begin{proof}
+A central element of $\End_D(V)$ acts as right multiplication by an element $\hat\lambda$ of the centre $Z(D)$, and distinct $\lambda$ give distinct $\hat\lambda$. As $\End_D(V)$ is artinian, $q+\lambda$ is a unit if and only if it is injective. If $q+\lambda_1,\dots,q+\lambda_m$ are non-units, choose $v_i\neq0$ with $qv_i=v_i\mu_i$, $\mu_i=-\hat\lambda_i$, pairwise distinct and central in $D$. The $v_i$ are right linearly independent: in a relation $\sum_{i\in S}v_id_i=0$ with $|S|$ minimal and all $d_i\neq0$, fix $i_0\in S$; applying $q$ gives $\sum v_i\mu_id_i=0$, and right multiplication by the central $\mu_{i_0}$ gives $\sum v_i\mu_{i_0}d_i=0$; subtracting yields the shorter relation $\sum_{i\ne i_0}v_i(\mu_i-\mu_{i_0})d_i=0$ with nonzero coefficients, so $S=\{i_0\}$ and $v_{i_0}d_{i_0}=0$, which is impossible. Hence $m\le n$.
+\end{proof}
+
+\begin{lemma}[Prime avoidance for regular elements]\label{lem:primeavoid}
+Let $B$ be noetherian, $I$ an ideal and $\mathfrak p_1,\dots,\mathfrak p_r$ distinct primes with $I\not\subseteq\mathfrak p_j$ for all $j$. Suppose $B$ contains a central subfield $k$ with $|k|>\max_j u(B/\mathfrak p_j)$, where $u$ denotes the uniform dimension of $B/\mathfrak p_j$ as a right module over itself. Then $I\cap\mathcal C(\mathfrak p_1)\cap\dots\cap\mathcal C(\mathfrak p_r)\neq\emptyset$.
+\end{lemma}
+\begin{proof}
+Number the primes so that $\mathfrak p_j\subsetneq\mathfrak p_l$ implies $j>l$. Then $\mathfrak p_j\not\subseteq\mathfrak p_l$ for $j<l$. $(I+\mathfrak p_1)/\mathfrak p_1$ is a nonzero ideal of the prime ring $B/\mathfrak p_1$, so it contains a regular element; pick $s_1\in I\cap\mathcal C(\mathfrak p_1)$. Suppose $s_{l-1}\in I\cap\bigcap_{j<l}\mathcal C(\mathfrak p_j)$. The ideal $T_l=I\mathfrak p_1\cdots\mathfrak p_{l-1}$ lies in $I$ and in every $\mathfrak p_j$ with $j<l$, and $T_l\not\subseteq\mathfrak p_l$ since $\mathfrak p_l$ is prime and contains neither $I$ nor any $\mathfrak p_j$, $j<l$. Pick $t\in T_l\cap\mathcal C(\mathfrak p_l)$ and put $s=s_{l-1}+\lambda t$ with $\lambda\in k$. Modulo $\mathfrak p_j$, $j<l$, $s\equiv s_{l-1}$ is regular. In $Q=Q(B/\mathfrak p_l)\cong M_n(D)$, $n=u(B/\mathfrak p_l)$, $\bar t$ is a unit and $\bar s=\bar t(\bar t^{-1}\bar s_{l-1}+\lambda)$. The field $k$ maps injectively into the centre of $Q$ (it is central in $B$, hence in $Q$, and $B/\mathfrak p_l\neq0$). By Lemma~\ref{lem:eigen} applied to $Q\cong\End_D(D^n)$, $\bar t^{-1}\bar s_{l-1}+\lambda$ is a unit for all but at most $n$ values of $\lambda\in k$; as $|k|>n$ we may choose such a $\lambda$. Then $\bar s$ is a unit of $Q$, so $s\in\mathcal C(\mathfrak p_l)$. Put $s_l=s$; after $r$ steps $s_r$ is the required element.
+\end{proof}
+For pairwise incomparable primes no field is needed (Goldie's theorem for the semiprime ring $B/\bigcap_j\mathfrak p_j$); the field is used only to pass along chains $\mathfrak p_j\subsetneq\mathfrak p_l$. The central-eigenvalue argument is the one Bell uses to show that generic regularity implies the intersection condition over a large central field \cite[Thm.~6.8]{Bel}.
+
+\begin{theorem}[Annihilator avoidance, semilocal case]\label{thm:avoidfield}
+Let $B$ be semilocal and noetherian, with $\rann(J(B))=0$, and let $I\supseteq J(B)$ be an ideal. Fix a chain of sub-bimodules of ${}_BB_B$ as in Lemma~\ref{lem:primeseries}, with factors $F_j$ and left primes $\mathfrak p_j$, and suppose $B$ contains a central subfield $k$ with $|k|>u(B/\mathfrak p_j)$ for every $j$ with $\mathfrak p_j\not\supseteq I$ (any infinite central subfield will do). Then $I$ contains an element $s$ with $\rann(s)=0$. In particular Question~\ref{q:avoid} has a positive answer for such $B$.
+\end{theorem}
+\begin{proof}
+By Proposition~\ref{prop:faithJ}(a), $\lann(J(B))=0$. Let $M_0\subset\dots\subset M_m=B$ be the chain, with $F_j=M_j/M_{j-1}$. If $\mathfrak p_j\supseteq I$, then $\mathfrak p_j\supseteq J(B)$, so $B/\mathfrak p_j$ is a prime factor ring of the semisimple ring $B/J(B)$, hence simple artinian; $F_j$ is a finitely generated left module over it, hence of finite left length, and by the bimodule form of Lenagan's theorem \cite{Bel,Hub19} of finite right length. By Lemma~\ref{lem:primeavoid}, applied to the distinct primes among the $\mathfrak p_j\not\supseteq I$, choose $s\in I$ with $s\in\mathcal C(\mathfrak p_j)$ for all such $j$.
+
+Suppose $K=\rann(s)\neq0$ and let $j$ be minimal with $K\cap M_j\neq0$. The right module map $K\cap M_j\to F_j$ is injective, as its kernel is $K\cap M_{j-1}=0$, and $s$ kills the image. If $\mathfrak p_j\not\supseteq I$, Lemma~\ref{lem:primeseries} shows that the image is $0$, a contradiction. If $\mathfrak p_j\supseteq I$, then $F_j$ has finite right length, so $K\cap M_j$ contains a simple right ideal $U$ of $B$; then $UJ(B)=0$, i.e.\ $U\subseteq\lann(J(B))=0$, a contradiction. Hence $\rann(s)=0$.
+\end{proof}
+Semilocality is used twice: through Proposition~\ref{prop:faithJ}(a), and to make the factors whose left prime contains $I$ of finite length. In the example after Question~\ref{q:avoid} the hypothesis $\rann(J)=0$ fails, consistently with the theorem. The element $s$ avoids the left primes of a prime series rather than being regular modulo $N(B)$, so Small's condition is bypassed, not proved.
+
+\begin{theorem}\label{thm:kinduct}
+Let $k$ be an infinite field, and call a ring a \emph{$k$-ring} if it is a semilocal noetherian $k$-algebra with $k$ central. Fix $d\ge1$, and suppose that every $k$-ring satisfying JC satisfies module JC for finitely generated right modules $W$ with $\rK(W)\le d-1$. Then every $k$-ring $R$ with $\rK(R)\le d$ satisfies JC.
+\end{theorem}
+\begin{proof}
+Nonzero factor rings of $k$-rings are $k$-rings. If some $k$-ring with $\rK\le d$ fails JC, Proposition~\ref{prop:min} gives a minimal counterexample $R$ that is a $k$-ring, with $d'=\rK(R)\le d$. Let $A$, $B'=R/A$ and $J'$ be as in Proposition~\ref{prop:stableann}, and $P'=(P+A)/A$. $B'$ is a $k$-ring. $J(B')\supseteq J'$, so $\rann_{B'}(J(B'))\subseteq\rann_{B'}(J')=0$ by Proposition~\ref{prop:stableann}(d), and $J(B')\subseteq P'$: $R/P$ is simple artinian, so $R/(P+A)$ is $0$ or $R/P$, and the image of $J(B')$ in it lies in its radical, which is $0$. Theorem~\ref{thm:avoidfield} with $B=B'$ and $I=P'$ gives $s\in P'$ with $\rann_{B'}(s)=0$; any $d_0\in P$ mapping to $s$ satisfies (s$'$). By Corollary~\ref{cor:semilocaldimfree}, $\Rb$, a $k$-ring satisfying JC, fails module JC for a finitely generated module $W$ with $\rK(W)\le d'-1\le d-1$, contrary to the hypothesis.
+\end{proof}
+The same proof works over a finite central field if every $k$-ring that occurs has a central subfield larger than the uniform dimensions of the relevant prime factors.
+
+
+\begin{remark}\label{rem:kinduct2}
+For $d=1$ the hypothesis of Theorem~\ref{thm:kinduct} is automatic (modules of Krull dimension $0$ have finite length). For $d=2$ the conclusion follows, without a central field, from Theorem~\ref{thm:NF}: a counterexample yields a prime semilocal ring $B$ of Krull dimension $2$ failing right $(\diamond)$ (Proposition~\ref{prop:NFprop}(ii)), and for prime semilocal rings of Krull dimension $2$, which satisfy JC, right $(\diamond)$ is module JC for modules of Krull dimension $\le1$ (Corollary~\ref{cor:semiprimeAR}). For $d\ge3$ the same conclusion follows, by induction on $d$, from Theorems~\ref{thm:primered} and~\ref{thm:semiprime} and Proposition~\ref{prop:semiprimesocle}, granted the form of the Main Lemma cited in Theorem~\ref{thm:primered}\inp: prime semilocal rings of right Krull dimension $\le d$ then satisfy JC, and a finitely generated essential extension of a simple module over such a ring with zero socle has Krull dimension $\le d-1$. Theorem~\ref{thm:kinduct} gives it without that input.
+\end{remark}
+
+\subsection{Module JC in Krull dimension one}\label{sec:mjc1semi}
+By Remark~\ref{rem:kinduct2}, module JC for modules of Krull dimension $\le1$ over semilocal rings of Krull dimension $2$ is the remaining input in Krull dimension $2$. Here we describe it exactly. Modules are right modules. A module $N$ is \emph{bad} if it is finitely generated and has a simple submodule $V$ with $V\subseteq N_\omega$; then $VJ=0$.
+
+For the rest of this subsection $B$ is right noetherian with $B/J$ semisimple artinian. For a finitely generated module $C$ put
+\[
+T(C)=\Tor_1^B(C,B/J),\qquad U_m(C)=\operatorname{im}\bigl(\Tor_1^B(CJ^m,B/J)\to T(C)\bigr)\quad(m\ge0).
+\]
+$T(C)$ is a finitely generated $B/J$-module, hence semisimple of finite length. By the long exact sequence of $0\to CJ^m\to C\to C/CJ^m\to0$, $U_m(C)=\ker\bigl(T(C)\to\Tor_1(C/CJ^m,B/J)\bigr)$.
+
+\begin{theorem}[Module Tor dictionary]\label{thm:moddict}
+Let $C$ be finitely generated.
+\begin{enumerate}[label=(\alph*)]
+\item Let $0\to V\to N\to C\to0$ be exact with $VJ=0$. The rule $\bar c\otimes j\mapsto cj$ ($c\in N$ a lift of $\bar c$) gives a well-defined map $\mu_N\colon C\otimes_BJ\to N$, whose restriction to $T(C)=\ker(C\otimes J\to CJ)$ is a $B/J$-map $\varphi_N\colon T(C)\to V$, and
+\[ V\cap NJ^{m+1}=\varphi_N(U_m(C))\qquad(m\ge0). \]
+\item Every $B/J$-map $\varphi\colon T(C)\to V$ to a $B/J$-module $V$ equals $\varphi_N$ for some extension $0\to V\to N\to C\to 0$.
+\item For a presentation $0\to Z\to F\to C\to0$ with $F$ free of finite rank, $T(C)\cong(Z\cap FJ)/ZJ$ and $U_m(C)=\bigl((Z\cap FJ^{m+1})+ZJ\bigr)/ZJ$. So $U_m(C)=0$ if and only if $Z\cap FJ^{m+1}\subseteq ZJ$. The chain $U_0\supseteq U_1\supseteq\cdots$ stabilizes at some $U_\infty(C)$.
+\item Let $\mathcal K$ be a class of finitely generated modules closed under factor modules and under extensions by simple modules. Then $N_\omega=0$ for all $N\in\mathcal K$ if and only if $U_\infty(C)=0$ for all $C\in\mathcal K$. In particular, for $\mathcal K$ the finitely generated modules of right Krull dimension $\le d$: module JC for such modules holds if and only if, for every presentation $0\to Z\to F\to C\to0$ with $\rK(C)\le d$, there is $m$ with $Z\cap FJ^{m+1}\subseteq ZJ$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(a) Two lifts of $\bar c$ differ by $v\in V$ and $vj=0$; the lift of $\bar cb$ may be taken to be $cb$, so the rule is balanced. Tensoring $0\to J\to B\to B/J\to0$ with $C$ gives the exact sequence $0=\Tor_1(C,B)\to T(C)\to C\otimes J\to C$, whose last map is multiplication; so $T(C)=\ker(C\otimes J\to CJ)$. For $t\in T(C)$, $\mu_N(t)$ maps to $0$ in $C$, so $\mu_N(t)\in V$; and $\mu_N(tj)=\mu_N(t)j\in VJ=0$, so $\varphi_N$ is a $B/J$-map. Define $\mu_{m+1}\colon CJ^m\otimes J\to N$ in the same way. Lifts of elements of $CJ^m$ lie in $NJ^m+V$ and $VJ=0$, so the image is $NJ^{m+1}$, and $K_{m+1}:=\ker(CJ^m\otimes J\to CJ^{m+1})=\Tor_1(CJ^m,B/J)$ by the same exact sequence. If $x\in V\cap NJ^{m+1}$, write $x=\sum y_ij_i$ with $y_i\in NJ^m$, $j_i\in J$; then $t=\sum\bar y_i\otimes j_i$ lies in $K_{m+1}$ and $\mu_{m+1}(t)=x$. Conversely $\mu_{m+1}(K_{m+1})\subseteq NJ^{m+1}\cap\ker(N\to C)=NJ^{m+1}\cap V$. Since the same lifts compute both, $\mu_{m+1}=\mu_N\circ(\iota\otimes1)$ with $\iota\colon CJ^m\subseteq C$, and the image of $K_{m+1}$ in $T(C)$ is $U_m(C)$.
+
+(c) Tensoring the presentation with $B/J$ gives $T(C)\cong\ker(Z/ZJ\to F/FJ)=(Z\cap FJ)/ZJ$. The presentation $0\to Z+FJ^m\to F\to C/CJ^m\to0$ gives $\Tor_1(C/CJ^m,B/J)\cong((Z+FJ^m)\cap FJ)/(Z+FJ^m)J$, and the map from $T(C)$ is induced by inclusion. So $z\in Z\cap FJ$ dies if and only if $z\in ZJ+FJ^{m+1}$, and by the modular law $U_m(C)=(Z\cap(ZJ+FJ^{m+1}))/ZJ=((Z\cap FJ^{m+1})+ZJ)/ZJ$. $T(C)$ has finite length, so the chain stabilizes.
+
+(b) $Z/ZJ$ is a semisimple $B/J$-module, so $\varphi$, defined on the summand $(Z\cap FJ)/ZJ$, extends to $\psi\colon Z\to V$ with $\psi(ZJ)=0$. Let $N=(F\oplus V)/\{(z,-\psi(z)):z\in Z\}$. Then $V\to N$ is injective, $N/V\cong F/Z=C$ and $VJ=0$. If $t\in T(C)$ is represented by $z=\sum f_ij_i\in Z\cap FJ$, then $t$ corresponds to $\sum\bar f_i\otimes j_i$, and $\varphi_N(t)=\sum[f_i,0]j_i=[z,0]=[0,\psi(z)]=\varphi(t)$.
+
+(d) Suppose $N\in\mathcal K$ and $N_\omega\ne0$. Choose $K\subseteq N$ maximal with $N_\omega\not\subseteq K$; then $N/K$ is subdirectly irreducible with simple socle $V$, and $V$ lies in the nonzero image of $N_\omega$, so $V\subseteq(N/K)_\omega$. With $C=(N/K)/V\in\mathcal K$, part (a) gives $V=\varphi(U_m(C))$ for all $m$, so $U_\infty(C)\ne0$. Conversely, if $U_\infty(C)\ne0$ for some $C\in\mathcal K$, project the semisimple $T(C)$ onto a simple summand $V$ not killing $U_\infty(C)$; by (b) and (a) the corresponding extension $N\in\mathcal K$ has $0\ne\varphi(U_\infty(C))\subseteq V\cap N_\omega$. The class of modules of right Krull dimension $\le d$ is closed under factors and under extensions by simple modules. The last sentence is (c).
+\end{proof}
+Part (a) is the module analogue of Theorem~\ref{thm:tor}, and (c) of Proposition~\ref{prop:levin}. The new point is the existence statement (b), which turns any non-vanishing of $U_\infty$ into a bad module.
+
+\begin{proposition}\label{prop:badnotfa}
+Let $B$ be semilocal and noetherian on both sides, and let $N$ be bad with simple $V\subseteq N_\omega$ and $C=N/V$. If $\rK(C)\le1$, then $\rK(B/\ann C)\ge2$. In particular $C$ is not finitely annihilated, since finite annihilation would give $\rK(B/\ann C)\le\rK(C)\le1$.
+\end{proposition}
+\begin{proof}
+Let $I=\ann(C)$ and suppose $\rK(B/I)\le1$. Also $NI\subseteq V$, so $NIJ=0$ and $B''=B/IJ$ acts on $N$. The module $I/IJ$ is finitely generated and killed by $J$, hence of finite length since $B/J$ is artinian; from $0\to I/IJ\to B''\to B/I\to0$ we get $\rK(B'')\le1$. $B''$ is noetherian on both sides, and the image of $J$ lies in $J(B'')$, so $NJ^n\subseteq NJ(B'')^n$. If $\rK(B'')=0$, then $B''$ is artinian, $J(B'')$ is nilpotent and $NJ^n=0$ for large $n$, which contradicts $0\ne V\subseteq NJ^n$. If $\rK(B'')=1$, then $B''$ is a semilocal factor ring of $B$, so it satisfies right module JC by Corollary~\ref{cor:semilocalS}, and $\bigcap_nNJ(B'')^n=0$, again a contradiction.
+\end{proof}
+
+\begin{corollary}\label{cor:mjc1semi}
+For semilocal $B$, noetherian on both sides, module JC for finitely generated modules of right Krull dimension $\le1$ holds if and only if $U_\infty(C)=0$ for every finitely generated $C$ with $\rK(C)\le1$ that is not finitely annihilated. Consequently, if this holds for every prime semilocal noetherian ring of Krull dimension $2$, then every semilocal noetherian ring of Krull dimension $\le2$ satisfies JC.
+\end{corollary}
+\begin{proof}
+One direction is Theorem~\ref{thm:moddict}(d). Conversely, if the module form fails for some $N$ with $\rK(N)\le1$, the proof of Theorem~\ref{thm:moddict}(d) produces a bad module, again called $N$, with $C=N/V$, $\rK(C)\le1$ and $U_\infty(C)\ne0$; by Proposition~\ref{prop:badnotfa}, $C$ is not finitely annihilated. The last sentence follows from Remark~\ref{rem:kinduct2}.
+\end{proof}
+So semilocal JC in Krull dimension $\le2$ reduces to one-level AR for syzygies of modules of Krull dimension $\le1$, over prime semilocal rings of Krull dimension $2$, that are not finitely annihilated, that is, for Weyl-type modules over factor rings of Krull dimension $\ge2$. Every semilocal ring we have checked either has no such module (commutative and FBN rings, and semilocal rings of right Krull dimension $\le1$, which are right FBN by Corollary~\ref{cor:semilocalS}) or has a radical with the AR property (radicals generated by normal elements, as in localized quantum and Jordan planes; $U(\mathfrak b)$ has no semilocal localization at its augmentation ideal, whose clique is infinite) or is pseudo-compact (Theorem~\ref{thm:pc}). Such modules do exist over semilocal rings (Theorem~\ref{thm:habitat} below), so the question is the vanishing of $U_\infty(C)$, not the existence of $C$.

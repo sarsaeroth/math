@@ -1,0 +1,836 @@
+import Basic
+import Central
+import Reductions
+import Triangular
+import Witness
+import Symmetry
+import Sandwich
+import Heart
+import Deviation
+import KrullDim
+import Essential
+import Uniform
+import PrimeIdeals
+import Semilocal
+import Singular
+import Goldie
+import SemilocalAR
+import ZeroSocle
+import ResidualJT
+import HeartAnn
+import KdimTools
+import SemiprimeKdim
+import Bounded
+import HeartTorsion
+import MinimalKdim
+import DimFree
+import Lenagan
+import GinnMoss
+import FinAnn
+import FBN
+import Closers
+import MinimalPrimes
+import TorsionFreeEmbed
+import EssentialPrimes
+import Kdim2
+import SemilocalDimFree
+import GoldieSimple
+import Links
+import ArtClique
+import SLC
+import Cauchon
+import Sanity
+
+/-! Axiom check. Run: `lake env lean Axioms.lean`.
+Every line should report at most `[propext, Classical.choice, Quot.sound]`.
+Covers every theorem cited in the paper (appendix on the Lean formalization) and all other
+theorems of the library (all `roots` in `lakefile.toml`). -/
+
+#check @JacobsonConjecture.JacobsonConjecture
+#check @JacobsonConjecture.BimoduleJC
+
+-- Basic.lean
+#print axioms JacobsonConjecture.jOmega_eq_bot_of_jacobson_mul_eq
+#print axioms JacobsonConjecture.jacobson_mul_jOmega_eq_iff
+#print axioms JacobsonConjecture.jacobsonConjecture_comm
+
+-- Central.lean
+#print axioms JacobsonConjecture.mul_mem_smul_top_left
+#print axioms JacobsonConjecture.mul_mem_smul_top_right
+#print axioms JacobsonConjecture.mul_mem_smul_top_mul
+#print axioms JacobsonConjecture.mem_smulTopIdeal
+#print axioms JacobsonConjecture.smulTopIdeal_mul_le
+#print axioms JacobsonConjecture.smulTopIdeal_top
+#print axioms JacobsonConjecture.pow_le_comap_pow
+#print axioms JacobsonConjecture.exists_jacobson_pow_le_smulTopIdeal
+#print axioms JacobsonConjecture.jacobson_pow_mul_le
+#print axioms JacobsonConjecture.iInf_jacobson_pow_eq_bot_of_finite
+
+-- Reductions.lean
+#print axioms JacobsonConjecture.mul_add_one_eq_one_of_mem_bot
+#print axioms JacobsonConjecture.exists_inv_mul_add_one
+#print axioms JacobsonConjecture.op_mem_jacobson
+#print axioms JacobsonConjecture.mem_opIdeal
+#print axioms JacobsonConjecture.eq_bot_of_le_mul_jacobson
+#print axioms JacobsonConjecture.jOmega_eq_bot_of_mul_jacobson_eq
+#print axioms JacobsonConjecture.jacobson_pow_le_comap
+#print axioms JacobsonConjecture.map_mem_jOmega
+#print axioms JacobsonConjecture.jOmega_le_jacobson
+#print axioms JacobsonConjecture.exists_minimal_counterexample
+#print axioms JacobsonConjecture.map_subtype_smul_top
+#print axioms JacobsonConjecture.jOmega_eq_bot_of_annihilator_transfer
+#print axioms JacobsonConjecture.minimal_counterexample_bimodule_witness
+
+-- Triangular.lean
+#print axioms JacobsonConjecture.Tri.zero_a
+#print axioms JacobsonConjecture.Tri.zero_m
+#print axioms JacobsonConjecture.Tri.zero_c
+#print axioms JacobsonConjecture.Tri.one_a
+#print axioms JacobsonConjecture.Tri.one_m
+#print axioms JacobsonConjecture.Tri.one_c
+#print axioms JacobsonConjecture.Tri.add_a
+#print axioms JacobsonConjecture.Tri.add_m
+#print axioms JacobsonConjecture.Tri.add_c
+#print axioms JacobsonConjecture.Tri.neg_a
+#print axioms JacobsonConjecture.Tri.neg_m
+#print axioms JacobsonConjecture.Tri.neg_c
+#print axioms JacobsonConjecture.Tri.sub_a
+#print axioms JacobsonConjecture.Tri.sub_m
+#print axioms JacobsonConjecture.Tri.sub_c
+#print axioms JacobsonConjecture.Tri.mul_a
+#print axioms JacobsonConjecture.Tri.mul_m
+#print axioms JacobsonConjecture.Tri.mul_c
+#print axioms JacobsonConjecture.Tri.natCast_a
+#print axioms JacobsonConjecture.Tri.natCast_m
+#print axioms JacobsonConjecture.Tri.natCast_c
+#print axioms JacobsonConjecture.Tri.intCast_a
+#print axioms JacobsonConjecture.Tri.intCast_m
+#print axioms JacobsonConjecture.Tri.intCast_c
+#print axioms JacobsonConjecture.Tri.toProd_injective
+#print axioms JacobsonConjecture.Tri.inM_a
+#print axioms JacobsonConjecture.Tri.inM_m
+#print axioms JacobsonConjecture.Tri.inM_c
+#print axioms JacobsonConjecture.Tri.inM_zero
+#print axioms JacobsonConjecture.Tri.inM_add
+#print axioms JacobsonConjecture.Tri.inM_injective
+#print axioms JacobsonConjecture.Tri.inM_mul_inC
+#print axioms JacobsonConjecture.Tri.mem_jacobson_of
+#print axioms JacobsonConjecture.Tri.inM_mem_jacobson
+#print axioms JacobsonConjecture.Tri.inC_mem_jacobson
+#print axioms JacobsonConjecture.Tri.inM_mem_jacobson_pow
+#print axioms JacobsonConjecture.Tri.diag_smul_eq
+#print axioms JacobsonConjecture.Tri.isNoetherianRing
+#print axioms JacobsonConjecture.Tri.isNoetherianRing_op
+#print axioms JacobsonConjecture.bimoduleJC_of_jacobsonConjecture
+#print axioms JacobsonConjecture.jacobsonConjecture_of_bimoduleJC
+#print axioms JacobsonConjecture.jacobsonConjecture_iff_bimoduleJC
+
+-- Witness.lean
+#print axioms JacobsonConjecture.eq_zero_of_mem_inter_mul
+#print axioms JacobsonConjecture.not_principal_cofinal
+#print axioms JacobsonConjecture.mem_annChain
+#print axioms JacobsonConjecture.le_annChain
+#print axioms JacobsonConjecture.annChain_le_succ
+#print axioms JacobsonConjecture.annChain_mono
+#print axioms JacobsonConjecture.exists_stable_annChain
+#print axioms JacobsonConjecture.jOmega_eq_bot_of_JT
+
+-- Symmetry.lean
+#print axioms JacobsonConjecture.mem_jacobson_of_forall_left_inv
+#print axioms JacobsonConjecture.mem_jacobson_op_iff
+#print axioms JacobsonConjecture.unop_mem_jacobson
+#print axioms JacobsonConjecture.op_mem_jacobson_pow_iff
+#print axioms JacobsonConjecture.op_mem_jOmega_iff
+#print axioms JacobsonConjecture.jOmega_op_eq_bot_iff
+#print axioms JacobsonConjecture.jOmega_eq_bot_of_annihilator_transfer_right
+#print axioms JacobsonConjecture.jOmega_eq_bot_of_twoSided_AR
+#print axioms JacobsonConjecture.jOmega_eq_bot_of_twoSided_AR_left
+#print axioms JacobsonConjecture.eq_bot_of_le_mul_add_mul
+#print axioms JacobsonConjecture.pow_jacobson_ne_succ
+#print axioms JacobsonConjecture.jacobson_pow_inf_dichotomy
+
+-- Sandwich.lean
+#print axioms JacobsonConjecture.mem_jacobson_subring
+#print axioms JacobsonConjecture.coe_mem_jacobson_pow
+#print axioms JacobsonConjecture.leftAR_subring
+
+-- Heart.lean
+#print axioms JacobsonConjecture.mem_lann
+#print axioms JacobsonConjecture.lann_heart_prime
+#print axioms JacobsonConjecture.heart_le_jOmega
+#print axioms JacobsonConjecture.jOmega_ne_bot_iff_of_heart
+
+-- Deviation.lean
+#print axioms JacobsonConjecture.Deviation.devLE_iff
+#print axioms JacobsonConjecture.Deviation.DevLE.le
+#print axioms JacobsonConjecture.Deviation.DevLE.refl
+#print axioms JacobsonConjecture.Deviation.DevLE.of_eq
+#print axioms JacobsonConjecture.Deviation.DevLE.of_chainCond
+#print axioms JacobsonConjecture.Deviation.devLE_bot_iff
+#print axioms JacobsonConjecture.Deviation.ChainCond.of_devLE
+#print axioms JacobsonConjecture.Deviation.DevLE.mono
+#print axioms JacobsonConjecture.Deviation.DevLE.subinterval
+#print axioms JacobsonConjecture.Deviation.DevLE.of_map
+#print axioms JacobsonConjecture.Deviation.DevLE.of_strictMonoOn
+#print axioms JacobsonConjecture.Deviation.DevLE.of_strictMono
+#print axioms JacobsonConjecture.Deviation.devLE_orderIso_iff
+#print axioms JacobsonConjecture.Deviation.lt_coe_zero_iff
+#print axioms JacobsonConjecture.Deviation.devLE_zero_iff
+#print axioms JacobsonConjecture.Deviation.devLE_zero_bot_top_iff
+#print axioms JacobsonConjecture.Deviation.exists_devLE
+#print axioms JacobsonConjecture.Deviation.DevLE.exists_lt_of_iterate
+#print axioms JacobsonConjecture.Deviation.devLE_lower
+#print axioms JacobsonConjecture.Deviation.devLE_upper
+#print axioms JacobsonConjecture.Deviation.DevLE.trans
+#print axioms JacobsonConjecture.Deviation.dev_le_coe_iff
+#print axioms JacobsonConjecture.Deviation.dev_ne_top_iff
+#print axioms JacobsonConjecture.Deviation.dev_le_dev_of_imp
+#print axioms JacobsonConjecture.Deviation.dev_mono_interval
+#print axioms JacobsonConjecture.Deviation.dev_le_of_map
+#print axioms JacobsonConjecture.Deviation.dev_le_of_strictMono
+#print axioms JacobsonConjecture.Deviation.dev_orderIso
+#print axioms JacobsonConjecture.Deviation.dev_Icc
+#print axioms JacobsonConjecture.Deviation.dev_eq_bot_iff
+#print axioms JacobsonConjecture.Deviation.lt_coe_coe_zero_iff
+#print axioms JacobsonConjecture.Deviation.dev_eq_zero_iff
+#print axioms JacobsonConjecture.Deviation.dev_ne_top
+#print axioms JacobsonConjecture.Deviation.dev_lt_of_iterate
+#print axioms JacobsonConjecture.Deviation.dev_lt_of_strictMono
+#print axioms JacobsonConjecture.Deviation.dev_eq_max
+
+-- KrullDim.lean
+#print axioms JacobsonConjecture.kdim_submodule
+#print axioms JacobsonConjecture.kdim_quotient
+#print axioms JacobsonConjecture.kdim_submodule_le
+#print axioms JacobsonConjecture.kdim_quotient_le
+#print axioms JacobsonConjecture.kdim_congr
+#print axioms JacobsonConjecture.kdim_le_of_injective
+#print axioms JacobsonConjecture.kdim_le_of_surjective
+#print axioms JacobsonConjecture.kdim_eq_max
+#print axioms JacobsonConjecture.kdim_eq_max_of_exact
+#print axioms JacobsonConjecture.bot_ne_top_iff_nontrivial
+#print axioms JacobsonConjecture.kdim_eq_bot_iff
+#print axioms JacobsonConjecture.kdim_eq_zero_iff
+#print axioms JacobsonConjecture.kdim_ne_top
+#print axioms JacobsonConjecture.kdim_quotient_range_lt
+#print axioms JacobsonConjecture.kdim_quotient_range_lt_of_isNoetherian
+#print axioms JacobsonConjecture.rK_eq_kdim_self
+#print axioms JacobsonConjecture.lK_quotient_span_lt
+#print axioms JacobsonConjecture.rK_quotient_span_lt
+#print axioms JacobsonConjecture.rK_quotient_mul_lt
+
+-- Essential.lean
+#print axioms JacobsonConjecture.IsEssential.eq_bot_of_disjoint
+#print axioms JacobsonConjecture.isEssential_iff_inf_ne_bot
+#print axioms JacobsonConjecture.IsEssential.inf_ne_bot
+#print axioms JacobsonConjecture.isEssential_top
+#print axioms JacobsonConjecture.IsEssential.mono
+#print axioms JacobsonConjecture.IsEssential.inf
+#print axioms JacobsonConjecture.isEssential_inf_iff
+#print axioms JacobsonConjecture.IsEssential.finset_inf
+#print axioms JacobsonConjecture.IsEssential.ne_bot
+#print axioms JacobsonConjecture.isEssential_iff_exists_smul
+#print axioms JacobsonConjecture.isEssential_iff_inf_span_singleton_ne_bot
+#print axioms JacobsonConjecture.IsEssential.comap
+#print axioms JacobsonConjecture.IsEssential.comap_subtype
+#print axioms JacobsonConjecture.IsEssential.trans
+#print axioms JacobsonConjecture.isEssential_comap_subtype_iff
+#print axioms JacobsonConjecture.IsEssential.map
+#print axioms JacobsonConjecture.exists_disjoint_isEssential_sup
+#print axioms JacobsonConjecture.isEssentialExtension_subtype_iff
+#print axioms JacobsonConjecture.IsEssentialExtension.comp
+#print axioms JacobsonConjecture.le_soc
+#print axioms JacobsonConjecture.isSemisimpleModule_soc
+#print axioms JacobsonConjecture.le_soc_of_isSemisimpleModule
+#print axioms JacobsonConjecture.isSemisimpleModule_iff_le_soc
+#print axioms JacobsonConjecture.soc_eq_top_iff
+#print axioms JacobsonConjecture.map_soc_le
+#print axioms JacobsonConjecture.soc_le_of_isEssential
+#print axioms JacobsonConjecture.exists_isSimpleModule_le
+#print axioms JacobsonConjecture.isEssential_soc
+#print axioms JacobsonConjecture.IsEssential.le_of_isSimpleModule
+#print axioms JacobsonConjecture.isSubdirectlyIrreducible_iff_exists_le
+#print axioms JacobsonConjecture.IsSubdirectlyIrreducible.soc_eq
+#print axioms JacobsonConjecture.IsSubdirectlyIrreducible.isSimpleModule_soc
+#print axioms JacobsonConjecture.IsSubdirectlyIrreducible.isEssential_soc
+#print axioms JacobsonConjecture.isSubdirectlyIrreducible_iff_isSimpleModule_soc
+
+-- Uniform.lean
+#print axioms JacobsonConjecture.IsUniform.ne_bot
+#print axioms JacobsonConjecture.IsUniform.inf_ne_bot
+#print axioms JacobsonConjecture.IsUniform.mono
+#print axioms JacobsonConjecture.isUniform_of_isSimpleModule
+#print axioms JacobsonConjecture.isUniform_iff_isEssential
+#print axioms JacobsonConjecture.IsUniform.isEssential
+#print axioms JacobsonConjecture.exists_isUniform_le
+#print axioms JacobsonConjecture.exists_isUniform
+#print axioms JacobsonConjecture.exists_finset_isUniform_isEssential
+#print axioms JacobsonConjecture.sSupIndep_finite
+#print axioms JacobsonConjecture.finite_ne_bot_of_iSupIndep
+
+-- PrimeIdeals.lean
+#print axioms JacobsonConjecture.isTwoSided_inf
+#print axioms JacobsonConjecture.isTwoSided_sInf
+#print axioms JacobsonConjecture.mem_colonLeft
+#print axioms JacobsonConjecture.mem_colonRight
+#print axioms JacobsonConjecture.isPrimeTwoSided_iff
+#print axioms JacobsonConjecture.isSemiprimeTwoSided_iff
+#print axioms JacobsonConjecture.IsPrimeTwoSided.isSemiprimeTwoSided
+#print axioms JacobsonConjecture.IsSemiprimeTwoSided.le_of_mul_self_le
+#print axioms JacobsonConjecture.IsSemiprimeTwoSided.le_of_pow_le
+#print axioms JacobsonConjecture.IsSemiprimeTwoSided.sInf
+#print axioms JacobsonConjecture.isPrimeRing_iff
+#print axioms JacobsonConjecture.isSemiprimeRing_iff
+#print axioms JacobsonConjecture.IsPrimeRing.isSemiprimeRing
+#print axioms JacobsonConjecture.IsSemiprimeRing.eq_bot_of_pow_eq_bot
+#print axioms JacobsonConjecture.IsSemiprimeRing.eq_bot_of_isNilpotent
+#print axioms JacobsonConjecture.primeRadical_le
+#print axioms JacobsonConjecture.isSemiprimeTwoSided_primeRadical
+#print axioms JacobsonConjecture.le_primeRadical_of_isNilpotent
+#print axioms JacobsonConjecture.isPrimeTwoSided_annihilator
+#print axioms JacobsonConjecture.mem_leftAnn
+#print axioms JacobsonConjecture.leftAnn_antitone
+#print axioms JacobsonConjecture.mem_rAnnSet
+#print axioms JacobsonConjecture.rAnnSet_antitone
+#print axioms JacobsonConjecture.subset_leftAnn_iff
+#print axioms JacobsonConjecture.subset_rAnnSet_iff
+#print axioms JacobsonConjecture.subset_rAnnSet_leftAnn
+#print axioms JacobsonConjecture.subset_leftAnn_rAnnSet
+#print axioms JacobsonConjecture.leftAnn_rAnnSet_leftAnn
+#print axioms JacobsonConjecture.rAnnSet_leftAnn_rAnnSet
+#print axioms JacobsonConjecture.op_mem_rightAnn
+#print axioms JacobsonConjecture.mem_rann
+#print axioms JacobsonConjecture.IsSemiprimeRing.leftAnn_eq_rann
+#print axioms JacobsonConjecture.IsSemiprimeRing.inf_leftAnn_eq_bot
+
+-- Semilocal.lean
+#print axioms JacobsonConjecture.IsSemilocalRing.of_isSemiprimaryRing
+#print axioms JacobsonConjecture.jacobson_le_annihilator_of_isSimpleModule
+#print axioms JacobsonConjecture.IsSemilocalRing.isSemisimpleModule_of_jacobson_le
+#print axioms JacobsonConjecture.IsSemilocalRing.isArtinian_of_jacobson_le
+#print axioms JacobsonConjecture.jacobson_pow_le_annihilator_iff
+#print axioms JacobsonConjecture.exists_jacobson_pow_le_annihilator
+#print axioms JacobsonConjecture.exists_jacobson_pow_le_annihilator_of_isFiniteLength
+#print axioms JacobsonConjecture.IsSemilocalRing.isArtinian_of_jacobson_pow_le
+#print axioms JacobsonConjecture.IsSemilocalRing.isArtinian_iff_exists_jacobson_pow_le
+#print axioms JacobsonConjecture.IsSemilocalRing.isFiniteLength_iff_exists_jacobson_pow_le
+#print axioms JacobsonConjecture.IsSemilocalRing.isFiniteLength_iff_exists_jacobson_pow_smul_eq_bot
+
+-- Singular.lean
+#print axioms JacobsonConjecture.mem_leftAnn_singleton
+#print axioms JacobsonConjecture.exists_leftAnn_pow_eq
+#print axioms JacobsonConjecture.disjoint_leftAnn_span_pow
+#print axioms JacobsonConjecture.isEssential_range_of_injective
+#print axioms JacobsonConjecture.isEssential_span_singleton
+#print axioms JacobsonConjecture.leftAnn_singleton_mul
+#print axioms JacobsonConjecture.mem_singularIdeal
+#print axioms JacobsonConjecture.isNilpotent_of_mem_singularIdeal
+#print axioms JacobsonConjecture.mul_pow_mul_comm
+#print axioms JacobsonConjecture.IsSemiprimeRing.eq_bot_of_isNil
+#print axioms JacobsonConjecture.IsSemiprimeRing.singularIdeal_eq_bot
+#print axioms JacobsonConjecture.IsSemiprimeRing.eq_zero_of_isEssential_leftAnn
+#print axioms JacobsonConjecture.isSemiprimeRing_op_iff
+#print axioms JacobsonConjecture.isPrimeRing_op_iff
+#print axioms JacobsonConjecture.rightAnn_singleton_eq
+#print axioms JacobsonConjecture.exists_rAnnSet_stable
+#print axioms JacobsonConjecture.IsSemiprimeRing.eq_zero_of_isEssential_rightAnn
+
+-- Goldie.lean
+#print axioms JacobsonConjecture.exists_mem_disjoint_leftAnn_span
+#print axioms JacobsonConjecture.exists_mem_forall_mul_eq_zero_of_isEssential
+#print axioms JacobsonConjecture.mem_nonZeroDivisors_of_forall_mul_eq_zero
+#print axioms JacobsonConjecture.mem_nonZeroDivisors_iff_forall_mul_eq_zero
+#print axioms JacobsonConjecture.exists_mem_nonZeroDivisors_of_isEssential
+#print axioms JacobsonConjecture.isEssential_of_mem_nonZeroDivisors
+#print axioms JacobsonConjecture.isEssential_iff_exists_mem_nonZeroDivisors
+#print axioms JacobsonConjecture.exists_oreCondition
+#print axioms JacobsonConjecture.nonempty_oreSet
+#print axioms JacobsonConjecture.isSemisimpleModule_of_forall_isEssential
+#print axioms JacobsonConjecture.toQuot_apply
+#print axioms JacobsonConjecture.toQuot_injective
+#print axioms JacobsonConjecture.isUnit_toQuot
+#print axioms JacobsonConjecture.exists_toQuot_mul_eq
+#print axioms JacobsonConjecture.isSemisimpleRing_oreLocalization
+#print axioms JacobsonConjecture.isArtinianRing_oreLocalization
+#print axioms JacobsonConjecture.IsPrimeRing.isEssential_of_ne_bot
+#print axioms JacobsonConjecture.IsPrimeRing.exists_mem_nonZeroDivisors
+#print axioms JacobsonConjecture.isEssential_of_rann_eq_bot
+#print axioms JacobsonConjecture.IsSemiprimeRing.exists_mem_nonZeroDivisors_of_rann_eq_bot
+#print axioms JacobsonConjecture.IsSemiprimeRing.exists_mem_nonZeroDivisors_of_leftAnn_eq_bot
+#print axioms JacobsonConjecture.isSimpleRing_oreLocalization
+#print axioms JacobsonConjecture.isSimpleRing_and_isArtinianRing_oreLocalization
+#print axioms JacobsonConjecture.op_mem_nonZeroDivisors_iff
+#print axioms JacobsonConjecture.exists_op_mem_of_isEssential_right
+#print axioms JacobsonConjecture.isEssential_right_of_op_mem
+#print axioms JacobsonConjecture.isEssential_right_iff_exists_mem_nonZeroDivisors
+#print axioms JacobsonConjecture.mem_nonZeroDivisors_iff_forall_mul_eq_zero_right
+#print axioms JacobsonConjecture.exists_rightOreCondition
+#print axioms JacobsonConjecture.opIdeal_ne_bot
+#print axioms JacobsonConjecture.IsPrimeRing.exists_mem_nonZeroDivisors_right
+#print axioms JacobsonConjecture.IsSemiprimeRing.exists_mem_nonZeroDivisors_right_of_leftAnn_eq_bot
+#print axioms JacobsonConjecture.IsSemiprimeRing.exists_mem_nonZeroDivisors_right_of_rann_eq_bot
+#print axioms JacobsonConjecture.toRightQuot_apply
+#print axioms JacobsonConjecture.toRightQuot_injective
+#print axioms JacobsonConjecture.isUnit_toRightQuot
+#print axioms JacobsonConjecture.exists_mul_toRightQuot_eq
+#print axioms JacobsonConjecture.isSemisimpleRing_rightQuotientRing
+#print axioms JacobsonConjecture.isArtinianRing_rightQuotientRing
+#print axioms JacobsonConjecture.isSimpleRing_rightQuotientRing
+#print axioms JacobsonConjecture.oreSetNonZeroDivisors
+
+-- SemilocalAR.lean
+#print axioms JacobsonConjecture.pow_smul_top_self
+#print axioms JacobsonConjecture.moduleAR_self_iff
+#print axioms JacobsonConjecture.ModuleAR.exists_pow
+#print axioms JacobsonConjecture.LeftAR.exists_pow
+#print axioms JacobsonConjecture.ModuleAR.of_surjective
+#print axioms JacobsonConjecture.ModuleAR.prod
+#print axioms JacobsonConjecture.ModuleAR.pi
+#print axioms JacobsonConjecture.ModuleAR.of_finite
+#print axioms JacobsonConjecture.iInf_pow_smul_eq_bot_of_leftAR
+#print axioms JacobsonConjecture.leftModuleJC_of_leftAR
+#print axioms JacobsonConjecture.jOmega_eq_bot_of_leftModuleJC
+#print axioms JacobsonConjecture.jOmega_eq_bot_of_leftAR
+#print axioms JacobsonConjecture.exists_quotient_isSubdirectlyIrreducible
+#print axioms JacobsonConjecture.IsLeftWitness.soc_le_iInf
+#print axioms JacobsonConjecture.IsLeftWitness.iInf_ne_bot
+#print axioms JacobsonConjecture.map_mkQ_pow_smul_top
+#print axioms JacobsonConjecture.not_leftModuleJC_iff_exists_witness
+#print axioms JacobsonConjecture.IsSemilocalRing.leftDiamond_of_leftModuleJC
+#print axioms JacobsonConjecture.leftModuleJC_of_leftDiamond
+#print axioms JacobsonConjecture.IsSemilocalRing.exists_inf_le_mul_of_iInf_eq_bot
+#print axioms JacobsonConjecture.IsSemilocalRing.leftAR_of_iInf_eq_bot
+#print axioms JacobsonConjecture.IsSemilocalRing.leftAR_tfae
+#print axioms JacobsonConjecture.IsSemilocalRing.exists_inf_le_mul_of_jOmega_quotient_eq_bot
+
+-- ZeroSocle.lean
+#print axioms JacobsonConjecture.pow_left_regular
+#print axioms JacobsonConjecture.exists_mul_eq_one_of_le_jacobson_mul_sup
+#print axioms JacobsonConjecture.not_genA
+#print axioms JacobsonConjecture.IsSemilocalRing.exists_mem_forall_mul_one_sub_mem_jacobson
+#print axioms JacobsonConjecture.rann_jacobson_pow_eq_zero
+#print axioms JacobsonConjecture.le_annihilator_quotient
+#print axioms JacobsonConjecture.IsSemilocalRing.jacobson_pow_mul_ne
+#print axioms JacobsonConjecture.IsSemilocalRing.jacobson_pow_succ_ne
+#print axioms JacobsonConjecture.isEssential_of_jacobson_le
+#print axioms JacobsonConjecture.IsSemilocalRing.op
+#print axioms JacobsonConjecture.IsSemilocalRing.mul_jacobson_pow_ne
+
+-- ResidualJT.lean
+#print axioms JacobsonConjecture.mem_pow_smul_top_of_mem_pow_add
+#print axioms JacobsonConjecture.jOmega_eq_bot_of_residual
+#print axioms JacobsonConjecture.jOmega_eq_bot_of_JT_si
+#print axioms JacobsonConjecture.iInf_pow_smul_eq_bot_of_layers
+#print axioms JacobsonConjecture.exists_embedding_isSubdirectlyIrreducible_quotient
+#print axioms JacobsonConjecture.IsSubdirectlyIrreducible.submodule
+#print axioms JacobsonConjecture.JT_iff_leftModuleJC
+
+-- HeartAnn.lean
+#print axioms JacobsonConjecture.exists_finset_leftAnn
+#print axioms JacobsonConjecture.toPiLeftIdeal_apply
+#print axioms JacobsonConjecture.exists_finset_ker_eq_leftAnn
+#print axioms JacobsonConjecture.exists_injective_quotient_leftAnn
+#print axioms JacobsonConjecture.IsPrimeRing.leftAnn_eq_bot
+#print axioms JacobsonConjecture.IsPrimeRing.exists_injective_pi
+#print axioms JacobsonConjecture.rann_heart_prime
+#print axioms JacobsonConjecture.isPrimeTwoSided_rann_heart
+#print axioms JacobsonConjecture.isPrimeTwoSided_lann_heart
+#print axioms JacobsonConjecture.leftAnn_eq_lann_of_le_heart
+#print axioms JacobsonConjecture.isArtinian_heart
+
+-- KdimTools.lean
+#print axioms JacobsonConjecture.kdim_fin_pi_le
+#print axioms JacobsonConjecture.lK_eq_kdim_quotient_ker
+#print axioms JacobsonConjecture.rK_eq_kdim_quotient_ker
+#print axioms JacobsonConjecture.lK_le_of_surjective
+#print axioms JacobsonConjecture.rK_le_of_surjective
+#print axioms JacobsonConjecture.ker_op_mk
+#print axioms JacobsonConjecture.lK_quotient_ring
+#print axioms JacobsonConjecture.rK_quotient_ring
+#print axioms JacobsonConjecture.lK_quotient_ring_le
+#print axioms JacobsonConjecture.rK_quotient_ring_le
+#print axioms JacobsonConjecture.exists_finset_op_span
+#print axioms JacobsonConjecture.mul_eq_zero_of_mem_span_op
+#print axioms JacobsonConjecture.kdim_quotient_lann_le
+#print axioms JacobsonConjecture.kdim_ideal_le_kdim_quotient_lann
+#print axioms JacobsonConjecture.kdim_ideal_eq
+#print axioms JacobsonConjecture.kdim_ideal_eq_lK
+#print axioms JacobsonConjecture.isNoetherianRing_op_op
+#print axioms JacobsonConjecture.mem_lann_opIdeal
+#print axioms JacobsonConjecture.lann_opIdeal
+#print axioms JacobsonConjecture.kdim_opIdeal_eq
+#print axioms JacobsonConjecture.lK_eq_kdim_quotient_of_mul_self_eq_bot
+#print axioms JacobsonConjecture.lK_eq_lK_quotient_of_mul_self_eq_bot
+#print axioms JacobsonConjecture.opIdeal_mul_self_eq_bot
+#print axioms JacobsonConjecture.rK_eq_rK_quotient_of_mul_self_eq_bot
+
+-- SemiprimeKdim.lean
+#print axioms JacobsonConjecture.JCBelow
+#print axioms JacobsonConjecture.isNoetherianRing_quotient_of
+#print axioms JacobsonConjecture.isNoetherianRing_quotient_op_of
+#print axioms JacobsonConjecture.jOmega_eq_bot_of_mem_jOmega_of_rann
+#print axioms JacobsonConjecture.not_mem_jOmega_of_rann
+#print axioms JacobsonConjecture.jOmega_eq_bot_of_isSemiprimeRing
+#print axioms JacobsonConjecture.jOmega_eq_bot_of_isSemiprimeRing_of_rK_le_two
+
+-- Bounded.lean
+#print axioms JacobsonConjecture.IsLeftBounded
+#print axioms JacobsonConjecture.IsRightBounded
+#print axioms JacobsonConjecture.IsRightFBN
+#print axioms JacobsonConjecture.IsLeftFBN
+#print axioms JacobsonConjecture.unopIdeal
+#print axioms JacobsonConjecture.mem_unopIdeal
+#print axioms JacobsonConjecture.unopIdeal_ne_bot
+#print axioms JacobsonConjecture.isRightBounded_iff
+#print axioms JacobsonConjecture.nontrivial_quotient
+#print axioms JacobsonConjecture.isPrimeRing_quotient
+#print axioms JacobsonConjecture.isSemiprimeRing_quotient
+#print axioms JacobsonConjecture.isSemilocalRing_of_surjective
+#print axioms JacobsonConjecture.isSemilocalRing_quotient
+#print axioms JacobsonConjecture.isArtinian_of_kdim_lt_one
+#print axioms JacobsonConjecture.IsPrimeRing.isRightBounded_of_rK_le_one
+#print axioms JacobsonConjecture.isRightBounded_quotient_of_rK_le_one
+#print axioms JacobsonConjecture.isRightFBN_iff
+#print axioms JacobsonConjecture.isRightFBN_of_rK_le_one
+#print axioms JacobsonConjecture.IsPrimeRing.lK_le_kdim_of_ne_bot
+#print axioms JacobsonConjecture.IsPrimeRing.isEssential_ker_of_kdim_lt
+#print axioms JacobsonConjecture.IsPrimeRing.exists_ne_zero_forall_mem
+#print axioms JacobsonConjecture.IsPrimeRing.not_isLeftBounded_of_kdim_lt
+#print axioms JacobsonConjecture.IsPrimeRing.faithsmall
+
+-- HeartTorsion.lean
+#print axioms JacobsonConjecture.RegMod
+#print axioms JacobsonConjecture.regMod_iff
+#print axioms JacobsonConjecture.regMod_one
+#print axioms JacobsonConjecture.RegMod.mul
+#print axioms JacobsonConjecture.exists_ore_regMod
+#print axioms JacobsonConjecture.heart_torsionFree_of_lann
+#print axioms JacobsonConjecture.lann_heart_torsionFree
+#print axioms JacobsonConjecture.rann_heart_torsionFree
+#print axioms JacobsonConjecture.exists_smul_eq_zero_of_isEssential_torsion
+
+-- MinimalKdim.lean
+#print axioms JacobsonConjecture.rK_lt_of_surjective_of_mem_ker
+#print axioms JacobsonConjecture.inf_span_eq_zero_of_rann
+#print axioms JacobsonConjecture.mul_eq_zero_iff_mem_of_rann
+#print axioms JacobsonConjecture.inf_span_eq_zero_of_lann
+#print axioms JacobsonConjecture.mul_eq_zero_iff_mem_of_lann
+#print axioms JacobsonConjecture.mem_iff_forall_mul_eq_zero_of_regular
+#print axioms JacobsonConjecture.rK_quotient_lt_of_regular
+#print axioms JacobsonConjecture.kdim_heart_lt_of_regular
+#print axioms JacobsonConjecture.stableAnn_rann_pow
+#print axioms JacobsonConjecture.exists_mem_jacobson_regular_of_stableAnn
+
+-- DimFree.lean
+#print axioms JacobsonConjecture.dev_le_dev_Icc
+#print axioms JacobsonConjecture.kdim_subquotient
+#print axioms JacobsonConjecture.dev_lt_of_mul_regular
+#print axioms JacobsonConjecture.exists_dimfree_submodule
+#print axioms JacobsonConjecture.dimfree
+#print axioms JacobsonConjecture.dimfree_witness
+
+-- Lenagan.lean
+#print axioms JacobsonConjecture.smulEnd
+#print axioms JacobsonConjecture.subBimodule
+#print axioms JacobsonConjecture.subBimodule_smulCommClass
+#print axioms JacobsonConjecture.subBimoduleVal
+#print axioms JacobsonConjecture.quotAct
+#print axioms JacobsonConjecture.quotBimodule
+#print axioms JacobsonConjecture.quotBimodule_smulCommClass
+#print axioms JacobsonConjecture.quotBimoduleMk
+#print axioms JacobsonConjecture.quotBimoduleMk_surjective
+#print axioms JacobsonConjecture.submoduleRestrictIso
+#print axioms JacobsonConjecture.isArtinian_iff_of_surjective
+#print axioms JacobsonConjecture.isNoetherian_iff_of_surjective
+#print axioms JacobsonConjecture.kdim_eq_of_surjective
+#print axioms JacobsonConjecture.quotient_mk_smul_eq
+#print axioms JacobsonConjecture.isNoetherianRing_quotient
+#print axioms JacobsonConjecture.lK_quotient_eq
+#print axioms JacobsonConjecture.lK_quotient_le
+#print axioms JacobsonConjecture.kdim_prod
+#print axioms JacobsonConjecture.kdim_pi_le
+#print axioms JacobsonConjecture.exists_regular_smul_eq_zero
+#print axioms JacobsonConjecture.torsionSub
+#print axioms JacobsonConjecture.mem_torsionSub
+#print axioms JacobsonConjecture.torsionFree_quotient_torsionSub
+#print axioms JacobsonConjecture.kdim_lt_lK_of_torsion
+#print axioms JacobsonConjecture.exists_smul_smul_eq_self
+#print axioms JacobsonConjecture.isArtinian_of_torsionFree
+#print axioms JacobsonConjecture.twoSidedSpan
+#print axioms JacobsonConjecture.mem_twoSidedSpan_self
+#print axioms JacobsonConjecture.twoSidedSpan_mul_le
+#print axioms JacobsonConjecture.isTwoSided_sup
+#print axioms JacobsonConjecture.exists_nilpotent_semiprime
+#print axioms JacobsonConjecture.LenaganFor
+#print axioms JacobsonConjecture.lenagan_semiprime
+#print axioms JacobsonConjecture.lenagan_aux
+#print axioms JacobsonConjecture.lenagan_bimodule
+#print axioms JacobsonConjecture.op_smul_mem_of_isTwoSided
+#print axioms JacobsonConjecture.idealRightModuleEquiv
+#print axioms JacobsonConjecture.isArtinian_left_of_right
+#print axioms JacobsonConjecture.isArtinian_right_of_left
+#print axioms JacobsonConjecture.lenagan
+#print axioms JacobsonConjecture.lenagan_isFiniteLength
+#print axioms JacobsonConjecture.opIdeal_top
+#print axioms JacobsonConjecture.isArtinianRing_iff_op
+
+-- GinnMoss.lean
+#print axioms JacobsonConjecture.isNoetherianRing_of_surjective_ringHom
+#print axioms JacobsonConjecture.isNoetherianRing_op_quotient
+#print axioms JacobsonConjecture.le_of_isNil
+#print axioms JacobsonConjecture.isArtinianRing_of_isNilpotent_of_quotient
+#print axioms JacobsonConjecture.soc_isTwoSided
+#print axioms JacobsonConjecture.ginnMoss
+
+-- FinAnn.lean
+#print axioms JacobsonConjecture.submoduleRestrictIso_soc
+#print axioms JacobsonConjecture.isEssential_soc_iff_of_surjective
+#print axioms JacobsonConjecture.isEssential_soc_prod
+#print axioms JacobsonConjecture.isEssential_soc_of_linearEquiv
+#print axioms JacobsonConjecture.isEssential_soc_pi
+#print axioms JacobsonConjecture.isEssential_soc_of_injective
+#print axioms JacobsonConjecture.IsFinitelyAnnihilated
+#print axioms JacobsonConjecture.finann
+#print axioms JacobsonConjecture.not_isFinitelyAnnihilated_of_witness
+#print axioms JacobsonConjecture.exists_jacobson_pow_smul_eq_bot_of_bimodule
+#print axioms JacobsonConjecture.FA
+#print axioms JacobsonConjecture.JT_of_FA
+#print axioms JacobsonConjecture.jOmega_eq_bot_of_FA
+#print axioms JacobsonConjecture.finanncrit
+
+-- FBN.lean
+#print axioms JacobsonConjecture.isArtinianRing_of_isLeftBounded_of_faithful
+#print axioms JacobsonConjecture.IsLeftFBN.isArtinianRing_quotient_annihilator
+#print axioms JacobsonConjecture.GabrielH
+#print axioms JacobsonConjecture.GabrielHsi
+#print axioms JacobsonConjecture.GabrielH.gabrielHsi
+#print axioms JacobsonConjecture.FA_of_gabrielHsi
+#print axioms JacobsonConjecture.leftModuleJC_of_gabrielHsi
+#print axioms JacobsonConjecture.jOmega_eq_bot_of_gabrielHsi
+#print axioms JacobsonConjecture.leftModuleJC_of_gabrielH
+#print axioms JacobsonConjecture.jOmega_eq_bot_of_gabrielH
+#print axioms JacobsonConjecture.isFinitelyAnnihilated_of_isArtinianRing
+#print axioms JacobsonConjecture.gabrielH_of_isArtinianRing
+
+-- Closers.lean
+#print axioms JacobsonConjecture.IsSemilocalRing.lann_jacobson_eq_zero_of_rann
+#print axioms JacobsonConjecture.IsSemilocalRing.isEssential_opIdeal_of_jacobson_le
+#print axioms JacobsonConjecture.IsSemilocalRing.faithJ
+#print axioms JacobsonConjecture.IsSemilocalRing.mul_jacobson_pow_ne_of_rann
+#print axioms JacobsonConjecture.IsSemilocalRing.thmA
+#print axioms JacobsonConjecture.isArtinianRing_of_jacobson_eq_bot
+#print axioms JacobsonConjecture.IsPrimeRing.rann_jacobson_eq_zero
+#print axioms JacobsonConjecture.IsPrimeRing.lann_jacobson_eq_zero
+#print axioms JacobsonConjecture.IsPrimeRing.thmA
+#print axioms JacobsonConjecture.IsPrimeRing.soc_eq_bot_of_not_isArtinianRing
+#print axioms JacobsonConjecture.isArtinianRing_quotient_iff
+#print axioms JacobsonConjecture.isArtinian_quotient_of_le
+#print axioms JacobsonConjecture.isArtinian_quotient_annihilator_of_isFinitelyAnnihilated
+#print axioms JacobsonConjecture.isFinitelyAnnihilated_of_isArtinian_quotient_annihilator
+#print axioms JacobsonConjecture.isArtinian_quotient_annihilator_of_FA
+#print axioms JacobsonConjecture.FA_iff_isArtinianRing_quotient_annihilator
+#print axioms JacobsonConjecture.module_finite_of_isSimpleModule
+#print axioms JacobsonConjecture.isSubdirectlyIrreducible_of_isSimpleModule
+#print axioms JacobsonConjecture.isArtinianRing_quotient_annihilator_of_FA
+#print axioms JacobsonConjecture.IsPrimeRing.exists_mem_jacobson_pow_regular
+#print axioms JacobsonConjecture.IsPrimeRing.JT_iff_leftModuleJC
+#print axioms JacobsonConjecture.IsPrimeRing.FA_iff_isArtinianRing_quotient_annihilator
+#print axioms JacobsonConjecture.IsPrimeRing.isArtinianRing_quotient_annihilator_of_FA
+#print axioms JacobsonConjecture.semilocalS_b_left
+#print axioms JacobsonConjecture.semilocalS_b
+#print axioms JacobsonConjecture.semilocalS_b_of_gabrielH
+#print axioms JacobsonConjecture.semilocalS_c
+#print axioms JacobsonConjecture.propC_class
+
+-- MinimalPrimes.lean
+#print axioms JacobsonConjecture.IsSemiprimeTwoSided.exists_mSeq
+#print axioms JacobsonConjecture.mSeq_mem_of_le
+#print axioms JacobsonConjecture.IsSemiprimeTwoSided.exists_isPrimeTwoSided_not_mem
+#print axioms JacobsonConjecture.IsSemiprimeTwoSided.eq_sInf_primes
+#print axioms JacobsonConjecture.isSemiprimeRing_iff_primeRadical_eq_bot
+#print axioms JacobsonConjecture.IsSemiprimeRing.primeRadical_eq_bot
+#print axioms JacobsonConjecture.IsMinimalPrime.isPrimeTwoSided
+#print axioms JacobsonConjecture.IsMinimalPrime.eq_of_le
+#print axioms JacobsonConjecture.isPrimeTwoSided_sInf_of_isChain
+#print axioms JacobsonConjecture.exists_isMinimalPrime_le
+#print axioms JacobsonConjecture.sInf_isMinimalPrime_eq_primeRadical
+#print axioms JacobsonConjecture.IsSemiprimeRing.sInf_isMinimalPrime_eq_bot
+#print axioms JacobsonConjecture.IsSemiprimeRing.eq_zero_of_forall_isMinimalPrime
+#print axioms JacobsonConjecture.isTwoSided_idealListProd
+#print axioms JacobsonConjecture.idealListProd_append_le
+#print axioms JacobsonConjecture.idealListProd_le_of_mem
+#print axioms JacobsonConjecture.IsPrimeTwoSided.exists_le_of_idealListProd_le
+#print axioms JacobsonConjecture.pow_length_le_idealListProd
+#print axioms JacobsonConjecture.exists_primes_listProd_le
+#print axioms JacobsonConjecture.exists_primes_listProd_eq_bot
+#print axioms JacobsonConjecture.exists_isMinimalPrime_mem_list
+#print axioms JacobsonConjecture.finite_setOf_isMinimalPrime
+#print axioms JacobsonConjecture.primeRadical_pow_eq_bot
+#print axioms JacobsonConjecture.isNilpotent_primeRadical
+#print axioms JacobsonConjecture.exists_finset_isMinimalPrime
+#print axioms JacobsonConjecture.IsPrimeTwoSided.exists_le_of_sInf_le
+#print axioms JacobsonConjecture.IsMinimalPrime.sInf_ne_le
+#print axioms JacobsonConjecture.IsPrimeTwoSided.exists_le_of_sInf_minimal_le
+-- TorsionFreeEmbed.lean
+#print axioms JacobsonConjecture.exists_mul_toQuot_eq_toQuot
+#print axioms JacobsonConjecture.exists_common_toQuot_denom
+#print axioms JacobsonConjecture.exists_linearMap_ker_eq_torsion
+#print axioms JacobsonConjecture.exists_injective_free_of_torsionFree
+#print axioms JacobsonConjecture.exists_smul_eq_zero_of_mem_iInf_jacobson_pow
+#print axioms JacobsonConjecture.jc_quotient_elementwise
+#print axioms JacobsonConjecture.exists_regMod_mul_eq_zero_of_heart
+#print axioms JacobsonConjecture.isSemiprimeTwoSided_opIdeal
+#print axioms JacobsonConjecture.regMod_unop
+#print axioms JacobsonConjecture.heart_hyps_op
+#print axioms JacobsonConjecture.exists_regMod_mul_eq_zero_of_heart_right
+#print axioms JacobsonConjecture.exists_mem_lann_regMod
+#print axioms JacobsonConjecture.exists_mem_rann_regMod
+-- EssentialPrimes.lean
+#print axioms JacobsonConjecture.IsSemiprimeRing.rann_eq_bot_of_not_le
+#print axioms JacobsonConjecture.IsSemiprimeRing.leftAnn_eq_bot_of_not_le
+#print axioms JacobsonConjecture.IsSemiprimeRing.essential_of_not_le_isMinimalPrime
+#print axioms JacobsonConjecture.IsSemiprimeRing.not_mem_nonZeroDivisors_of_mem
+#print axioms JacobsonConjecture.IsSemiprimeRing.not_le_isMinimalPrime_of_mem
+#print axioms JacobsonConjecture.mem_essIdeal
+#print axioms JacobsonConjecture.mk_mem_jbarIdeal
+#print axioms JacobsonConjecture.jbarIdeal_inf_sInf_sigmaPrimes
+#print axioms JacobsonConjecture.thmEssential_a
+#print axioms JacobsonConjecture.isSemiprimeTwoSided_sInf_sigmaPrimes
+#print axioms JacobsonConjecture.thmEssential_b
+#print axioms JacobsonConjecture.thmEssential_b_jc
+#print axioms JacobsonConjecture.thmEssential_c
+#print axioms JacobsonConjecture.thmEssential_d
+#print axioms JacobsonConjecture.thmEssential_f
+-- Kdim2.lean
+#print axioms JacobsonConjecture.lK_lt_of_surjective_of_mem_ker
+#print axioms JacobsonConjecture.ne_top_of_heart
+#print axioms JacobsonConjecture.le_rann_of_heart
+#print axioms JacobsonConjecture.semiprimeRb_c
+#print axioms JacobsonConjecture.semiprimeRb_e
+#print axioms JacobsonConjecture.semiprimeRb_e_left
+#print axioms JacobsonConjecture.thm_kdim2
+#print axioms JacobsonConjecture.not_MJC1Quot_of_kdim2
+-- SemilocalDimFree.lean
+#print axioms JacobsonConjecture.exists_inf_jacobson_pow_le_of_semilocal
+#print axioms JacobsonConjecture.rK_pos_of_semilocal
+#print axioms JacobsonConjecture.rK_quotient_rann_le_zero
+#print axioms JacobsonConjecture.rK_quotient_rann_lt_of_semilocal
+#print axioms JacobsonConjecture.mul_self_eq_bot_of_heart
+#print axioms JacobsonConjecture.rK_eq_rK_quotient_of_heart
+#print axioms JacobsonConjecture.semilocaldimfree
+-- GoldieSimple.lean
+#print axioms JacobsonConjecture.isTwoSided_soc_self
+#print axioms JacobsonConjecture.IsPrimeRing.isSemisimpleRing_of_torsionFree_simple
+-- Links.lean
+#print axioms JacobsonConjecture.relAnn
+#print axioms JacobsonConjecture.mem_relAnn
+#print axioms JacobsonConjecture.relAnn_anti
+#print axioms JacobsonConjecture.relAnn_ne_top
+#print axioms JacobsonConjecture.relAnn_of_le
+#print axioms JacobsonConjecture.mem_relAnn_span_sup
+#print axioms JacobsonConjecture.annSub
+#print axioms JacobsonConjecture.mem_annSub
+#print axioms JacobsonConjecture.le_relAnn_iff_le_annSub
+#print axioms JacobsonConjecture.IsTorsionFreeMod
+#print axioms JacobsonConjecture.IsAffiliatedPrime
+#print axioms JacobsonConjecture.isPrimeTwoSided_of_isAffiliatedPrime
+#print axioms JacobsonConjecture.exists_isAffiliatedPrime
+#print axioms JacobsonConjecture.IsAffiliatedPrime.relAnn_eq
+#print axioms JacobsonConjecture.IsAffiliatedPrime.lt_annSub
+#print axioms JacobsonConjecture.IsAssociatedPrime
+#print axioms JacobsonConjecture.IsAffiliatedPrime.isAssociatedPrime
+#print axioms JacobsonConjecture.IsUniformRel
+#print axioms JacobsonConjecture.IsUniformRel.isAssociatedPrime_unique
+#print axioms JacobsonConjecture.IsAffiliatedSeries
+#print axioms JacobsonConjecture.exists_affiliated_step
+#print axioms JacobsonConjecture.IsLinkingIdeal
+#print axioms JacobsonConjecture.IsLinked
+#print axioms JacobsonConjecture.LinkClique
+#print axioms JacobsonConjecture.LinkClique.refl
+#print axioms JacobsonConjecture.IsLinked.linkClique
+#print axioms JacobsonConjecture.LinkClique.of_isLinked_iff
+#print axioms JacobsonConjecture.exists_right_ore_regMod
+#print axioms JacobsonConjecture.MainLemmaSetup
+#print axioms JacobsonConjecture.MainLemmaCaseB
+#print axioms JacobsonConjecture.MainLemmaSetup.lt_U
+#print axioms JacobsonConjecture.MainLemmaSetup.U_le_annSub
+#print axioms JacobsonConjecture.MainLemmaSetup.relAnn_U
+#print axioms JacobsonConjecture.MainLemmaSetup.relAnn_Z
+#print axioms JacobsonConjecture.MainLemmaSetup.isPrime_Q
+#print axioms JacobsonConjecture.MainLemmaSetup.isPrime_P
+#print axioms JacobsonConjecture.MainLemmaSetup.relAnn_eq_of_lt
+#print axioms JacobsonConjecture.MainLemmaSetup.relAnn_le_Q
+#print axioms JacobsonConjecture.MainLemmaSetup.relAnn_le_P
+#print axioms JacobsonConjecture.MainLemmaSetup.mul_mem
+#print axioms JacobsonConjecture.mainLemma
+#print axioms JacobsonConjecture.LeftSLC
+#print axioms JacobsonConjecture.LeftSLC.isLinkingIdeal
+#print axioms JacobsonConjecture.LeftSLC.isLinked
+#print axioms JacobsonConjecture.isTorsionFreeMod_of_isArtinian
+-- ArtClique.lean
+#print axioms JacobsonConjecture.isTwoSided_soc_left
+#print axioms JacobsonConjecture.IsPrimeRing.isSemisimpleRing_of_soc_ne_bot
+#print axioms JacobsonConjecture.isArtinian_quotient_of_simple_torsionFree
+#print axioms JacobsonConjecture.isArtinian_quotient_of_torsionFree
+#print axioms JacobsonConjecture.isArtinian_of_finite_of_annihilated
+#print axioms JacobsonConjecture.isArtinian_quotient_iff_op
+#print axioms JacobsonConjecture.isLinked_isArtinian_iff
+#print axioms JacobsonConjecture.IsPrimeLinked
+#print axioms JacobsonConjecture.LinkClique.isArtinian_iff
+-- SLC.lean
+#print axioms JacobsonConjecture.isArtinian_quot_mono
+#print axioms JacobsonConjecture.isSemisimpleModule_quotient_of_isArtinian
+#print axioms JacobsonConjecture.exists_compl_of_isSemisimpleModule
+#print axioms JacobsonConjecture.eq_top_of_lt_of_isSemisimpleModule
+#print axioms JacobsonConjecture.relAnn_eq_relAnn_sup
+#print axioms JacobsonConjecture.SLCAtArtinianPrimes
+#print axioms JacobsonConjecture.climb
+#print axioms JacobsonConjecture.slcfinite
+#print axioms JacobsonConjecture.IsMaximalTwoSided
+#print axioms JacobsonConjecture.IsMaximalTwoSided.jacobson_le
+#print axioms JacobsonConjecture.IsMaximalTwoSided.isPrimeTwoSided
+#print axioms JacobsonConjecture.isMaximalTwoSided_of_isSemisimpleModule
+#print axioms JacobsonConjecture.jacobson_le_annihilator_quotient
+#print axioms JacobsonConjecture.IsSemilocalRing.isArtinian_quotient_of_jacobson_le
+#print axioms JacobsonConjecture.IsSemilocalRing.isMaximalTwoSided_iff
+#print axioms JacobsonConjecture.IsSemilocalRing.isMaximalTwoSided_iff_isArtinian
+#print axioms JacobsonConjecture.exists_jacobson_pow_le_relAnn
+#print axioms JacobsonConjecture.IsSemilocalRing.leftSLC_of_leftDiamond
+#print axioms JacobsonConjecture.IsSemilocalRing.leftDiamond_of_leftSLC
+#print axioms JacobsonConjecture.IsSemilocalRing.leftDiamond_iff_leftSLC
+#print axioms JacobsonConjecture.IsSemilocalRing.slcdiamond
+
+-- Cauchon.lean (layer 7: Cauchon / Gabriel (H) for FBN rings)
+#print axioms JacobsonConjecture.exists_finset_forall_eq_zero
+#print axioms JacobsonConjecture.quotient_smul_eq_mk_mul
+#print axioms JacobsonConjecture.quotient_smul_mul
+#print axioms JacobsonConjecture.IsLeftBounded.exists_ideal_smul_eq_zero
+#print axioms JacobsonConjecture.exists_affiliated_layer_embedding
+#print axioms JacobsonConjecture.exists_affiliatedSeries
+#print axioms JacobsonConjecture.IsPrimeRing.exists_ne_zero_smul_eq_zero_of_torsion
+#print axioms JacobsonConjecture.isFinitelyAnnihilated_of_injective
+#print axioms JacobsonConjecture.IsSemiprimeRing.isFinitelyAnnihilated_of_torsionFree
+#print axioms JacobsonConjecture.IsLeftFBN.exists_finset_relAnn
+#print axioms JacobsonConjecture.IsLeftFBN.isFinitelyAnnihilated
+#print axioms JacobsonConjecture.IsLeftFBN.gabrielH
+#print axioms JacobsonConjecture.IsLeftFBN.gabrielHsi
+#print axioms JacobsonConjecture.IsLeftFBN.leftModuleJC
+#print axioms JacobsonConjecture.IsLeftFBN.jOmega_eq_bot
+#print axioms JacobsonConjecture.IsLeftFBN.isArtinian_of_isEssential_soc
+#print axioms JacobsonConjecture.IsLeftBounded.of_ringEquiv
+#print axioms JacobsonConjecture.opQuotientEquiv
+#print axioms JacobsonConjecture.isPrimeTwoSided_unopIdeal
+#print axioms JacobsonConjecture.IsRightFBN.isLeftFBN_op
+#print axioms JacobsonConjecture.IsRightFBN.gabrielH_op
+#print axioms JacobsonConjecture.IsRightFBN.gabrielHsi_op
+#print axioms JacobsonConjecture.IsRightFBN.leftModuleJC_op
+#print axioms JacobsonConjecture.IsRightFBN.jOmega_eq_bot
+#print axioms JacobsonConjecture.semilocalS_b_left_uncond
+#print axioms JacobsonConjecture.semilocalS_b_uncond
+#print axioms JacobsonConjecture.semilocalS_b_of_gabrielH_uncond
+#print axioms JacobsonConjecture.semilocalS_c_uncond
+#print axioms JacobsonConjecture.IsPrimeRing.of_isSimpleRing
+#print axioms JacobsonConjecture.isPrimeRing_matrix_rat
+#print axioms JacobsonConjecture.matrix_rat_not_noZeroDivisors
+#print axioms JacobsonConjecture.kdim_int_quotient_le_zero
+#print axioms JacobsonConjecture.kdim_int

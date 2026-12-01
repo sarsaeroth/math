@@ -1,0 +1,227 @@
+%============================================================================
+\section{Reformulations}\label{sec:bimod}
+%============================================================================
+
+\subsection{Annihilator transfer and the bimodule form}
+\begin{theorem}[Annihilator transfer]\label{thm:transfer}
+Let $R$ be right noetherian, $k\ge1$, and $I$ an ideal with $J^kI=0$. If $R/I$ satisfies right module JC, then $\Jw(R)=0$. The mirror statement: $R$ left noetherian, $IJ^k=0$, and $R/I$ satisfies left module JC.
+\end{theorem}
+\begin{proof}
+$M:=J^k$ is a finitely generated right ideal with $MI=0$, so it is a finitely generated right $R/I$-module. The image of $J$ in $R/I$ lies in $J(R/I)$. Hence $M\cdot J(R/I)^n\supseteq MJ^n=J^{k+n}$, and module JC for $R/I$ gives $0=\bigcap_nMJ(R/I)^n\supseteq\bigcap_nJ^{k+n}=\Jw$.
+\end{proof}
+
+\begin{corollary}\label{cor:reduction}
+\begin{enumerate}[label=(\alph*)]
+\item Let $\mathcal C$ be a class of noetherian rings closed under factor rings. If every ring in $\mathcal C$ that satisfies JC also satisfies right module JC, then every ring in $\mathcal C$ satisfies JC.
+\item In a minimal counterexample $R$, $\Rb=R/H$ satisfies JC but fails right and left module JC. The failure is witnessed by the $\Rb$-module $J_R$, for which $\bigcap_nJ\Jb^n=H$. If $0\neq x\in H$ and $K\subseteq J$ is maximal with $x\notin K$, then $J/K$ is a witness. It is a non-artinian, finitely generated essential extension of the simple module $(xR+K)/K$, which is killed by $Q$.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+(a) Otherwise Proposition~\ref{prop:min} gives a minimal counterexample $R\in\mathcal C$. Then $\Rb\in\mathcal C$ satisfies JC, hence right module JC. Theorem~\ref{thm:transfer} with $I=H$ and $k=1$ applies, since $JH=0$, and gives a contradiction.
+
+(b) $J$ is a right $\Rb$-module because $JH=0$. Lifts of $\Jb^n$ lie in $J^n+H$, so $J\Jb^n=J^{n+1}$ and $\bigcap_nJ\Jb^n=H\neq0$. By Lemma~\ref{lem:witness}, $J/K$ is a (right) witness with socle $(xR+K)/K$, which is killed by $Q$ because $HQ=0$. If $J/K$ were artinian, it would have finite length $\ell$, so $J^{\ell+1}\subseteq K$. But $x\in H\subseteq J^{\ell+1}$ and $x\notin K$. The left statement is the mirror argument with ${}_RJ$.
+\end{proof}
+
+The converse of (a) is the trivial implication ``module JC $\Rightarrow$ JC'' (take $M=B_B$). Whether JC implies module JC, even for all noetherian rings, is open (Question~\ref{q:modJC} in \S\ref{sec:open}).
+
+\begin{corollary}\label{cor:classes}
+Let $R$ be noetherian and $I$ an ideal with $J^kI=0$ for some $k$. Then $R$ satisfies JC whenever $R/I$ is commutative, or FBN, or artinian, or has a radical with the right AR property.
+\end{corollary}
+\begin{proof}
+By Theorem~\ref{thm:transfer} it suffices that $R/I$ satisfies right module JC. For a commutative ring this is Krull's theorem; for an AR radical it is Lemma~\ref{lem:ARmod}. FBN rings satisfy right module JC by Jategaonkar \cite{Jat74} (see also Corollary~\ref{cor:fbn}). An artinian ring has nilpotent radical.
+\end{proof}
+By Corollary~\ref{cor:semilocalS} below, the same holds when $R/I$ is semilocal of right Krull dimension $\le1$.
+
+\begin{theorem}[Bimodule form]\label{thm:bimod}
+The following are equivalent:
+\begin{enumerate}[label=(\roman*)]
+\item JC holds for all noetherian rings;
+\item for all noetherian rings $A,B$ and every $A$-$B$-bimodule $M$ finitely generated on both sides, $\bigcap_nMJ(B)^n=0$ and $\bigcap_nJ(A)^nM=0$;
+\item (ii) holds for $A=B$ ranging over noetherian rings that satisfy JC.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(i)$\Rightarrow$(ii): $\Lambda=\tri AMB$ is noetherian. By \eqref{eq:tri}, $\tri0{\bigcap_nMJ(B)^n}00\subseteq\Jw(\Lambda)=0$, and likewise for $\bigcap_n J(A)^nM$.
+
+(ii)$\Rightarrow$(iii) is trivial.
+
+(iii)$\Rightarrow$(i): Suppose JC fails, and let $R$ be a minimal counterexample. Since $JH=HJ=0$, $J$ is an $\Rb$-$\Rb$-bimodule, finitely generated on both sides, and $\Rb$ satisfies JC. As in Corollary~\ref{cor:reduction}(b), $\bigcap_nJ\Jb^n=H\neq0$, contradicting (iii).
+\end{proof}
+
+The proof uses only that the class of noetherian rings is closed under factor rings and under triangular rings. The same argument gives a relative form.
+
+\begin{corollary}\label{cor:bimodclass}
+Let $\mathcal C$ be a class of noetherian rings closed under factor rings and under forming $\tri AMB$ with $A,B\in\mathcal C$ and $M$ an $A$-$B$-bimodule finitely generated on both sides. Then every ring in $\mathcal C$ satisfies JC if and only if $\bigcap_nMJ(B)^n=0$ for all such $A,B,M$ in which $A$ and $B$, and all their factor rings, satisfy JC. In particular this applies to the class of semilocal rings, noetherian on both sides, of right and left Krull dimension $\le d$.
+\end{corollary}
+\begin{proof}
+($\Rightarrow$) is the proof of (i)$\Rightarrow$(ii) in Theorem~\ref{thm:bimod}, since $\tri AMB\in\mathcal C$. ($\Leftarrow$) If some ring in $\mathcal C$ fails JC, Proposition~\ref{prop:min} gives a minimal counterexample $R\in\mathcal C$; then $\Rb\in\mathcal C$ and all its factor rings satisfy JC, and $M=J$ is an $\Rb$-bimodule, finitely generated on both sides, with $\bigcap_nJ\Jb^n=H\neq0$. For the class of semilocal rings of Krull dimension $\le d$: if $A,B$ are in it, then $\Lambda=\tri AMB$ is noetherian, $J(\Lambda)=\tri{J(A)}M{J(B)}$, $\Lambda/J(\Lambda)\cong A/J(A)\times B/J(B)$ is semisimple, and $\rK\Lambda=\max(\rK A,\rK B)$ because $M_B$ is finitely generated (the right module $\tri AM00$ is an extension of $A_A$ by a module with the submodule lattice of $M_B$); likewise on the left.
+\end{proof}
+
+\subsection{The finite-annihilation criterion}
+The next results test JC on the single right module $J^k$.
+
+\begin{theorem}[Residual transfer]\label{thm:residual}
+Let $R$ be noetherian and $k\ge1$, and let $\{K_j\}$ be any family of right submodules of $J^k$ with $\bigcap_jK_j=0$. If $\bigcap_n(J^k/K_j)J^n=0$ for every $j$, then $R$ satisfies JC.
+\end{theorem}
+\begin{proof}
+Let $x\in\Jw$. For every $n$, $x\in J^{k+n}=J^kJ^n$, so $x+K_j\in(J^k/K_j)J^n$ for all $n$ and $j$. Hence $x\in K_j$ for all $j$, and $x=0$.
+\end{proof}
+The family $\{0\}$, with $R/\rann(J^k)$ satisfying right module JC, recovers Theorem~\ref{thm:transfer}.
+
+For $k\ge1$ consider the conditions
+\begin{itemize}[leftmargin=2em]
+\item[(JT$_k$)] every s.i.\ quotient $W$ of the right module $J^k$ satisfies $WJ^{n}=0$ for some $n=n(W)$;
+\item[(FA$_k$)] every s.i.\ quotient of the right module $J^k$ is finitely annihilated.
+\end{itemize}
+
+\begin{theorem}[Finite-annihilation criterion]\label{thm:finanncrit}
+Let $R$ be right noetherian. If (JT$_k$) holds for some $k$, then $R$ satisfies JC. If $R$ is noetherian, then (FA$_k$) implies (JT$_k$).
+\end{theorem}
+\begin{proof}
+For $0\ne x\in J^k$, a submodule $K$ maximal with $x\notin K$ gives an s.i.\ quotient $J^k/K$. So the family of all $K$ with $J^k/K$ s.i.\ has intersection $0$. For each such $W=J^k/K$, (JT$_k$) gives $\bigcap_nWJ^n=0$, and Theorem~\ref{thm:residual} applies. If $W$ is finitely annihilated, then $WJ^m=0$ for some $m$ by Theorem~\ref{thm:finann}.
+\end{proof}
+So JC needs Gabriel's condition (H) only for the s.i.\ quotients of one module $J^k$, and the first statement uses no outside input at all.
+
+For prime rings the criterion is no more than module JC.
+
+\begin{lemma}\label{lem:embedsi}
+Let $R$ be right noetherian, and suppose $J^k$ contains an element $c$ with $\rann(c)=0$. Then every s.i.\ cyclic right module, and in particular every simple module, is isomorphic to a submodule of some s.i.\ quotient of $J^k$.
+\end{lemma}
+\begin{proof}
+Let $R/L$ be s.i. Since $r\mapsto cr$ is injective, $R/L\cong cR/cL$. Choose $K\subseteq J^k$ maximal with $K\cap cR=cL$ (Zorn; $cL$ qualifies). Then $cR/cL\cong(cR+K)/K\subseteq J^k/K$. If $X\supseteq K$ and $X/K$ meets $(cR+K)/K$ trivially, then $X\cap cR\subseteq K\cap cR=cL$, so $X\cap cR=cL$ and $X=K$ by maximality. So $(cR+K)/K$ is essential in $J^k/K$, and $J^k/K$ is s.i.\ with the same simple socle as $cR/cL$.
+\end{proof}
+
+\begin{theorem}\label{thm:primeJT}
+Let $R$ be noetherian, and suppose $J^k$ contains an element $c$ with $\rann(c)=0$. Then:
+\begin{enumerate}[label=(\alph*)]
+\item (JT$_k$) holds if and only if $R$ satisfies right module JC;
+\item (FA$_k$) holds if and only if $R/\ann(W)$ is artinian for every finitely generated essential extension $W$ of a simple module;
+\item if (FA$_k$) holds, every primitive factor ring of $R$ is artinian.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(a) Suppose module JC. An s.i.\ quotient $W$ of $J^k$ is finitely generated; if $WJ^n\ne0$ for all $n$ then its simple socle lies in every $WJ^n$, contradicting module JC. Conversely suppose (JT$_k$), let $M$ be finitely generated and $0\neq x\in\bigcap_nMJ^n$, and take $N\subseteq M$ maximal with $x\notin N$. Then $M/N=\sum_{i\le s}y_iR$ is an essential extension of a simple module. Each $y_iR\neq0$ is s.i.\ and cyclic, so by Lemma~\ref{lem:embedsi} it embeds in an s.i.\ quotient of $J^k$, and (JT$_k$) gives $y_iRJ^{n_i}=0$. Hence $(M/N)J^{\max n_i}=0$, while $0\ne\bar x\in(M/N)J^n$ for all $n$, a contradiction.
+
+(b) Suppose (FA$_k$) and let $W=\sum_{i\le s}y_iR$ be a finitely generated essential extension of a simple module. Each $y_iR$ embeds in an s.i.\ quotient $W_i$ of $J^k$, which is finitely annihilated; as in the proof of Theorem~\ref{thm:finann}, $R/\ann(W_i)$ is artinian. Then $R/\ann(y_iR)$, a factor of $R/\ann(W_i)$, is artinian, and $R/\ann(W)$ embeds in $\prod_iR/\ann(y_iR)$, so it is artinian. Conversely, if $R/\ann(W)$ is artinian, then the descending chain condition on finite intersections of the right ideals $\rann(w)$ gives $\ann(W)=\bigcap_{i\le t}\rann(w_i)$; so $W$ is finitely annihilated.
+
+(c) A simple module $V$ embeds in an s.i.\ quotient $W$ of $J^k$ (Lemma~\ref{lem:embedsi}), so $R/\ann(V)$ is a factor of the artinian ring $R/\ann(W)$.
+\end{proof}
+
+\begin{corollary}\label{cor:primeJT}
+Let $R$ be prime noetherian with $J\ne0$. Then, for every $k$, (JT$_k$) is equivalent to right module JC, and (FA$_k$) forces all primitive factor rings to be artinian. So on prime rings Theorem~\ref{thm:finanncrit} proves JC exactly for rings that already satisfy right module JC.
+\end{corollary}
+\begin{proof}
+$J^k$ is a nonzero ideal of a prime noetherian ring, hence an essential right ideal, so it contains a regular element by Goldie's theorem. Apply Theorem~\ref{thm:primeJT}.
+\end{proof}
+Theorem~\ref{thm:primeJT} is a reformulation of folklore: right module JC holds exactly when every finitely generated finitely embedded module is killed by a power of $J$. The only extra ingredient is Lemma~\ref{lem:embedsi}, a standard trick. The comparison of (FA$_k$) with Gabriel's condition (H) and Cauchon's characterization of FBN rings \cite{Cau74}, and part (c), parallel the classical theory of FBN rings (Kaplansky's theorem that their primitive factor rings are artinian).
+
+The ring $A_1[[t]]$ of Proposition~\ref{prop:weyl} below is prime, not FBN, satisfies (JT$_k$) for every $k$ and fails (FA$_k$) for every $k$. We found no prime ring satisfying (JT$_k$) outside the known classes.
+
+\begin{proposition}[Layer filtrations]\label{prop:layers}
+Let $N\subseteq M$ be finitely generated right modules over a noetherian ring. If $\bigcap_n(M/N)J^n=0$, $\bigcap_nNJ^n=0$, and for every $m$ there is $n$ with $N\cap MJ^n\subseteq NJ^m$, then $\bigcap_nMJ^n=0$. The third hypothesis cannot be dropped.
+\end{proposition}
+\begin{proof}
+If $x\in\bigcap_nMJ^n$ then $x\in N$ by the first hypothesis, and $x\in N\cap MJ^n\subseteq NJ^m$ for every $m$, so $x=0$. For the second statement, let $R$ be a minimal counterexample, $M=J_R$ and $N=H$. Then $M/N=\Jb$ has $\bigcap\Jb\,\Jb^n=0$ because $\Rb$ satisfies JC, and $NJ=HJ=0$, yet $\bigcap_nMJ^n=H$.
+\end{proof}
+
+\subsection{Two-sided criteria for semilocal rings}\label{sec:twosided}
+JC is a statement about two-sided ideals, whereas $(\diamond)$, the AR property and the second layer condition are statements about one-sided ones. In the semilocal case the gap is exactly this.
+
+\begin{proposition}\label{prop:C}
+Let $\mathcal C$ be a class of semilocal noetherian rings closed under factor rings. Every ring in $\mathcal C$ satisfies JC if and only if for every $R\in\mathcal C$ and every two-sided ideal $\mathfrak a$ of $R$ there is $n$ with $\mathfrak a\cap J^n\subseteq\mathfrak aJ$.
+\end{proposition}
+\begin{proof}
+($\Leftarrow$) With $\mathfrak a=\Jw$ we get $\Jw=\Jw J$, so $\Jw=0$ by Nakayama. ($\Rightarrow$) $R/\mathfrak aJ\in\mathcal C$ satisfies JC and its radical contains the image of $J$, so $\bigcap_n(J^n+\mathfrak aJ)=\mathfrak aJ$. The module $\mathfrak a/\mathfrak aJ$ has finite length, so the decreasing chain $(\mathfrak a\cap J^n+\mathfrak aJ)/\mathfrak aJ$, whose intersection is $0$, reaches $0$.
+\end{proof}
+By Theorem~\ref{thm:semilocalAR}, Question~\ref{q:habitat} asks for the same inclusion for all right ideals. Inside a semilocal minimal counterexample $R$, every two-sided ideal $\mathfrak a$ of $\Rb$ satisfies $\mathfrak a\cap\Jb^n\subseteq\mathfrak a\Jb$ and $\mathfrak a\cap\Jb^n\subseteq\Jb\mathfrak a$ for some $n$ (Proposition~\ref{prop:C} applied to the factor rings of $R$, and its mirror); so the failure of AR for $\Jb$, which Corollary~\ref{cor:ARlift} forces, sits at a right ideal containing no nonzero ideal.
+
+\begin{lemma}\label{lem:C1}
+Let $A,B$ be semilocal noetherian rings and $\Xi$ an $A$-$B$-bimodule finitely generated on both sides. For every $n$ there is $k$ with $J(A)^k\Xi\subseteq\Xi J(B)^n$ and $\Xi J(B)^k\subseteq J(A)^n\Xi$. Hence $\bigcap_n\Xi J(B)^n=\bigcap_nJ(A)^n\Xi$, and $\Xi\otimes_B\hat B\cong\hat A\otimes_A\Xi$.
+\end{lemma}
+\begin{proof}
+$\Xi/\Xi J(B)^n$ is a bimodule, finitely generated on both sides, of finite right length; by the bimodule form of Lenagan's theorem \cite{Bel,Hub19} it has finite left length, hence is killed by $J(A)^k$ for some $k$. The other inclusion is the mirror. The two filtrations are cofinal, so the intersections and completions agree, and Theorem~\ref{thm:completetensor} and its mirror identify the completions with $\Xi\otimes_B\hat B$ and $\hat A\otimes_A\Xi$.
+\end{proof}
+Both-sided finiteness is needed: in Herstein's ring, $\Xi=\Jw=\tri0{\mathbb Q}0$ has $\Xi J=0$ but $J\Xi=\Xi$, so its right $J$-adic topology is discrete and its left one indiscrete.
+
+\begin{proposition}\label{prop:C2}
+Let $R$ be a semilocal minimal counterexample, $T=\Rb$, $S=T/\Jb$, $\Xi=\Jb\otimes_T\Jb$ and $K=\ker(\Xi\to\Jb^2)\cong\Tor_2^T(S,S)$, with $\varphi:K\to H$ as in Theorem~\ref{thm:tor}. Then $H=\varphi(K\cap\Xi_\omega)$, where $\Xi_\omega=\bigcap_n\Xi\Jb^n=\bigcap_n\Jb^n\Xi$. Consequently, if $\mathcal C$ is a class of semilocal noetherian rings closed under factor rings, and $(J(T)\otimes_TJ(T))_\omega=0$ for every $T\in\mathcal C$ satisfying JC, then every ring in $\mathcal C$ satisfies JC.
+\end{proposition}
+\begin{proof}
+The image of $\Jb\otimes\Jb^m\to\Xi$ is $\Xi\Jb^{m-1}$ (as $a\otimes bj=(a\otimes b)j$). If $\xi\in K\cap\Xi\Jb^{m-1}$ is the image of $t\in\Jb\otimes\Jb^m$, the product of $t$ in $T$ is the product of $\xi$, which is $0$; so the image of $K_{m+1}$ in $K=K_2$ is $K\cap\Xi\Jb^{m-1}$, which is therefore the module $V_m$ of Theorem~\ref{thm:tor}. $K$ is finitely generated and killed by $\Jb$ on the right, so it has finite length, and the chain $V_m$ stabilizes at $K\cap\Xi_\omega$. Since $H\subseteq J^{m+1}$ for all $m$, Theorem~\ref{thm:tor} gives $\varphi(V_m)=H$ for all $m$, hence $H=\varphi(K\cap\Xi_\omega)$. The two intersections agree by Lemma~\ref{lem:C1}. For the last statement, apply Proposition~\ref{prop:min} inside $\mathcal C$: $\Rb\in\mathcal C$ satisfies JC, so $\Xi_\omega=0$ and $H=0$, a contradiction.
+\end{proof}
+Conversely (a sketch only): if $T$ is an algebra over a field $k$ with $S$ separable over $k$, then $\operatorname{Ext}^2_{T^e}(T,H)\cong\operatorname{Hom}_{S\text{-}S}(\Tor_2^T(S,S),H)$ for $S$-bimodules $H$, so every bimodule map $K\to H$ should be realized by a square-zero extension, and JC would fail for it as soon as $\varphi(K\cap\Xi_\omega)\neq0$. We have not checked the identification of the extension class with $\varphi$ in detail. The following results show that inside a minimal counterexample two-sided data cannot separate $H$.
+
+\begin{proposition}[Saturation]\label{prop:saturation}
+In a semilocal minimal counterexample, with notation as in Proposition~\ref{prop:C2}, let $\mathfrak a$ be an ideal of $T$ with preimage $\tilde{\mathfrak a}\supseteq H$ in $R$. Then $J^2\tilde{\mathfrak a}\cap H=\varphi(K\cap\Xi\mathfrak a)$. If $\Jb^2\mathfrak a\neq0$ (for instance $\mathfrak a\neq0$ and $T$ prime), both sides equal $H$.
+\end{proposition}
+\begin{proof}
+Define $\mu_{\mathfrak a}:\Jb\otimes_T\Jb\mathfrak a\to R$ by $\bar a\otimes\bar b\mapsto ab$ for lifts $a\in J$, $b\in J\tilde{\mathfrak a}$; as in Theorem~\ref{thm:tor} it is well defined because $JH=HJ=0$, and its image is $J(J\tilde{\mathfrak a}+H)=J^2\tilde{\mathfrak a}$. Composed with $R\to T$ it is the multiplication map, with kernel $K_{\mathfrak a}$, so $J^2\tilde{\mathfrak a}\cap H=\mu_{\mathfrak a}(K_{\mathfrak a})$. Also $\mu_{\mathfrak a}=\mu_2\circ(1\otimes\iota)$ for the inclusion $\iota:\Jb\mathfrak a\to\Jb$, the image of $1\otimes\iota$ is $\Xi\mathfrak a$, and, as in the proof of Proposition~\ref{prop:C2}, $(1\otimes\iota)(K_{\mathfrak a})=K\cap\Xi\mathfrak a$. If $\Jb^2\mathfrak a\neq0$, the ideal $J^2\tilde{\mathfrak a}$ of $R$ is not contained in $H$, so it is nonzero and contains $H$.
+\end{proof}
+With $\mathfrak a=\Jb^n$ this is Theorem~\ref{thm:tor}. So every nonzero two-sided ideal of a prime $\Rb$ carries the whole obstruction, as in Corollary~\ref{cor:Bcons}(B2) for modules.
+
+\begin{proposition}\label{prop:onebimodule}
+In a semilocal minimal counterexample, $\Xi_\omega\subseteq K$, and the trivial extension $T\ltimes\Xi$ is a semilocal ring, noetherian on both sides, with $\rK(T\ltimes\Xi)=\rK(T)$, that fails JC.
+\end{proposition}
+\begin{proof}
+The product of $\Xi\Jb^n$ in $T$ is $\Jb^{n+2}$, so $\Xi_\omega$ maps into $\bigcap\Jb^n=0$ (JC for $T$), i.e.\ $\Xi_\omega\subseteq K$; and $\Xi_\omega\neq0$ by Proposition~\ref{prop:C2}. $\Xi$ is finitely generated on both sides, so $T\ltimes\Xi$ is noetherian on both sides and semilocal, with $J(T\ltimes\Xi)=\Jb\oplus\Xi$ and $\rK=\max(\rK T,\rK\Xi_T)=\rK T$. Finally $(\Jb\oplus\Xi)^{n+1}\supseteq0\oplus\Xi\Jb^n$, so $\bigcap_nJ(T\ltimes\Xi)^n\supseteq0\oplus\Xi_\omega\neq0$.
+\end{proof}
+So separating $J\otimes J$ (Proposition~\ref{prop:C2}) is JC for a ring of the same kind, not a reduction.
+
+Within the class of semilocal rings of right and left Krull dimension $\le d$, which is closed under trivial extensions by bimodules finitely generated on both sides, Propositions~\ref{prop:C2} and~\ref{prop:onebimodule} show: JC holds for the class if and only if $(J(T)\otimes_TJ(T))_\omega=0$ for every $T$ in it all of whose factor rings satisfy JC. Indeed, for such $T$ the trivial extension $T\ltimes\Xi$ fails JC exactly when $\Xi_\omega\neq0$, since by Lemma~\ref{lem:C1} the $\Xi$-components $\sum_{i+j=n-1}\Jb^i\Xi\Jb^j$ of the powers $J(T\ltimes\Xi)^n$ are cofinal with the $\Xi\Jb^n$.
+
+\paragraph{The completion criterion.} The obstruction of Proposition~\ref{prop:C2} can be read in the completion. Let $T$ be semilocal and noetherian, $S=T/J(T)$, $\Xi(T)=J\otimes_TJ$, $K(T)=\ker(\Xi(T)\to T)\cong\Tor_2^T(S,S)$, and put $\Omega(T)=K(T)\cap\Xi(T)_\omega$; by Lemma~\ref{lem:C1}, $\Xi(T)_\omega$ is the same for the left and the right $J$-adic topology. Let $\hat T=\varprojlim T/J^n$ and $\hat J=\ker(\hat T\to T/J)$.
+
+\begin{lemma}\label{lem:Jhat}
+The map $J\otimes_T\hat T\to\hat T$, $j\otimes t\mapsto jt$, is injective with image $\hat J$; it is left $T$-linear and right $\hat T$-linear.
+\end{lemma}
+\begin{proof}
+By Theorem~\ref{thm:completetensor}, $J\otimes_T\hat T\cong\varprojlim J/J^{n+1}$. The maps $J/J^{n+1}\to T/J^{n+1}$ are injective, and $\varprojlim$ is left exact, so the limit map is injective. The sequences $0\to J/J^{n+1}\to T/J^{n+1}\to T/J\to0$ have surjective transition maps on the left, so the limit sequence is exact and the image is $\ker(\hat T\to T/J)=\hat J$.
+\end{proof}
+
+\begin{proposition}[Completion criterion]\label{prop:complcrit}
+Let $T$ be semilocal and noetherian.
+\begin{enumerate}[label=(\alph*)]
+\item The map $\Xi(T)\otimes_T\hat T\to\Xi(\hat T)=\hat J\otimes_{\hat T}\hat J$, $(a\otimes b)\otimes t\mapsto a\otimes bt$, is an isomorphism.
+\item $\Xi(T)_\omega=\ker(\Xi(T)\to\Xi(\hat T))$, and $\Omega(T)=\ker\bigl(\Tor_2^T(S,S)\to\Tor_2^{\hat T}(\hat T/\hat J,\hat T/\hat J)\bigr)$.
+\item If $T$ satisfies JC, then $\Xi(T)_\omega\subseteq K(T)$, so $\Omega(T)=\Xi(T)_\omega$.
+\end{enumerate}
+Consequently, if $\mathcal C$ is a class of semilocal noetherian rings closed under factor rings and trivial extensions by bimodules finitely generated on both sides (for instance those of right and left Krull dimension $\le d$), then every ring in $\mathcal C$ satisfies JC if and only if $\Tor_2^T(S,S)\to\Tor_2^{\hat T}(\hat T/\hat J,\hat T/\hat J)$ is injective for every $T\in\mathcal C$ satisfying JC.
+\end{proposition}
+\begin{proof}
+(a) By Lemma~\ref{lem:Jhat} used twice, $\hat J\otimes_{\hat T}\hat J\cong(J\otimes_T\hat T)\otimes_{\hat T}\hat J\cong J\otimes_T\hat J\cong J\otimes_T(J\otimes_T\hat T)=\Xi(T)\otimes_T\hat T$; the first step uses right $\hat T$-linearity and the third left $T$-linearity. Tracing $(a\otimes b)\otimes t$ gives the stated map. No noetherianity of $\hat T$ is used.
+
+(b) $\Xi(T)$ is a finitely generated right $T$-module, generated by the $c_i\otimes c_j$ for right generators $c_i$ of $J$. By Theorem~\ref{thm:completetensor}, $\Xi\otimes_T\hat T\cong\varprojlim\Xi/\Xi J^n$, and the kernel of $\Xi\to\varprojlim\Xi/\Xi J^n$ is $\Xi_\omega$. The multiplication maps commute with $\Xi(T)\to\Xi(\hat T)$ and $T\to\hat T$, and $K(\hat T)=\ker(\Xi(\hat T)\to\hat T)$, so an element of $K(T)$ dies in $K(\hat T)$ if and only if it lies in $\Xi_\omega$. Finally, for any ring $A$ and ideal $I$, tensoring $0\to I\to A\to A/I\to0$ with $I$ gives $\ker(I\otimes I\to I)\cong\Tor_1^A(A/I,I)\cong\Tor_2^A(A/I,A/I)$.
+
+(c) If $T$ satisfies JC, $T\to\hat T$ is injective; the product of an element of $\Xi\Jb^n$ lies in $J^{n+2}$, so the product of an element of $\Xi_\omega$ lies in $\Jw=0$.
+
+For the last statement: if every $T$ has $\Omega(T)=0$, then Proposition~\ref{prop:C2} and Proposition~\ref{prop:min}, applied inside $\mathcal C$, give JC. Conversely, if $T\in\mathcal C$ satisfies JC and $\Omega(T)\neq0$, then $\Xi_\omega\neq0$ and, as in the proof of Proposition~\ref{prop:onebimodule}, which uses only $\Xi_\omega\neq0$ and that $T$ is semilocal and noetherian, $T\ltimes\Xi(T)\in\mathcal C$ fails JC.
+\end{proof}
+So the obstruction to JC is exactly the part of $\Tor_2^T(S,S)$ that dies in the completion; by contrast $\Tor_1^T(S,S)=J/J^2\to\hat J/\hat J^2$ is always bijective, and right $(\diamond)$ is flatness of $\hat T$ (Theorem~\ref{thm:semilocalAR}). In terms of a presentation $0\to Z\to F\to J\to0$ with $F=T^g$, $\Omega(T)$ is the stable value $(Z\cap FJ^m+ZJ)/ZJ$ of Proposition~\ref{prop:levin}; by Lemma~\ref{lem:C1}, for $T$ satisfying JC, one level of AR holds for the right syzygy of $J_T$ if and only if it holds for the left syzygy of ${}_TJ$. In particular a failure $(\Jb\otimes\Jb)_\omega\neq0$ in a minimal counterexample is already a one-sided failure for $\Rb$ itself: the right module $T^g/Z\Jb$ is not $J$-adically separated.
+
+\paragraph{The local mechanism.} For local rings the obstruction has a concrete form.
+
+\begin{proposition}\label{prop:localmech}
+Let $T$ be local and noetherian with $D=T/J$, satisfying JC. Choose $c_1,\dots,c_g\in J$ whose images form a right $D$-basis of $J/J^2$, put $F=T^g$ and let $Z$ be the kernel of $F\to J$, $e_i\mapsto c_i$. Then $Z\subseteq FJ$, $K(T)\cong Z/ZJ$, and:
+\begin{enumerate}[label=(\alph*)]
+\item if $K(T)\neq0$ then $\Omega(T)\neq K(T)$;
+\item $\Omega(T)\neq0$ if and only if there are $z_1,\dots,z_s\in Z$ inducing a right $D$-basis of $K(T)$ and $1\le a\le s$ with $z_1,\dots,z_a$ in the $J$-adic closure of $z_{a+1}J+\dots+z_sJ$ in $F$; in $\hat F$ this reads $z_i\in\sum_{k>a}z_k\hat J$ for $i\le a$;
+\item if $K(T)$ is a simple $D$-bimodule (for instance if $\dim K(T)_D=1$), then $\Omega(T)=0$, and every ring $R$ with $R/H\cong T$, $H\subseteq J(R)$ and $J(R)H=HJ(R)=0$ has $H\cap J(R)^n=0$ for $n\gg0$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+A syzygy with a coordinate outside $J$ would make some $c_i$ redundant modulo $J^2$, so $Z\subseteq FJ$, and $K(T)=(Z\cap FJ)/ZJ=Z/ZJ$ by Proposition~\ref{prop:levin}(a); $\Omega(T)=\bigcap_m(Z\cap FJ^m+ZJ)/ZJ$ by Proposition~\ref{prop:levin}(a) and the first part of the proof of Proposition~\ref{prop:C2}, which uses only that $T$ is semilocal and noetherian. $F$ is $J$-adically separated because $T$ satisfies JC.
+
+(a) If $\Omega=K$, then $Z=(Z\cap FJ^m)+ZJ$ for all $m$; by Nakayama applied to the finitely generated module $Z/(Z\cap FJ^m)$, $Z\subseteq FJ^m$ for all $m$, so $Z=0$.
+
+(b) $\Omega$ is a right $D$-subspace of $K$. Choose $z_1,\dots,z_s$ inducing a basis of $K$ with $z_1,\dots,z_a$ inducing a basis of $\Omega$; then $Z=\sum z_iT$ by Nakayama. Put $Z_1=\sum_{i\le a}z_iT$ and $Z_2=\sum_{i>a}z_iT$. For $i\le a$, $z_i\in ZJ+FJ^m=Z_1J+Z_2J+FJ^m$ for every $m$, so the finitely generated module $Z_1/(Z_1\cap(Z_2J+FJ^m))$ equals its product with $J$, hence is $0$, and $Z_1\subseteq Z_2J+FJ^m$ for all $m$. Conversely such $z_i$ have nonzero images in $\bigcap_m(Z\cap FJ^m+ZJ)/ZJ$. The closure of the finitely generated module $Z_2J$ in $\hat F$ is $Z_2J\hat T=\sum_{k>a}z_k\hat J$ by Lemma~\ref{lem:closedimage}.
+
+(c) $\Omega$ is a sub-bimodule and $\Omega\neq K$ by (a), so $\Omega=0$. Then the stable value of the chain $V_m$ of Theorem~\ref{thm:tor} is $0$, so $V_m=0$ for $m\gg0$, and $J(R)^{m+1}\cap H=\varphi(V_m)=0$.
+\end{proof}
+
+\begin{corollary}\label{cor:twogenlocal}
+Let $T$ be local and noetherian, satisfying JC, with $J=c_1T+c_2T$ minimally and $\rann(c_1)=0$. Then $K(T)\cong I/IJ$ as right $D$-modules, where $I=\{y:c_2y\in c_1T\}$. If $I$ is a principal right ideal, then $\Omega(T)=0$. If also $\rann(c_2)=0$, then $I\cong c_1T\cap c_2T$, so it suffices that $c_1T\cap c_2T$ be principal.
+\end{corollary}
+\begin{proof}
+$Z=\{(x,y):c_1x+c_2y=0\}$. The projection $(x,y)\mapsto y$ is injective on $Z$, since $\rann(c_1)=0$, with image $I$, and it maps $ZJ$ onto $IJ$. If $I$ is principal, $\dim K_D\le1$, and Proposition~\ref{prop:localmech}(c) applies (or $K=0$). If $\rann(c_2)=0$, then $y\mapsto c_2y$ is an isomorphism $I\to c_1T\cap c_2T$.
+\end{proof}
+In $k[[x,y]]$ with $c_1=x$, $c_2=y$, $I=xT$ is principal. So in the local case a failure of JC needs at least two independent minimal relations, one of which becomes a $\hat J$-combination of the others in $\hat T$; we could not go further when $\dim K_D\ge2$.
