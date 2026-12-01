@@ -1,0 +1,173 @@
+\section{Planar graphs with at most four triangles}\label{sec:four}
+
+\begin{theorem}\label{thm:four}
+For a planar graph $G$ with at most four triangles, the following are equivalent:
+\begin{enumerate}[label=(\roman*)]
+\item $G$ is word-representable;
+\item $G$ has a good colouring;
+\item $G$ contains no $3$-sun quadrangulation;
+\item $G$ is $3$-colourable, or its triangles do not form a $3$-sun arrangement.
+\end{enumerate}
+\end{theorem}
+
+Two implications are already done. (ii)$\Rightarrow$(i) is Lemma~\ref{lem:A}. (i)$\Rightarrow$(iii) is Corollary~\ref{cor:sun}: if $G$ contained a $3$-sun quadrangulation $Q$, the four triangles of $Q$ would be all the triangles of $G$. An edge from a tip to the opposite central vertex, or a $K_4$ on a patch face, would create a fifth.
+The work is in (iii)$\Rightarrow$(ii).
+A non-$3$-colourable $G$ contains a $4$-critical subgraph $K$. This $K$ is planar with at most four triangles, so by Gr\"unbaum--Aksenov it has exactly four, and they are all the triangles of $G$.
+We colour $K$ well and then extend the colouring with Lemma~\ref{lem:core}.
+
+\subsection{The structure of the critical core}
+
+Let $\Pl$ be the class of plane $4$-critical graphs with exactly four triangles, and $\Plf$ the subclass without $4$-faces. We recall \cite{BDKLY14}:
+\begin{itemize}
+\item A \emph{diamond expansion} of a graph at an edge $xy$ lying in exactly two triangles deletes $xy$, adds a triangle $abz$, and adds the edges $xa,xb,yz$.
+The \emph{Thomas--Walls graphs} $\TW$ are the graphs obtained from $K_4$ by diamond expansions. The smallest after $K_4$ is the Moser spindle.
+\item \emph{Havel's quasi-edge} $H_0$ has vertices $a,\dots,f$, terminals $q,r$ and edges $ab,ac,bc,ad,de,df,ef,qe,qb,rf,rc$.
+$\TW_1$ and $\TW_2$ consist of the graphs obtained from a graph in $\TW$ by replacing one, respectively two vertex-disjoint, diamond edges by $H_0$.
+\item $\Plf=\TW\cup\TW_1\cup\TW_2$, and every $\Pl$ graph arises from a $\Plf$ graph by replacing some pairwise non-adjacent degree-$3$ vertices by critical patches \cite[Thms.~4 and~5]{BDKLY14}.
+\item Every face of a $\Pl$ graph has length $3$, $4$ or $5$, and every $4$-face lies in a patch.
+\end{itemize}
+
+A $4$-critical graph has no separating triangle, so all four triangles are faces.
+The exceptional member is $K_4$ with a patch, which is exactly a $3$-sun quadrangulation.
+
+\subsection{Colouring the core}
+
+We build a good colouring along the construction, never changing a colour once assigned.
+The first three lemmas say that each construction step preserves goodness.
+
+\begin{lemma}[diamond expansion]\label{lem:B}
+Let $G$ be $K_4$-free with a good colouring $c$, and let $G'$ be the diamond expansion of $G$ at $xy$.
+Colour $z$ with $c(x)$, and colour $a,b$ with two distinct colours different from $c(x)$.
+Then $G'$ is $K_4$-free and the colouring is good.
+\end{lemma}
+\begin{proof}
+The only new $4$-cycle is $xazb$, and it repeats the colour $c(x)$.
+\end{proof}
+
+\begin{lemma}[quasi-edge]\label{lem:C}
+Replacing an edge $qr$ of a $K_4$-free graph by $H_0$ creates no new $4$-cycle.
+Hence every proper extension of a good colouring is good.
+For any $c(q)=Q\neq R=c(r)$ and any $\sigma,\varphi\notin\{Q,R\}$, the colouring
+\[
+a,b,c,d,e,f\ \mapsto\ R,\sigma,Q,Q,R,\varphi
+\]
+is proper.
+\end{lemma}
+
+\begin{lemma}[patches]\label{lem:D}
+Let $G$ be $K_4$-free with a good colouring $c$, and let $v$ be a degree-$3$ vertex with neighbours $x,y,z$.
+Replace $v$ by a patch $P$. The patch is bipartite, with $x,y,z$ on one side; call that side $A$ and the other side $B$.
+Colour $B$ with $\beta=c(v)$, and colour the remaining vertices of $A$ with a single colour $\alpha\ne\beta$.
+The result is $K_4$-free and the colouring is good.
+\end{lemma}
+\begin{proof}
+\begin{itemize}
+\item A $4$-cycle inside $P$ contains two $B$-vertices, so a colour repeats.
+\item A $4$-cycle leaving $P$ has the form $x\,p\,y\,u$ with $p\in B$. It is coloured like the old cycle $x\,v\,y\,u$.
+\end{itemize}
+\end{proof}
+
+The next lemma adds a degree of freedom that Section~\ref{sec:five} needs.
+
+\begin{lemma}[free tip]\label{lem:Dprime}
+In Lemma~\ref{lem:D}, suppose that two neighbours $u_1,u_2$ of $v$ have the same colour, and set $\alpha=c(u_1)$.
+Then the tip $t$ of $P$ adjacent to $u_1$ and $u_2$ may be given any colour other than $\alpha$, and the colouring remains good.
+\end{lemma}
+\begin{proof}
+Every neighbour of $t$ is coloured $\alpha$, so every $4$-cycle through $t$ repeats $\alpha$.
+\end{proof}
+
+Lemma~\ref{lem:core} also needs the colouring to be face-tame. This can be arranged using the free choices in Lemmas~\ref{lem:B}--\ref{lem:D}.
+
+\begin{lemma}[face-tame colourings]\label{lem:E}
+Every $\Pl$ graph $K$ other than $K_4$ and the $3$-sun quadrangulations is $K_4$-free and, in any plane embedding, has a face-tame good colouring.
+\end{lemma}
+
+\begin{proof}
+We follow the construction step by step.
+
+\emph{Moser spindle.} Let the two diamonds be $h a_1 b_1 t_1$ and $h a_2 b_2 t_2$, joined by $t_1t_2$, with $5$-faces $h a_1 t_1 t_2 a_2$ and $h b_1 t_1 t_2 b_2$.
+Colour $h,a_1,b_1,t_1,a_2,b_2,t_2$ with $0,2,1,0,2,3,1$.
+The two $5$-faces see $\{0,1,2\}$ and $\{0,1,3\}$.
+The only $4$-cycles are the two diamond cycles. One repeats $0$; the other has diagonals $\{0,1\}$ and $\{2,3\}$, so it is not bad.
+
+\emph{Diamond expansion at $xy$.}
+\begin{itemize}
+\item The two faces at $xy$ become $x\,a\,z\,y\,P_1$ and $x\,b\,z\,y\,P_2$. Since $c(z)=c(x)$, they gain only the colours of $a$ and $b$.
+\item If the first face has a third colour $\tau_1$, take $c(a)=\tau_1$ and $c(b)=c(y)$.
+\item Otherwise take $c(a)=c(y)$ and let $c(b)$ be the third colour of the second face.
+\end{itemize}
+
+\emph{Quasi-edge at $qr$.}
+\begin{itemize}
+\item $H_0+qr$ is $3$-connected, so the faces of $H_0$ are determined up to reflection: $abc$, $def$, $abqed$, $acrfd$, and the two sides $qbcr\dots$ and $qefr\dots$.
+\item With the colouring of Lemma~\ref{lem:C}, the inner faces see $\{Q,R,\sigma\}$ and $\{Q,R,\varphi\}$.
+\item Choose $\sigma$ and $\varphi$ to be the third colours of the two outer faces.
+\end{itemize}
+
+\emph{$\TW_1$ and $\TW_2$ on $K_4$.}
+\begin{itemize}
+\item Colour $q,r,s,t$ with $0,1,2,3$ and replace $qr$ (and $st$), using $\sigma,\varphi=2,3$ (respectively $0,1$).
+\item The surviving $4$-cycle $qsrt$ has diagonals $\{0,1\}$ and $\{2,3\}$, so it is not bad.
+\end{itemize}
+
+\emph{Patches.} Faces outside a patch keep their colour sets, and every patch face contains two $B$-vertices, so sees at most three colours.
+\end{proof}
+
+\begin{remark}
+Lemma~\ref{lem:E} fails exactly at $K_4$ plus a patch.
+There the cycles $xz'yz$, $yx'zx$ and $zy'xy$ realize all three pairings of opposite colours, so one of them is bad.
+This is the colouring shadow of Corollary~\ref{cor:sun}.
+\end{remark}
+
+\begin{lemma}[triangle arrangement]\label{lem:G}
+If $K\in\Pl$ is neither $K_4$ nor a $3$-sun quadrangulation, then its triangles do not form a $3$-sun arrangement.
+\end{lemma}
+\begin{proof}
+Join two triangles when they share an edge. In a $3$-sun arrangement this graph contains $K_{1,3}$.
+\begin{itemize}
+\item In $\TW\setminus\{K_4\}$ it is a perfect matching (two diamonds). This holds for the Moser spindle, and a diamond expansion replaces a diamond by a diamond on new vertices.
+\item A quasi-edge contributes a triangle $abc$ on new vertices, which is isolated.
+\item A patch maps each triangle $vxy$ to $z'xy$ and creates no other triangle. It only deletes edge-sharings: $z'xy$ and $y'xz$ meet only in $x$.
+\end{itemize}
+Neither a subgraph of a perfect matching nor a graph with an isolated vertex contains $K_{1,3}$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:four}}
+
+\begin{proposition}[face extension]\label{prop:extension}
+Let $G\supseteq K$ be as in Lemma~\ref{lem:core}, and let $c$ be a face-tame good colouring of $K$.
+Then $c$ extends to a good colouring of $G$.
+\end{proposition}
+
+This is the content of the proof of Lemma~\ref{lem:core}, isolated so that it can be quoted, and formalized, separately.
+
+\begin{proof}[Proof of Theorem~\ref{thm:four}]
+It remains to show (iii)$\Rightarrow$(ii) and (iii)$\Leftrightarrow$(iv).
+
+(iii)$\Rightarrow$(ii).
+\begin{itemize}
+\item If $G$ is $3$-colourable, any $3$-colouring is good.
+\item Otherwise, let $K$ be a $4$-critical subgraph, and embed $G$ with $K$ inheriting the embedding.
+\item If $K=K_4$, colour it $0,1,2,3$, and extend into its triangular faces by Gr\"unbaum--Aksenov. A $4$-cycle leaving a triangular face would need a new triangle, so every rainbow $4$-cycle spans the $K_4$.
+\item Otherwise $K$ is not a $3$-sun quadrangulation by (iii), so Lemma~\ref{lem:E} and Proposition~\ref{prop:extension} apply.
+\end{itemize}
+
+(iii)$\Leftrightarrow$(iv).
+If $G$ is not $3$-colourable, each of its $4$-critical subgraphs carries the four triangles of $G$.
+By Lemma~\ref{lem:G}, these form a $3$-sun arrangement exactly when the subgraph is a $3$-sun quadrangulation.
+\end{proof}
+
+\begin{corollary}\label{cor:linear}
+Word-representability of planar graphs with at most four triangles is decidable in linear time.
+\end{corollary}
+\begin{proof}
+List the triangles. Unless they form a $3$-sun arrangement $xyz$ with tips $z',x',y'$, the answer is yes.
+Otherwise:
+\begin{itemize}
+\item the $3$-colourings of the $3$-sun are unique up to permutation, since each tip copies the colour of the opposite central vertex;
+\item every triangle of $G$ contains an edge of $xyz$, so $G-\{xy,yz,zx\}$ is triangle-free;
+\item $G$ is $3$-colourable if and only if a fixed colouring of the six $3$-sun vertices extends to $G-\{xy,yz,zx\}$.
+\end{itemize}
+Dvo\v{r}\'ak, Kr\'al' and Thomas \cite{DKT16} decide this, a precolouring extension problem with boundedly many precoloured vertices on a triangle-free planar graph, in linear time.
+\end{proof}

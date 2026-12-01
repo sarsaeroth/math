@@ -1,0 +1,18 @@
+{
+ "n": 7,
+ "stats": {
+  "graphs": 63,
+  "wr": 48,
+  "nonwr_listed": 15,
+  "COUNTEREXAMPLE": 0
+ },
+ "first_pattern_hit": {
+  "F": 3,
+  "A": 1,
+  "W[id] n=6": 5,
+  "A\u2032\u2032": 1,
+  "A\u2032\u2032\u2032": 4,
+  "A\u2032": 1
+ },
+ "counterexamples": []
+}

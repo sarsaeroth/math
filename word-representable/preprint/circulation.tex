@@ -1,0 +1,128 @@
+\section{Circulation functionals}\label{sec:circulation}
+
+Fix reference directions for the edges of $G$, and view an orientation as a vector $\omega\in\{\pm1\}^{E(G)}$.
+For an oriented cycle $C$, the \emph{circulation} $\omega(C)$ is the number of edges of $C$ traversed along $\omega$ minus the number traversed against it.
+Circulation is linear, so it extends to a homomorphism $\omega\colon Z_1(G)\to\Z$ on the lattice of integer cycles.
+A cycle is a \emph{clique cycle} if its vertex set is a clique.
+
+\begin{lemma}[cycle bounds]\label{lem:cyclebound}
+An orientation $\omega$ is semi-transitive if and only if every cycle $C$ on $k$ vertices satisfies
+\[
+|\omega(C)|\le k-2,\qquad\text{and}\qquad |\omega(C)|\le k-4 \ \text{ if $C$ is not a clique cycle.}
+\]
+In particular, in a semi-transitive orientation every $4$-cycle that does not span a $K_4$ has circulation $0$, whether or not it is induced.
+\end{lemma}
+
+\begin{proof}
+Always $\omega(C)\equiv k\pmod 2$.
+\begin{itemize}
+\item $|\omega(C)|=k$ means that $C$ is a directed cycle.
+\item $|\omega(C)|=k-2$ means that exactly one edge of $C$ disagrees with the others. Then $C$ is a directed path $v_1\to\dots\to v_k$ together with the arc $v_1\to v_k$.
+\end{itemize}
+In an acyclic orientation, such a configuration has all arcs $v_i\to v_j$ ($i<j$) exactly when $\{v_1,\dots,v_k\}$ is a clique, because a chord oriented backwards would close a directed cycle.
+So a cycle with $|\omega(C)|=k-2$ is a shortcut precisely when it is not a clique cycle.
+Conversely, every directed cycle and every shortcut arises from a cycle in this way.
+\end{proof}
+
+The lemma suggests that the orientation itself is irrelevant, and only its values on cycles matter.
+
+\begin{theorem}[circulation functionals]\label{thm:B}
+A graph $G$ is word-representable if and only if there is a homomorphism $\theta\colon Z_1(G)\to\Z$ such that every cycle $C$ on $k$ vertices satisfies
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $\theta(C)\equiv k\pmod 2$;
+\item $|\theta(C)|\le k-2$, and $|\theta(C)|\le k-4$ if $C$ is not a clique cycle.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Necessity is Lemma~\ref{lem:cyclebound} with $\theta=\omega|_{Z_1}$.
+
+For sufficiency, let $\mathbf 1\in\Z^E$ be the all-ones vector. By (a), $\tfrac12(\theta-\mathbf 1)$ is integral on $Z_1$.
+Since $Z_1$ is a direct summand of $\Z^E$, this functional extends to some $\eta\in\Z^E$, and $\omega_0=\mathbf 1+2\eta$ is odd on every edge and restricts to $\theta$.
+
+We look for $g\in\Z^V$ such that $\omega=\omega_0+2\,\delta g$ lies in $\{\pm1\}^E$, where $(\delta g)(uv)=g(v)-g(u)$.
+For each edge this is a pair of difference constraints on $g$ with integer bounds.
+Such a system is feasible exactly when no closed walk has negative total bound, which here means $|\theta(W)|\le|W|$ for every closed walk $W$.
+This follows from (b), because a closed walk decomposes into cycles and edges traversed back and forth.
+The resulting $\omega$ is a $\{\pm1\}$-vector that differs from $\omega_0$ by a coboundary, so $\omega|_{Z_1}=\theta$, and $\omega$ is semi-transitive by Lemma~\ref{lem:cyclebound}.
+\end{proof}
+
+To our knowledge this cohomological form of semi-transitivity is new.
+Write $Z_4(G)\subseteq Z_1(G)$ for the sublattice spanned by the $4$-cycles that do not span a $K_4$.
+Every admissible $\theta$ vanishes on $Z_4(G)$, so admissible functionals live on $Z_1/Z_4$.
+Topologically, $Z_1/Z_4$ is the first homology of the $2$-complex obtained from $G$ by gluing a disk into every such $4$-cycle.
+A non-representable graph therefore fails in one of two ways:
+\begin{itemize}
+\item the parity condition (a) is inconsistent with vanishing on $Z_4$;
+\item the parity class is consistent, but no representative satisfies the bounds (b).
+\end{itemize}
+The first failure has a short certificate.
+
+\begin{theorem}[parity certificate]\label{thm:parity}
+Suppose some closed walk $W$ of odd length has a non-zero integer multiple $mW$ in $Z_4(G)$.
+Then $G$ is not word-representable.
+\end{theorem}
+
+\begin{proof}
+An admissible $\theta$ satisfies $m\,\theta(W)=0$, so $\theta(W)=0$. But $\theta(W)\equiv|W|$ is odd.
+\end{proof}
+
+Equivalently, a certificate exists if and only if there is no integer $1$-cochain that is odd on every edge and vanishes on $Z_4(G)$.
+This is decidable in polynomial time by integer linear algebra.
+
+\begin{corollary}[$3$-sun configurations]\label{cor:sun}
+Suppose $G$ contains a triangle $xyz$ and three tips $z',x',y'$, with $z'$ adjacent to $x,y$, $x'$ to $y,z$ and $y'$ to $z,x$, such that no tip is adjacent to the opposite vertex of $xyz$.
+Suppose also that the hexagon $xz'yx'zy'$ is an integer combination of $4$-cycles not spanning a $K_4$; for instance, it may bound a disk all of whose faces are such $4$-cycles.
+Then $G$ is not word-representable.
+In particular no $3$-sun quadrangulation is word-representable, and neither is any graph containing one in which no tip is adjacent to the opposite central vertex and no patch face spans a $K_4$.
+\end{corollary}
+
+\begin{proof}
+Orient all boundaries consistently.
+\begin{itemize}
+\item The boundary of the diamond $xyz\cup xyz'$ is the $4$-cycle $xz'yz$. It does not span a $K_4$ because $z'\not\sim z$. The same holds for the other two diamonds.
+\item The sum of the three diamond boundaries is $3\,\partial(xyz)$ plus the three ear boundaries.
+\item The hexagon is $\partial(xyz)$ plus the three ear boundaries.
+\end{itemize}
+Subtracting, $2\,\partial(xyz)\in Z_4(G)$, and Theorem~\ref{thm:parity} applies to the triangle.
+\end{proof}
+
+\begin{proposition}[odd wheels]\label{prop:wheel}
+For odd $k\ge5$, the wheel $W_k$ is not word-representable.
+\end{proposition}
+\begin{proof}
+With hub $h$ and rim $r_1\dots r_k$, the $4$-cycles $h\,r_i\,r_{i+1}\,r_{i+2}$ do not span a $K_4$, and their sum is twice the rim.
+\end{proof}
+
+By the Gilmore--Hoffman characterization of comparability graphs (odd closed walks with no triangular chord), the same telescoping, applied to such a walk in a vertex neighbourhood, shows that every graph with a non-comparability neighbourhood has a parity certificate. This recovers the Kitaev--Pyatkin condition \cite{KP08}.
+
+\paragraph{Charges.}
+On a $2$-connected plane graph, the face boundaries generate $Z_1$ subject to the single relation $\sum_f\partial f=0$.
+An admissible $\theta$ is therefore a \emph{charge} $b(f)=\theta(\partial f)$ on faces with the following properties:
+\begin{itemize}
+\item total charge $0$, and $b(f)\equiv|f|\pmod 2$;
+\item the total charge inside any cycle $C$ obeys the bounds of Theorem~\ref{thm:B}.
+\end{itemize}
+Every triangle carries charge $\pm1$.
+Two triangles sharing an edge whose apexes are non-adjacent are \emph{linked}: they carry opposite charges, because together they bound a $4$-cycle not spanning a $K_4$.
+Regions bounded by such $4$-cycles are neutral.
+For example, in a $K_4$-free near-triangulation the triangles around an inner vertex of odd degree would have to alternate in sign around an odd cycle. This is the obstruction in Glen's theorem.
+
+\paragraph{Bounded rank.}
+Let the \emph{charge rank} $r(G)$ be the rank of $Z_1(G)/Z_4(G)$.
+
+\begin{proposition}\label{prop:xp}
+Word-representability of graphs with $n$ vertices and charge rank $r$ is decidable in time $n^{O(r)}$.
+\end{proposition}
+\begin{proof}
+Choose cycles $C_1,\dots,C_r$ whose classes form a rational basis of $(Z_1/Z_4)\otimes\Q$.
+An admissible $\theta$ vanishes on $Z_4$, so it is determined by the values $\theta(C_i)\in[-n,n]$, giving at most $(2n+1)^r$ candidates.
+For each candidate:
+\begin{itemize}
+\item compute $\theta$ on a $\Z$-basis of $Z_1$, and discard it unless the values are integers of the right parity;
+\item build $\omega$ by the difference constraints in the proof of Theorem~\ref{thm:B} (if infeasible, discard);
+\item test $\omega$ for semi-transitivity in polynomial time. By Lemma~\ref{lem:cyclebound} the outcome depends only on $\theta$.
+\end{itemize}
+\end{proof}
+
+Of the $51$ minimal non-word-representable planar graphs with at most nine vertices, $50$ have charge rank $0$, and all $51$ have parity certificates (Section~\ref{sec:computation}).

@@ -1,0 +1,77 @@
+\section{Long-range obstructions and unbounded height}\label{sec:families}
+
+The parity certificate uses only triangles and $4$-cycles.
+This section shows that the bounds in Theorem~\ref{thm:B} on long cycles are genuinely needed, even for $K_4$-free planar graphs.
+
+\begin{definition}[fan-sun graphs]
+For $j\ge1$ let $G_j$ consist of:
+\begin{itemize}
+\item a hub $h$ adjacent to every vertex of a path $r_0r_1\dots r_{2j+1}$;
+\item for each odd $i\le 2j-1$, an ear vertex $e_i$ adjacent to $r_i$ and $r_{i+1}$, the ears forming a path $e_1e_3\dots e_{2j-1}$;
+\item a vertex $c$ adjacent to $r_0$, $r_{2j+1}$ and $e_1$.
+\end{itemize}
+\end{definition}
+
+$G_j$ is a $K_4$-free plane graph with $3j+4$ vertices, $7j+5$ edges and $3j+1$ triangles.
+Its faces are:
+\begin{itemize}
+\item the fan triangles $F_i=h\,r_ir_{i+1}$ for $0\le i\le 2j$;
+\item the ear triangles $e_ir_ir_{i+1}$;
+\item the $4$-faces $c\,r_0r_1e_1$, $c\,r_0h\,r_{2j+1}$ and $e_ir_{i+1}r_{i+2}e_{i+2}$;
+\item the outer face $O=c\,e_1e_3\dots e_{2j-1}r_{2j}r_{2j+1}$, of length $j+3$.
+\end{itemize}
+The graph $G_1$ is the $7$-vertex $3$-sun quadrangulation.
+
+\begin{theorem}\label{thm:fansun}
+For every $j\ge1$, $G_j$ is not word-representable.
+Moreover, $G_j$ has an acyclic orientation whose only shortcut is the outer cycle $O$, which has $j+3$ vertices.
+Consequently, no characterization of planar word-representability by cycles of bounded length is possible.
+\end{theorem}
+
+\begin{proof}
+Suppose $\theta$ is admissible, and let $b$ be its charge and $\varepsilon=b(F_0)=\pm1$.
+\begin{itemize}
+\item Consecutive fan triangles are linked, since $r_i\not\sim r_{i+2}$. So $b(F_i)=(-1)^i\varepsilon$, and the fan has total charge $\varepsilon$.
+\item Each ear triangle is linked to the fan triangle $F_i$ with $i$ odd, since $e_i\not\sim h$, so each ear has charge $+\varepsilon$.
+\item The $4$-faces do not span a $K_4$, so they are neutral.
+\end{itemize}
+The total charge is zero, so $b(O)=-(j+1)\varepsilon$.
+But $O$ is a cycle on $j+3$ vertices that is not a clique cycle, so Theorem~\ref{thm:B} requires $|b(O)|\le j-1$. This is a contradiction.
+
+For the orientation, assign levels: $h=1$; $r_i=2$ for odd $i$ and $3$ for even $i$; $e_{2j-1}=4$, $e_{2j-3}=5$, \dots, $e_1=j+3$; $c=j+4$. Orient every edge upwards.
+\begin{itemize}
+\item The in-neighbours of rim vertices are $h$ and odd rim vertices, so no arc into the rim is bypassed by a long path.
+\item From an odd rim vertex one reaches only its rim neighbours, its ears, the ears below them and $c$.
+\item The only arc with an alternative directed path of length at least $3$ is $r_{2j+1}\to c$, bypassed by $r_{2j+1}\to r_{2j}\to e_{2j-1}\to\dots\to e_1\to c$, which is the cycle $O$.
+\end{itemize}
+So every constraint of Lemma~\ref{lem:cyclebound} coming from cycles with at most $j+2$ vertices is satisfied simultaneously.
+\end{proof}
+
+For $j\ge2$ the graph $G_j$ has no parity certificate. Its parity class is consistent, but no representative satisfies the bound on $O$.
+$G_2$ is one of the eleven planar graphs on ten vertices with this property (Section~\ref{sec:computation}).
+
+The same charge computation also forces long directed paths.
+Call a cycle \emph{tight} under $\theta$ if $|\theta(C)|=|C|-4$.
+A tight cycle has exactly two arcs against the majority direction.
+Its remaining $|C|-2$ arcs therefore form at most two directed runs, one of which has at least $\lceil(|C|-2)/2\rceil$ arcs.
+
+\begin{theorem}[unbounded height]\label{thm:height}
+Let $H_j=G_j-r_0$.
+Then $H_j$ is a $K_4$-free planar word-representable graph, and every semi-transitive orientation of $H_j$ contains a directed path on at least $\lfloor j/2\rfloor+2$ vertices.
+\end{theorem}
+
+\begin{proof}
+For word-representability, use the levels from the proof of Theorem~\ref{thm:fansun} with $c$ moved to level $3$. Then $c$ has the single in-neighbour $r_{2j+1}$ and the single out-neighbour $e_1$, and the cycle $O$ receives $j+1$ arcs in one direction and $2$ in the other, which Lemma~\ref{lem:cyclebound} allows.
+
+For the lower bound, let $\delta=b(F_1)$.
+\begin{itemize}
+\item The fan $F_1,\dots,F_{2j}$ alternates and sums to $0$.
+\item The ears have charge $-\delta$ each, and the $4$-faces are neutral.
+\item The face $\Phi=h\,r_1e_1c\,r_{2j+1}$ is a non-clique $5$-cycle, so $b(\Phi)=\varphi=\pm1$.
+\end{itemize}
+Total charge zero gives $b(O)=j\delta-\varphi$, and $|b(O)|\le j-1$ forces $\varphi=\delta$ and $|b(O)|=j-1$.
+So $O$ is tight and contains a directed path with at least $\lceil (j+1)/2\rceil$ arcs.
+\end{proof}
+
+The exact minimum heights, computed for $j\le 8$, are $\lfloor j/2\rfloor+3$ for $j\ge2$.
+So height $6$ first appears at $21$ vertices.

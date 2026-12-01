@@ -1,0 +1,50 @@
+{
+ "2": {
+  "connected_planar": 1,
+  "wr": 1,
+  "minimal_nonwr": 0,
+  "minimal_near_tri": 0
+ },
+ "3": {
+  "connected_planar": 2,
+  "wr": 2,
+  "minimal_nonwr": 0,
+  "minimal_near_tri": 0
+ },
+ "4": {
+  "connected_planar": 6,
+  "wr": 6,
+  "minimal_nonwr": 0,
+  "minimal_near_tri": 0
+ },
+ "5": {
+  "connected_planar": 20,
+  "wr": 20,
+  "minimal_nonwr": 0,
+  "minimal_near_tri": 0
+ },
+ "6": {
+  "connected_planar": 99,
+  "wr": 98,
+  "minimal_nonwr": 1,
+  "minimal_near_tri": 1
+ },
+ "7": {
+  "connected_planar": 646,
+  "wr": 627,
+  "minimal_nonwr": 9,
+  "minimal_near_tri": 5
+ },
+ "8": {
+  "connected_planar": 5972,
+  "wr": 5655,
+  "minimal_nonwr": 13,
+  "minimal_near_tri": 7
+ },
+ "9": {
+  "connected_planar": 71871,
+  "wr": 65684,
+  "minimal_nonwr": 28,
+  "minimal_near_tri": 0
+ }
+}

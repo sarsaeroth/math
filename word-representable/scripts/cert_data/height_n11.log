@@ -1,0 +1,6 @@
+progress 11 {'nonWR': 14221, 'h<=5': 5629, '3col': 150}
+progress 11 {'nonWR': 30101, 'h<=5': 9225, '3col': 674}
+progress 11 {'nonWR': 46677, 'h<=5': 12261, '3col': 1062}
+progress 11 {'nonWR': 64196, 'h<=5': 14420, '3col': 1384}
+progress 11 {'nonWR': 71502, 'h<=5': 14523, '3col': 1441}
+DONE 11 {'nonWR': 71502, 'h<=5': 14523, '3col': 1441} height>5 examples 0

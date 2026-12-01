@@ -1,0 +1,70 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.6cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=green!35!black,urlcolor=blue!50!black]{hyperref}
+
+\setlist{itemsep=1pt,topsep=3pt}
+\setlength{\emergencystretch}{3em}
+\newcommand{\file}[1]{\path{#1}}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Pl}{\mathrm{Pl}_4}
+\newcommand{\Plf}{\mathrm{Pl}_{4,4f}}
+\newcommand{\TW}{\mathcal{T}}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Word-representable planar graphs:\\ circulation functionals and graphs with few triangles}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A graph is word-representable if and only if it admits a semi-transitive orientation, and characterizing word-representable planar graphs is a well-known open problem.
+We show that semi-transitivity is a property of the \emph{circulation functional} of an orientation: a graph is word-representable exactly when its cycle lattice carries an integer functional with prescribed parities whose absolute values are bounded by the cycle lengths.
+Since every $4$-cycle not spanning a $K_4$ must then have value $0$, a parity argument certifies non-representability for odd wheels, for every known small planar obstruction, and for all \emph{$3$-sun quadrangulations}, which are $K_4$ with a vertex replaced by a quadrangulated hexagonal disk.
+In the other direction we construct \emph{good} $4$-colourings, whose colour order is semi-transitive.
+Combining these with the Borodin--Dvo\v{r}\'ak--Kostochka--Lidick\'y--Yancey description of planar $4$-critical graphs with four triangles, we prove that a planar graph with at most four triangles is word-representable if and only if it contains no $3$-sun quadrangulation.
+Equivalently, the graph is $3$-colourable or its four triangles are not arranged as a $3$-sun.
+Recognition in this class takes linear time.
+The characterization extends to planar graphs with five triangles whose $4$-critical subgraphs have only four.
+We also exhibit planar $K_4$-free families showing that no characterization by cycles of bounded length exists and that semi-transitive orientations may need arbitrarily long directed paths, and we give an $n^{O(r)}$ recognition algorithm where $r$ is the rank of a natural cycle-lattice quotient.
+The core combinatorial arguments are formalized in Lean~4.
+\end{abstract}
+
+\tableofcontents
+
+\input{intro}
+\input{circulation}
+\input{families}
+\input{colourings}
+\input{four}
+\input{five}
+\input{computation}
+\input{lean}
+\input{discussion}
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

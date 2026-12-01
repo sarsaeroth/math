@@ -1,0 +1,4 @@
+progress 12 {'nonWR': 15666, 'h<=5': 4334}
+progress 12 {'nonWR': 30908, 'h<=5': 9037, '3col': 55}
+/usr/lib/python3.14/multiprocessing/resource_tracker.py:396: UserWarning: resource_tracker: There appear to be 6 leaked semaphore objects to clean up at shutdown: {'/mp-6cr2cvw9', '/mp-ehqqwbtg', '/mp-iqfb8mr0', '/mp-4u34v90e', '/mp-ebs5jbk9', '/mp-iu88b7v9'}
+  warnings.warn(
