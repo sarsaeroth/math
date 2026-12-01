@@ -1,0 +1,61 @@
+%============================================================================
+\section{What is formalized in Lean}\label{app:lean}
+%============================================================================
+
+The formalization is in the directory \file{lean/} of the accompanying repository. It is a flat Lake
+project with library \file{EulerMascheroniLean}, and it builds with Lean \texttt{v4.37.0-rc1} and the
+pinned Mathlib. The file \file{Axioms.lean} prints the axioms of the $24$ main theorems; each
+reports exactly \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}. There is no
+\texttt{sorry}, no \texttt{native\_decide}, and no new axiom. The target statements are fixed in
+\file{Challenge.lean}, where $\gamma$ is Mathlib's \lean{Real.eulerMascheroniConstant} and
+$\delta$ is defined as \lean{EulerMascheroni.gompertzConstant}.
+
+\medskip
+{\small
+\begin{tabular}{@{}>{\raggedright}p{0.31\linewidth}>{\raggedright}p{0.40\linewidth}p{0.19\linewidth}@{}}
+\toprule
+Paper & Lean name (namespace \lean{EulerMascheroni}) & File\\
+\midrule
+\textbf{Theorem~\ref{thm:disj}} & \lean{aptekarevStatement_holds} & \file{Aptekarev.lean}\\
+Proposition~\ref{prop:bridge} & \lean{eulerMascheroni_add_gompertz_div_exp}, \lean{hasSum_einOne} & \file{GompertzIdentity.lean}\\
+$\gamma=\Ein(1)-E_1(1)$, $\delta=eE_1(1)$ & \lean{eulerMascheroni_eq_ein_sub_e1}, \lean{gompertzConstant_eq_exp_mul_e1One} & \file{GompertzIdentity.lean}\\
+$0<\delta<1$ & \lean{gompertzConstant_pos}, \lean{gompertzConstant_lt_one} & \file{GompertzIdentity.lean}\\
+Lemma~\ref{lem:crit} & \lean{no_relation_of_linearForms} & \file{LinearFormsCriterion.lean}\\
+Lemma~\ref{lem:crit} $\Rightarrow$ Theorem~\ref{thm:disj} & \lean{aptekarevStatement_of_linearForms} & \file{LinearFormsCriterion.lean}\\
+Proposition~\ref{prop:forms}(i) & \lean{Rivoal.I_eq_form} & \file{Aptekarev.lean}\\
+Proposition~\ref{prop:forms}(ii) & \lean{Rivoal.I_eq_series} & \file{Aptekarev.lean}\\
+the three limits of Lemma~\ref{lem:crit} & \lean{Rivoal.goodLinearForms} & \file{Aptekarev.lean}\\
+\midrule
+Theorem~\ref{thm:lattice}(a) & \lean{Stieltjes.det_eq} & \file{Stieltjes.lean}\\
+Theorem~\ref{thm:lattice}(b), exact finite identity & \lean{Stieltjes.form_eq} & \file{Stieltjes.lean}\\
+Theorem~\ref{thm:lattice}(b), divisibility for $M\ge2n-1$ & \lean{Stieltjes.form_dvd} & \file{Stieltjes.lean}\\
+\textbf{Theorem~\ref{thm:lattice}(c)} & \lean{Stieltjes.lattice_iff} & \file{Stieltjes.lean}\\
+\midrule
+Theorem~\ref{thm:nogo}, algebraic core & \lean{NoGo.mem_range_of_smul_sub_eq_poly} & \file{NoGoDescent.lean}\\
+same, for $\cQ$ not rational & \lean{NoGo.mem_range_of_not_rational} & \file{NoGoDescent.lean}\\
+same, conclusion $\alpha$ algebraic & \lean{NoGo.isAlgebraic_of_not_rational} & \file{NoGoDescent.lean}\\
+\midrule
+Lemma~\ref{lem:value}: $k!H_k\in\Z$ & \lean{ValueGroup.factorial_mul_harmonic_isInt} & \file{ValueGroup.lean}\\
+Lemma~\ref{lem:value}: $\Gamma'(k+1)\in\Z-k!\gamma$ & \lean{ValueGroup.deriv_Gamma_nat_mem} & \file{ValueGroup.lean}\\
+\bottomrule
+\end{tabular}}
+
+\medskip
+The algebraic core of Theorem~\ref{thm:nogo} is the following statement: for fields $K\subseteq L$,
+power series $\cQ,\cP\in K[[z]]$, a polynomial $R\in L[z]$ and $\alpha\in L$ with
+$\alpha\cQ-\cP=R$, if $\cQ$ is not a polynomial then $\alpha\in K$. In \file{Stieltjes.lean} the
+sequences $B_n$, $A_n$ are defined by the recurrence of Section~\ref{sec:stieltjes}, and the
+functional $L(t^kP)$ of the proof of Theorem~\ref{thm:lattice} is handled through explicit integer
+sequences. The $p$-adic limit in Theorem~\ref{thm:lattice}(b) is not formalized; the lattice
+statement (c) is formalized at finite level, which is what the paper uses.
+
+The following are proved on paper only:
+\begin{itemize}
+\item Rivoal's transcendence statement and everything in Section~\ref{sec:trans}, which depend on
+the Siegel--Shidlovskii theorem;
+\item the analytic part of Theorem~\ref{thm:nogo} (entire functions of polynomial growth),
+Proposition~\ref{prop:suff} and Proposition~\ref{prop:genfun};
+\item Theorem~\ref{thm:L1} and its corollaries, apart from Lemma~\ref{lem:value};
+\item Propositions~\ref{prop:transfer}, \ref{prop:gc}, \ref{prop:criterion}, \ref{prop:padic},
+\ref{prop:lattice-sum} and~\ref{prop:mobius}.
+\end{itemize}

@@ -1,0 +1,133 @@
+%============================================================================
+\section{The disjunction and its formal proof}\label{sec:disj}
+%============================================================================
+
+This section describes the proof of Theorem~\ref{thm:disj} that we formalized. The mathematics is
+Rivoal's~\cite[Prop.~4 and Lemma~4]{Riv12}, specialised to one point; the elimination step is
+arranged so that only the statement ``a nonzero integer has absolute value at least $1$'' is used.
+The Lean names are listed in Appendix~\ref{app:lean}.
+
+\subsection{The bridge identity}
+
+\begin{proposition}\label{prop:bridge}
+$\displaystyle\gamma+\frac{\delta}{e}=\Ein(1)=\int_0^1\frac{1-e^{-t}}{t}\dd t
+=\sum_{n\ge1}\frac{(-1)^{n+1}}{n\cdot n!}$.
+\end{proposition}
+
+\begin{proof}
+Start from $\gamma=-\int_0^\infty e^{-t}\log t\dd t$ and split the integral at $1$. On $(0,1)$
+integrate by parts with the primitive $1-e^{-t}$ of $e^{-t}$:
+$\int_0^1e^{-t}\log t\dd t=-\int_0^1(1-e^{-t})t^{-1}\dd t$. On $(1,\infty)$ integrate by parts with
+the primitive $-e^{-t}$: $\int_1^\infty e^{-t}\log t\dd t=\int_1^\infty e^{-t}t^{-1}\dd t=E_1(1)$.
+Hence $\gamma=\Ein(1)-E_1(1)$, and the substitution $t=1+x$ gives $E_1(1)=\delta/e$. The series is
+obtained by integrating $(1-e^{-t})/t$ term by term.
+\end{proof}
+
+\subsection{An elimination criterion}
+
+\begin{lemma}\label{lem:crit}
+Let $\xi,\eta\in\R$, and let $a_n,b_n,c_n\in\Z$ be such that the numbers
+$\Lambda_n=a_n+b_n\xi+c_n\eta$ satisfy $\Lambda_n\ne0$ for all $n$, $\Lambda_n\to0$, and
+\[
+(|b_{n+1}|+|c_{n+1}|)\,|\Lambda_n|\to0,\qquad (|b_n|+|c_n|)\,|\Lambda_{n+1}|\to0 .
+\]
+Then there are no integers $p,q,r$ with $q\ne0$ and $q\eta=p+r\xi$.
+\end{lemma}
+
+\begin{proof}
+Suppose $q\eta=p+r\xi$ with $q\neq0$. Put $X_n=qa_n+pc_n$ and $Y_n=qb_n+rc_n$; these are integers
+and $q\Lambda_n=X_n+Y_n\xi$. The integer
+\[
+D_n=X_nY_{n+1}-X_{n+1}Y_n=q\Lambda_nY_{n+1}-q\Lambda_{n+1}Y_n
+\]
+tends to $0$, because $|Y_m|\le(|q|+|r|)(|b_m|+|c_m|)$. So $D_n=0$ for $n\ge N$. Then
+$Y_{n+1}\Lambda_n=Y_n\Lambda_{n+1}$, and
+$q(X_{n+1}\Lambda_n-X_n\Lambda_{n+1})=\xi(X_{n+1}Y_n-X_nY_{n+1})=0$. Hence
+$X_n=(X_N/\Lambda_N)\Lambda_n$ and $Y_n=(Y_N/\Lambda_N)\Lambda_n$ for $n\ge N$. Both tend to $0$
+and are integers, so they vanish for large $n$, and then $q\Lambda_n=0$. This contradicts
+$\Lambda_n\ne0$.
+\end{proof}
+
+If $\gamma=s$ and $\delta=t$ were rational, Proposition~\ref{prop:bridge} would give
+$\Ein(1)=s+te^{-1}$, a relation as in the lemma with $\xi=e^{-1}$ and $\eta=\Ein(1)$. So
+Theorem~\ref{thm:disj} follows from the existence of forms $\Lambda_n$ in $1$, $e^{-1}$, $\Ein(1)$
+with the three properties.
+
+\subsection{The linear forms}
+
+For integers $j,k\ge0$ let
+\[
+W_{k,j}=\sum_{m\ge0}\frac{(-1)^m}{m!\,(m+k+1)(m+j+1)}=\int_0^1\!\!\int_0^1e^{-uv}u^kv^j\dd u\dd v ,
+\]
+and put
+\[
+p_{n,j}=(-1)^j\binom nj\binom{n+j}j,\qquad q_{n,k}=(-1)^k\binom nk\binom{2n+k}{n},\qquad
+I_n=\sum_{j,k=0}^{n}q_{n,k}\,p_{n,j}\,W_{k,j}.
+\]
+The $p_{n,j}$ are the coefficients of the shifted Legendre polynomial
+$\frac1{n!}\frac{d^n}{dv^n}[v^n(1-v)^n]$, and the $q_{n,k}$ are those of
+$\frac1{n!\,u^n}\frac{d^n}{du^n}[u^{2n}(1-u)^n]$.
+
+\begin{proposition}\label{prop:forms}
+For every $n\ge0$:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $I_n=c^{(1)}_n+c^{(e)}_n\,e^{-1}+c^{(E)}_n\,\Ein(1)$ with $c^{(E)}_n\in\Z$ and
+$d_nc^{(1)}_n,\ d_nc^{(e)}_n\in\Z$;
+\item $\displaystyle I_n=\sum_{m\ge0}\frac{(-1)^m}{m!}\Bigl(\frac{(m+2n)!}{(m+3n+1)!}\Bigr)^2$, and
+$0<I_n\le\bigl((2n)!/(3n+1)!\bigr)^2\le(2n+1)^{-2(n+1)}$;
+\item $|c^{(e)}_n|+|c^{(E)}_n|\le1024^{\,n+1}(n+1)!$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}[Proof (outline; the details are in the formalization)]
+(i) With $S_a=\sum_m(-1)^m/(m!(m+a))$ and $T_a=\sum_m(-1)^m/(m!(m+a)^2)$, partial fractions give
+$W_{k,j}=(S_{k+1}-S_{j+1})/(j-k)$ for $j\ne k$ and $W_{k,k}=T_{k+1}$. The recurrences
+$S_{a+1}=aS_a-e^{-1}$ and $T_{a+1}=aT_a-S_a$, with $S_1=1-e^{-1}$ and $T_1=\Ein(1)$, give
+$S_{k+1}=k!-\tau_ke^{-1}$ and $T_{k+1}=k!\,\Ein(1)+\mu_k+\nu_ke^{-1}$ with integer sequences
+$\tau_k,\mu_k,\nu_k$. The only denominators are the differences $j-k$, with $|j-k|\le n$, and each
+divides $d_n$.
+
+(ii) Summing over $j$ and $k$ first gives
+$I_n=\sum_m\frac{(-1)^m}{m!}\widehat P_n(m)\widehat Q_n(m)$ with
+$\widehat P_n(m)=\sum_jp_{n,j}/(m+j+1)$ and $\widehat Q_n(m)=\sum_kq_{n,k}/(m+k+1)$. Two finite
+identities,
+\[
+\widehat P_n(m)=(-1)^n\,\frac{m!}{(m+n+1)!}\prod_{i<n}(m-i),\qquad
+\widehat Q_n(m)=(-1)^n\,\frac{m!}{(m+n+1)!}\prod_{i<n}(m-n-i),
+\]
+show that the product vanishes for $m<2n$ and equals $\frac{m!}{(m-2n)!}\bigl(m!/(m+n+1)!\bigr)^2$
+otherwise; the shift $m\mapsto m+2n$ gives the series. Its terms are positive and strictly
+decreasing, so $I_n$ lies strictly between $0$ and the first term.
+
+(iii) follows from $|p_{n,j}|\le8^n$, $|q_{n,k}|\le16^n$ and crude bounds for $\tau_k$, $\nu_k$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:disj}]
+Let $\Lambda_n=d_nI_n$, with integer coefficients $a_n=d_nc^{(1)}_n$, $b_n=d_nc^{(e)}_n$,
+$c_n=d_nc^{(E)}_n$. By Chebyshev's bound $d_n\le e^{(4+\log4)n}$ and
+Proposition~\ref{prop:forms},
+\[
+0<\Lambda_n\le\frac{C^n}{(2n+1)^{2n+2}},\qquad
+(|b_{n+1}|+|c_{n+1}|)\,\Lambda_n\le\frac{C^n\,(n+2)!}{(2n+1)^{2n+2}}\to0
+\]
+for a constant $C$, and the third quantity of Lemma~\ref{lem:crit} is smaller still. The lemma
+applies with $\xi=e^{-1}$ and $\eta=\Ein(1)$.
+\end{proof}
+
+\begin{remark}\label{rem:lean-scope}
+The formal statement is
+\[
+\texttt{Irrational Real.eulerMascheroniConstant}\ \lor\ \texttt{Irrational gompertzConstant},
+\]
+with $\texttt{gompertzConstant}=\int_{(0,\infty)}e^{-x}/(1+x)\dd x$ and Mathlib's definition of
+$\gamma$. The proof shows more: $1$, $e^{-1}$ and $\Ein(1)$ satisfy no rational linear relation in
+which $\Ein(1)$ has a nonzero coefficient. Rivoal's transcendence statement needs the
+Siegel--Shidlovskii theorem, which is not in Mathlib, and it is not formalized.
+\end{remark}
+
+\begin{remark}\label{rem:const}
+Rivoal's general forms at a point $z$ have size governed by the maximum of $u^2(1-u)v^2(1-v)$ on the
+unit square, which is $(4/27)^2=16/729$. The constant printed in \cite[Lemmas~3(iii) and~4(iii)]{Riv12} is $16z^3/81$; our
+numerical values of the forms agree with $16z^3/729$ (script \file{scripts/dir2/tau.py}). The
+difference does not affect any theorem of~\cite{Riv12}.
+\end{remark}
