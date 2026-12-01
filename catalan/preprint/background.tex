@@ -1,0 +1,63 @@
+%============================================================================
+\section{Background}\label{sec:background}
+%============================================================================
+
+\subsection{Tensor powers of the Carlitz module}\label{sec:bg-tensor}
+For $n\ge1$, the $n$-th tensor power $C^{\otimes n}$ of the Carlitz module~\cite{AT90} is the $t$-module
+$\mathbb{G}_a^n$ with $C^{\otimes n}_\theta=\theta I_n+N+E\tau$. Here $N$ is the nilpotent Jordan block, so
+$(Nx)_i=x_{i+1}$, and $E$ has a single entry~$1$ in the lower left corner. Its differential is
+$\partial_\theta=\theta I_n+N$, so $\partial_b=b(\theta)I_n+(\text{nilpotent})$ for $b\in A$, and $\partial$ extends continuously to
+$k_\infty$. The last coordinate $\last:\C^n\to\C$ is \emph{tractable}:
+\begin{equation}\label{eq:tractable}
+\last(\partial_bx)=b(\theta)\,\last(x),\qquad b\in k_\infty .
+\end{equation}
+The exponential $\Exp=\Exp_{C^{\otimes n}}:\C^n\to\C^n$ is $\Fq$-linear, has coefficients in $k$, and satisfies
+$\Exp\circ\partial_b=C^{\otimes n}_b\circ\Exp$. Its kernel is $\Lambda_n=\partial(A)\Pi_n$, a free $A$-module of rank one, with
+$\last(\Pi_n)=\pit^{\,n}$~\cite[\S2.5]{AT90}. A \emph{logarithm} of a point $\alpha\in C^{\otimes n}(\kb)$ is any $w\in\C^n$ with
+$\Exp(w)=\alpha$. In this language, tractable coordinates of logarithms are the higher-weight analogues of the
+logarithms of algebraic numbers.
+
+\subsection{Cyclotomic function fields}\label{sec:bg-cyclo}
+A Dirichlet character modulo $f$ has values of order prime to $p$, so it factors through
+$(A/\mathrm{rad}f)^\times$ and has the same $L$-series there. We may and do assume that $f=a$ is squarefree.
+
+Let $\lambda_a=e_C(\pit/a)$, let $F=k(\lambda_a)$, and let $\Delta=\mathrm{Gal}(F/k)\cong(A/a)^\times$, with
+$\sigma_b(\lambda_a)=C_b(\lambda_a)$. The field $F$ has constant field $\Fq$. Every place of $F$ above $\infty$ has
+decomposition group
+\[
+D=\{\sigma_c:c\in\Fq^\times\}
+\]
+\cite{Hay74},~\cite[Thm.~12.14]{Ros02}. Write $F_\infty=F\otimes_kk_\infty=\prod_{w\mid\infty}F_w$, let $O_F$ be the integral closure of
+$A$ in $F$, and put
+\begin{align*}
+U&=U(C^{\otimes n}/O_F)=\{x\in\Lie(C^{\otimes n})(F_\infty):\Exp(x)\in C^{\otimes n}(O_F)\},\\
+P&=\ker\Exp\cap\Lie(C^{\otimes n})(F_\infty).
+\end{align*}
+$U$ is Taelman's unit module~\cite{Tae12} and $P$ is the module of periods. Let $\F$ be the finite field
+generated over $\Fq$ by the values of all characters of $\Delta$. For $\chi\in\widehat\Delta$ put
+$e_\chi=|\Delta|^{-1}\sum_{\delta}\chi(\delta)^{-1}\delta$, which makes sense because $p\nmid|\Delta|$. We regard $\chi$ as a character of
+$\Delta$ through $\chi(\sigma_b)=\chi(b)$.
+
+\subsection{The two inputs}\label{sec:bg-inputs}
+
+\begin{theorem}[{Angl\`es--Ngo Dac--Tavares Ribeiro~\cite[Thm.~5.7 and its proof]{ANDTR20}}]\label{thm:andtr}
+Let $n\ge1$. For each $\chi\in\widehat\Delta$ there are $X_n(\chi)\in e_\chi(\Lie(C^{\otimes n})(O_F)\otimes_{\Fq}\F)$ and
+$b(\chi)\in(A\otimes_{\Fq}\F)\setminus\{0\}$ such that
+\[
+Z_n(\chi):=\partial_{L(n,\chi)}X_n(\chi)\in e_\chi\bigl(U\otimes_{\Fq}\F\bigr),\qquad\last\bigl(X_n(\chi)\bigr)=b(\chi)\,g(\chi),
+\]
+where $g(\chi)\in O_F\otimes\F$ is the Gauss--Thakur sum~\cite{Tha88}, which is nonzero.
+\end{theorem}
+
+\begin{theorem}[{Gezmi\c{s}--Namoijam~\cite[Thm.~T:MaintTtr and the Remark after Cor.~C:Int1]{GN24}}]\label{thm:gn}
+Let $n\ge2$ and let $w_1,\dots,w_m\in\C^n$ satisfy $\Exp(w_j)\in C^{\otimes n}(\kb)$. If $\Pi_n,w_1,\dots,w_m$ are linearly
+independent over $k$ (acting through $\partial$), then $\pit^{\,n},\last(w_1),\dots,\last(w_m)$ are algebraically independent over
+$\kb$.
+\end{theorem}
+
+Gezmi\c{s} and Namoijam work with $G_{n-1}=\phi\otimes C^{\otimes(n-1)}$ for a Drinfeld module $\phi$ of rank $r$. Their
+\S4 is phrased for $r\ge2$. In the Remark after their Corollary~C:Int1 they apply Theorem~T:2 with $\phi=C$
+($r=1$), where $G_{n-1}=C^{\otimes n}$ and the endomorphism field is $k$. Theorem~\ref{thm:gn} is this case $r=1$. We
+checked by hand that the identities for the functions $g$ and $h$ of~\cite[\S6.1]{GN24} hold verbatim at
+$r=1$. For $n=1$ the corresponding statement, about Carlitz logarithms, is Papanikolas's
+theorem~\cite[Thm.~6.4.2]{Pap08}.

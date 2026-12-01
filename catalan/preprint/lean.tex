@@ -1,0 +1,54 @@
+%============================================================================
+\section{What is formalised in Lean}\label{app:lean}
+%============================================================================
+
+The formalization is in the directory \file{lean/} of the accompanying repository: a flat Lake project with
+library \file{CatalanFF}. It builds with Lean \texttt{v4.37.0-rc1} and the pinned Mathlib, and all declarations
+are in the namespace \texttt{CatalanFF}. The file \file{Axioms.lean} prints the axioms of every theorem
+below; each reports exactly \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}. There is no
+\texttt{sorry} and no new axiom.
+
+\medskip
+{\small
+\begin{tabular}{@{}>{\raggedright}p{0.30\linewidth}>{\raggedright}p{0.40\linewidth}p{0.18\linewidth}@{}}
+\toprule
+Paper & Lean name & File\\
+\midrule
+Lemma~\ref{lem:bracket} & \lean{parity_bracket} & \file{CharSum.lean}\\
+Lemma~\ref{lem:linforms} & \lean{algebraicIndependent_linearForms} & \file{LinearForms.lean}\\
+Lemma~\ref{lem:shifted} & \lean{algebraicIndependent_shiftedLinearForms} & \file{LinearForms.lean}\\
+Lemma~\ref{lem:isotypic} & \lean{linearIndependent_isotypic} & \file{Isotypic.lean}\\
+\quad eigenvalue clash & \lean{isoProj_period_eq_zero} & \file{Isotypic.lean}\\
+\quad orthogonality & \lean{sum_char_ratio}, \lean{isoProj_isotypic} & \file{Isotypic.lean}\\
+Proposition~\ref{prop:abstractA} & \lean{theoremA} & \file{TheoremA.lean}\\
+Lemma~\ref{lem:weights}, additive-polynomial core & \lean{addPoly_eq_zero_of_vanish} & \file{WeightSep.lean}\\
+Proposition~\ref{prop:abstractB} & \lean{theoremB} & \file{TheoremB.lean}\\
+\quad rows over $\kb$, per weight & \lean{kbar_rows_of_isotypic} & \file{TheoremB.lean}\\
+\quad block-diagonal rows & \lean{linearIndependent_of_blocks} & \file{TheoremB.lean}\\
+\bottomrule
+\end{tabular}}
+
+\medskip
+The hypotheses of \lean{theoremA} correspond to Section~\ref{sec:proofA} as follows.
+\begin{itemize}
+\item \texttt{hGN} is Theorem~\ref{thm:gn}.
+\item \texttt{hrep} is~\eqref{eq:rep}.
+\item \texttt{hZiso} and \texttt{hZ0} come from Theorem~\ref{thm:andtr}.
+\item \texttt{hPst} and \texttt{hD} are the period-lattice facts of Section~\ref{sec:proofA-rep}.
+\item \texttt{hker} is the statement that the kernel of $c$ consists of periods.
+\item \texttt{hcard} is $p\nmid|\Delta|$, and \texttt{hnonEul} is the non-Eulerian assumption.
+\end{itemize}
+In \lean{theoremB}, \texttt{hC} is Theorem~\ref{thm:multiweight}, \texttt{hblock} is
+\lean{kbar_rows_of_isotypic} applied in each weight, and \texttt{hrep} is the identity of
+Section~\ref{sec:proofA-forms} with $\varpi=\pit$.
+
+Not formalized:
+\begin{itemize}
+\item the verification, in Sections~\ref{sec:proofA} and~\ref{sec:allweights}, that the objects of Theorems~\ref{thm:andtr}
+and~\ref{thm:gn} satisfy these hypotheses;
+\item the Tannakian part of the proof of Theorem~\ref{thm:multiweight}, including the reduction of
+Lemma~\ref{lem:weights} to additive polynomials;
+\item relation~\eqref{eq:frob};
+\item the Goss-polynomial half of Proposition~\ref{prop:euler}.
+\end{itemize}
+Mathlib contains neither Anderson $t$-modules nor the needed theory of algebraic groups.
