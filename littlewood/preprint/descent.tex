@@ -1,0 +1,125 @@
+%============================================================================
+\section{The limits of the descent}\label{sec:descent}
+%============================================================================
+
+Characteristic $2$ is the one case left open by \cite{LS}. The descent cannot run there as it
+stands: in a finite field of characteristic $2$ every element is a square, so the hypotheses of
+\cite[Prop.~2.3]{LS} cannot be met at all (this is \lean{no_setup_char_two} in the formalisation),
+and the factor $(t^h-1)(\zeta)=-2$ in the argument vanishes. We examine the two natural ways around
+this.
+
+\subsection{Other bases: the non-power step survives, the count does not}\label{sec:count}
+In base $b$ one writes $Q=(t^{bH}-1)\widetilde Q$ and $\widetilde Q=\sum_{i<b}t^i\widetilde Q_i(t^b)$.
+The tail of $\Lambda$ now has poles at the primitive $bH$-th roots of unity.
+
+The non-square step generalises without change. With $L=F[x]/(x^b-\zeta)$, the condition that comes
+out of the elimination reads $w\alpha=\lambda wx^\delta$ in $L$, for the element $w$ assembled from
+the values $\widetilde Q_i(\zeta)$. When $\zeta$ is not a $b$-th power, $L$ is a field, and this
+forces $w=0$. For $b=3$, non-cubes exist in characteristic $2$; for instance, both primitive cube
+roots of unity in $\F_4$ are non-cubes. So base $3$ is a genuine candidate.
+
+The elimination, however, still gains precision only $\deg(t^H-1)=H$. Cancelling $\Lambda$ among $b$
+residue classes requires syzygies, of degree about $\deg\widetilde Q/(b-1)$. Meanwhile there are
+$\varphi(b^r)=(b-1)H$ poles for $b$ prime. The Vandermonde argument needs precision at least the
+number of poles, so the count balances only for $b=2$. Theorem~B shows that this is not an artefact
+of the argument: the base-$3$ analogue of the key proposition is false, already for the smallest
+admissible $Q$.
+
+\begin{proof}[Proof of Theorem~B]
+Let $R(u)=\sum_{\zeta\in S}\zeta^u$. Since $\mathrm{char}\,F\ne3$, the polynomial $x^{3^r}-1$ is
+separable and $|S|=2H$. For $e=v_3(\gcd(u,3^r))$, the map $\zeta\mapsto\zeta^u$ sends $S$ onto the
+primitive $3^{r-e}$-th roots, each hit $3^e$ times. Hence:
+\begin{itemize}
+\item $R(u)=2H$ if $3^r\mid u$;
+\item $R(u)=-H$ if $e=r-1$;
+\item $R(u)=0$ if $e\le r-2$, since the primitive $3^s$-th roots with $s\ge2$ are the roots of
+$x^{2\cdot3^{s-1}}+x^{3^{s-1}}+1$ and sum to $0$.
+\end{itemize}
+Now let $2H<n\le5H$ and write $n=3^j(3u+i)$ with $i\in\{1,2\}$.
+\begin{itemize}
+\item If $j\ge r$, then $n=3^r$, and $a(3^r)=a(1)=cR(0)=a(2)=a(2\cdot3^r)$.
+\item If $j=0$, then $a(n)=cR(u)$ and $a(n+3^r)=cR(u+H)$, with $1\le u<2H$. If $H\nmid u$, both values
+vanish. Otherwise $u=H$, and $R(H)=R(2H)=-H$.
+\item If $1\le j\le r-1$, then $a(n)=cR(u)$ and $a(n+3^r)=cR(u+3^{r-1-j})$. From $n\le5H$ we get
+$u+3^{r-1-j}<8\cdot3^{r-2-j}<H$, and from $n>2H$ we get $u\ge1$. So neither argument is divisible by
+$H$, and both values vanish.
+\end{itemize}
+Finally $T(t^{3^r}-1,m+k)=a(m+k+3^r)-a(m+k)$, so all windows with $1\le k\le3^r$ vanish for
+$m=2H$.
+\end{proof}
+
+The structural reason is the Ramanujan-sum sparsity of the sequence: $R(u)$ vanishes unless $H\mid u$.
+This produces windows of length $3H$ on which the sequence has period $3H$. Base $2$ has the same
+sparsity, but there precision $h$ suffices to exclude it.
+
+\subsection{Characteristic $2$ in base $2$}
+Over $\F_4=\F_2(\omega)$, a series with $\Theta=\Theta(t^2)+R$ splits coefficientwise as
+$\Theta=u+\omega v$ with $u,v\in\F_2((t^{-1}))$. Since $u(t^2)=u^2$ over $\F_2$, the two components
+satisfy $u^2+u=R_0$ and $v^2+v=R_1$: they are Artin--Schreier quadratics. If they generate the same
+quadratic extension, then $\Theta$ is quadratic and satisfies the $t$-adic conjecture by de Mathan and
+Teuli\'e \cite{dMT}. Generically, however, $\Theta$ is quartic with Galois group $(\Z/2)^2$, and
+$\Theta^4+\Theta=R+(R^\sigma)^2$.
+
+When $\deg\Theta=4$, the multiplier ring of the module $\F_4[t]+\F_4[t]\Theta$ is $\F_4[t]$. So the
+unit mechanism behind the quadratic case has nothing to act on. Theorem~C explains why no Lai--Sprang
+descent can replace it. We state its two halves separately. Throughout,
+$c(N)=|N||N|_t\nn{N\Theta}$.
+
+\begin{proposition}[lossless lift]\label{prop:lift}
+Let $\Theta(t)=\Theta(t^b)+A/B$.
+\begin{enumerate}
+\item If $B\mid N(t^b)$, then $c(N(t^b))=c(N)^b$.
+\item If $B\mid B(t^b)$, then $\Theta$ satisfies the $t$-adic conjecture if and only if some $N\neq0$
+with $B\mid N(t^b)$ has $c(N)<1$.
+\end{enumerate}
+Over $\F_4$ with $b=2$ one may always take $B\in\F_2[t]$ (multiply through by $B^\sigma$). Then
+$B(t^2)=B^2$, so (2) applies to every $u+\omega v$.
+\end{proposition}
+
+\begin{proof}
+(1) We have $N(t^b)\Theta=(N\Theta)(t^b)+N(t^b)A/B$, and the last term is a polynomial. The
+fractional part of $G(t^b)$ is $(\fr G)(t^b)$, and $|N(t^b)|=|N|^b$, $|N(t^b)|_t=|N|_t^b$.
+
+(2) If $B\mid N(t^b)$, then $B\mid B(t^b)\mid N(t^{b^2})$. Iterating (1) gives
+$c(N(t^{b^j}))=c(N)^{b^j}\to0$. Conversely, take $N_0$ with $c(N_0)<|B|^{-2}$ and put $N=BN_0$.
+\end{proof}
+
+\begin{lemma}[the elimination collapses]\label{lem:collapse}
+Let $F$ be a perfect field of characteristic $2$ and $\sigma$ the Frobenius on coefficients. Write
+\[
+  R=R_e(t^2)+tR_o(t^2),\qquad Q=Q_e(t^2)+tQ_o(t^2),\qquad Q\,t^{2m}\Theta=X(t^2)+tY(t^2).
+\]
+Then
+\[
+  Q_oX+Q_eY=t^mR_o\,(Q_e^2+tQ_o^2)=t^mR_o\,Q^\sigma .
+\]
+In odd characteristic the same computation gives $Q_oX-Q_eY=-t^mR_o\,(Q_e^2-tQ_o^2)$.
+\end{lemma}
+
+\begin{proof}
+With $\Phi=t^m\Theta$ one finds
+\[
+  X=Q_e\Phi+t^m(Q_eR_e+tQ_oR_o),\qquad Y=Q_o\Phi+t^m(Q_oR_e+Q_eR_o).
+\]
+Expand, and note that $Q_e(t)^2+tQ_o(t)^2=Q_e^\sigma(t^2)+tQ_o^\sigma(t^2)=Q^\sigma(t)$.
+\end{proof}
+
+In odd characteristic, at a pole $\zeta$ of $R_o$ that is a non-square, the form $x^2-\zeta y^2$ is
+anisotropic. It forces two conditions, $Q_e(\zeta)=Q_o(\zeta)=0$, and that surplus condition is what
+drives the descent. In characteristic $2$, $x^2+\zeta y^2$ is the square of a linear form, and only
+the single condition ``$B_o$ divides $Q^\sigma$'' survives. That is exactly the divisibility consumed
+by the lift of Proposition~\ref{prop:lift}. The descent and the lift are the same statement read in
+two directions, so no contradiction can come out of them, for any $R$. This proves Theorem~C.
+
+\begin{remark}[certificates]\label{rem:certificates}
+By the dichotomy of Section~\ref{sec:background}, a single partial quotient of degree above $D_0$, in
+a single shift, proves that a Mahler-type series satisfies the $t$-adic conjecture. A short program
+(\file{scripts/mahler.c}) finds such certificates. With it one checks the following:
+\begin{itemize}
+\item the base-$3$ series of Theorem~B satisfy the conjecture for $r=1$ over $\F_4$ and $\F_7$, for
+every $c\ne0$;
+\item every series $\Theta=\Theta(t^b)+A/B$ over $\F_2$ with $3\le b$ and $\deg B\le9$ satisfies it;
+\item every such series over $\F_4$ with $b=2$ and $\deg B\le3$ satisfies it.
+\end{itemize}
+These finite certificates are not formalised.
+\end{remark}

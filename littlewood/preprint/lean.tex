@@ -1,0 +1,56 @@
+%============================================================================
+\section{What is formalised in Lean}\label{app:lean}
+%============================================================================
+
+The formalisation is in the directory \file{lean/} of the accompanying repository. It is a flat Lake
+project with library \file{LittlewoodLean}, and it builds with Lean \texttt{v4.37.0-rc1} and the pinned
+Mathlib. The file \file{Axioms.lean} prints the axioms of every theorem below; each reports exactly
+\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}. There is no \texttt{sorry}, no
+\texttt{native\_decide}, and no new axiom.
+
+\medskip
+{\small
+\begin{tabular}{@{}>{\raggedright}p{0.30\linewidth}>{\raggedright}p{0.44\linewidth}p{0.20\linewidth}@{}}
+\toprule
+Paper & Lean name & File\\
+\midrule
+\cite[Prop.~2.3]{LS} (abstract data) & \lean{LaiSprang.Setup.prop23} & \file{LaiSprang.lean}\\
+Theorem A, $P=t$, $K=\F_p$ & \lean{LaiSprang.lai_sprang_t} & \file{LaiSprang.lean}\\
+\cite[Lemma~2.2]{LS} & \lean{LaiSprang.descend} & \file{LaiSprang.lean}\\
+Theorem A, $P=t$, any $K\supseteq\F_p$ & \lean{LaiSprang.lai_sprang_K} & \file{LaiSprang.lean}\\
+Theorem A, $P=t$, Laurent-series form & \lean{LaiSprang.lai_sprang_laurent} & \file{LaiSprang.lean}\\
+\eqref{eq:mahler} and uniqueness & \lean{LaiSprang.lam_functional}, \lean{LaiSprang.lam_unique} & \file{LaiSprang.lean}\\
+Robertson's lemma & \lean{LaiSprang.robertson} & \file{Robertson.lean}\\
+\textbf{Theorem A} & \lean{LaiSprang.lai_sprang_P} & \file{Robertson.lean}\\
+\midrule
+Theorem B, periodicity & \lean{LaiSprang.Base3.base_case_periodic} & \file{Base3.lean}\\
+\textbf{Theorem B} & \lean{LaiSprang.Base3.base3_prop23_fails} & \file{Base3.lean}\\
+No Lai--Sprang data in characteristic $2$ & \lean{LaiSprang.no_setup_char_two} & \file{Classical.lean}\\
+\midrule
+Lemma~\ref{lem:slice} & \lean{Littlewood.Classical.slice_iff} & \file{Classical.lean}\\
+Theorem~\ref{thm:branch}(1) & \lean{branch_mem}, \lean{mul_mem}, \lean{scale_mem} & \file{Classical.lean}\\
+Theorem~\ref{thm:branch}(2) & \lean{rect_meets}, \lean{rect_misses} & \file{Classical.lean}\\
+Corollary~\ref{cor:reform} & \lean{littlewood_fails_iff} & \file{Classical.lean}\\
+\midrule
+Theorem~\ref{thm:quadfibre}(1) & \lean{Littlewood.Quadratic.EO_invariant} & \file{Quadratic.lean}\\
+Theorem~\ref{thm:quadfibre}(2), arithmetic core & \lean{EO_return} & \file{Quadratic.lean}\\
+Theorem~\ref{thm:quadfibre}(4), first inequality & \lean{character_bound} & \file{Quadratic.lean}\\
+\bottomrule
+\end{tabular}}
+
+\medskip
+In the formal statements of Section~\ref{sec:classical}, $\nn{x}$ is $|x-\mathrm{round}(x)|$,
+$E_\delta\subseteq\R^2$ is the $\Z^2$-periodic lift, and rectangles are taken in $\R^2$. In
+\file{Quadratic.lean}, $\cO=\Z[\beta]$ with $\beta^2=s\beta+t$ is handled in coordinates: the norm
+form is $p^2+spq-tq^2$, and a unit $e+f\beta$ acts by an integer matrix.
+
+The following are proved on paper only:
+\begin{itemize}
+\item Proposition~\ref{prop:nogo}, a consequence of Dirichlet's unit theorem;
+\item the precision count of Section~\ref{sec:count};
+\item Proposition~\ref{prop:lift} and Lemma~\ref{lem:collapse};
+\item Theorems~\ref{thm:wall} and~\ref{thm:wallmeasure} and Lemma~\ref{lem:return};
+\item the measure-theoretic and limiting parts of Theorem~\ref{thm:quadfibre}, namely (3), the
+limit statement of (4), and (5);
+\item the certificates of Remark~\ref{rem:certificates}.
+\end{itemize}

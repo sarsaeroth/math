@@ -1,0 +1,177 @@
+%============================================================================
+\section{The BPZ mechanism off the slice}\label{sec:bpz}
+%============================================================================
+
+The obstruction of Section~\ref{sec:classical} concerns the slice, not the mechanism itself. We now
+exhibit two classical settings in which both ingredients of \cite{BPZ} are present:
+\begin{itemize}
+\item a map that preserves the Diophantine constant exactly;
+\item periodic points that violate the Diophantine condition.
+\end{itemize}
+In both, a classical counterexample, if it exists, feeds in.
+
+Both settings are instances of Shapira's generalised Littlewood conjecture \cite{Sha}: for every grid
+$y\subset\R^d$, $\inf_{n\neq0}|n|N(ny)=0$, where $N(y)=\inf_{w\in y}|w_1\cdots w_d|$. Shapira proves
+that over a fixed lattice the exceptional grids form a set of upper box dimension zero
+\cite[Cor.~1.6]{Sha}. Here we prove lower bounds of BPZ type, valid whenever the exceptional set is
+non-empty.
+
+\subsection{Limits along a wall of the cone}
+For $h\in SL_2(\R)$ and $y\in\R^2$ put
+\[
+  \Lambda(h,y)=\{(hv,\langle v,y\rangle+w):v\in\Z^2,\ w\in\Z\}.
+\]
+These are exactly the unimodular lattices containing $e_3$ as a primitive vector. Let
+$a_s=\mathrm{diag}(e^{-s},e^s,1)$, a wall of the cone $A^+$, and
+\[
+  \fE(c)=\{\Lambda\ni e_3:\ |u_1u_2u_3|\ge c\ \text{for all }u\in\Lambda\setminus\Z e_3\}.
+\]
+Writing $f(v)=(hv)_1(hv)_2$, we have $\Lambda(h,y)\in\fE(c)$ if and only if
+$|f(v)|\,\nn{\langle v,y\rangle}\ge c$ for all $v\ne0$.
+
+The set $\fE(c)$ has the following properties.
+\begin{itemize}
+\item It is compact, by Mahler's criterion, since every nonzero vector has length at least
+$\min(1,c^{1/3})$.
+\item It is $a_s$-invariant.
+\item It is disjoint from the Littlewood slice, since its lattices have no second vector on a
+coordinate axis.
+\item The projection $\Delta$ of a lattice in $\fE(c)$ to the first two coordinates is unimodular,
+with $|\delta_1\delta_2|\ge2c$ for all $\delta\in\Delta\setminus0$.
+\end{itemize}
+
+\begin{theorem}\label{thm:wall}
+Let $(\alpha,\beta)\in E$ with $c=c(\alpha,\beta)$, and let
+$\Lambda_x=\{(q,p-q\beta,q\alpha+w):q,p,w\in\Z\}$. Then $\{a_s\Lambda_x\}_{s\ge0}$ is bounded, and all
+of its limit points as $s\to\infty$ lie in $\fE(c)$.
+\end{theorem}
+
+\begin{proof}
+A vector of $a_s\Lambda_x$ is $u=(e^{-s}q,\,e^s(p-q\beta),\,q\alpha+w)$.
+\begin{itemize}
+\item If $q\ne0$, then $|u_1u_2u_3|\ge|q|\nn{q\beta}\nn{q\alpha}\ge c$.
+\item If $q=0$, then $u=(0,e^sp,w)$, which has length at least $1$ unless $u=0$.
+\end{itemize}
+In a limit, vectors coming from $q\ne0$ keep $|u_1u_2u_3|\ge c$. Vectors coming from $q=0$ converge
+only if $p=0$ eventually, so they lie in $\Z e_3$.
+\end{proof}
+
+So the wall flow, unlike the maps of $\T^2$, keeps the constant. The price is that limit points leave
+the slice.
+
+\begin{lemma}[return times]\label{lem:return}
+Let $\Lambda\in\fE(c)$, $T\ge1/2$, and suppose $a_T\Lambda=g\Lambda$ with
+$\|g-1\|\le r\le\min(1/4,c^{1/3}/2)$. Then $r\ge\kappa e^{-T}$, where $\kappa=c^{5/2}/6$.
+\end{lemma}
+
+\begin{proof}
+Both $e_3$ and $ge_3$ lie in $a_T\Lambda$, and $|ge_3-e_3|\le r$ is less than the length of the
+shortest vector. So $ge_3=e_3$, and
+$g=\begin{psmallmatrix}G&0\\ \varepsilon^\top&1\end{psmallmatrix}$.
+
+The map $\sigma=a_T^{-1}g$ preserves $\Lambda$. For $u\in\Lambda$ put $u'=\sigma u-u\in\Lambda$. Then
+\[
+  |u'_3|\le r|u_{12}|,\qquad |u'_1|\le2.25\,e^T|u_{12}|,\qquad |u'_2|\le2.25|u_{12}|.
+\]
+By Minkowski's second theorem, $\Delta$ has two independent vectors of length at most $c^{-1/2}$. If
+both of their lifts had $u'\in\Z e_3$, then $\mathrm{diag}(e^T,e^{-T})G=1$, and so
+$\|G-1\|\ge e^{1/2}-1>r$. Hence one of them has $u'\notin\Z e_3$, and
+$c\le|u'_1u'_2u'_3|\le5.1\,e^Tr\,c^{-3/2}$.
+\end{proof}
+
+\begin{theorem}\label{thm:wallmeasure}
+Suppose $\fE(c)\ne\emptyset$, as is the case whenever $E\ne\emptyset$, by Theorem~\ref{thm:wall}.
+Then every $a_s$-invariant probability measure $\mu$ on $\fE(c)$ satisfies
+$\mu(U)\le C\,r/\log(1/r)$ for $\mathrm{diam}\,U=r\le r_0$, where $C$ and $r_0$ depend only on $c$.
+Consequently:
+\begin{itemize}
+\item $\fE(c)$ has positive Hausdorff measure for the gauge $r/\log(1/r)$;
+\item $\fE(c)$ is not a countable union of $a_s$-orbits;
+\item $\fE(c)$ has the cardinality of the continuum.
+\end{itemize}
+\end{theorem}
+
+\begin{proof}
+On the compact set $\fE(c)$, points at distance $\rho\le\rho_0$ are related by some $g$ with
+$\|g-1\|\le C_0\rho$.
+\begin{itemize}
+\item \emph{Flow direction.} If $\Lambda$ and $a_t\Lambda$ both lie in $U$, with $0<t\le t_0$, then
+$a_t^{-1}g$ is an automorphism of $\Lambda$ close to the identity, hence trivial, and so $t\le r$. So
+the translates $a_{2rk}U$, $0\le k<t_0/2r$, are pairwise disjoint subsets of
+$W=\bigcup_{0\le t\le t_0}a_tU$.
+\item \emph{Transverse direction.} By Lemma~\ref{lem:return}, the sets $a_{-i}W$,
+$0\le i\le\log(\kappa/r)-1$, are pairwise disjoint.
+\end{itemize}
+Invariance of $\mu$ gives the bound, and the mass distribution principle gives positive measure. A
+single orbit has measure zero for this gauge, so $\fE(c)$ is not a countable union of orbits.
+\end{proof}
+
+Transversally to the flow, the gauge is $1/\log(1/r)$, exactly as in \cite{BPZ}. The periodic orbits
+of $a_s$ on lattices containing $e_3$ come from quadratic orders with torsion translations, and these
+violate the condition maximally. This is the same asymmetry as for the rationals under $x\mapsto px$,
+and the opposite of Proposition~\ref{prop:nogo}.
+
+\subsection{The quadratic fibre}
+The second setting is arithmetic, and its statement lives on a torus. Let $K$ be a real quadratic
+field, $\cO\subset K$ an order, $\varepsilon>1$ a unit of $\cO$, $\eta\mapsto\eta'$ the conjugation,
+and $N(\eta)=\eta\eta'$. Let $\widehat\cO=\mathrm{Hom}(\cO,\R/\Z)\cong\T^2$, let $M$ be the
+hyperbolic toral automorphism $(M\ell)(\eta)=\ell(\varepsilon\eta)$, and put
+\[
+  E_\cO(c)=\{\ell\in\widehat\cO:\ |N(\eta)|\,\nn{\ell(\eta)}\ge c\ \text{for all }\eta\in\cO\setminus0\},
+  \qquad E_\cO=\bigcup_{c>0}E_\cO(c).
+\]
+
+\begin{theorem}\label{thm:quadfibre}
+\begin{enumerate}
+\item $E_\cO(c)$ is compact, and $M(E_\cO(c))=E_\cO(c)$, with the same $c$.
+\item If $\ell\in E_\cO(c)$ and $d\ge1$, then $\nn{(M^d\ell-\ell)(1)}\ge c/(2\varepsilon^d)$.
+\item If $E_\cO(c)\ne\emptyset$, then every $M$-invariant probability measure $\mu$ on it satisfies
+$\mu(U)\le2\log\varepsilon/\log(1/\mathrm{diam}\,U)$ for $\mathrm{diam}\,U\le(c/2)^2$. Hence
+$E_\cO(c)$ has positive Hausdorff measure for the gauge $1/\log(1/r)$ and the cardinality of the
+continuum.
+\item Let $\beta$ be a quadratic integer, $\cO=\Z[\beta]$, and suppose $(\alpha,\beta)\in E$ with
+constant $c$. Put $\ell_\alpha(p+q\beta)=q\alpha$. Then
+$|N(\eta)|\nn{\ell_\alpha(\eta)}\ge c|\beta-\beta'|/2$ for all $\eta\notin\Z$, and every limit point of
+$M^k\ell_\alpha$ as $|k|\to\infty$ lies in $E_\cO(c|\beta-\beta'|/2)$.
+\item Consequently, if $E_\cO=\emptyset$ for one order $\cO$ of $K$, then the Littlewood conjecture
+holds for every pair $(\alpha,\beta)$ with $\beta\in K\setminus\Q$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) $N(\varepsilon\eta)=\pm N(\eta)$, and each defining condition is closed.
+
+(2) $(M^d\ell-\ell)(1)=\ell(\varepsilon^d-1)$, and
+$|N(\varepsilon^d-1)|=|\varepsilon^d-1|\,|\varepsilon'^d-1|\le2\varepsilon^d$.
+
+(3) Fix a $\Z$-basis $\{1,\omega\}$ of $\cO$ and use the metric $\max(\nn{\ell(1)},\nn{\ell(\omega)})$.
+By (2), the sets $M^{-i}U$, $0\le i<\log_\varepsilon(c/2r)$, are pairwise disjoint. Conclude as in
+Theorem~\ref{thm:wallmeasure}.
+
+(4) Let $\eta=p+q\beta$ with $q\ne0$. Both $|\eta|$ and $|\eta'|=|(p+q\,\mathrm{tr}\beta)-q\beta|$ are
+at least $\nn{q\beta}$, and $\max(|\eta|,|\eta'|)\ge|q||\beta-\beta'|/2$. Hence
+\[
+  |N(\eta)|\nn{q\alpha}\ge\tfrac{|\beta-\beta'|}2\,|q|\nn{q\beta}\nn{q\alpha}\ge\tfrac{|\beta-\beta'|}2\,c.
+\]
+Now $(M^k\ell_\alpha)(\eta)=\ell_\alpha(\varepsilon^k\eta)$, and $\varepsilon^k\eta\in\Z$ for at most
+one $k$, because $\varepsilon^{k}$ is never rational for $k\ne0$. So in the limit the condition holds
+for every $\eta\ne0$.
+
+(5) Non-emptiness does not depend on the order. Restriction maps $E_\cO(c)$ into $E_{\cO'}(c)$ for a
+suborder $\cO'$ of index $m$. Conversely, $\ell'\mapsto(\eta\mapsto\ell'(m\eta))$ maps $E_{\cO'}(c)$
+into $E_\cO(c/m^2)$. Replacing $\beta$ by an algebraic integer $a\beta$ costs a factor $a^2$
+(Theorem~\ref{thm:branch}(1)). Now apply (4).
+\end{proof}
+
+This gives a classical analogue of \cite{BPZ}, with the dictionary
+\[
+  x\mapsto px\ \leftrightarrow\ M,\qquad q|q|_p\ \leftrightarrow\ |N(\eta)|,\qquad
+  \text{rationals}\ \leftrightarrow\ \text{torsion characters},\qquad
+  |p^d-1|_p=1\ \leftrightarrow\ |N(\varepsilon^d-1)|\approx\varepsilon^d.
+\]
+Combined with Shapira's upper bound, it gives the same two-sided picture as in the $p$-adic case: box
+dimension zero from above, and positive $1/\log$-measure from below if non-empty.
+
+It does not answer the question of \cite{BPZ} for $E$ itself. The characters $\ell_\alpha$ that come
+from Littlewood pairs lie on rational circles, which $M$ does not preserve and which $E_\cO$ never
+meets. This is the slice obstruction of Lemma~\ref{lem:slice} in its simplest form.
