@@ -1,0 +1,20 @@
+  ***   Warning: new maximum stack size = 2000003072 (1907.352 Mbytes).
+(1) sum<=2: gcd-1 shapes []
+(1) sum<=3: gcd-1 shapes []
+(1) sum<=4: gcd-1 shapes []
+(1) sum<=5: gcd-1 shapes [[3, 2]]
+(1) sum<=6: gcd-1 shapes [[3, 2]]
+(1) sum<=7: gcd-1 shapes [[3, 2], [3, 2, 2], [4, 3], [5, 2]]
+(2) primes 3<=l<=179: Omega<=4: 37, Omega=5: [113, 151, 163], Omega=6: 0, non-squarefree M_l: 0, Omega<=6 without NW p||M_l: 0
+(2') congruence identity failures: 0
+(2'') (p,q) mod 8 with p^3q^2=7: [[7, 1], [7, 7]]
+(3) n<=180 with Omega(M_n)<=4: 69; failures (Omega<tau-1, tau>5, Omega(M_l)>Omega(M_n), Phi_d(2)<=1): 0
+(4) shape-invisibility instances: 70, failures: 0
+(5) min over trials of R(D)/((1-1/X) P2): 8.0435525870395053742508857269055312904 (Theorem W says >= 1)
+(5') omega => pair: instances 29, failures 0
+(6) N_d pairwise coprime for 2<=d<=150, d!=6 handled: failures 0
+    #{d>=2: N_d<=2^50} = 100 ; A*Y = 97
+    #{d>=2: N_d<=2^100} = 195 ; A*Y = 194
+    #{d>=2: N_d<=2^200} = 391 ; A*Y = 389
+    #{d>=2: N_d<=2^400} = 782 ; A*Y = 777
+(6') w_1093 = 2, w_3511 = 2; min v_1093(M_{364k}), k<=30: 2

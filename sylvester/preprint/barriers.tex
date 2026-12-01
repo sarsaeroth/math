@@ -1,0 +1,996 @@
+\providecommand{\cW}{\mathcal{W}}
+\providecommand{\TT}{\mathbb{T}}
+\providecommand{\REM}{\mathrm{REM}}
+\providecommand{\BB}{\mathbb{B}}
+\section{Barriers}\label{sec:barriers}
+
+Sections~\ref{sec:arith}--\ref{sec:twobases} reduced Sylvester squarefreeness to a moving-target Wieferich problem,
+isolated rung~3 of the ladder of Section~\ref{nw:sec:ladder}, i.e.~\eqref{nw:eq:Rhalf}: $\rad M_n>C\,M_n^{1/2}$ for every
+$C$ and infinitely many $n$, as the weakest known statement that yields infinitely many non-Wieferich primes, and
+showed what becomes provable when a second base is admitted. This section explains why the fixed-base problem
+resists. A \emph{barrier theorem} is, for us, a precise statement of one of two kinds. Either it exhibits a
+\emph{counterfeit}: an object that shares with the true situation every datum used by a given class of methods, and
+for which the conclusion fails. Or it shows that an apparently weaker statement is equivalent to the target, prime by
+prime, so that it is a restatement and not a reduction. Such theorems concern classes of arguments, not the problem:
+none of them shows that the problem is hard in any formal sense.
+
+The principal counterfeit is the \emph{Teichm\"uller fake}. For an odd prime $p$ let $\omega_p\in\Z_p$ be the
+Teichm\"uller lift of $2$ ($\omega_p\equiv2\pmod p$, $\omega_p^{p-1}=1$). The point $(\omega_p)_p\in\prod_p\Z_p$, or an
+integer congruent to $\omega_p$ modulo $p^K$ at finitely many prescribed $p$, agrees with $2$ modulo $p^{w_p}$ and
+is Wieferich to every order. Subsections~\ref{ba:sec:local}--\ref{ba:sec:modular} treat arguments with the single
+base $2$; there primes are written $p,q,r$, $w_p$ always means $w_p(2)$, and $e(x)=e^{2\pi ix}$. The counting barriers
+for two and more bases follow in the later subsections. The results are organised by the following list; each item
+is forced by the result quoted with it, and the table after it lists the method classes.
+
+\begin{remark}[requirements]\label{ba:rem:need}
+Taken together, the barrier theorems say that a proof of~\eqref{nw:eq:Rhalf} must:
+\begin{enumerate}[label=\textup{(R\arabic*)},leftmargin=3.2em]
+\item use the archimedean size of $2$, since all $p$-adic data are shared by the Teichm\"uller fake
+(Theorem~\ref{ba:thm:teich}, Proposition~\ref{ba:prop:local});
+\item see the exponents $v_p(M_n)$ as integers, not modulo $m$ (Lemma~\ref{ba:lem:parity}, Lemma~\ref{nw:lem:shapeinv});
+\item reach primes of size $2^{cn}$ (Remarks~\ref{ba:rem:averaging} and~\ref{ba:rem:search});
+\item work for individual $n$, not on average or by sieving (Lemma~\ref{ba:lem:averaging}, Theorem~\ref{ba:thm:sieve};
+for one prime at a time, Theorem~\ref{ba:thm:fourier});
+\item give a bound $\log M_n\le\kappa\log\rad M_n$ with $\kappa<2$, not an exponential one
+(Remark~\ref{ba:rem:dioph}, Proposition~\ref{ba:prop:modular});
+\item concern the single triple $(1,M_n,2^n)$ (Remark~\ref{ba:rem:dioph});
+\item not produce one integer divisible by all Wieferich primes, which are expected to be infinite in number
+\lab{H}; the unconditional form of this requirement is Theorem~\ref{ba:thm:additive};
+\item not be an auxiliary polynomial with prescribed vanishing (Proposition~\ref{ba:prop:aux});
+\item be $r$-adically discontinuous in the base and lose exactly one digit at every prime it handles
+(Theorem~\ref{ba:thm:teich}(b),(c), Lemma~\ref{nw:lem:etale}; for floors and remainders, Theorem~\ref{ba:thm:rem}).
+\end{enumerate}
+\end{remark}
+
+\begin{center}
+\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.33\textwidth}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.21\textwidth}@{}}
+\toprule
+method class & what defeats it & reference\\
+\midrule
+polynomial, $q$-series, $p$-adic analytic constructions in the base & Teichm\"uller fakes of unbounded depth force
+size $M_n^{1-o(1)}$ & Thm.~\ref{ba:thm:teich}\\
+Iwasawa invariants, Dedekind sums & exact, but functions of $2\bmod p^J$ & Prop.~\ref{ba:prop:local}\\
+auxiliary polynomials & values at $2$ generate the gcd itself & Prop.~\ref{ba:prop:aux}\\
+averaging; characters, congruences & never weaker than one term; blind to $N\mapsto N^{m+1}$ &
+Lemmas~\ref{ba:lem:averaging}, \ref{ba:lem:parity}\\
+sieves with a level of distribution & pairwise coprimality: input exceeds output & Thm.~\ref{ba:thm:sieve}\\
+exponential sums of Fermat quotients & Parseval: the weight must sit on the orbit of $2$ & Thm.~\ref{ba:thm:fourier}\\
+equidistribution, $\times2$ dynamics, continued fractions, digits & restatements of one number $x_p$; generic
+statements fail at the fake & Thm.~\ref{ba:thm:orbit}\\
+arithmetic derivatives; floors and remainders & additivity forces ``$2'=0$''; one base-free integer per $n$ &
+Thms.~\ref{ba:thm:additive}, \ref{ba:thm:rem}\\
+Baker bounds, $S$-units, multi-term $abc$ & upper bounds for exponents; exponential in $|S|$ & Rem.~\ref{ba:rem:dioph}\\
+modular (congruence) bounds & pay for every eigen-system of level $N_n$ & Prop.~\ref{ba:prop:modular}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Local and \texorpdfstring{$p$}{p}-adic data: the Teichm\"uller fake}\label{ba:sec:local}
+
+Recall specification~(S1) of Section~\ref{nw:sec:ladder}: rung~3 follows from a non-zero integer $\cW_n$, for
+infinitely many $n$, with \textup{(i)} $p^{v-1}\mid\cW_n$ whenever $p^v\,\|\,M_n$ and $v\ge2$, and \textup{(ii)}
+$|\cW_n|<M_n^{1/2}$; over $\F_q[T]$ the Wronskian $-nt^{n-1}t'$ does this (Proposition~\ref{nw:prop:ff}). We show
+that no construction which is $r$-adically analytic in the base can satisfy~(i) and~(ii), because it cannot tell
+$2$ from the fake. Fix an odd prime $r$. For $a\in\Z_r$ with $a\equiv2\pmod r$ the \emph{depth} of $a$ is
+$\kappa(a)=v_r(a-\omega_r)\in\{1,2,\dots,\infty\}$. A function $A$ is \emph{$r$-analytic} if
+$A(x)=\sum_{k\ge0}\alpha_k(x-\omega_r)^k$ with all $\alpha_k\in\Z_r$ on the disc $x\equiv2\pmod r$. For $n\ge2$ let
+$\mathcal Q(n)$ be the set of odd primes $r\mid M_n$ with $r\nmid n$; for these $v_r(M_n)=w_r$ (Lemma~\ref{nw:lem:lte}).
+
+\begin{theorem}[Teichm\"uller dichotomy]\label{ba:thm:teich}
+Let $r$ be an odd prime.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item \textup{(The fake.)} If $a\in\Z_r$, $a\equiv2\pmod r$, and $n\ge1$ satisfies $\ord_r(2)\mid n$ and $r\nmid n$,
+then $v_r(a^n-1)=\kappa(a)$. In particular $\kappa(2)=w_r$, and an integer $a$ of depth $\kappa$ has
+$v_r(a^{r-1}-1)=\kappa$. Hence for every finite set $\mathcal S$ of odd primes and every $K\ge1$ there are infinitely
+many integers $\Omega$ with $\Omega\equiv2\pmod{p^{w_p}}$ and $v_p(\Omega^{p-1}-1)\ge K$ for all $p\in\mathcal S$.
+\item \textup{(Analytic constructions.)} Let $A$ be $r$-analytic and $c=v_r(A(\omega_r))\in\Z_{\ge0}\cup\{\infty\}$.
+For $a\equiv2\pmod r$ of depth $\kappa$ one has $v_r(A(a)-A(\omega_r))\ge\kappa$; so $v_r(A(a))=c$ if $c<\kappa$ and
+$v_r(A(a))\ge\kappa$ if $c\ge\kappa$. In particular $\min(v_r(A(2)),w_r)=\min(c,w_r)$, and $v_r(A(a))=\kappa-1$ holds
+for at most one depth, $\kappa=c+1$.
+\item \textup{(Base-uniform constructions.)} Let $n\ge1$ with $r\nmid n$, let $\lambda\ge0$, and let $B:\Z\to\Z$ satisfy
+$v_r(B(a)-B(b))\ge v_r(a-b)-\lambda$ for all $a,b\in\Z$, and $r^{v-1}\mid B(a)$ whenever $r^v\,\|\,a^n-1$ with $v\ge2$.
+Then $r^{v_r(a^n-1)-\lambda}\mid B(a)$ for every $a\in\Z$ with $r\mid a^n-1$.
+\item \textup{(Fakes force size.)} Let $n\ge2$ and let $A:\Z\to\Z$ be $r$-analytic for every $r\in \mathcal Q(n)$, for
+instance $A\in\Z[x]$. Suppose that for each $r\in \mathcal Q(n)$ there are integers $a\equiv2\pmod r$ of arbitrarily large depth $\kappa$
+with $v_r(A(a))\ge\kappa-1$, i.e.\ satisfying condition~\textup{(i)} for the base $a$. Then
+$\prod_{r\in \mathcal Q(n)}r^{v_r(M_n)}$ divides $A(2)$, and $A(2)=0$ or
+$|A(2)|\ge M_n/(n\,2^{\omega(n)\sqrt n})=M_n^{1-o(1)}$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(a) Write $\omega=\omega_r$. The order of $\omega$ is $\ord_r(2)$, so $\omega^n=1$ and
+$a^n-1=(a-\omega)\sum_{j<n}a^{n-1-j}\omega^j$, where the sum is $\equiv n\omega^{n-1}\not\equiv0\pmod r$. For $a=2$,
+$n=\ord_r(2)$ the left side has valuation $w_r$ (Lemma~\ref{nw:lem:lte}); for $n=r-1$ we get the second claim. The
+integers $\Omega$ are those with $\Omega\equiv\omega_p\pmod{p^{K'}}$, $K'=\max(K,w_p)$, for all $p\in\mathcal S$.
+
+(b) $A(a)-A(\omega)=\sum_{k\ge1}\alpha_k(a-\omega)^k$ converges, and its $k$-th term has valuation $\ge k\kappa$. If
+$v_r(A(a))=\kappa-1$, the difference has larger valuation, so $c=\kappa-1$.
+
+(c) Let $v=v_r(a^n-1)\ge1$ and let $\zeta\in\Z_r$ be the Teichm\"uller lift of $a$. Then $\zeta^n=1$, and the
+factorisation in~(a) gives $v_r(a-\zeta)=v$. For $k>v+\lambda+1$ choose $b\in\Z$ with $b\equiv\zeta\pmod{r^k}$ and
+$b^n\ne1$. Again $v_r(b^n-1)=v_r(b-\zeta)\ge k$, so $v_r(B(b))\ge k-1$ by the second hypothesis, and $v_r(a-b)=v$.
+Hence $v_r(B(a))\ge\min\bigl(v_r(B(b)),v_r(B(a)-B(b))\bigr)\ge\min(k-1,v-\lambda)=v-\lambda$.
+
+(d) Let $r\in \mathcal Q(n)$, so $\ord_r(2)\mid n$ and $r\nmid n$. If $c=v_r(A(\omega_r))$ were finite, every $a$ of depth
+$\kappa>c+1$ would have $v_r(A(a))=c<\kappa-1$ by~(b). So $A(\omega_r)=0$, and by~(b) and~(a)
+$v_r(A(2))\ge\kappa(2)=w_r=v_r(M_n)$. For the size we bound the part of $M_n$ at the primes $r\mid\gcd(n,M_n)$: for
+such $r$, $\ord_r(2)$ divides $n$ and is prime to $r$, so $\ord_r(2)\le\min(r-1,n/r)<\sqrt n$ and
+$r^{w_r}\le2^{\ord_r(2)}<2^{\sqrt n}$. Hence $\prod_{r\mid\gcd(n,M_n)}r^{v_r(M_n)}=\prod r^{w_r+v_r(n)}\le n\,2^{\omega(n)\sqrt n}$.
+\end{proof}
+
+Parts~(a) and~(d) are requirement~(R1). Every polynomial with integer coefficients is $r$-analytic, the class is
+closed under sums, products, derivatives and determinants, and it contains the values at $q=a$ of $q$-integers,
+$q$-binomial coefficients, $q$-Pochhammer symbols and finite $q$-hypergeometric sums (and, we expect but have not
+checked, of elements of Habiro's ring~\cite{Habiro04}). By~(b), at fakes of growing depth the valuation of such an expression is either \emph{frozen} at $c$ or \emph{full}
+($\ge\kappa$); it never loses exactly one digit at every depth, as the derivative does over $\F_q[T]$. By~(d), an
+analytic candidate for~(S1) that also works for the fakes is essentially a multiple of $M_n$, against~(ii).
+Part~(c) is requirement~(R9) for constructions meant to work for every base; integer-valued polynomials of degree
+$<r$, for instance, are $r$-adically $1$-Lipschitz ($\lambda=0$). The operations that do lose one digit are not Lipschitz, and they are exponentially large: Buium's
+$\delta_r(x)=(x-x^r)/r$ has $\delta_r(\omega_r)=0$ and $\delta_r'(\omega_r)=(1-r)/r$, so it loses exactly one digit at
+every depth, but at the single prime $r$ and at a size exponential in $r$; the cheapest multi-prime variant we know,
+$(a^{m+1}-a)/\prod_{(r-1)\mid m}r$, needs about $2^{1033}$ to reach $r=1093$, against $M_{364}^{1/2}\approx2^{182}$ \lab{C}.
+
+\medskip
+Two analytic sources of global relations might be expected to escape the fake: Iwasawa theory, and the reciprocity
+law for Dedekind sums, which links different moduli through an archimedean term. Both produce exact Wieferich
+indicators, and both are local. Fix an odd prime $p$,
+put $\langle a\rangle=a/\omega(a)\in1+p\Z_p$ for $a\in\Z_p^\times$ with Teichm\"uller representative $\omega(a)$, and
+$\sigma_p=\log_p\langle2\rangle/\log_p(1+p)\in\Z_p$. Let $\BB_n$ be the $n$-th layer of the cyclotomic $\Z_p$-extension of
+$\Q$, and let $s(h,k)=\sum_{j=1}^{k-1}((j/k))((hj/k))$ be the Dedekind sum, where $((x))=x-\lfloor x\rfloor-\frac12$ for
+$x\notin\Z$ and $((x))=0$ for $x\in\Z$.
+
+\begin{proposition}[exact local indicators]\label{ba:prop:local}
+Let $p$ be an odd prime.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $v_p(\sigma_p)=w_p-1$, and the number of primes of $\BB_n$ above $2$ is $p^{\min(n,w_p-1)}$. In particular $p$ is
+Wieferich if and only if $2$ splits completely in $\BB_1$.
+\item $12\,s(2^{p-1},p^2)=-2+\dfrac2{p^2}+(p^2-1)\,[w_p\ge2]$.
+\item The quantities in~\textup{(a)} depend on the base only through $\langle2\rangle$, and that in~\textup{(b)} only
+through $2^{p-1}\bmod p^2$. For an integer $\Omega\equiv\omega_p\pmod{p^2}$ in place of $2$ they take the Wieferich values.
+\end{enumerate}
+\end{proposition}
+\begin{proof}[Sketch]
+(a) By Theorem~\ref{ba:thm:teich}(a), $v_p(\langle2\rangle-1)=v_p(2-\omega_p)=w_p$, and $v_p(\log_p(1+x))=v_p(x)$ for
+$v_p(x)\ge1$; so $v_p(\sigma_p)=w_p-1$. The prime $2$ is unramified in $\BB_n$, and $\Gal(\BB_n/\Q)\cong(1+p\Z_p)/(1+p^{n+1}\Z_p)$ sends the
+Frobenius at $2$ to $\langle2\rangle=(1+p)^{\sigma_p}$, which generates a subgroup of index $p^{\min(n,v_p(\sigma_p))}$.
+(b) Let $h=1+pu$. In the classical formula $4k\,s(h,k)=\sum_{j=1}^{k-1}\cot\frac{\pi j}k\cot\frac{\pi hj}k$
+\cite{RademacherGrosswald72} with $k=p^2$, write $j=c+pt$ with $0\le c,t<p$, so that $hj\equiv j+puc\pmod{p^2}$. If
+$p\nmid u$, each $c\ne0$ contributes $-p$ and $c=0$ contributes $\sum_{t=1}^{p-1}\cot^2(\pi t/p)=(p-1)(p-2)/3$, so
+$12s(h,p^2)=-2+2/p^2$; if $p\mid u$, then $12\,s(1,p^2)=(p^2-1)(p^2-2)/p^2$. Take $h=2^{p-1}=1+p\,q_p(2)$. We omit the
+two cotangent summations used. (c) is clear from the proofs, since $\langle\Omega\rangle\equiv1\pmod{p^2}$.
+\end{proof}
+
+The reciprocity law for $s(h,k)$ converts~(b) into a formula for $s(p^2,2^{p-1})$, a sum with a power of $2$ as
+modulus; but reciprocity and periodicity give $s(p^J,b^m)=\rho(b^m,p^J)-s(b^m\bmod p^J,p^J)$ with a rational function
+$\rho$, smooth in the base, so the only $p$-adic information on the base $b$ is its residue modulo $p^J$: for $J=1$
+this is blind to $q_p(b)$, and for $J\ge2$ it is the indicator itself, shared by the fake.
+
+Auxiliary polynomials meet the fake in its simplest form.
+
+\begin{proposition}[collapse of auxiliary polynomials]\label{ba:prop:aux}
+Let $\mathcal S$ be a finite set of odd primes, $N=\prod_{p\in\mathcal S}p^2$ and
+$D=\prod_{p\in\mathcal S}p^{\min(w_p,2)}$, so that some $p\in\mathcal S$ is non-Wieferich if and only if $D<N$. For the
+ideal $I=\bigcap_{p\in\mathcal S}(p^2,\,x^{p-1}-1)$ of $\Z[x]$, $\{A(2):A\in I\}=D\Z$.
+\end{proposition}
+\begin{proof}
+The values at $2$ of $(p^2,x^{p-1}-1)$ form the ideal $p^2\Z+(2^{p-1}-1)\Z=p^{\min(w_p,2)}\Z$. The ideals for distinct
+$p$ are comaximal, so their intersection is their product, and evaluation at $2$ is a surjective ring homomorphism,
+which maps products of ideals to products.
+\end{proof}
+
+So a construction that uses only ``$2$ is congruent to a $(p-1)$-th root of unity modulo $p^2$'' produces integers
+whose sole arithmetic content is divisibility by $D$; to conclude one needs a non-zero $A(2)\in D\Z$ with $|A(2)|<N$,
+which is the target for $\mathcal S$. Nor can counting supply it: the index of $(N,x-\Omega)^k$ in degree $\le m$ ($m\ge k-1$), from
+which Siegel's lemma finds small elements, is $N^{k(k+1)/2}$ for \emph{every} $\Omega\in\Z$ (locally the ideal is
+monomial in $x-\Omega$), also when $\Omega=2$, the model in which all $p\in\mathcal S$ are Wieferich. This is~(R8).
+
+\subsection{Averaging, square classes and sieves}\label{ba:sec:sieve}
+
+The positive results of Section~\ref{sec:nw} use three global tools: counting over the orders $d$, quadratic
+characters (Theorem~\ref{nw:thm:jac}), and the reduction to almost-prime Mersenne numbers
+(Theorems~\ref{nw:thm:omega4} and~\ref{nw:thm:omega6}). We show that none of them can be pushed to the target. Let
+$P_d$ be the primitive part of $\Phi_d(2)$; then $v_p(P_d)=w_p$ for every odd prime $p$ with $\ord_p(2)=d$
+(Lemma~\ref{nw:lem:cyc}), so
+\begin{equation}\label{ba:eq:mass}
+\sum_{d\le D}\log P_d=\sum_{\ord_p(2)\le D}w_p\log p,\qquad
+\sum_{d\le D}\log\rad P_d=\sum_{\ord_p(2)\le D}\log p .
+\end{equation}
+Under \textup{(H)}, $P_d$ is powerful for all large $d$. Consider the statements \textup{(AR)}:
+$\sum_{d\le D}(\log\rad P_d-\frac12\log P_d)$ is unbounded above; and \textup{(R$\frac12$)}: $\rad P_d>P_d^{1/2}$ for
+infinitely many $d$.
+
+\begin{lemma}[averaging does not suffice]\label{ba:lem:averaging}
+Let $(f_d)$ be real numbers and suppose that a hypothesis implies $f_d\le0$ for all large $d$. Then it implies that
+$\sum_{d\le D}f_d$ is bounded above. Consequently \textup{(AR)} $\Rightarrow$ \textup{(R$\frac12$)} $\Rightarrow$ there
+are infinitely many non-Wieferich primes; each $d$ with $\rad P_d>P_d^{1/2}$ supplies a prime $p$ with $\ord_p(2)=d$
+and $w_p=1$.
+\end{lemma}
+\begin{proof}
+The first statement is trivial. Applied to $f_d=\log\rad P_d-\frac12\log P_d$ and the hypothesis ``$\rad P_d\le
+P_d^{1/2}$ for all large $d$'', it gives \textup{(AR)} $\Rightarrow$ \textup{(R$\frac12$)}. If $\rad P_d>P_d^{1/2}$, then
+$P_d$ is not powerful, and a prime $p\,\|\,P_d$ has $\ord_p(2)=d$ and $w_p=v_p(P_d)=1$. Distinct $d$ give distinct $p$.
+\end{proof}
+
+\begin{remark}[what averaging buys]\label{ba:rem:averaging}
+An averaged statement is thus never weaker than the statement for a single $d$, and averaging helps only when the
+average can be evaluated by an identity. The first sum in~\eqref{ba:eq:mass} can be (it is $\sim(3\log2/\pi^2)D^2$);
+the second is the unknown. The threshold in \textup{(AR)} is of order $D^2$, whereas the unconditional lower bounds
+for the largest prime factor of $\Phi_d(2)$~\cite{Stewart13} account for $D^{1+o(1)}$, and so, heuristically, do all
+primes $p\le d^{O(1)}$ of order $d$ \lab{H}. This is~(R3): the mass sits at primes of size $2^{cd}$.
+\end{remark}
+
+\begin{lemma}[characters and congruences see exponents modulo $m$]\label{ba:lem:parity}
+\leavevmode
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item Let $m\ge2$ and let $\Psi$ be a family of homomorphisms from $\Q_{>0}^\times$ to groups of exponent dividing
+$m$ \textup(for $m=2$: Jacobi and Hilbert symbols, square classes in completions\textup). Then the values $\psi(N)$,
+$\psi\in\Psi$, depend only on $(v_p(N)\bmod m)_p$; in particular $\psi(N^{m+1})=\psi(N)$.
+\item Let $M\ge2$ and $\gcd(a,M)=1$. Then $a\equiv u^3v^2\pmod M$ with primes $u,v$. So every class of $(\Z/M)^\times$ contains powerful numbers.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) $\psi(N)=\prod_p\psi(p)^{v_p(N)}$ and $\psi(p)^m=1$. (b) $a=a^3(a^{-1})^2$ in $(\Z/M)^\times$; choose primes
+$u\equiv a$, $v\equiv a^{-1}\pmod M$ by Dirichlet's theorem.
+\end{proof}
+
+By~(a), an argument that uses quadratic-character information about $P_d$ proves the same for $P_d^3$, whose
+exponents are all odd and $\ge3$: it can at best produce primes with $w_p$ odd, which is why Theorem~\ref{nw:thm:main}
+counts $\NW+\SW$ and cannot separate $w_p=1$ from $w_p=3$. Characters of order $m$ see $w_p\bmod m$. By~(b), no
+congruence condition can show that $P_d$ is not powerful, which is what \textup{(H)} predicts. With
+Lemma~\ref{nw:lem:shapeinv} this is~(R2).
+
+\medskip
+Theorems~\ref{nw:thm:omega4} and~\ref{nw:thm:omega6} reduce the problem to an almost-prime statement about the thin
+sequence of Mersenne numbers. The usual sieve input for such a statement is at least as strong as its conclusion.
+For integers $a_1,\dots,a_X$ put $A_m=\#\{i:\ m\mid a_i\}$.
+
+\begin{theorem}[sieve wall]\label{ba:thm:sieve}
+Let $a_1,\dots,a_X$ \textup($X\ge2$\textup) be pairwise coprime positive integers, let $D\ge1$, let $g$ be a
+real-valued multiplicative function, and put
+\[
+\mathcal R(D)=\sum_{m\le D,\ \mu^2(m)=1}\bigl|A_m-Xg(m)\bigr|.
+\]
+Let $\mathcal P_2(D)$ be the set of $i$ such that $a_i$ has two distinct prime factors $q_1,q_2$ with $q_1q_2\le D$.
+Then $(1-\frac1X)\,\#\mathcal P_2(D)\le\mathcal R(D)$, and every $i$ with $\omega(a_i)\ge\max(2,2\log a_i/\log D)$ lies
+in $\mathcal P_2(D)$. Hence all but at most $2\mathcal R(D)$ of the $a_i$ satisfy
+$\omega(a_i)<\max\bigl(2,2\log a_i/\log D\bigr)$.
+\end{theorem}
+\begin{proof}
+For $i\in\mathcal P_2(D)$ fix such $q_1,q_2$. By pairwise coprimality $a_i$ is the only member divisible by $q_1$, by
+$q_2$ or by $q_1q_2$, so $A_{q_1}=A_{q_2}=A_{q_1q_2}=1$, and the triples $\{q_1,q_2,q_1q_2\}$ belonging to different $i$
+are disjoint. Put $u_j=Xg(q_j)$ and $e_j=|1-u_j|$, so that $Xg(q_1q_2)=u_1u_2/X$ and $|u_j|\le1+e_j$. The three terms
+of $\mathcal R(D)$ at $q_1,q_2,q_1q_2$ sum to at least $1-\frac1X$: this is clear if $e_1\ge X-1$, and otherwise
+\[
+e_1+e_2+\Bigl|1-\frac{u_1u_2}X\Bigr|\ \ge\ e_1+e_2+1-\frac{(1+e_1)(1+e_2)}X
+=\Bigl(1-\frac1X\Bigr)(1+e_1)+e_2\Bigl(1-\frac{1+e_1}X\Bigr)\ \ge\ 1-\frac1X .
+\]
+Summing over $i\in\mathcal P_2(D)$ gives the first claim. If $a=a_i$ has $k=\omega(a)\ge2$ prime factors
+$q_1<q_2<\dots<q_k$, then $a\ge q_1q_2\,q_2^{k-2}\ge(q_1q_2)^{k/2}$, so $q_1q_2\le a^{2/k}\le D$ as soon as
+$k\ge2\log a/\log D$. Finally $X/(X-1)\le2$.
+\end{proof}
+
+The sum $\mathcal R(D)$ involves only moduli with at most two prime factors, so the conclusion holds for every notion
+of level of distribution that controls these, with any multiplicative main term. For distinct primes $\ell,\ell'$ we
+have $\gcd(M_\ell,M_{\ell'})=1$, and $\log M_\ell/\log D<1/\theta$ for $\ell\le N$ and $D=2^{\theta N}$:
+
+\begin{corollary}[Mersenne almost-primes]\label{ba:cor:sieve}
+Let $0<\theta\le1$. If for some multiplicative $g$ the remainder $\mathcal R(2^{\theta N})$ of the family
+$(M_\ell)_{\ell\le N\ \mathrm{prime}}$ is $o(\pi(N))$, then $\omega(M_\ell)<\max(2,2/\theta)$ for all but $o(\pi(N))$ primes
+$\ell\le N$.
+\end{corollary}
+
+Weighted sieves that produce $\Omega(M_\ell)\le k$ need a level $2^{\theta N}$ with fixed $\theta>0$. By
+Corollary~\ref{ba:cor:sieve} this input already bounds $\omega(M_\ell)$ for almost all $\ell$, which is more than the
+output and is expected to be false: in the Poisson model for the prime factors of $M_\ell$, $\omega(M_\ell)\to\infty$
+for almost all $\ell$ \lab{H}. Enlarging the family does not help: composite exponents add nothing, since
+$\Omega(M_\ell)\le\Omega(M_n)$ for $\ell\mid n$; the primitive parts $P_d$ are again pairwise coprime; and a denser
+family such as $\{k2^n-1\}$ has members $f$ with $1093\,\|\,f$, so that $p\,\|\,f$ no longer certifies $w_p=1$. This
+is~(R4) for sieves.
+
+\medskip
+For a single prime, the analytic approach is through the homomorphism $q_p:(\Z/p^2)^\times\to\Z/p$,
+$a\mapsto(a^{p-1}-1)/p\bmod p$, whose kernel $K_p$ is the subgroup of order $p-1$: one expands the indicator of $K_p$ in
+the characters $a\mapsto e(jq_p(a)/p)$ and bounds the sums with $j\ne0$ uniformly in $j$. The next theorem says when
+this can certify a prime.
+
+\begin{theorem}[uniform Fourier certificates are orbit-dominated]\label{ba:thm:fourier}
+Let $p$ be an odd prime, $\varrho:(\Z/p^2)^\times\to[0,\infty)$, and
+\[
+m_t=\sum_{q_p(a)=t}\varrho(a)\ \ (t\in\Z/p),\qquad\|\varrho\|_1=\sum_a\varrho(a),\qquad
+S_j=\sum_a\varrho(a)\,e\bigl(jq_p(a)/p\bigr).
+\]
+Let $\mathcal O=\{2^k\bmod p^2:\ 0\le k<\ord_p(2)\}$ and $\varrho(\mathcal O)=\sum_{a\in\mathcal O}\varrho(a)$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item If $p$ is Wieferich, then $m_0\ge\varrho(\mathcal O)$. Hence if $B\ge\max_{j\ne0}|S_j|$ and
+\begin{equation}\label{ba:eq:fcert}
+\frac{\|\varrho\|_1}p+\frac{(p-1)B}p<\varrho(\mathcal O)
+\end{equation}
+\textup(a \emph{Fourier certificate}\textup), then $p$ is non-Wieferich.
+\item If a Fourier certificate exists, then
+$\varrho(\mathcal O)^2>(1-\frac1p)\bigl(\sum_a\varrho(a)^2-\|\varrho\|_1^2/p\bigr)$. In particular, for
+$\varrho=\mathbf 1_{\mathcal A}$ with $|\mathcal A|\le p/2$, a certificate forces
+$|\mathcal A\cap\mathcal O|^2>(1-\frac1p)|\mathcal A|/2$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(a) If $q_p(2)=0$, then $q_p(2^k)=kq_p(2)=0$, so $\mathcal O\subseteq K_p$ and $m_0\ge\varrho(\mathcal O)$. By
+orthogonality $m_0=\frac1p\sum_{j}S_j\le\|\varrho\|_1/p+(p-1)B/p$, contradicting~\eqref{ba:eq:fcert}.
+(b) $S_j=\sum_tm_te(jt/p)$ and $S_0=\|\varrho\|_1$, so Parseval gives
+$(p-1)B^2\ge\sum_{j\ne0}|S_j|^2=p\sum_tm_t^2-\|\varrho\|_1^2$. By~\eqref{ba:eq:fcert}, $\varrho(\mathcal O)>(p-1)B/p$,
+hence $\varrho(\mathcal O)^2>\frac{p-1}{p^2}\bigl(p\sum_tm_t^2-\|\varrho\|_1^2\bigr)$; and $m_t^2\ge\sum_{q_p(a)=t}\varrho(a)^2$
+because $\varrho\ge0$. For $\varrho=\mathbf 1_{\mathcal A}$, $\sum\varrho^2=\|\varrho\|_1=|\mathcal A|$ and
+$|\mathcal A|-|\mathcal A|^2/p\ge|\mathcal A|/2$.
+\end{proof}
+
+So a bound for $\max_{j\ne0}|S_j|$ that is uniform in the frequency certifies $p$ only if the weight on the orbit of
+$2$ modulo $p^2$ is of the order of the $\ell^2$-norm of $\varrho$: the weight must already sit on the orbit, which is
+the fixed-base problem again. The bounds of~\cite{Shparlinski13,Shkredov14,BFKS10} for sums of $e(jq_p(a)/p)$ over
+intervals are uniform in $j\ne0$, so they cannot certify an individual prime.
+
+\begin{remark}[Diophantine bounds]\label{ba:rem:dioph}
+Linear forms in logarithms~\cite{Matveev00} give \emph{upper} bounds for the exponents in $P_d=\prod p_i^{a_i}$, while
+\textup{(H)} asks only that every $a_i\ge2$; bounds for $S$-unit equations are exponential in $|S|$ \lab{L, recalled},
+and here $S$ grows with $n$~(R5). The $k$-term $abc$ conjecture~\cite{BrowkinBrzezinski94} (quoted from secondary
+sources) contradicts \textup{(H)} on a relation between products of Mersenne numbers only if their logarithms sum to
+at most $\frac2{2k-5+\varepsilon}$ times the largest one, whereas relations such as $M_a+2^aM_b=M_{a+b}$ give twice the
+largest; the only family we know that meets the condition is the triple $(1,M_n,2^n)$ itself~(R6).
+\end{remark}
+
+\subsection{Specific points: the orbit dictionary}\label{ba:sec:orbit}
+
+A different family of approaches treats $2$ as a specific point of a system in which generic points are understood:
+the doubling map on $\R/\Z$, uniform distribution of $\lambda^{p-1}/p^2$, continued fractions, digits. We show that
+all of these formulations reduce, prime by prime, to the vanishing of the single number
+\[
+x_p=\Bigl\{\frac{q_p(2)}p\Bigr\}=\frac{r_p}p,\qquad r_p=q_p(2)\bmod p\in\{0,\dots,p-1\},
+\]
+which they see either exactly, as a datum of $2\bmod p^2$, or not at all. For an odd prime $p$ put $d=\ord_p(2)$,
+$h_p=2^{p-1}\bmod p^2=1+p\,r_p$, and
+\[
+O_p=\Bigl\{\frac{2^k\bmod p^2}{p^2}:k\ge0\Bigr\},\qquad
+A_p=\Bigl\{\frac a{p^2}:\ 0<a<p^2,\ a\bmod p\in\langle2\rangle\subseteq\F_p^\times\Bigr\},
+\]
+so that $O_p$ is the orbit of $1/p^2$ under $x\mapsto2x\bmod1$. For a finite set $Y\subset[0,1)$ let
+$D^*(Y)=\sup_{0\le t\le1}\bigl|\#(Y\cap[0,t))/|Y|-t\bigr|$ be its star discrepancy, and let $\|x\|$ be the distance to
+the nearest integer.
+
+\begin{theorem}[orbit dictionary]\label{ba:thm:orbit}
+For a prime $p\ge5$ the following are equivalent.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $p$ is non-Wieferich.
+\item $\ord_{p^2}(2)=pd$; equivalently, the binary expansions of $1/p$ and $1/p^2$ have different periods.
+\item $O_p+\frac1p=O_p$; equivalently $O_p=A_p$.
+\item $D^*(O_p)<1/(2d)$; in this case $D^*(O_p)\le1/p$, and $\sum_{x\in O_p}e(kx)=0$ for every integer $k$ prime to $p$.
+\item $\|2^{p-1}/p^2\|>p^{-2}$; in this case $\|2^{p-1}/p^2\|\ge(p-1)/p^2$.
+\item Every partial quotient of the continued fraction of $h_p/p^2$ is at most $p+1$.
+\item The base-$p$ expansion $2^{p-1}=\sum_jd_jp^j$ has $d_1\ne0$.
+\end{enumerate}
+If $p$ is Wieferich, then $|O_p|=d$, $\{2^{p-1}/p^2\}=p^{-2}$, $h_p/p^2=[0;p^2]$, and $d_0=1$, $d_1=\dots=d_{w_p-1}=0$.
+\end{theorem}
+\begin{proof}
+Identify $O_p$ with $H=\langle2\rangle\subseteq(\Z/p^2)^\times$. Reduction modulo $p$ maps $H$ onto $\langle2\rangle\bmod p$,
+and its kernel in $(\Z/p^2)^\times$ is $U=\{1+pt\}$, cyclic of order $p$; so $|H\cap U|=\ord_{p^2}(2)/d\in\{1,p\}$.
+
+(i)$\Leftrightarrow$(ii)$\Leftrightarrow$(iii). $\ord_{p^2}(2)=d$ if and only if $p^2\mid2^d-1$, i.e.\ $w_p\ge2$, and
+the binary periods of $1/p$, $1/p^2$ are $d$ and $\ord_{p^2}(2)$. Translation by $1/p$ is $a\mapsto a+p$ on residues. If
+$U\subseteq H$ and $a\in H$, then $a+p=a(1+pa^{-1})\in H$, and $H$ is the full preimage of $\langle2\rangle\bmod p$,
+which is $A_p$. Conversely, if $H+p=H$, then $1+p\in H\cap U$ has order $p$.
+
+(i)$\Leftrightarrow$(v)$\Leftrightarrow$(vii). Since $2^{p-1}\equiv1+p\,r_p\pmod{p^2}$, we have
+$\{2^{p-1}/p^2\}=x_p+p^{-2}$ and $d_0=1$, $d_1=r_p$. If $r_p=0$ the fractional part is $p^{-2}$; if $r_p\ge1$ it lies
+in $[(p+1)/p^2,\,1-(p-1)/p^2]$. The digits at a Wieferich prime are those of $2^{p-1}=1+p^{w_p}u$, $p\nmid u$.
+
+(i)$\Leftrightarrow$(vi). If $r_p=0$, then $h_p/p^2=[0;p^2]$. Let $r=r_p\ge1$, $h=1+pr$, and let $P_i/Q_i$ be the
+convergents of $h/p^2=[0;a_1,\dots,a_s]$. For $i<s$ one has $a_{i+1}\le p^2/(Q_i|m_i|)$ with
+$m_i=hQ_i-p^2P_i=Q_i+p(rQ_i-pP_i)\ne0$. If $Q_i\ge p$ this gives $a_{i+1}\le p$. If $Q_i\le p-1$, then $p\nmid rQ_i$, so
+$|m_i|\ge p-Q_i$, and $a_{i+1}\le p^2/(Q_i(p-Q_i))\le p^2/(p-1)<p+2$.
+
+(i)$\Leftrightarrow$(iv), \emph{sketch}. Over each $g\in\langle2\rangle\bmod p$ the set $A_p$ contains the $p$ points
+$(g+jp)/p^2$, equally spaced with gap $1/p$, whose exponential sum at a frequency prime to $p$ vanishes; counting
+them in $[0,t)$ gives $D^*(A_p)\le1/p$, and $D^*(A_p)\le1/(p(p-1))$ if $d=p-1$, so $D^*(A_p)<1/(2d)$ always. If $p$ is
+Wieferich, $O_p$ has $d$ points, and every set of $d$ points has $D^*\ge1/(2d)$. We omit the counting.
+\end{proof}
+
+Hence there are infinitely many non-Wieferich primes if and only if $\limsup_pp^2\|2^{p-1}/p^2\|>1$, if and only if
+for every $y$ some finite set $\mathcal P$ of primes $>y$ has $|\sum_{p\in\mathcal P}e(x_p)|<|\mathcal P|$: any saving at
+all in such sums is the problem restated. Each form in the theorem is a function of $2\bmod p^2$ and takes the
+Wieferich value at an integer $\Omega\equiv\omega_p\pmod{p^2}$, whose orbit is the subgroup $H_d$ of order $d$; the
+Dedekind sum of Proposition~\ref{ba:prop:local}(b) is an eighth form. Exponential-sum and discrepancy bounds for subgroups (e.g.~\cite{BGK06}, recalled) take as input only the size
+of the subgroup; the size of $\langle2\rangle\bmod p^2$ known a priori is $d$, the group $H_d$ has that size and the
+same reduction modulo $p$, and no bound valid for all subgroups of order $\ge d$ can be better than $1/(2d)$, the
+threshold in~(iv). Likewise, the known lower bounds for the number of non-zero digits of $2^n$ in a fixed
+base~\cite{Stewart80} \lab{L, recalled} are far too weak for~(vii).
+
+The equidistribution form looks archimedean (it resembles Mahler's problem on $\{(3/2)^n\}$) and is not. The number
+$\{\lambda^{p-1}/p^2\}=\{q_p(\lambda)/p\}+p^{-2}$ depends only on $\lambda\bmod p^2$, so it is defined for
+$\lambda\in\widehat\Z$; for Haar-almost every $\lambda$ the components are independent and $q_p(\lambda)$ is uniform on $\Z/p$,
+so the sequence is equidistributed by the strong law of large numbers, whereas at the Teichm\"uller fake $\Omega=(\omega_p)_p$
+it equals $p^{-2}$ for every odd $p$. So ``$\{2^{p-1}/p^2\}$ is equidistributed over the primes'' is a specific-point
+problem in $\widehat\Z$, and the only archimedean input available is that $2$ lies in $\Z$.
+
+\subsection{Arithmetic derivatives and floor/remainder recipes}\label{ba:sec:deriv}
+
+Section~\ref{sec:nw} recast rung~2 as the existence of Leibniz maps with small additivity defect on
+$1+M_n=2^n$ (Lemma~\ref{nw:lem:defect}, Corollary~\ref{nw:cor:MSslack}). We show that a Leibniz map cannot be
+\emph{exactly} additive on the family unless it is trivial, and that floors and remainders, the operations which are
+discontinuous in the base, contribute only integers that do not depend on the base. Let $D=D_c$ be a Leibniz map with
+integer weights, as in Section~\ref{nw:sec:leibniz}; recall that $v_p(D(N))\ge v_p(N)-1$. We say that $D$ is
+\emph{additive on $1+M_n=2^n$} if $D(M_n)=D(2^n)$, i.e.\ $D(M_n)=n2^{n-1}c_2$.
+
+\begin{theorem}[exact additivity on the family]\label{ba:thm:additive}
+Let $D=D_c$ have integer weights, let $q$ be an odd prime and $d=\ord_q(2)$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item If $q$ is Wieferich and $D$ is additive on $1+M_d=2^d$, then $q^{w_q-1}\mid c_2$.
+\item If $q$ is non-Wieferich and $D$ is additive on $1+M_n=2^n$ for $n=d$ and $n=qd$, then $q\mid c_2$.
+\item If $D$ is additive on $1+M_n=2^n$ for all $n\ge2$, then $c_2=0$, $D(M_n)=0$ for all $n$, and $q\mid c_q$ for every
+odd prime $q$ with $q\nmid w_q$. On integers composed of $2$ and such primes, $D(N)=N\cdot\lambda(N)$ with $\lambda$ completely additive
+and integer-valued, so $v_p(D(N))\ge v_p(N)$: $D$ lowers no valuation.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(a) $D(M_d)=d2^{d-1}c_2$, while $v_q(D(M_d))\ge v_q(M_d)-1=w_q-1$ and $q\nmid d2^{d-1}$.
+
+(b) Here $v_q(M_d)=1$. Put $S=M_{qd}/M_d=\sum_{j=0}^{q-1}2^{dj}$, $A=M_d/q$ and $B=S/q$. Since $2^d=1+qA$,
+$S\equiv\sum_j(1+jqA)\equiv q\pmod{q^2}$, so $B\equiv1\pmod q$ and $v_q(S)=1$. Modulo $q$ only the terms at $q$ survive
+in $D$: $D(M_d)\equiv c_qA$ and $D(S)\equiv c_qB\equiv c_q$. Additivity at $n=d$ gives $c_qA\equiv d2^{d-1}c_2\pmod q$. At
+$n=qd$ the Leibniz rule gives $D(M_{qd})=M_dD(S)+SD(M_d)=q\bigl(AD(S)+Bd2^{d-1}c_2\bigr)$, and additivity says that this
+equals $qd2^{qd-1}c_2$. Dividing by $q$ and reducing modulo $q$, with $2^{d-1}\equiv2^{qd-1}\equiv\frac12$, we get
+$c_qA+\frac d2c_2\equiv\frac d2c_2$. So $c_qA\equiv0$, hence $\frac d2c_2\equiv0$ and $q\mid c_2$, as $q\nmid d$.
+
+(c) By (a) and (b) every odd prime divides $c_2$, so $c_2=0$ and $D(M_n)=0$. At $n=d$ all terms of $D(M_d)$ other
+than $c_qw_qM_d/q$ are divisible by $q^{w_q}$, and $v_q(M_d/q)=w_q-1$; so $q\mid w_qc_q$. Finally
+$\lambda(N)=\sum_pv_p(N)c_p/p$.
+\end{proof}
+
+Theorem~\ref{ba:thm:additive} is requirement~(R7) made unconditional. Over $\F_q[T]$ the derivative $t'$ is divisible
+by all Wieferich primes of $t$, and $t'=0$ exactly when every prime is Wieferich (Proposition~\ref{nw:prop:ff}). Over
+$\Z$ exact additivity on the family makes $c_2$ an integer ``$2'$'' divisible by every odd prime, hence zero. A
+useful derivation must therefore fail to be additive on all but finitely many triples of the family, or depend on $n$.
+
+\medskip
+Among the operations met so far, only floors and remainders are not $r$-adically continuous in the base. To see
+what they can add, let $\REM_n$ be the class of functions $\cW:\Z\to\Z$ computed by finite circuits whose inputs are
+the base variable $a$ and integer constants (which may depend on $n$), with gates $+$, $-$, $\times$,
+$\lfloor X/Y\rfloor$, $X\bmod Y$ (where $Y\ne0$) and $\gcd(X,m)$ with $m$ constant; fixed powers $a^n$ are products, and
+exponentiation with a computed exponent is not a gate. $\REM^0_n$ is the subclass in which every divisor $Y$ is a
+constant. Let $r\in \mathcal Q(n)$ and $L\ge1$ with $v_r(L)\le w_r$; then integers $a\equiv2\pmod L$ of every large depth at $r$
+exist. We say that $\cW$ \emph{passes the deep-fake test at $r$} (in the class of $2$ modulo $L$) if, for all large
+$\kappa$, every sufficiently large $a\equiv2\pmod L$ of depth $\kappa$ has $v_r(\cW(a))\ge\kappa-1$; by
+Theorem~\ref{ba:thm:teich}(a) this is condition~(i) of~(S1) for the base $a$.
+
+\begin{theorem}[floors add only base-free integers]\label{ba:thm:rem}
+Let $n\ge2$ and $\cW\in\REM_n$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item \textup{(Normal form.)} There are $L\ge1$, $a_0$ and polynomials $P_b\in\Q[x]$ \textup($b\bmod L$\textup), each
+integer-valued on $b+L\Z$, with $\cW(a)=P_{a\bmod L}(a)$ for all $a\ge a_0$. If $\cW\in\REM_n^0$, this holds for all
+$a\in\Z$. Define the \emph{shadow} $\cW^\infty(a)=P_{a\bmod L}(a)$ for all $a\in\Z$ and the \emph{escape}
+$E_n=\cW(2)-\cW^\infty(2)\in\Z$; so $E_n=0$ on $\REM_n^0$.
+\item \textup{(Fakes see only the shadow.)} Let $\Delta$ be a common denominator of the $P_b$, $R_0=\{r\in \mathcal Q(n):r\nmid
+L\Delta\}$ and $Z_0=\prod_{r\in R_0}r^{w_r}$. If $\cW$ passes the deep-fake test at every $r\in R_0$, then
+$\cW(2)\equiv E_n\pmod{Z_0}$, where $Z_0\ge M_n/\bigl(n2^{\omega(n)\sqrt n}\prod_{r\in \mathcal Q(n),\,r\mid L\Delta}r^{w_r}\bigr)$. In
+particular, on $\REM_n^0$, $\cW(2)=0$ or $|\cW(2)|\ge Z_0$.
+\item \textup{(No closure.)} For every integer $C_n$, the recipe $\cW(a)=C_n\lfloor3/a\rfloor$ has shadow $0$, passes
+every deep-fake test, and has $\cW(2)=C_n$. For $C_n=M_n/\rad M_n$ it satisfies~\textup{(i)}, and it
+satisfies~\textup{(ii)} if and only if $\rad M_n>M_n^{1/2}$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}[Sketch]
+(a) Induction over the circuit, refining $L$ and raising $a_0$. Functions of the stated form are closed under ring
+operations. If $P$ is integer-valued on $b+L\Z$ and $m\ge1$, then $k\mapsto P(b+Lk)\bmod m$ is periodic, because
+$P(b+Lk)$ is an integer combination of the $\binom kj$. Hence $X\bmod y$, $\lfloor X/y\rfloor=(X-(X\bmod y))/y$ and
+$\gcd(X,m)$ are of the stated form for constants $y,m$. For a non-constant divisor $Y=Q(a)$ on a class where
+$X=P(a)$, divide in $\Q[x]$: $P=SQ+T$ with $\deg T<\deg Q$. Then $T(a)/Q(a)\to0$ with eventually constant sign,
+$\{S(a)\}$ is periodic, and for large $a$
+\[
+\lfloor X/Y\rfloor=S(a)-\{S(a)\}-\bigl[\{S(a)\}=0\text{ and }T(a)/Q(a)<0\bigr];
+\]
+this is the only step that needs $a\ge a_0$. We omit the bookkeeping of periods and denominators.
+
+(b) Let $r\in R_0$ and let $b$ be the class of $2$. Since $r\nmid L$, deep fakes exist, and for them $\cW(a)=P_b(a)$
+with $P_b\in\Z_{(r)}[x]$, an $r$-analytic function. By Theorem~\ref{ba:thm:teich}(b) and the argument
+of~\ref{ba:thm:teich}(d), passing the test forces $P_b(\omega_r)=0$, whence $v_r(\cW^\infty(2))=v_r(P_b(2))\ge w_r$. So
+$\cW(2)=\cW^\infty(2)+E_n\equiv E_n\pmod{Z_0}$; the bound for $Z_0$ is that of Theorem~\ref{ba:thm:teich}(d).
+
+(c) $\lfloor3/a\rfloor=0$ for $a\ge4$ and $\lfloor3/2\rfloor=1$; and $v_p(C_n)=v_p(M_n)-1$ for all $p\mid M_n$.
+\end{proof}
+
+Thus floors against fixed moduli reduce to residues. A recipe that genuinely uses the archimedean position of $2$ is one with $E_n\ne0$, and its entire
+archimedean content is that one integer, which is the same for every base and which the fakes cannot test. Part~(c)
+shows that no barrier of this kind can go further: a theorem excluding all $\REM$ recipes that satisfy~(i), (ii)
+and the deep-fake test would refute rung~3 itself. What remains of~(S1) is a uniformity or complexity constraint on
+how an integer satisfying~(i) and~(ii) can be produced from $n$ alone.
+
+\begin{remark}[an automated search]\label{ba:rem:search}
+\lab{C} A search through $360\,822$ candidates for $\cW_n$, built from $104$ atoms ($q$-binomials, Pad\'e and Hankel
+data, Buium's $\delta_2,\delta_3$, floors and remainders) and tested at $(n,r)=(364,1093)$, $(1755,3511)$, at
+Wieferich pairs for other bases and at fakes of depth up to $10$, found no candidate satisfying~(i) and~(ii)
+(computation, not part of the accompanying scripts). Its lesson is~(R3): all known Wieferich pairs $(a,r)$ have index
+$(r-1)/\ord_r(a)\le6$ and exponent $2$, so the base-free integer $n\prod_{d\mid n}\prod_{k\le6}(kd+1)$, of size $\exp(n^{o(1)})$, passes
+every true test available, although it reaches only primes $r\le6n+1$ and fails at fakes of depth $\ge3$.
+\end{remark}
+
+\subsection{Modular methods}\label{ba:sec:modular}
+
+Specification~(S3) concerns the Frey curves $T_n:y^2=x(x+1)(x+2^n)$, of conductor $N_n=2\rad M_n$
+(Proposition~\ref{nw:prop:frey}). By Proposition~\ref{nw:prop:moddeg} the modular degree $\delta_n$ of $T_n$ is a dual
+encoding of $\rad M_n$: a bound $\delta_n\le N_n^{C}$ for infinitely many $n$ is equivalent to rung~2, and
+$\delta_n\le N_n^{3-\delta}$ would give infinitely many non-Wieferich primes. This route passes the fake, since the
+size of $2$ enters through the period lattice of $T_n$. It fails at~(R5), and we locate the step. Let
+$\TT=\Z[T_p:p\nmid N_n]$ be the Hecke algebra (Hecke operators carry a prime subscript) acting on $\bigoplus_{m\mid N_n}S_2(m)^{\mathrm{new}}$, let
+$\chi_c:\TT\to\cO_{K_c}$ be its eigen-systems, grouped in Galois classes $c$, with $\chi_0$ (class $c_0$) that of the
+newform $f_n$ of $T_n$, and put $\eta(c)=[\Z:\chi_0(\ker\chi_c)]$. Every unconditional bound for $\delta_n$ that we know
+runs through the chain \lab{L, read in~\cite{PastenJNT}; the first divisibility recalled}
+\begin{equation}\label{ba:eq:chain}
+\delta_n\ \Big|\ \bigl[\Z:\chi_0\bigl({\textstyle\bigcap_{c\ne c_0}}\ker\chi_c\bigr)\bigr]\ \Big|\ \prod_{c\ne c_0}\eta(c),
+\qquad \eta(c)\ \big|\ P_c\bigl(a_\ell(f_n)\bigr)\ \text{ if }\chi_c(T_\ell)\ne a_\ell(f_n),
+\end{equation}
+where $P_c$ is the minimal polynomial of $\chi_c(T_\ell)$, so that $\eta(c)\le(4\sqrt\ell)^{\#c}$. A
+\emph{congruence certificate} is an upper bound for $\delta_n$ obtained from~\eqref{ba:eq:chain} as a function of the
+ring $\TT$ and of finitely many values $\chi_0(T_{m_1}),\dots,\chi_0(T_{m_k})$.
+
+\begin{proposition}[modular barriers]\label{ba:prop:modular}
+Let $n\ge5$, with the notation above.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item \textup{(Monotonicity.)} If $\chi_0\equiv\chi_c\pmod{\mathfrak l}$ on all $T_p$ for a prime $\mathfrak l$ of
+$K_c$, then $\mathfrak l\cap\Z$ divides $\eta(c)$. For $c\ne c_0$, $\eta(c)$ is the least non-zero value of
+$|\chi_0(t)|$, $t\in\ker\chi_c$.
+\item \textup{(Level-uniformity.)} A congruence certificate is the same for every newform $f'$ of level $N_n$ with
+$a_{m_i}(f')=a_{m_i}(f_n)$, and bounds the modular degree of each of them.
+\item \textup{(Eisenstein overshoot.)} Let $E_2(n)$ be the number of classes $c$ for which some prime
+$\mathfrak p\mid2$ of $K_c$ has $\chi_c(T_p)\equiv0\pmod{\mathfrak p}$ for all $p\nmid N_n$. Then
+$\sum_{c\ne c_0}\log\eta(c)\ge(E_2(n)-1)\log2$.
+\item \textup{(Cost.)} The number of eigen-systems is at least $\varphi(N_n)/12-O(\tau(N_n))\gg N_n/\log\log N_n$,
+while at most $\tau(n)$ curves $T_m$ with $m\ge5$ have conductor dividing $N_n$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}[Sketch]
+(a) $\TT$ is generated by the $T_p$, so $\chi_0\equiv\chi_c$ on $\TT$ and $\chi_0(\ker\chi_c)\subseteq\mathfrak l\cap\Z$;
+and $\eta(c)$ is the positive generator of the ideal $\chi_0(\ker\chi_c)$. (b) is immediate from the definition:
+\eqref{ba:eq:chain} uses only $\TT$, which depends on the level, and the chosen values of $\chi_0$. (c) Since
+$T_n[2]\subseteq T_n(\Q)$ injects into $T_n(\F_p)$, $a_p(f_n)$ is even for odd $p\nmid N_n$; apply~(a) with
+$\mathfrak l=\mathfrak p$. (d) For squarefree $N$, $\dim S_2(N)^{\mathrm{new}}=\varphi(N)/12+O(\tau(N))$ and
+$\varphi(N)\gg N/\log\log N$ \lab{L, recalled}; and for $m\ge5$ Zsigmondy's theorem~\cite{Zsigmondy1892} \lab{L, recalled} gives
+$\rad M_m\mid\rad M_n$ only if $m\mid n$. We have not written out the dimension count.
+\end{proof}
+
+Each eigen-system in~\eqref{ba:eq:chain} costs a factor up to $4\sqrt\ell$, whether or not a congruence exists; this
+is why the known bounds for the Faltings height are $h_{\mathrm F}(E)\ll N\log N$ (Murty--Pasten~\cite{MurtyPasten13}, as quoted
+in~\cite{PastenJNT}) and $h_{\mathrm F}(E)\ll N$ in the semistable case~\cite{Pasten26} (an AI-assisted preprint), linear in the
+level where~(R5) asks for $\log N$. On $T_n$ they give at best $\rad M_n\gg n$, less than the known rung~0. The
+proposition says
+that the family cannot repair this. By~(a), every structural input from the family (the rational $2$-torsion, level
+lowering, the map $n\mapsto2n$) is a congruence and yields \emph{lower} bounds for the $\eta(c)$; an upper bound needs
+an element of $\ker\chi_c$, that is, information about the other eigen-system. By~(b), a certificate polynomial in
+$N_n$ would bound the height polynomially for every elliptic curve of conductor $N_n$ with the same finitely many
+$a_m$, a statement not about the orbit $2^n$. By~(c), the full $2$-torsion that defines the family makes the product in~\eqref{ba:eq:chain} overshoot, and by~(d) the family
+meets a vanishing proportion of the eigen-systems. The only step of~\eqref{ba:eq:chain} that is neither an identity nor
+level-uniform is the passage from the intersection to the product, and a method that computes the exact index for
+$f_n$ computes $\delta_n$, that is, $N_n2^n$ up to a factor $n^{O(1)}$ (Proposition~\ref{nw:prop:moddeg}). So the
+modular route meets~(R1)--(R4) and~(R6)--(R9), and is an exact reformulation of rung~2 with no family-specific lever.
+
+
+\subsection{Counting on the base axis: what an input can see}\label{ba:b:sec:inputs}
+
+Section~\ref{sec:twobases} proved theorems along the base axis by counting, from Matthews' bound
+(Lemma~\ref{tb:lem:matthews}) to the almost-all theorems for $h(p)$ (Theorems~\ref{tb:thm:F1}, \ref{tb:thm:F4}). The
+criteria that would finish the job ask for more: $M(y)\le cy$ with an explicit constant
+(Proposition~\ref{tb:prop:mcrit}), or $T^\circ(D)\le(2-\delta)D\log D$ (Theorem~\ref{tb:thm:Tcrit}). We now show that
+counting stops exactly there. We formalise ``counting'' by five types of input and show that sets of \emph{virtual
+primes}, which do not exist, satisfy all of them and have mass $\gg y^{3/2}$; at prime indices one virtual witness for
+every prime suffices; and for \textup{(2B)} even a complete count would not help, because averaging is blind to the
+diagonal $\ell=p$. Nothing here proves \textup{(2B)}, or that $G(p)=1$ or $b_p\le B$ infinitely often.
+
+\emph{Notation.} We use $u_e,v_e$, the height $h(e)=\log\max(u_e,v_e)\ge\log2\cdot\|e\|_\infty$, the lattice gcd $g_p$, the
+fields $K_k$ and $M^+(y)=\sum_{d(q)\le y}\Lambda(q)$ as in Section~\ref{sec:twobases}; $g_p'$ is the part of $g_p$ prime to
+$p$, and $|N|_{6'}$ the part of an integer $N$ prime to $6$. For a prime $m$ the sublattices of $\Z^2$ of index $m$ are the
+$m+1$ lattices $\{e:\alpha e_1+\beta e_2\equiv0\pmod m\}$, $(\alpha:\beta)\in\mathbb P^1(\F_m)$; a vector
+$e\not\equiv0\pmod m$ lies in exactly one of them, and a vector $e\equiv0$ in all. We put
+$\Pi_y=\sum_{p\in\cP_y}\log G(p)=\sum_{d_\ell\in\cP_y}w_\ell\log\ell$ and $\Pi^\circ_y=\sum_{p\in\cP_y}\log\rad G(p)$; recall that the
+witnesses of $p$ are the primes with $d_\ell=p$.
+
+\begin{definition}[configurations and input types]\label{ba:def:inputs}
+A \emph{configuration} is a finite or countable set $\cV$ of pairs $(\ell,\Lambda)$ with $\ell\ge5$ prime and
+$\Lambda\subset\Z^2$ a lattice such that $\Z^2/\Lambda$ is cyclic, of order $m(\Lambda)$. Its \emph{mass} is $\sum_{\cV}\log\ell$,
+and $G^{\cV}(n)=\prod_{(\ell,\Lambda)\in\cV,\ n\Z^2\subseteq\Lambda}\ell$. The \emph{real} configuration is
+$\{(\ell,\Lambda_\ell)\}$; its part with $d_\ell\le y$ has mass at most $M(y)$. The \emph{input types} are the following
+statements, all true for the real configuration.
+\begin{enumerate}[label=\textup{(I\arabic*)},leftmargin=*]
+\item \emph{Congruences and sieves.} Each $\ell$ is prime and $\ell\equiv1\pmod{m(\Lambda)}$; and all bounds for primes in
+residue classes (Brun--Titchmarsh, sieves, Bombieri--Vinogradov), applied to the $\ell$ with a given $m(\Lambda)$.
+\item \emph{Bounded Kummer data.} For a fixed $K_0$ and every $k\le K_0$: $k$ divides $(\ell-1)/m(\Lambda)$ iff $\ell$
+splits completely in $K_k$.
+\item \emph{Archimedean budget.} For every $e\ne0$: $\sum_{(\ell,\Lambda)\in\cV,\ e\in\Lambda}\log\ell\le\log|u_e-v_e|_{6'}$
+(each such real $\ell$ divides $u_e-v_e$).
+\item \emph{gcd sizes.} $\log G^{\cV}(n)$ is small for every $n$; the known bound for the real configuration is $o(n)$,
+by Bugeaud--Corvaja--Zannier~\cite{BCZ03} \lab{L, via~\cite{Silverman20}}.
+\item \emph{GRH--Chebotarev counts.} For each Galois field $F$ attached to the data (such as $K_t$), the number of
+$\ell\le x$ asserted to split completely in $F$ is $\li(x)/[F:\Q]$ up to the error term of effective Chebotarev under
+GRH~\cite{LO77,Serre81}, which is $\gg x^{1/2}\log x$.
+\end{enumerate}
+An upper bound is \emph{derived from} a set of input types if it holds for every configuration that satisfies them.
+\end{definition}
+
+The last sentence is what makes the results below barrier theorems: they exhibit configurations, and say nothing
+about arguments that use more. The large sieve is a counting input that is \emph{not} among \textup{(I1)--(I5)}
+(Subsection~\ref{ba:b:sec:rank}). Inputs that see only residues of the bases fail even earlier (cf.\
+Theorem~\ref{ba:thm:teich}):
+
+\begin{proposition}[the Teichm\"uller pair]\label{ba:b:prop:teichpair}
+Let $\cP$ be a finite set of primes $\ge5$ and $K\ge2$. There are distinct primes $A,B$ with $A\equiv2$, $B\equiv3\pmod p$
+and $A^{p-1}\equiv B^{p-1}\equiv1\pmod{p^K}$ for all $p\in\cP$. For each $p\in\cP$ the pair $(A,B)$ has the same lattice
+$\Lambda_p$ as $(2,3)$, both $A$ and $B$ are Wieferich at $p$, and $p^K$ divides the lattice gcd of $(A,B)$ at $p$.
+\end{proposition}
+\begin{proof}
+Take primes $A\equiv\omega_p(2)$, $B\equiv\omega_p(3)\pmod{p^K}$ for all $p\in\cP$, where $\omega_p$ is the Teichm\"uller
+lift (Chinese remainder theorem and Dirichlet's theorem). For $e\in\Lambda_p$, $A^{e_1}B^{e_2}$ is congruent modulo $p^K$
+to a root of unity that is $\equiv1\pmod p$, hence to~$1$.
+\end{proof}
+So residue, Artin-type and Lang--Trotter-type data of the bases modulo $p$ cannot decide \textup{(2B)}: this is
+requirement~(R1) of Remark~\ref{ba:rem:need} on the base axis. What separates $(2,3)$ from $(A,B)$ is archimedean: a
+non-zero integer multiple $N$ of $g_p$ with $|N|<p^2$.
+
+\subsection{Averaging lattice gcds: the diagonal obstruction}\label{ba:b:sec:diag}
+
+The certificate $g_p<p^2$ of Proposition~\ref{tb:prop:gp} suggests an averaged route to \textup{(2B)}: show that
+$g_p$ is small for most $p$. Since $\ell^k\mid g_p$ iff $\Lambda_p\subseteq\Lambda_{\ell^k}$ for $\ell\nmid6p$,
+\[
+S'(X):=\sum_{5\le p\le X}\log g_p'=\sum_{q=\ell^k}\Lambda(q)\,N_q(X),\qquad
+N_q(X)=\#\{5\le p\le X:\ p\ne\ell,\ \Lambda_p\subseteq\Lambda_q\},
+\]
+and every count over pairs of distinct primes estimates $S'(X)$ and nothing else.
+
+\begin{proposition}[diagonal obstruction]\label{ba:prop:diag}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $g_p<p^2$ iff $p$ is not \textup{DW} and $g_p'<p$.
+\item $\#\{\sqrt X<p\le X:g_p'\ge p\}\le2S'(X)/\log X$.
+\item If $S'(X)=o(\pi(X)\log X)$, then $\#\{p\le X:g_p<p^2\}=\#\{p\le X:p\text{ not \textup{DW}}\}-o(\pi(X))$. In particular
+$\{p:g_p<p^2\}$ then has positive lower density iff the non-\textup{DW} primes do.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(a) Write $g_p=p^vg_p'$; by Proposition~\ref{tb:prop:gp}, $v\ge1$, and $v=1$ iff $p$ is not DW. If $v=1$ and $g_p'<p$,
+then $g_p<p^2$. Conversely $g_p<p^2$ forces $v=1$ and then $g_p'<p$. (b) Each such $p$ contributes
+$\log g_p'\ge\log p>\frac12\log X$ to $S'(X)$. (c) By (a), the primes $p\le X$ with $g_p<p^2$ are the non-DW primes
+$p\le X$ with $g_p'<p$, and by (b) at most $2S'(X)/\log X+\sqrt X=o(\pi(X))$ primes $p\le X$ have $g_p'\ge p$.
+\end{proof}
+
+The diagonal $\ell=p$ is where ``$\ell\mid g_p$ iff $\Lambda_p\subseteq\Lambda_\ell$'' breaks down, and it is the whole problem:
+by~(c), even a complete solution of the counting problem for $S'(X)$ turns ``$g_p<p^2$ on a set of positive density''
+into ``the non-DW primes have positive lower density''. The averaged route is circular, like the archimedean criteria
+(Remark~\ref{tb:rem:circular}).
+
+\subsection{Matthews' exponent: blind certificates and virtual configurations}\label{ba:b:sec:virtual}
+
+The proof of Lemma~\ref{tb:lem:matthews} is an instance of the following scheme. Choose a finite set
+$E\subset\Z^2\setminus\{0\}$ that meets every lattice with cyclic quotient of order $\le y$. Each $q$ with $d(q)\le y$
+then divides $u_e-v_e$ for some $e\in E$, and $M^+(y)\le\sum_{e\in E}\log|u_e-v_e|\le\sum_{e\in E}h(e)$. Call such a bound
+\emph{$\ell$-blind}: it uses that $\Lambda_q$ is a lattice with cyclic quotient of order $\le y$, not which lattices occur.
+
+\begin{proposition}[$\ell$-blind optimality of the exponent $\frac32$]\label{ba:prop:blind}
+Let $y\ge8$ and let $E\subset\Z^2\setminus\{0\}$ be finite and meet every sublattice of $\Z^2$ of prime index
+$m\in(y/2,y]$. Then, with $N=y/2$,
+\[
+\sum_{e\in E}h(e)\ \ge\ \log2\cdot\min\Bigl(\tfrac13N^{3/2}-\tfrac12N,\ \tfrac y4\,|\cP_y|\Bigr)
+=\Bigl(\frac{\log2}{3\cdot2^{3/2}}-o(1)\Bigr)y^{3/2}=(0.0817-o(1))\,y^{3/2}.
+\]
+So every $\ell$-blind bound for $M(y)$ or $M^+(y)$ is $\gg y^{3/2}$.
+\end{proposition}
+\begin{proof}
+Let $\cP_0\subseteq\cP_y$ be the set of $m$ that divide some $e\in E$ (i.e.\ $e\in m\Z^2$). A non-zero $e$ divisible by $k$
+primes of $\cP_y$ has $\|e\|_\infty\ge(y/2)^k\ge ky/2$. So if $|\cP_0|\ge|\cP_y|/2$, then
+$\sum_Eh(e)\ge\log2\cdot\frac y2|\cP_0|\ge\log2\cdot\frac y4|\cP_y|$. Otherwise pick $m\in\cP_y\setminus\cP_0$. Every $e\in E$
+lies in exactly one of the $m+1$ lattices of index $m$, and $E$ meets them all, so $|E|\ge m+1>N$. For $N'$
+distinct non-zero vectors, since fewer than $(2t+1)^2$ non-zero vectors have $\|e\|_\infty\le t$,
+\[
+\sum\|e\|_\infty=\int_0^\infty\#\{e:\|e\|_\infty>t\}\,dt\ \ge\int_0^{(\sqrt{N'}-1)/2}\bigl(N'-(2t+1)^2\bigr)dt=\tfrac13N'^{3/2}-\tfrac12N'+\tfrac16,
+\]
+which increases with $N'\ge1$. Finally $|\cP_y|\sim y/(2\log y)$, so the minimum is the first term for large $y$.
+\end{proof}
+
+A method could escape Proposition~\ref{ba:prop:blind} by using the arithmetic of the individual $\ell$: congruences,
+sieves, Kummer conditions, Chebotarev. The next theorem shows that it gains nothing in the exponent.
+
+\begin{theorem}[virtual configurations]\label{ba:thm:virtual}
+Let $\tau=\frac14$, $\sigma=\frac1{400}$, and let $y$ be large. There is a finite configuration $\cV$ such that:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item every $(\ell,\Lambda)\in\cV$ has $\ell\in(y^3/2,y^3]$, $m(\Lambda)\in\cP_y$ and $m(\Lambda)\mid\ell-1$; the primes $\ell$ are
+distinct, each modulus carries at most $\sigma\sqrt y+1$ pairs (while $\gg y^2/\log y$ primes $\ell\le y^3$ lie in its
+class), and the mass is at least $(\frac3{800}-o(1))\,y^{3/2}$; so \textup{(I1)} holds;
+\item \textup{(I3)} holds with half the budget: $\sum_{(\ell,\Lambda)\in\cV,\,e\in\Lambda}\log\ell\le\frac12\log|u_e-v_e|_{6'}$ for
+every $e\ne0$;
+\item $\log G^{\cV}(n)\le\sqrt n\log n$ for every $n\ge2$; so \textup{(I4)} holds;
+\item $|\cV|=O(y^{3/2}/\log y)=o(x^{1/2})$ for every $x\ge y^3/2$, and no virtual prime is below $y^3/2$; so adjoining
+$\cV$ changes every count in \textup{(I5)} by less than its error term;
+\item under GRH for the fields $K_L(\zeta_{Lm})$, $L=\lcm(1,\dots,K_0)$, $m\in\cP_y$, the configuration can be chosen to
+satisfy \textup{(I2)} as well, for any fixed $K_0$.
+\end{enumerate}
+Consequently no upper bound for $M(y)$, $M^+(y)$, $\Pi_y$ or $\Pi^\circ_y$ derived from \textup{(I1)}, \textup{(I3)},
+\textup{(I4)}, \textup{(I5)} is $o(y^{3/2})$; under GRH the same holds with \textup{(I2)} included.
+\end{theorem}
+The proof uses the Bombieri--Vinogradov theorem and Baker's theorem on linear forms in two logarithms~\cite{LMN95},
+both \lab{L, recalled}, and for (v) effective Chebotarev under GRH.
+\begin{proof}
+\emph{Good lattices.} Call a lattice of prime index $m\in\cP_y$ \emph{good} if every non-zero vector in it has
+$\|e\|_\infty\ge\tau\sqrt m$. A bad lattice contains a non-zero $e$ with $\|e\|_\infty<\tau\sqrt m<m$; such an $e$ is
+$\not\equiv0\pmod m$ and lies in only one lattice of index $m$, and there are fewer than
+$(2\tau\sqrt m+1)^2=\frac m4+\sqrt m+1<\frac{m+1}2$ of them for $m\ge25$. So at least $(m+1)/2$ lattices of index $m$ are good.
+
+\emph{Random choice.} Let $k=\lceil\sigma\sqrt y\rceil$. For each $m\in\cP_y$ independently choose a uniformly random set
+$\cL_m$ of $k$ good lattices of index $m$. For fixed $e$ and $m\nmid e$, the unique lattice of index $m$ containing $e$
+lies in $\cL_m$ with probability at most $2k/(m+1)\le4k/y$, and these events are independent over $m$. Let $X_e$ be
+the number of them that occur. Then $\mathbb EX_e\le4k|\cP_y|/y\le\mu:=(2\sigma+o(1))\sqrt y/\log y$, and Chernoff's bound
+gives $\Pr(X_e\ge2\mu)\le e^{-\mu/3}$. A union bound over the $(20y+1)^2$ vectors with $\|e\|_\infty\le10y$ shows that
+some choice has $X_e<2\mu$ for all of them.
+
+\emph{Virtual primes.} Let $x=y^3$. By the Bombieri--Vinogradov theorem with moduli $m\le y=x^{1/3}$, all but
+$o(|\cP_y|)$ of the $m\in\cP_y$ have at least $x/(4\varphi(m)\log x)\gg y^2/\log y$ primes $\ell\equiv1\pmod m$ in
+$(x/2,x]$. Let $\cP'$ be the set of these $m$. Going through $m\in\cP'$ in turn, attach to each $\Lambda\in\cL_m$ a prime
+$\ell\in(x/2,x]$, $\ell\equiv1\pmod m$, not used before; this is possible, since $k|\cP_y|=O(y^{3/2}/\log y)$ primes are
+needed in all. Let $\cV$ be the set of pairs obtained. This gives (i) and (iv): each $m\in\cP'$ carries $k$
+primes with $\log\ell\ge\log(y^3/2)$, so the mass is at least $(1-o(1))\frac y{2\log y}\cdot\sigma\sqrt y\cdot3\log y$.
+
+\emph{The budget} (ii). The integers $u_e,v_e$ are coprime $\{2,3\}$-units, so $u_e-v_e$ is prime to $6$ unless $e$ lies
+on an axis, where the $6$-part of $2^a-1$ or $3^b-1$ is at most $4\|e\|_\infty$. Baker's theorem gives
+$|u_e-v_e|\ge e^{h(e)}\exp(-C\log^2(h(e)+2))$. Hence $\log|u_e-v_e|_{6'}\ge(1-o(1))h(e)$ as $h(e)\to\infty$. Fix $e\ne0$,
+put $R=\|e\|_\infty$, and recall $h(e)\ge\log2\cdot R$. The load at $e$ comes from two kinds of moduli.
+
+(1) $m\mid e$. Then $e$ lies in all $k$ lattices of $\cL_m$. If $s\ge1$ primes of $\cP_y$ divide $e$, then
+$R\ge(y/2)^s\ge sy/2$, and their load is at most $sk\cdot3\log y=O(s\sqrt y\log y)$, which is less than
+$\frac14\log2\cdot\frac{sy}2\le\frac14h(e)$ for large $y$.
+
+(2) $m\nmid e$. The unique lattice of index $m$ containing $e$ can be good only if $R\ge\tau\sqrt m$; so there is no load
+if $R<\tau\sqrt{y/2}$. If $\tau\sqrt{y/2}\le R\le10y$, the load is at most $3\log y\cdot X_e<6\mu\log y=(0.03+o(1))\sqrt y$,
+while $\frac14h(e)\ge\frac14\log2\cdot\tau\sqrt{y/2}>0.0306\sqrt y$. If $R>10y$, the load
+is at most $3\log y\cdot|\cP_y|=(1.5+o(1))y$, while $\frac14h(e)\ge\frac{10}4\log2\cdot y>1.73\,y$.
+
+In every case with non-zero load, $h(e)\to\infty$ with $y$, and the total load is at most
+$\frac14h(e)+0.99\cdot\frac14h(e)<0.4975\,h(e)\le\frac12\log|u_e-v_e|_{6'}$ for large $y$.
+
+\emph{gcd sizes} (iii). If $n\Z^2\subseteq\Lambda$ and $m(\Lambda)=m$ is prime, then $m\mid n$. Each $m\in\cP_y$ dividing $n$
+contributes at most $k\cdot3\log y\le(3\sigma\sqrt{2n}+3)\log y$ to $\log G^{\cV}(n)$, since $n\ge m>y/2$, and at most
+$\log n/\log(y/2)$ primes of $\cP_y$ divide $n$. So $\log G^{\cV}(n)\le\sqrt n\log n$ for large $y$.
+
+\emph{Kummer data} (v). Require in addition $\ell\equiv1\pmod{Lm}$ and that $\ell$ splits completely in $K_L$. Under
+GRH the number of such primes in $(x/2,x]$ is $\gg_{K_0}y^2/\log y$ with error $O(y^{3/2}\log y)$, uniformly in $m\le y$,
+so the construction goes through with $\cP'=\cP_y$. For $k\le K_0$ both sides of \textup{(I2)} then hold: $k$ divides
+$L\mid(\ell-1)/m$, and $\ell$ splits completely in $K_k\subseteq K_L$.
+
+Finally, all indices lie in $\cP_y$, so $\cV$ is counted in full by $M$, $M^+$, $\Pi$ and $\Pi^\circ$ at level $y$.
+\end{proof}
+
+Theorem~\ref{ba:thm:virtual} extends Proposition~\ref{ba:prop:blind} from blind certificates to every method that
+treats $\ell$ through congruences, sieves, GRH--Chebotarev counts, bounded Kummer data and sizes. It does not cover
+Kummer conditions of unbounded complexity (the virtual index $(\ell-1)/m\approx y^2$ is false for the real $\ell$), nor the
+load of the real primes $\ell\le y+1$ on the budget, for which see Proposition~\ref{ba:prop:walls}(d). \lab{H} The
+truth is presumably $M(y)\sim1.685\,y$; but even a power saving would feed none of the criteria of
+Section~\ref{sec:twobases} (Remark~\ref{tb:rem:nosaving}).
+
+\subsection{Prime indices: the heavy and the cheap wall}\label{ba:b:sec:walls}
+
+For Silverman's problem only the lattices of prime index matter. This does not make it accessible to counting: the
+configuration of Theorem~\ref{ba:thm:virtual} already lives at prime indices (the \emph{heavy wall}), and to
+contradict ``$G(p)=1$ for some $p$'' a far smaller one suffices (the \emph{cheap wall}).
+
+\begin{proposition}[heavy and cheap wall]\label{ba:prop:walls}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item \textup{(Heavy wall.)} Every pair of the configuration $\cV$ of Theorem~\ref{ba:thm:virtual} is a virtual witness
+of a prime $m\in\cP_y$, of multiplicity one. So \textup{(I1)--(I5)} are consistent with $\Pi^\circ_y\ge(\frac3{800}-o(1))y^{3/2}$.
+\item \textup{(Cheap wall.)} There are an absolute constant $L$, a $p_0$, and a configuration
+$\cV=\{(\ell_p,\Lambda_p):p\ge p_0\text{ prime}\}$ with distinct primes $\ell_p\in(p^3,p^L]$, $p\mid\ell_p-1$ and $m(\Lambda_p)=p$,
+which satisfies \textup{(I1)}, \textup{(I3)} with half the budget, $\log G^{\cV}(n)\le L\log n$ \textup{(I4)}, and has at most
+$x^{1/3}$ primes below $x$ \textup{(I5)}; under GRH it can be chosen to satisfy \textup{(I2)}. In $\cV$ every prime
+$p\ge p_0$ is bad, as $\ell_p\mid G^{\cV}(p)$. So \textup{(I1)--(I5)} do not prove that $G(p)=1$ for a single large $p$.
+\textup{(}The budget is claimed for $\cV$ alone; together with the real primes it can fail at the vectors $(p,0)$, $(0,p)$,
+see the discussion after the proof.\textup{)}
+\item \textup{(Real base-$2$ data.)} Fix $B>2$, $K_0$ and $k$, and for each prime $p\ge p_0$ a set $\mathcal R_p$ of at most
+$k$ prime factors $\ell\in(p^2\log^4p,p^B]$ of $2^p-1$ modulo which $3$ is a $\gcd(L,\ell-1)$-th power,
+$L=\lcm(1,\dots,K_0)$. Then there are lattices $\Lambda'_\ell=\{e:e_1+\gamma_\ell e_2\equiv0\pmod p\}$, $p\nmid\gamma_\ell$, asserting the
+true order $p$ of $2$ and a virtual relation $3\equiv2^{\gamma_\ell}$, such that the pairs $(\ell,\Lambda'_\ell)$ satisfy
+\textup{(I1)}, \textup{(I2)}, \textup{(I3)} with half the budget \textup{(}for these pairs alone\textup{)}, \textup{(I4)} and \textup{(I5)}.
+\item \textup{(Coexistence with the real small primes.)} Let $\mathrm{room}_y(e)$ be the logarithm of the part of
+$|u_e-v_e|_{6'}$ free of primes $\le y+1$, and call $z:\Z^2\setminus\{0\}\to[0,\infty)$, of finite support, a
+\emph{smooth-aware certificate} if $\sum_{e\in\Lambda}z(e)\ge1$ for every lattice $\Lambda$ of prime index in $\cP_y$. Then
+$\Pi_y\le Y(z):=\sum_ez(e)\,\mathrm{room}_y(e)$; and for large $y$, if $Y(z)<0.04\,y^2/\log y$, then
+$Y(z)\ge r\bigl(\frac{y+3}4-N_y(r)\bigr)$ for every $r>0$, where $N_y(r)=\tfrac12\#\{e\ne0:\mathrm{room}_y(e)<r\}$.
+In particular, under the hypothesis
+\textup{(H$_s$)}: \emph{the $(y+1)$-smooth part of $|u_e-v_e|_{6'}$ is at most $|u_e-v_e|^{1/2}$ whenever
+$\|e\|_\infty\ge\sqrt y/6$}, every smooth-aware certificate has $Y(z)\ge(0.0117-o(1))\,y^{3/2}$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(a) is Theorem~\ref{ba:thm:virtual}(i).
+
+(b) \emph{Sketch; the omitted estimates are those of the proof of Theorem~\ref{ba:thm:virtual} with one lattice per
+modulus.} By Linnik's theorem in the form $\pi(x;q,a)\gg x/(\varphi(q)\sqrt q\log x)$ for $x\ge q^L$~\cite[Cor.~18.8]{IK04}
+\lab{L, recalled}, there are more than $p^2+p$ primes $\equiv1\pmod p$ up to $p^L$ (we may take $L\ge5$); so distinct
+$\ell_p\in(p^3,p^L]$ can be chosen greedily, and $\ell_p\le x$ forces $p<x^{1/3}$. Choose $\Lambda_p$ uniformly among the good
+lattices of index $p$ (as in the proof of Theorem~\ref{ba:thm:virtual}), independently.
+For $e\ne0$ with $\|e\|_\infty=R$, a prime $p\nmid e$ loads $e$ only if $p\le16R^2$,
+with probability $\le2/(p+1)$; the number $X_e$ of such $p$ has $\mathbb EX_e\le3\log\log R$, and by Chernoff's bound
+and the convergence of $\sum_e\exp(-\|e\|_\infty^{1/2})$, with positive probability $X_e<R^{1/2}$ for all $e$ with $R\ge R_0$. Then
+the load at $e$ is at most $R^{1/2}L\log(16R^2)$ from the $p\nmid e$ and at most $L\log^2R$ from the $p\mid e$ (which are
+$\le R$), together $\le\frac14\log2\cdot R\le\frac14h(e)\le\frac12\log|u_e-v_e|_{6'}$ for $R\ge R_1$, by Baker's theorem~\cite{LMN95}. Taking
+$p_0>16\max(R_0,R_1)^2$, vectors with $R<\sqrt{p_0}/4$ carry no load. Finally $n\Z^2\subseteq\Lambda_p$ iff $p\mid n$, so
+$\log G^{\cV}(n)\le\sum_{p\mid n}L\log p\le L\log n$; and for \textup{(I2)} choose $\ell_p$ as in
+Theorem~\ref{ba:thm:virtual}(v).
+
+(c) \emph{Sketch.} Each $\ell$ is used by one $p$ only, as $\ord_\ell2=p$. Of the $p-1$ admissible lattices at least
+$(p-3)/2$ are good; choose $\gamma_\ell$ at random among these and repeat the analysis of~(b) with $\log\ell\le B\log p$ and at
+most $k$ pairs per $p$; \textup{(I1)}, \textup{(I4)} are as in~(b). \textup{(I2)}: for $p>K_0$ and $k'\le K_0$, $k'\mid(\ell-1)/p$ iff $k'\mid\ell-1$; then $2$ is a
+$k'$-th power because it has order $p$, and $3$ is one by the choice of $\mathcal R_p$. \textup{(I5)}:
+$p<\sqrt\ell/\log^2\ell$, so at most $k\pi(\sqrt x)=o(\sqrt x)$ of these primes are below $x$.
+
+(d) Each $\ell$ with $d_\ell\in\cP_y$ exceeds $y+1$, and $\ell^{w_\ell}$ divides $u_e-v_e$ for every $e\in\Lambda_\ell$
+(Lemma~\ref{tb:lem:tower}); so $w_\ell\log\ell\le\sum_{e\in\Lambda_\ell}z(e)w_\ell\log\ell$, and summing over $\ell$ gives
+$\Pi_y\le Y(z)$. For the inequality we may assume that $z\le1$ and that $z$ is supported on a half-plane, since $\pm e$
+lie in the same lattices. Let $W_m=\sum_{m\mid e}z(e)$ for $m\in\cP_y$. If $e=mf$, then
+$u_e-v_e=(u_f-v_f)\Phi_m(u_f,v_f)$ with the homogenised cyclotomic polynomial, whose value has only the prime factors
+$m$ (at most once) and primes $\equiv1\pmod m$, which exceed $y+1$; with Baker's theorem,
+$\mathrm{room}_y(e)\ge(1-\frac1m-o(1))h(e)$. If $W_m\ge\frac12$ for every $m$, then, as a vector divisible by $j$ primes of
+$\cP_y$ has $\|e\|_\infty\ge jy/2$, $Y(z)\ge(\frac{\log2}4-o(1))\,y\sum_mW_m\ge(\frac{\log2}8-o(1))\,y|\cP_y|>0.04y^2/\log y$.
+Otherwise pick $m$ with $W_m<\frac12$: each of the $m+1$ lattices of index $m$ needs weight $>\frac12$ from vectors
+$e\not\equiv0\pmod m$, each of which lies in one lattice only; so these vectors carry weight $\ge\frac{m+1}2\ge\frac{y+3}4$, of
+which at most $N_y(r)$ sits on vectors with room $<r$. Finally \textup{(H$_s$)} and Baker's theorem give $\mathrm{room}_y(e)\ge(\frac12-o(1))h(e)$ for
+$\|e\|_\infty\ge\sqrt y/6$; with $r=\frac12s\sqrt y$ the vectors of room $<r$ have $\|e\|_\infty<\sqrt y/6$ or
+$h(e)<(1+o(1))s\sqrt y$, so $N_y(r)\le(\frac1{18}+\frac V2s^2+o(1))y$; take $s=0.1814$.
+
+\end{proof}
+
+Part~(d) says that \textup{(H$_s$)} is a hypothesis \emph{of} the barrier, not a route past it: a certificate that
+exploits the real small primes beats $y^{3/2}$ only if about $y/4$ of the integers $u_e-v_e$ have small rough part.
+In~(c), whether $2^p-1$ has enough prime factors in the stated range to matter is Wagstaff's
+heuristic~\cite{Wagstaff83} \lab{H}.
+
+Table~\ref{ba:b:tab:walls} lists what does go past the walls: inputs that use the integers $2^p-1$, $3^p-1$ themselves,
+or all multiples of $p$ at once. For the cheap wall,
+$\sum_{n\le D}\log\rad G^{\cV}(n)=\sum_{p_0\le p\le D}\log\ell_p\lfloor D/p\rfloor\ge(3-o(1))D\log D$, because $\ell_p>p^3$ is
+counted at every multiple of $p$, and with the real primes $\ell\le D+1$ added (as in the proof of
+Theorem~\ref{tb:thm:Tcrit}) the bound is $(4-o(1))D\log D$; so a proof of the hypothesis of Theorem~\ref{tb:thm:Tcrit} must
+use an input outside \textup{(I1)--(I5)}. For squarefreeness: every lattice of index $p$
+contains $(p,0)$ and $(0,p)$, where $|u_e-v_e|_{6'}$ is $2^p-1$ and $(3^p-1)/2$, and the real primes loading these
+vectors are exactly the prime factors of these numbers. So if the real configuration with one further pair $(\ell_p,\Lambda_p)$ of
+index $p$ satisfies \textup{(I3)} there, then $\ell_p\le(2^p-1)/\rad(2^p-1)$ and $\ell_p\le((3^p-1)/2)/\rad((3^p-1)/2)$: such
+a pair can be added only if $2^p-1$ \emph{and} $(3^p-1)/2$ are both non-squarefree.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}p{0.50\textwidth}p{0.20\textwidth}p{0.22\textwidth}@{}}
+\toprule
+input & heavy wall & cheap wall\\
+\midrule
+\textup{(I1)--(I5)} at one scale & survives & survives\\
+real residues of $2$ (Proposition~\ref{ba:prop:walls}(c)) & survives \lab{H} & survives \lab{H}\\
+smooth parts, \textup{(H$_s$)} & survives & not affected\\
+all multiples of $p$: $T^\circ(D)\le(2-\delta)D\log D$ (Theorem~\ref{tb:thm:Tcrit}) & survives \lab{H} & defeated\\
+real factorisation of $2^p-1$ (Theorem~\ref{tb:thm:rough}) & -- & defeated at these $p$\\
+squarefreeness of $2^p-1$ or of $(3^p-1)/2$ & -- & defeated at these $p$\\
+\bottomrule
+\end{tabular}
+\caption{What defeats which wall. The entries \lab{H} rest on Wagstaff's heuristic and, for the $T^\circ$-bound, on
+placing the heavy wall at a lacunary sequence of scales (not proved).}\label{ba:b:tab:walls}
+\end{table}
+
+\subsection{Fixed rank}\label{ba:b:sec:rank}
+
+The theorems on $h(p)$ in Section~\ref{sec:twobases} use a number of bases that grows with $p$. For every \emph{fixed}
+number $r$ of bases the barriers above persist, with exponent $1+\frac1r$. The bases are the first $r$ primes
+$2,\dots,p_r$; for $e\in\Z^r$, $\prod p_j^{e_j}=u_e/v_e$ in lowest terms, $h(e)=\log\max(u_e,v_e)\ge\log2\cdot\|e\|_\infty$, and
+$\Lambda^{(r)}_\ell=\{e:u_e\equiv v_e\pmod\ell\}$. A prime $\ell$ is a witness of $p$ for $p_r$ iff $[\Z^r:\Lambda^{(r)}_\ell]=p$.
+Matthews' theorem~\cite{Matthews82} \lab{L, recalled} bounds the mass of the $\ell$ of index $\le y$ by $\ll_ry^{1+1/r}$.
+Configurations and \textup{(I1)--(I5)} are as in Definition~\ref{ba:def:inputs}, with $\Z^r$ in place of $\Z^2$.
+
+\begin{proposition}[fixed rank]\label{ba:prop:fixedrank}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item \textup{(Blind optimality.)} Let $r\ge2$, $y\ge8$, and let $E\subset\Z^r\setminus\{0\}$ be finite and meet every
+sublattice of prime index $m\in(y/2,y]$. Then, with $N=y/2$, we have
+$\sum_{e\in E}h(e)\ge\log2\cdot\min\bigl(\frac r{2(r+1)}N^{1+1/r}-\frac N2,\ \frac y4|\cP_y|\bigr)\gg_ry^{1+1/r}$.
+So the $\ell$-blind exponent for $r$ bases is exactly $1+\frac1r$.
+\item \textup{(Virtual configurations, $r=3$.)} Let $\tau=\frac13$, $\sigma=\frac1{300}$ and $y$ be large. There is a configuration
+of pairs $(\ell,\Lambda)$, $\Lambda\subset\Z^3$ of prime index $m\in\cP_y$, $m\mid\ell-1$, with distinct primes
+$\ell\in(y^3/2,y^3]$, of mass $\ge(\frac1{200}-o(1))\,y^{4/3}$, with at most $\sigma y^{1/3}+1$ pairs per modulus
+\textup{(I1)}, load $\le\frac12\log|u_e-v_e|_{30'}$ at every $e\ne0$ \textup{(I3)}, $\log G^{\cV}(n)\le n^{1/3}\log n$
+\textup{(I4)} and $o(x^{1/2})$ primes below $x$ \textup{(I5)}; under GRH also \textup{(I2)}. Every pair asserts $b_m>5$. So
+no bound for the three-base mass derived from \textup{(I1)--(I5)} is $o(y^{4/3})$, and these inputs are consistent with
+$b_p>5$ for almost all $p\in\cP_y$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(a) As for Proposition~\ref{ba:prop:blind}. The sublattices of prime index $m$ correspond to the points of
+$\mathbb P^{r-1}(\F_m)$; there are $(m^r-1)/(m-1)$ of them, and a vector $e\not\equiv0\pmod m$ lies in $(m^{r-1}-1)/(m-1)$
+of them. If half of the $m\in\cP_y$ divide some $e\in E$, then $\sum_E\|e\|_\infty\ge\frac y4|\cP_y|$. Otherwise some $m$
+divides no $e\in E$, so $|E|\ge(m^r-1)/(m^{r-1}-1)>m>N$, and for $N'$ distinct non-zero vectors
+$\sum\|e\|_\infty\ge\int_0^{(N'^{1/r}-1)/2}(N'-(2t+1)^r)\,dt=\frac r{2(r+1)}N'^{1+1/r}-\frac{N'}2+\frac1{2(r+1)}$.
+
+(b) \emph{Sketch: we follow the proof of Theorem~\ref{ba:thm:virtual} and indicate the changes; the numerical
+verifications are as there.} A lattice is good if its non-zero vectors have $\|e\|_\infty\ge\tau m^{1/3}$; more than half of
+the $m^2+m+1$ lattices are good. Choose $k=\lceil\sigma y^{1/3}\rceil$ good lattices for each $m$. For $m\nmid e$ the number of
+chosen lattices containing $e$ is now hypergeometric with mean $<4k/y$; by Hoeffding's comparison of sampling with and
+without replacement~\cite[Thm.~4]{Hoeffding63} \lab{L, recalled} the Chernoff bound applies to the sum $X_e$ over $m$,
+with $\mu=(2\sigma+o(1))y^{1/3}/\log y$. For the budget, $\log|u_e-v_e|\ge h(e)-O(\log(R+2))$, $R=\|e\|_\infty$, by Matveev's
+bound~\cite{Matveev00} \lab{L, recalled}; and the part of $u_e-v_e$ composed of $2,3,5$ is $\exp(O(\log^2(R+2)))$: a
+prime $q\le5$ divides $u_e-v_e$ only if $e_q=0$, and then one uses lifting the exponent if $e$ lies on an axis and
+$q$-adic linear forms in two logarithms (Bugeaud--Laurent~\cite{BugeaudLaurent96} or Yu~\cite{Yu07}, \lab{L, recalled})
+otherwise, an input with no analogue for two bases. The load from the $m\nmid e$ is less than
+$6\mu\log y=(0.04+o(1))y^{1/3}$ against $\frac14h(e)\ge0.0458\,y^{1/3}$ in the binding range
+$\tau(y/2)^{1/3}\le R\le y^2$, and the total is $<0.469\,h(e)$.
+\end{proof}
+
+The same construction works for every fixed $r$, with mass $\asymp_ry^{1+1/r}$, and so does the cheap wall, which is
+consistent with $b_p>p_r$ for all large $p$ \lab{P, sketch: details carried out only for the heavy wall, $r\le3$}. With
+Proposition~\ref{tb:prop:vacuous} this gives a dichotomy. The large sieve is a counting input outside
+\textup{(I1)--(I5)}, and it does exclude virtual witnesses: with a number of bases that grows like a power of $\log p$ it
+yields Theorems~\ref{tb:thm:F1} and~\ref{tb:thm:F4}. At fixed rank it is vacuous, in rank two for a structural reason:
+a character trivial on $\langle2,3\rangle$ equals $1$ on the whole test set $\{2^a3^b\}$. So \emph{growing rank gives
+theorems, and fixed rank gives barriers}: the barriers of this section concern a fixed number of bases, not counting
+as such.
+
+\subsection{The Invariance Lemma and what is missing}\label{ba:b:sec:inv}
+
+Virtual primes pass every test for a reason that does not depend on the list \textup{(I1)--(I5)}: nothing that one
+can say about a prime $\ell$, the group $\F_\ell^\times$ and the positions of the bases in it distinguishes a virtual
+pair from a real one.
+
+\begin{lemma}[Invariance Lemma]\label{ba:lem:inv}
+Let $\ell$ be a prime and $a,b,a',b'\in\F_\ell^\times$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item If $(a,b)$ and $(a',b')$ have the same relation lattice
+$\Lambda=\{e\in\Z^2:a^{e_1}b^{e_2}=1\}=\{e:a'^{e_1}b'^{e_2}=1\}$, then some automorphism $\sigma$ of the group $\F_\ell^\times$ has
+$\sigma(a)=a'$ and $\sigma(b)=b'$.
+\item Hence every property of the triple $(\F_\ell^\times,a,b)$ that is invariant under group automorphisms depends only on
+$(\ell,\Lambda)$: the orders of all $a^{e_1}b^{e_2}$, whether $a^{e_1}b^{e_2}$ is a $k$-th power, the index of $\langle a,b\rangle$,
+the multiset $\{(\chi(a),\chi(b))\}_\chi$ over the characters $\chi$ of $\F_\ell^\times$, and so every character sum over
+$\langle a,b\rangle$ that is symmetric in the characters.
+\item $\langle a,b\rangle$ is the unique subgroup of $\F_\ell^\times$ of order $d=[\Z^2:\Lambda]$. So every statement about the
+field $\F_\ell$ together with the subgroup $\langle a,b\rangle$ depends only on $(\ell,d)$: bounds for $|H\cap(H+v)|$,
+sum--product estimates, Gauss periods, exponential sums over $H$.
+\item Conversely, for every prime $\ell$ and every lattice $\Lambda\subset\Z^2$ with $\Z^2/\Lambda$ cyclic of order
+$m\mid\ell-1$ there are $a,b\in\F_\ell^\times$ with relation lattice $\Lambda$.
+\end{enumerate}
+The same holds for any finite number of elements.
+\end{lemma}
+\begin{proof}
+(i) The homomorphisms $\Z^2/\Lambda\to\F_\ell^\times$ induced by $e\mapsto a^{e_1}b^{e_2}$ and $e\mapsto a'^{e_1}b'^{e_2}$ are
+injective, so their images have order $d=[\Z^2:\Lambda]$; since $\F_\ell^\times$ is cyclic, both images are its unique
+subgroup $H$ of order $d$. Therefore $\phi:a^{e_1}b^{e_2}\mapsto a'^{e_1}b'^{e_2}$ is a well-defined automorphism of the
+cyclic group $H$, i.e.\ $\phi(x)=x^u$ with $u\in(\Z/d)^\times$. The reduction map $(\Z/(\ell-1))^\times\to(\Z/d)^\times$ is
+surjective, so there is $u'\equiv u\pmod d$ prime to $\ell-1$, and $\sigma(x)=x^{u'}$ is an automorphism of $\F_\ell^\times$
+that extends $\phi$. (ii) By~(i) any two pairs with relation lattice $\Lambda$ are related by an automorphism $\sigma$, and
+$\chi\mapsto\chi\circ\sigma$ permutes the characters. (iii) was shown in~(i). (iv) Choose an isomorphism $\psi$ from $\Z^2/\Lambda$
+onto the subgroup of order $m$ of $\F_\ell^\times$ and put $a=\psi(1,0)$, $b=\psi(0,1)$; then $a^{e_1}b^{e_2}=\psi(e)$, which
+is $1$ iff $e\in\Lambda$. For more elements replace $\Z^2$ by $\Z^r$.
+\end{proof}
+
+So a virtual pair $(\ell,\Lambda)$ has exactly the per-prime data of types (ii) and (iii) that a real prime with
+$\Lambda_\ell=\Lambda$ would have. What separates the two is only whether $a=2$ and $b=3$ in $\F_\ell$, that is, statements
+``$\ell$ divides $N$'' for specific integers $N$ built from $2$ and $3$, such as $u_e-v_e$; and \textup{(I1)--(I5)} use
+these integers only through their sizes. \emph{A proof of a saving in $M(y)$, or of $G(p)=1$ infinitely often, must use
+the factorisation of specific integers, not only their sizes.} The theorems of Section~\ref{sec:twobases} conform to
+this: in the results on $h(p)$ the integers enter through the confinement lemma (Lemma~\ref{tb:lem:F0}), by which the
+$r$-smooth integers below $\ell$ are distinct elements of $H_\ell$. With two bases the same input is the Minkowski
+criterion, which holds at finitely many primes only (Theorem~\ref{tb:thm:varju}).
+
+\begin{remark}[the function-field contrast]\label{ba:b:rem:ff}
+\lab{P, sketch, given Weil's bound for mixed character sums~\cite{Schmidt76}, \textup{L, recalled}} Let $F,G\in\F_q[T]$ be
+multiplicatively independent modulo constants and $d_P=|\langle F,G\rangle\bmod P|$. The mass of the monic irreducible
+$P$ with $d_P\le Y$ and $|P|\le Y^2$ is $Y^{1+o(1)}$: a prime of degree $k$ with $d_P=m$ gives $k$ points $c\in\F_{q^k}$ with
+$F(c)^m=G(c)^m=1$; the possible $m$ divide the single number $q^k-1$; and Weil's bound counts the points for each $m$
+with error $O(q^{k/2})$. The step without an integer analogue is $\prod_{\deg P\mid k}P=T^{q^k}-T$, which places all
+primes of one degree on one curve over one field, whereas each $\ell$ has its own group $\F_\ell^\times$ and its own Kummer
+fields. This is not a per-prime argument, so Lemma~\ref{ba:lem:inv} does not reach it: it uses the factorisation of a
+specific polynomial.
+\end{remark}
+
+\begin{remark}[what is missing]\label{ba:b:rem:missing}
+\emph{For \textup{(2B)}}: an archimedean statement about $\ell^2$. All counting, however complete, concerns pairs of
+distinct primes (Proposition~\ref{ba:prop:diag}) or the masses $M(y)$, whose criteria are circular
+(Remark~\ref{tb:rem:circular}): what remains after any count is a bound for the excess of the DW primes $\ell\le y+1$,
+a statement about divisibility by $\ell^2$, invisible to congruences and to Frobenius conditions modulo $\ell$
+(Proposition~\ref{ba:b:prop:teichpair}).
+\emph{For $G(p)=1$ infinitely often}: an input sensitive to the actual factorisation of $2^p-1$, or a bound that
+aggregates over all multiples of $p$ with a sharp constant. We could derive none from $abc$ (the virtual primes have
+multiplicity one and respect every size bound per vector), and a bound $\log G(n)\le n^\theta$ is a saving only if
+$\theta<\frac12$, the exponent at which the virtual configurations live. Even in rank one nothing better than the trivial
+count of the primes with $\ord_\ell2\le y$ is known, also under GRH (Pollack~\cite[\S1]{Pollack26}, an unrefereed preprint, \lab{L, read}).
+\emph{For $b_p\le B$ infinitely often}: any input that survives at a fixed number of bases.
+\end{remark}

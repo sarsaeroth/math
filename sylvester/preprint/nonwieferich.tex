@@ -1,0 +1,867 @@
+\section{The stepping stone: non-Wieferich primes}\label{sec:nw}
+
+By the moving-target theorem (Theorem~\ref{ar:thm:mt}), a prime $p\in S$ divides its term of Sylvester's sequence to the
+second power exactly when $q_p(2)\equiv\tau_p\pmod p$, with a target $\tau_p$ that moves with $p$. This section
+treats the same problem with the target fixed at $\tau=0$: are there infinitely many primes with
+$q_p(2)\not\equiv0\pmod p$? We set up a ladder of intermediate statements, prove what we can, and translate the missing
+step into exact criteria. \emph{Nothing in this section proves that there are infinitely many non-Wieferich primes, and
+no result here is a new rung of the ladder}: the positive results weaken the hypotheses of known implications and make
+them quantitative, and the criteria locate the problem.
+
+\subsection{The problem, and why it comes first}\label{nw:sec:problem}
+
+Only two Wieferich primes, $1093$ and $3511$, are known, and it is not known whether infinitely many primes are
+non-Wieferich; indeed this is open for every fixed base~\cite[\S5.1]{Rosen18}. Silverman~\cite{Silverman88} proved
+$\NW(x)\gg\log x$ under the $abc$ conjecture. Unconditionally the only general statement is Granville's
+dichotomy~\cite{Granville85,MurtySeguin19,FelliniMurty}: if only finitely many primes are super-Wieferich, then
+infinitely many are non-Wieferich; Fellini and Murty~\cite[Thm.~1.4]{FelliniMurty} add the count
+$\gg\log x/\log\log x$ under that hypothesis, for general bases in number fields. Matsusaka and
+Seki~\cite[Thm.~8.1]{MatsusakaSeki} (an unrefereed preprint) proved that for every rational $c\ne0$ one has $q_p(2)\not\equiv c\pmod p$ for
+infinitely many $p$; the excluded value $c=0$ is exactly our problem (the Sylvester analogue is
+Theorem~\ref{ar:thm:ms}). Finally, Rotkiewicz~\cite{Rotkiewicz65} showed that infinitely many squarefree Mersenne
+numbers would give infinitely many non-Wieferich primes (as quoted in~\cite[Thm.~3]{Klaska23}; we have not seen the
+original).
+
+The two problems have the same shape. The weakest non-trivial statement towards squarefreeness of Sylvester's sequence
+is that infinitely many $s_m$ have a prime factor of exponent one; the non-Wieferich problem asks the same of the
+primitive parts of $2^n-1$. In both cases a sequence of pairwise coprime integers of doubly exponential, respectively
+exponential, growth has to be shown not to be eventually powerful, and by Theorem~\ref{ar:thm:mt} the local condition at
+each prime is a Fermat-quotient congruence. The base-$2$ problem is the better understood, and it has more structure:
+the cyclotomic factorisation of $2^n-1$, a group law, and the Teichm\"uller lift. Every obstruction we found for it has
+an analogue for Sylvester's sequence (Section~\ref{sec:barriers}), and we know of no tool available for $s_m$ that is not
+available for $2^n-1$. So a method that cannot produce infinitely many non-Wieferich primes will not give
+squarefreeness of Sylvester's sequence, and we treat the fixed target first.
+
+We use the following standard facts. Throughout this section $d_p=\ord_p(2)$.
+
+\begin{lemma}[lifting the exponent]\label{nw:lem:lte}
+Let $p$ be an odd prime and $d=\ord_p(2)$. If $d\mid n$, then $v_p(2^n-1)=v_p(2^d-1)+v_p(n/d)$. In particular
+$w_p=v_p(2^d-1)$, and $v_p(M_n)=w_p+v_p(n)$ for every multiple $n$ of $d$.
+\end{lemma}
+\begin{proof}
+The first statement is the lifting-the-exponent lemma for $x^m-1$ with $x=2^d\equiv1\pmod p$. Since $d\mid p-1$, we
+have $p\nmid d$ and $p\nmid(p-1)/d$, which gives the rest.
+\end{proof}
+
+\begin{lemma}[valuations of $\Phi_n(2)$; the primitive part]\label{nw:lem:cyc}
+Let $q$ be an odd prime, $e=\ord_q(2)$ and $n\ge2$. Then $v_q(\Phi_n(2))=w_q$ if $n=e$, $v_q(\Phi_n(2))=1$ if
+$n=eq^a$ with $a\ge1$, and $v_q(\Phi_n(2))=0$ otherwise. Consequently $\Phi_n(2)=r\,P_n$, where every prime
+$p\mid P_n$ has $\ord_p(2)=n$ \textup(so $p\equiv1\pmod n$\textup) and $w_p=v_p(P_n)$, and where $r\in\{1,P(n)\}$,
+with $r=P(n)$ exactly when $n=P(n)^a\ord_{P(n)}(2)$ for some $a\ge1$. We call $P_n$ the \emph{primitive part} of
+$\Phi_n(2)$.
+\end{lemma}
+\begin{proof}
+We have $\Phi_n(2)=\prod_{d\mid n}(2^d-1)^{\mu(n/d)}$, and $q\mid2^d-1$ iff $e\mid d$. If $e\nmid n$ the valuation is
+$0$. Otherwise put $N=n/e$; by Lemma~\ref{nw:lem:lte}, $v_q(2^{e\delta}-1)=w_q+v_q(\delta)$, so
+$v_q(\Phi_n(2))=w_q\sum_{\delta\mid N}\mu(N/\delta)+\sum_{\delta\mid N}\mu(N/\delta)v_q(\delta)$. The first sum is
+$[N=1]$; since $v_q=\mathbf1*\mathbf1_{\{q,q^2,\dots\}}$, the second is $\mathbf1_{\{q,q^2,\dots\}}(N)$. If $q\mid n$ and
+$q\mid\Phi_n(2)$, then $n=eq^a$ with $a\ge1$, and all prime factors of $e\mid q-1$ are $<q$, so $q=P(n)$.
+\end{proof}
+
+\begin{lemma}[residues and size]\label{nw:lem:res}
+If $n>1$ is squarefree, then $\Phi_n(2)\equiv3\pmod4$; if $n=4m$ with $m$ odd and squarefree, then
+$\Phi_n(2)\equiv5\pmod8$. For all $n\ge1$, $0<\Phi_n(2)<3.47\cdot2^{\varphi(n)}$.
+\end{lemma}
+\begin{proof}
+For $n>1$, $\Phi_n(0)=1$ and the coefficient of $x$ in $\Phi_n$ is $-\mu(n)$, so $\Phi_n(2)\equiv1-2\mu(n)\pmod4$. For
+$m>1$ odd, $\Phi_{4m}(x)=\Phi_m(-x^2)$, so $\Phi_{4m}(2)=\Phi_m(-4)\equiv1+4\mu(m)\pmod8$; and $\Phi_4(2)=5$. Finally
+$\Phi_n(2)=2^{\varphi(n)}\prod_{d\mid n}(1-2^{-d})^{\mu(n/d)}\le2^{\varphi(n)}\prod_{d\ge1}(1-2^{-d})^{-1}$, and
+$\prod_{d\ge1}(1-2^{-d})=0.28878\ldots$
+\end{proof}
+
+\subsection{The ladder and three specifications of the missing tool}\label{nw:sec:ladder}
+
+Assume \textup{(H)}, i.e.\ that the set $F$ of non-Wieferich primes is finite, and put $C_F=\prod_{q\in F}q$. Every
+prime $p\notin F$ dividing $M_n$ has $v_p(M_n)\ge w_p\ge2$ (Lemma~\ref{nw:lem:lte}), so the $F$-free part of $M_n$ is
+powerful and $\rad M_n\le C_F\,M_n^{1/2}$ for all $n$. Hence the statement
+\begin{equation}\label{nw:eq:Rhalf}
+\rad M_n>C\,M_n^{1/2}\qquad\text{for every constant $C$ and infinitely many $n$}
+\end{equation}
+implies that there are infinitely many non-Wieferich primes. It needs no effectivity, no positive proportion of $n$,
+and no exponent better than $\frac12$. Numerically the truth is far from the threshold:
+$\log M_n/\log\rad M_n\le1.361$ for $2\le n\le120$ \lab{C}. Table~\ref{nw:tab:ladder} places~\eqref{nw:eq:Rhalf} on a
+ladder of statements of increasing strength.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}lp{0.50\textwidth}p{0.36\textwidth}@{}}
+\toprule
+rung & statement & status\\
+\midrule
+0 & $\log\rad M_n\gg(\log n)^2/\log\log n$ for all $n$ & known: \cite[Thm.~1.4(1)]{Pasten24} applied to $1+M_n=2^n$
+\lab{L, read}\\
+1 & $\rad M_n\ge n^A$ for every fixed $A$ and all large $n$ & known (from rung~0; infinitely often by
+Proposition~\ref{nw:prop:rung1})\\
+2 & $\rad M_n\ge2^{\varepsilon n}$ for some $\varepsilon>0$ and infinitely many $n$ & open; not known even on average\\
+3 & \eqref{nw:eq:Rhalf} & open; gives infinitely many non-Wieferich primes\\
+\bottomrule
+\end{tabular}
+\caption{The ladder. Corollary~\ref{nw:cor:main} gives a statement of a different kind that may replace rung~3:
+$\SW(X)\le(7.70-\delta)\log_2X$ for infinitely many $X$.}\label{nw:tab:ladder}
+\end{table}
+
+\begin{proposition}[rung~1 by Zsigmondy]\label{nw:prop:rung1}
+For every $n\ge1$, $\rad M_n\ge n^{\tau(n)/2}/6$. In particular $\rad M_n\ge n^A$ as soon as $\tau(n)>2A+2$, and
+$\rad M_n\ge\exp\bigl(n^{(\log2-o(1))/\log\log n}\bigr)$ along primorial $n$.
+\end{proposition}
+\begin{proof}
+By Zsigmondy's theorem~\cite{Zsigmondy1892} \lab{L, recalled} every $d\mid n$ with $d\notin\{1,6\}$ has a primitive prime divisor $p_d$ of
+$2^d-1$; then $p_d\equiv1\pmod d$, so $p_d>d$, and distinct $d$ give distinct $p_d$. Hence
+$\rad M_n\ge\prod_{d\mid n,\,d\ne1,6}d\ge\bigl(\prod_{d\mid n}d\bigr)/6=n^{\tau(n)/2}/6$. For $n=\prod_{p\le z}p$ one has
+$\tau(n)=2^{\pi(z)}$ and $\log n=(1+o(1))z$.
+\end{proof}
+
+Rung~2 is the natural first target for a new method: an exponential improvement of the known bounds along a single
+lacunary family. Going from rung~2 to rung~3 is a matter of the constant ($\varepsilon\to\frac12$).
+
+\subsubsection*{The function-field model}
+Over a field $k$ the Mason--Stothers theorem~\cite{Mason84,Stothers81} says that coprime $a+b=c$ in $k[T]$, not all
+with zero derivative, satisfy $\max\deg(a,b,c)\le\deg\rad(abc)-1$. In Snyder's proof~\cite{Snyder00} the Wronskian
+$W=ab'-a'b$ is non-zero, is divisible by every prime of multiplicity $v$ in $abc$ to the power $v-1$ (Leibniz), and has
+degree $\le\deg a+\deg b-1$; the equality $W=ac'-a'c$ uses additivity of the derivative. On our family the derivative
+isolates the Wieferich primes completely (compare Theorem~\ref{ar:thm:ff} for Sylvester's sequence).
+
+\begin{proposition}[Wieferich primes over $\F_q\lbrack T\rbrack$]\label{nw:prop:ff}
+Let $t\in\F_q[T]$ be non-constant and $\ell=\operatorname{char}\F_q$. For a monic irreducible $\pi\nmid t$ let
+$d_\pi$ be the order of $t$ modulo $\pi$ and $w_\pi=v_\pi(t^{d_\pi}-1)$. Then $\prod_\pi\pi^{w_\pi-1}$ divides $t'$. In
+particular, if $t'\ne0$, only the finitely many $\pi\mid t'$ can be Wieferich \textup($w_\pi\ge2$\textup), and their
+total degree is less than $\deg t$. If $t'=0$, then $t=s^\ell$ and $w_\pi\ge\ell$ for every $\pi\nmid t$.
+\end{proposition}
+\begin{proof}
+$d_\pi$ divides $q^{\deg\pi}-1$, so $\ell\nmid d_\pi$. Writing $t^{d_\pi}-1=\pi^{w_\pi}g$ and differentiating,
+$\pi^{w_\pi-1}$ divides $d_\pi t^{d_\pi-1}t'$, hence $t'$; distinct $\pi$ are coprime. If $t'=0$, then $t=s^\ell$, the
+order of $s$ modulo $\pi$ is $d_\pi$, and $t^{d_\pi}-1=(s^{d_\pi}-1)^\ell$.
+\end{proof}
+
+So in the function field a single global element, $t'$, controls all Wieferich primes. Over $\Z$ the analogue would
+be an integer ``$2'$'' divisible by every Wieferich prime, which is not to be expected; the per-prime derivative
+exists (Buium's $\delta_p(2)=-2q_p(2)$), but it is local.
+
+\subsubsection*{Three equivalent specifications}
+The barrier theorems of Section~\ref{sec:barriers} rule out sieves and averaging, character and Galois-module data,
+auxiliary polynomials, $p$-adically analytic constructions and couplings between different $n$; the resulting
+requirements are (R1)--(R9) of Remark~\ref{ba:rem:need}. What is left is an $abc$-type inequality of polynomial strength,
+with exponent below $2$, for the single triples $1+M_n=2^n$, infinitely often. It has three forms.
+
+\smallskip
+\noindent\textbf{(S1) Arithmetic Wronskian.} For infinitely many $n$, a non-zero integer $\mathcal W_n$ with
+(i) $p^{v-1}\mid\mathcal W_n$ whenever $p^v\,\|\,M_n$, $v\ge2$, and (ii) $|\mathcal W_n|=o(M_n^{1/2})$ (for rung~2:
+$|\mathcal W_n|\le2^{(1-\varepsilon)n}$). Then $M_n/\rad M_n$ divides $\mathcal W_n$, which
+gives~\eqref{nw:eq:Rhalf}. Section~\ref{nw:sec:leibniz} makes this precise for Leibniz maps on $\Z$.
+
+\smallskip
+\noindent\textbf{(S2) A Hurwitz inequality for the orbit of $2$.} The point $2^n$ is the image of $2$ under
+$[n]:t\mapsto t^n$. One needs that the total ramification over $1$, namely
+$\log(M_n/\rad M_n)=\sum_{p\mid M_n}(v_p(M_n)-1)\log p$, is at most $(\frac12-\delta)n\log2$ for infinitely many $n$.
+Lemma~\ref{nw:lem:etale} identifies this ramification with the Wieferich divisor.
+
+\smallskip
+\noindent\textbf{(S3) Weak Szpiro for one family of Frey curves.} For $T_n:y^2=x(x+1)(x+2^n)$, of conductor
+$N_n=2\rad M_n$, any inequality $|\Delta_{\min}(T_n)|\le N_n^{8-\delta}$ holding for infinitely many $n$ contradicts
+\textup{(H)}; Szpiro's conjecture predicts the exponent $6+\varepsilon$. See Section~\ref{nw:sec:frey}.
+
+\begin{lemma}[\'etale orbit]\label{nw:lem:etale}
+Let $p$ be an odd prime dividing $M_n$ and let $\omega_p\in\Z_p$ be the Teichm\"uller lift of $2$. Then
+$v_p(M_n)=v_p(2-\omega_p)+v_p(n)$, and
+\[
+\log\frac{M_n}{\rad M_n}=\sum_{m\mid n}R_m+\sum_{p\mid M_n}v_p(n)\log p,\qquad R_m:=\sum_{\ord_p(2)=m}(w_p-1)\log p,
+\]
+where the last sum is at most $\log n$.
+\end{lemma}
+\begin{proof}
+Let $d=d_p$ and $u=2\omega_p^{-1}\in1+p\Z_p$. Then $2^d-1=u^d-1=(u-1)(1+u+\dots+u^{d-1})$ and the second factor is
+$\equiv d\not\equiv0\pmod p$; so $w_p=v_p(u-1)=v_p(2-\omega_p)$. The rest is Lemma~\ref{nw:lem:lte}; the primes dividing
+$M_n$ are those with $d_p\mid n$.
+\end{proof}
+
+Geometrically, the section $t=2^n$ of $\mathbb P^1_\Z$ is the image of the section $t=2$ under $[n]$, which is \'etale
+over $\mathbb G_{m,\Z[1/n]}$; at $p$ the section $t=2$ meets the divisor $\Phi_{d_p}(t)=0$ at $\omega_p$ with
+multiplicity $w_p$. So the ramification of the orbit is the tangency excess of the single section $t=2$ with the
+roots of unity, the \emph{Wieferich divisor} $\sum_p(w_p-1)[p]$, plus at most $\log n$ coming from $[n]$: a
+Hurwitz-type inequality for the orbit is the original problem. (On this orbit, Smirnov's
+conjecture~\cite{Smirnov93}, which we know only as stated in~\cite{Jarra23}, is $abc$ with exponent $1+\varepsilon$ for
+the triples $(1,M_n,2^n)$ and $(1,2^n,2^n+1)$.)
+
+\emph{Tests.} Besides the requirements of Section~\ref{sec:barriers}, a candidate for (S1)--(S3) must give nothing for
+the bases $0,\pm1$, reduce to the base $2$ for the base $4$, be consistent with $1093^2\mid M_{364}$ and
+$3511^2\mid M_{1755}$, and over $\F_q[T]$ reduce to Mason--Stothers and fail for bases that are $\ell$-th powers
+(Proposition~\ref{nw:prop:ff}).
+
+\subsection{Positive results I: primes with odd \texorpdfstring{$w_p$}{w\_p}}\label{nw:sec:odd}
+
+Granville's dichotomy rests on the fact that $2^q-1\equiv3\pmod4$ is not a square. We show that square-class
+arguments reach much further: the primitive part $P_d$ is a non-square for a set of $d$ of relative density close
+to $1$, and each such $d$ yields a prime with $w_p$ \emph{odd}. This gives a count of the primes that are
+non-Wieferich or have odd $w_p\ge3$, and reduces the non-Wieferich problem to an upper bound for $\SW$ alone. It
+cannot separate $w_p=1$ from $w_p=3$.
+
+Put $T(d)=d/\rad(d)$ and $\mathcal R=\{d\ge3:\Phi_d(2)\ne P_d\}=\{d\ge3:d=P(d)^a\ord_{P(d)}(2),\ a\ge1\}$. For a set
+$\mathcal S$ of positive integers let
+$\delta_-(\mathcal S)=\liminf_{y\to\infty}y^{-1}\#\{d\in\mathcal S:\varphi(d)\le y\}$; it is monotone, and
+superadditive on finitely many pairwise disjoint sets.
+
+\begin{lemma}[reduction]\label{nw:lem:reduce}
+\textup{(i)} $\#\{d\in\mathcal R:\varphi(d)\le y\}\le\pi(y+1)+(\sqrt y+1)(1+\log_2y)=o(y)$.
+\textup{(ii)} If $d\ge3$ and $P_d$ is not a perfect square, there is a prime $p$ with $\ord_p(2)=d$ and $w_p$ odd, and
+$p^{w_p}\le P_d<3.47\cdot2^{\varphi(d)}$. Primes obtained from different $d$ are different.
+\end{lemma}
+\begin{proof}
+(i) An element of $\mathcal R$ is determined by $r=P(d)$ and $a\ge1$, and $\varphi(d)\ge r^{a-1}(r-1)$; for $a=1$
+this forces $r\le y+1$, and for $a\ge2$ it forces $r\le\sqrt y+1$ and $a\le1+\log_2y$. (ii) Some prime $p$ has
+$v_p(P_d)$ odd, and $\ord_p(2)=d$, $w_p=v_p(P_d)$ by Lemma~\ref{nw:lem:cyc}; the size is Lemma~\ref{nw:lem:res}.
+\end{proof}
+
+\subsubsection*{Jacobi symbols of Mersenne numbers}
+For a rational $r>0$ let $L(r)$ be the number of partial quotients of its continued fraction
+$[c_0;c_1,\dots,c_{L-1}]$, normalised by $c_{L-1}\ge2$ if $r\notin\Z$ (and $L=1$ if $r\in\Z$). Jacobi symbols are
+taken with odd positive denominators.
+
+\begin{lemma}[Rotkiewicz~\cite{Rotkiewicz82}]\label{nw:lem:jacA}
+For coprime integers $1\le a<b$, $\bigl(\frac{M_a}{M_b}\bigr)=(-1)^{L(b/a)-1}$.
+\end{lemma}
+\begin{proof}
+Induction on $a$. If $a=1$, then $M_1=1$ and $L(b)=1$. Let $a\ge2$ and $r=b\bmod a$, so $1\le r<a$, $\gcd(r,a)=1$ and
+$b/a=[\lfloor b/a\rfloor;a/r]$, whence $L(b/a)=1+L(a/r)$. Since $\gcd(M_a,M_b)=1$ and $M_a\equiv M_b\equiv3\pmod4$,
+reciprocity gives $(\frac{M_a}{M_b})=-(\frac{M_b}{M_a})$; and $M_b\equiv M_r\pmod{M_a}$ because $2^a\equiv1$. So
+$(\frac{M_a}{M_b})=-(\frac{M_r}{M_a})=-(-1)^{L(a/r)-1}$ by induction.
+\end{proof}
+
+This is the case of base $2$ of a computation of Rotkiewicz for Lehmer and Lucas
+sequences~\cite[pp.~177--178]{Rotkiewicz82}; the Euclidean induction goes back to Terjanian
+(see~\cite[Lecture~IV, \S6]{Ribenboim79}). We include the proof for completeness.
+
+\begin{lemma}\label{nw:lem:jacB}
+Let $1\le k<j$ be coprime and $1\le e<j$ with $ek\equiv1\pmod j$. Then $\bigl(\frac{M_e}{M_j}\bigr)=-1$ if $j<2k$, and
+$\bigl(\frac{M_e}{M_j}\bigr)=+1$ if $j\ge2k$.
+\end{lemma}
+\begin{proof}
+If $k=1$ then $e=1$ and the symbol is $1$. Let $k\ge2$, so $j/k\notin\Z$. A non-integral rational has exactly two
+continued fraction expansions, $[\dots,c]$ with $c\ge2$ and $[\dots,c-1,1]$, of lengths of different parity. Choose
+$j/k=[c_0;c_1,\dots,c_n]$ with $n$ even; then $n\ge2$ and $c_0=\lfloor j/k\rfloor\ge1$. For the convergents
+$p_i/q_i$ we have $p_n=j$, $q_n=k$ and $p_nq_{n-1}-p_{n-1}q_n=(-1)^{n-1}=-1$, so $p_{n-1}k\equiv1\pmod j$ and
+$e=p_{n-1}$. From $p_i/p_{i-1}=c_i+p_{i-2}/p_{i-1}$ we get $j/e=[c_n;c_{n-1},\dots,c_1,c_0]$. If $j>2k$, then
+$c_0\ge2$, this expansion is normalised, and $L(j/e)=n+1$ is odd. If $j<2k$, then $c_0=1$, the normalised expansion is
+$[c_n;\dots,c_2,c_1+1]$, and $L(j/e)=n$ is even. Now apply Lemma~\ref{nw:lem:jacA}.
+\end{proof}
+
+\begin{theorem}[the primitive part is not a square]\label{nw:thm:jac}
+Let $d\ge3$, let $k\ge2$ with $\gcd(k,d)=1$, and let $e\ge1$ with $ek\equiv1\pmod d$. Then
+\begin{equation}\label{nw:eq:jacgeneral}
+\Bigl(\frac{M_e}{\Phi_d(2)}\Bigr)=\prod_{t\mid\rad(d)}\varepsilon(T(d)\,t,\,k),\qquad
+\varepsilon(j,k):=\Bigl(\frac{M_{e_j}}{M_j}\Bigr),\quad e_j\in[1,j],\ e_jk\equiv1\ (\mathrm{mod}\ j),
+\end{equation}
+where $\varepsilon(1,k)=1$, and for $j>k$, $\varepsilon(j,k)=-1$ if and only if $j<2k$. If $k$ is \emph{admissible}
+for $d$, i.e.\ $T(d)/2<k<T(d)$, then $\bigl(\frac{M_e}{\Phi_d(2)}\bigr)=-1$. Consequently, if $d\notin\mathcal R$ and
+the product in~\eqref{nw:eq:jacgeneral} is $-1$ for some $k$, then $P_d$ is not a square; and $P_d$ is not a square
+for every odd $d\ge3$ with $d\notin\mathcal R$.
+\end{theorem}
+\begin{proof}
+Write $T=T(d)$. In $\Phi_d(2)=\prod_{j\mid d}M_j^{\mu(d/j)}$ the $j$ with $\mu(d/j)\ne0$ are $j=Tt$ with
+$t\mid\rad(d)$. For each of them $\gcd(e,j)=1$, hence $\gcd(M_e,M_j)=M_{\gcd(e,j)}=1$. All $M_j$ are odd and positive,
+so the identity $\Phi_d(2)\prod_{\mu(d/j)=-1}M_j=\prod_{\mu(d/j)=1}M_j$ and multiplicativity in the denominator give
+$(\frac{M_e}{\Phi_d(2)})=\prod_{t\mid\rad(d)}(\frac{M_e}{M_{Tt}})$. For $j=Tt$ let $e_j\equiv e\pmod j$; then
+$M_e\equiv M_{e_j}\pmod{M_j}$ and $e_jk\equiv1\pmod j$, which is~\eqref{nw:eq:jacgeneral}; the description of
+$\varepsilon(j,k)$ for $j>k$ is Lemma~\ref{nw:lem:jacB}. If $k$ is admissible, then $k<T\le j$ for all $j$; the factor
+is $-1$ iff $j<2k$, and this holds for $t=1$ ($j=T<2k$) and for no $t\ge2$ ($j\ge2T>2k$). So exactly one factor is
+$-1$.
+
+If $d\notin\mathcal R$ and $P_d=\Phi_d(2)$ were a square $y^2$, then $(\frac{M_e}{y^2})=1$, as $\gcd(M_e,y)=1$. Let
+$d\notin\mathcal R$ be odd. If $T=1$, then $d$ is squarefree and $P_d\equiv3\pmod4$ (Lemma~\ref{nw:lem:res}). If
+$T\ge3$, then $T$ is odd and $k=2^{\lfloor\log_2T\rfloor}$ is admissible.
+\end{proof}
+
+The certificate is the Jacobi symbol of the specific integer $M_e$, with $e=k^{-1}\bmod d$ depending on $d$. It uses
+the base $2$ and the integrality of $P_d$, and it is consistent with the Teichm\"uller fake, which would be
+super-Wieferich at every prime. For even $d$ an admissible $k$ need not exist (e.g.\ $T(d)=3$), and for
+$d\in\mathcal R$ the theorem says nothing; a direct test shows that $P_d$ is a non-square for all $3\le d\le2000$,
+$d\ne6$ \lab{C}, and we conjecture this for all $d\ne6$. We did not find Theorem~\ref{nw:thm:jac} in the literature.
+
+\subsubsection*{Counting}
+\begin{lemma}[counting]\label{nw:lem:count}
+Let $Q$ be a finite set of primes and $a\ge1$ an integer all of whose prime factors lie in $Q$. Then
+\[
+\delta_-\bigl(\{ab:\ b\text{ squarefree and coprime to all }q\in Q\}\bigr)\ \ge\ \frac1{\varphi(a)}\prod_{q\in Q}\Bigl(1-\frac1q\Bigr).
+\]
+Moreover $\delta_-(\{d\text{ odd}\})\ge A/3=0.647865\ldots$, where
+$A=\zeta(2)\zeta(3)/\zeta(6)=\prod_p\bigl(1+\frac1{p(p-1)}\bigr)=1.943596\ldots$
+\end{lemma}
+\begin{proof}
+Since $\varphi(ab)=\varphi(a)\varphi(b)$ we may take $a=1$. Fix $z\ge\max Q$. Every squarefree $n$ coprime to $Q$
+factors uniquely as $n=a'b'$ with $a'$ $z$-smooth and $b'$ free of primes $\le z$, and
+$\varphi(a'b')\le\varphi(a')b'$. So the count is at least $\sum_{a'}R_z(y/\varphi(a'))$, where $R_z(X)$ is the number of
+squarefree $b'\le X$ with all prime factors $>z$; classically $R_z(X)=\delta_zX+o_z(X)$ with
+$\delta_z=\prod_{p\le z}(1-\frac1p)\prod_{p>z}(1-\frac1{p^2})$. Truncating the sum at $a'\le A_0$ and letting
+$y\to\infty$, then $A_0\to\infty$, the $\liminf$ is at least
+\[
+\delta_z\sum_{a'}\frac1{\varphi(a')}=\delta_z\prod_{p\le z,\,p\notin Q}\frac p{p-1}
+=\prod_{q\in Q}\Bigl(1-\frac1q\Bigr)\prod_{p>z}\Bigl(1-\frac1{p^2}\Bigr),
+\]
+and $z\to\infty$ gives the first claim. For the second, fix $z$: the sets
+$\{ab:b\text{ squarefree},\ (b,\prod_{p\le z}p)=1\}$, for odd $z$-smooth $a$, are disjoint and consist of odd numbers,
+so by the first part with $Q=\{p\le z\}$,
+$\delta_-(\{d\text{ odd}\})\ge\prod_{p\le z}(1-\frac1p)\sum_a\frac1{\varphi(a)}
+=\frac12\prod_{3\le p\le z}\bigl(1+\frac1{p(p-1)}\bigr)$, using $\sum_{v\ge0}1/\varphi(p^v)=1+p/(p-1)^2$. This tends to
+$\frac12\cdot A/(1+\frac12)$. The product formula for $A$ follows from $(1+p^{-3})/(1-p^{-2})=1+1/(p(p-1))$.
+\end{proof}
+
+By the theorem of Erd\H{o}s and Dressler~\cite{Dressler70}, $\#\{d:\varphi(d)\le y\}\sim Ay$; so $A$ is the largest
+constant that one prime per $d$, counted at range $\log_2x$, can give. The next lemma shows that the
+$d\equiv4\pmod8$ may be counted at twice that range.
+
+\begin{lemma}[Aurifeuillian halves]\label{nw:lem:S}
+Let $m\ge3$ be odd and $d=4m$. Then $\Phi_d(2)=N_+N_-$ with the positive integers
+\[
+N_-=\bigl|\Phi_m(1+i)\bigr|^2,\qquad N_+=\bigl|\Phi_m(-1+i)\bigr|^2,\qquad
+K_0^{-1}2^{\varphi(d)/2}\le N_\pm\le K_0\,2^{\varphi(d)/2},
+\]
+where $K_0=\prod_{k\ge1}(1-2^{-k/2})^{-2}=710.6176\ldots$ If $d\notin\mathcal R$, then $\gcd(N_+,N_-)=1$; hence
+every prime $p\mid P_d$ satisfies $p^{w_p}\le K_0\,2^{\varphi(d)/2}$.
+\end{lemma}
+\begin{proof}
+The roots of $X^4+4$ are the four numbers $y=\pm1\pm i$. Since $\gcd(4,m)=1$, $\zeta\mapsto\zeta^4$ permutes the
+primitive $m$-th roots of unity, so
+$\prod_{y}\Phi_m(y)=\prod_\zeta(\zeta^4+4)=\prod_\zeta(\zeta+4)=\Phi_m(-4)=\Phi_d(2)$, using that $\varphi(m)$ is
+even. Grouping $y$ with $\bar y$ gives $\Phi_d(2)=N_+N_-$, and $N_\pm$ are norms from $\Z[i]$. For $|z|=\sqrt2$ write
+$\Phi_m(z)=z^{\varphi(m)}\prod_{k\mid m}(1-z^{-k})^{\mu(m/k)}$; as
+$1-2^{-k/2}\le|1-z^{-k}|\le(1-2^{-k/2})^{-1}$, we get
+$\bigl|\log\bigl(|\Phi_m(z)|^2/2^{\varphi(m)}\bigr)\bigr|\le\log K_0$, and $\varphi(d)=2\varphi(m)$.
+
+Let $d\notin\mathcal R$ and $p\mid\Phi_d(2)$. Then $p\equiv1\pmod d$ splits in $\Z[i]$; let $\pi\mid p$ and let
+$\bar y\in\F_p=\Z[i]/\pi$ denote the reduction of $y$. As $p\nmid m$, $\pi$ divides $\Phi_m(y)$ iff $\bar y$ has
+order $m$. The four $\bar y$ are the fourth roots of $-4$, which has order $m$ in $\F_p^\times$ (because $2$ has order
+$4m$). The fourth-power map is a bijection on the subgroup of order $m$, so exactly one $\bar y$ has order $m$; the
+others differ from it by a fourth root of unity $\ne1$ and have even order. Thus $\pi$ divides exactly one of the four
+numbers $\Phi_m(y)$, and $p$ divides exactly one of $N_+$, $N_-$. Finally $w_p=v_p(P_d)$ by Lemma~\ref{nw:lem:cyc}, and
+$p^{w_p}$ divides $N_+$ or $N_-$.
+\end{proof}
+
+\subsubsection*{The count}
+Let $\mathcal C$ be the set of $d\notin\mathcal R$ with $P_d$ not a square,
+$\mathcal C_4=\{d\in\mathcal C:v_2(d)=2\}$ and $\mathcal C_1=\mathcal C\setminus\mathcal C_4$. Let $\mathcal A$ be
+the set of $d=4m\notin\mathcal R$, $m\ge3$ odd, such that neither $N_+$ nor $N_-$ is a square. Let $c_1,c_4,a\ge0$
+be lower bounds for $\delta_-(\mathcal C_1)$, $\delta_-(\mathcal C_4)$, $\delta_-(\mathcal A)$.
+
+\begin{theorem}[primes with odd $w_p$]\label{nw:thm:main}
+As $x\to\infty$,
+\[
+\NW(x)+\SW(x)\ \ge\ \NW(x)+\SW(x^{1/3})\ \ge\ (C-o(1))\log_2x,\qquad C=c_1+2c_4+2a,
+\]
+and one may take
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $C=\frac A3+1=1.6478\ldots$ \textup(proof by hand: $c_1=\frac A3+\frac12$, $c_4=\frac14$, $a=0$\textup);
+\item $C=2.2662$ \textup(exact finite computation \lab{C}: $c_1=\frac A3+0.970803$, $c_4=0.323802$, $a=0$\textup);
+\item $C=2.5678$ \textup(computer-assisted: in addition $a=0.150797$\textup).
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Let $y_1=\log_2(x/3.47)$ and $y_4=2\log_2(x/K_0)$. For $d\in\mathcal C_1$ with $\varphi(d)\le y_1$,
+Lemma~\ref{nw:lem:reduce}(ii) gives a prime $p$ with $\ord_p(2)=d$, $w_p$ odd and $p^{w_p}\le x$. For
+$d=4m\in\mathcal C_4$ with $\varphi(d)\le y_4$ and $m\ge3$, it gives such a prime with
+$p^{w_p}\le K_0\,2^{\varphi(d)/2}\le x$, by Lemma~\ref{nw:lem:S}. For $d\in\mathcal A$ with $\varphi(d)\le y_4$ each of
+the coprime non-squares $N_+,N_-$ has a prime of odd exponent $w_p$, so there are two distinct such primes; note that
+$\mathcal A\subseteq\mathcal C_4$. Primes from different $d$ differ, since $\ord_p(2)=d$. Each prime found is
+non-Wieferich with $p\le x$, or has odd $w_p\ge3$ and $p^3\le x$. Counting $d\in\mathcal A$ once in $\mathcal C_4$ and
+once more in $\mathcal A$, the number of primes is at least
+\begin{multline*}
+\#\{d\in\mathcal C_1:\varphi(d)\le y_1\}+\#\{d\in\mathcal C_4:\varphi(d)\le y_4\}+\#\{d\in\mathcal A:\varphi(d)\le y_4\}\\
+\ge\ (c_1+2c_4+2a-o(1))\log_2x .
+\end{multline*}
+\emph{The constant in \textup{(a)}.} By Theorem~\ref{nw:thm:jac}, $\mathcal C_1$ contains all odd
+$d\notin\mathcal R$, and by Lemma~\ref{nw:lem:res} it contains the $d=2b\notin\mathcal R$ with $b>1$ odd and
+squarefree, since $\Phi_d(2)\equiv3\pmod4$; similarly $\mathcal C_4$ contains the $d=4b\notin\mathcal R$ with $b$ odd
+and squarefree, since $\Phi_d(2)\equiv5\pmod8$. By Lemma~\ref{nw:lem:count} (with $Q=\{2\}$, $a=2$ and $a=4$) these
+three sets have $\delta_-\ge\frac A3$, $\frac12$ and $\frac14$, and $\mathcal R$ is negligible by
+Lemma~\ref{nw:lem:reduce}(i). So $c_1=\frac A3+\frac12$ and $c_4=\frac14$ are admissible. The constants in (b) and (c)
+are justified below.
+\end{proof}
+
+\subsubsection*{The improved constants: statements and sketch of proof}
+\emph{Even $d$ in general \textup{(}exact computation\textup{)}.} Every even $d$ is uniquely $d=a_Tb$ with $T=T(d)$,
+$a_T=2T\rad_{\mathrm{odd}}(T)$ (where $\rad_{\mathrm{odd}}$ is the odd part of the radical) and $b$ odd, squarefree
+and coprime to $T$; by Lemma~\ref{nw:lem:count} the even $d$ with $T(d)=T$ have $\delta_-\ge \varpi(T):=1/a_T$, and
+$\sum_T\varpi(T)=\frac{2A}3$. Fix $K\ge3$ and $T\ge3$, let $\mathcal B$ be the set of odd primes $p<2K$ with $p\nmid T$, and call
+$\Sigma\subseteq\mathcal B$ \emph{good} if there is an odd $k\in[3,K)$, coprime to $T$ and to all $p\in\Sigma$, with
+$\prod_t\varepsilon(Tt,k)=-1$, the product over the squarefree $t$ with $Tt<2K$ whose prime factors lie in
+$\{2\}\cup\{q\mid T\}\cup\Sigma$. Let $c_K(T)$ be the probability that a random $\Sigma\subseteq\mathcal B$, containing each $p$
+independently with probability $1/p$, is good, and $c_K(1)=c_K(2)=1$. If the set of primes $<2K$ dividing $b$ is good,
+then $\gcd(k,d)=1$, the factors of~\eqref{nw:eq:jacgeneral} with $Tt\ge2K>2k$ equal $+1$ by Lemma~\ref{nw:lem:jacB},
+and so $\bigl(\frac{M_e}{\Phi_d(2)}\bigr)=-1$. Lemma~\ref{nw:lem:count}, applied to each good pattern, then gives:
+\emph{the set of even $d\in\mathcal C$ with $T(d)=T$ has $\delta_-\ge \varpi(T)c_K(T)$}; the same holds with the
+probability $c(T)$ that some admissible odd $k$ is coprime to $d$. The numbers $c_K(T)$, $c(T)$ are explicit rationals.
+We computed $c_{30}(T)$ exactly for $T\le30$ (e.g.\ $c_{30}(3)=1-1/1078282205$), $c(T)$ exactly for $30<T\le60$, and
+used $c(T)\ge1-2/T$ for $60<T\le2\cdot10^5$ (by Bertrand's postulate there is a prime $k\in(T/2,T)$, and it fails
+only if $k\mid d$). Summing $\varpi(T)\max(c_K(T),c(T))$ over $T\le2\cdot10^5$ in exact arithmetic, rounded down, gives
+$0.970803$ for $T\not\equiv2\pmod4$ and $0.323802$ for $T\equiv2\pmod4$ (the latter are the $d$ with $v_2(d)=2$),
+which are the values in~(b); the totals over all $T$ would be $\frac A2$ and $\frac A6=0.323933\ldots$ What is omitted
+here is only the bookkeeping of the pattern sum; it is carried out by \file{check_r69_density2.gp} and was recomputed
+independently by \file{check_r70_constants.py}.
+
+\smallskip
+\emph{Two primes for $d\equiv4\pmod8$ \textup{(}computer-assisted\textup{)}.} Let $d=4m\notin\mathcal R$, and for
+$j\ge1$ with $\gcd(j,m)=1$ let $K_\pm^{(j)}=\Q(x)$ with $x^{2j}\pm2x^j+2=0$ (a factor of $x^{4j}+4$; irreducible by
+Eisenstein). Arguing as in the proof of Lemma~\ref{nw:lem:S} one finds $|N_{K/\Q}(\Phi_m(x))|=N_\pm$ for
+$K=K^{(j)}_\pm$, and the ideal $(\Phi_m(x))$ is a product of degree-one primes $\mathfrak P\mid p$ with exponents
+$v_p(N_\pm)$. Hence, if $h_K$ is odd and $N_\pm$ is a square, then $\Phi_m(x)=u\gamma^2$ with a unit $u$. To exclude
+this it suffices to show that the class of $\Phi_m(x)$ in $(\cO_K/\mathfrak m)^\times$ modulo squares, for
+$\mathfrak m=\prod_{\mathfrak p\mid2}\mathfrak p^{2e_{\mathfrak p}+1}$, is not in the subgroup generated by units. This
+class depends only on $\Phi_m(X)\bmod X^{18}$, hence only on the part $m_0$ of $m$ composed of primes $\le31$ and on
+$\mu(m/m_0)$, which does not affect it.
+
+\begin{proposition}[computer-assisted]\label{nw:prop:aur}
+For $j\in\{1,2,3,4\}$ the eight fields $K^{(j)}_\pm$ have class number $1$ \textup(PARI/GP,
+\texttt{bnfcertify}, which also certifies the unit groups\textup). The set of $d=4m\notin\mathcal R$ for which both
+$N_+$ and $N_-$ are certified non-squares in this way, for some $j\le4$ each, has $\delta_-\ge0.150797$.
+\end{proposition}
+
+\noindent\emph{Sketch.} The test was run for all patterns $m_0=t\prod_{q\in S}q$ ($S$ a set of odd primes $\le31$,
+$t\le81$ composed of primes of $S$), and the densities $\varphi(4m_0)^{-1}\prod_{p\le31}(1-\frac1p)$ of
+Lemma~\ref{nw:lem:count} were summed over the certified patterns in exact rational arithmetic
+(\file{check_r69_aurif.gp}). The trust base is PARI/GP's class group, unit and \texttt{idealstar} routines and linear
+algebra over $\F_2$; as a control, $1153$ random elements $u\gamma^2$ were never certified. We regard
+Proposition~\ref{nw:prop:aur}, and with it Theorem~\ref{nw:thm:main}(c), as computer-assisted and not as proved by
+hand. \qed
+
+\begin{corollary}\label{nw:cor:main}
+Let $C$ be as in Theorem~\ref{nw:thm:main}.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $\#\{p\le x:w_p\text{ odd}\}\ge(C-o(1))\log_2x$.
+\item \textup(Granville's dichotomy, quantitative.\textup) If only finitely many primes have odd $w_p\ge3$, in
+particular if only finitely many primes are super-Wieferich, then $\NW(x)\ge(C-o(1))\log_2x$.
+\item If $\SW(X)\le(3C-\delta)\log_2X$ for infinitely many $X$, then $\NW(X^3)\ge(\delta-o(1))\log_2X$ for these
+$X$; so there are infinitely many non-Wieferich primes. Here $3C=4.9435$, $6.7988$, $7.7036$ in cases
+\textup{(a)}, \textup{(b)}, \textup{(c)}.
+\item Under \textup{(H)}, $\SW(X)\ge(3C-o(1))\log_2X$.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+(a), (b) are immediate. For (c) apply the theorem with $x=X^3$: $\NW(X^3)\ge(C-o(1))\cdot3\log_2X-\SW(X)$. For (d)
+use $\NW(X^3)=O(1)$.
+\end{proof}
+
+Part~(b) is Granville's theorem~\cite{Granville85} with an explicit count and with a weaker hypothesis. For base $2$
+the argument of Fellini and Murty~\cite[\S7]{FelliniMurty} (which we read in full) is the case of prime $d$: outside a
+finite set every prime dividing $2^q-1$ has exponent $1$ or $2$, and $2^q-1\equiv3\pmod4$ forces an exponent $1$. A
+quantitative form of that argument needs $\#\{p\le X:w_p\ge3\}=o(\log X)$, whereas Corollary~\ref{nw:cor:main}(c)
+asks for $\SW(X)\le(7.70-\delta)\log_2X$, infinitely often, for the primes with \emph{odd} $w_p\ge3$ only. No prime
+with $w_p\ge3$ is known. The method has a ceiling: one prime per $d$ gives at most
+$A+\frac A6=2.2675\ldots$ (so (b) is within $1.3\cdot10^{-3}$ of what it can give), and two primes for every
+$d\equiv4\pmod8$ would give $\frac{3A}2=2.9154\ldots$; square-class data of a single integer never certify a second
+prime of odd exponent (Section~\ref{sec:barriers}), so more would need new coprime factorisations of $P_d$. The method
+says nothing for the bases $\pm1$, and it cannot distinguish $w_p=1$ from $w_p=3$: this is the parity barrier. (For exponents not divisible by an odd $k$ one has only a Siegel-type argument with a much smaller count: applying
+Siegel's theorem to the curves $Y^3-1=tZ^k$, $t=3^\alpha7^\beta$, at $Y=2^q$ gives
+$\#\{p\le x:k\nmid w_p\}\ge\pi(\frac13\log_2x)-O_k(1)$ for every $k\ge2$.)
+
+\subsection{Positive results II: powerful values and few prime factors}\label{nw:sec:E}
+
+The second group of results describes exactly when $2^n-1$ is powerful, and shows that a Mersenne number with few
+prime factors always carries a non-Wieferich prime. Let $E=\{n\ge1:2^n-1\text{ is powerful}\}$.
+
+\begin{theorem}[powerful values of $2^n-1$]\label{nw:thm:E}
+$E=\{n\ge1:\ q\mid n\text{ for every }q\in F\text{ with }d_q\mid n\}$. Consequently $F$ is infinite if and only if
+$E$ contains no set $a\Z_{>0}$; and if $F$ is finite with product $Q$, then $Q\Z_{>0}\subseteq E$.
+\end{theorem}
+\begin{proof}
+A prime $p$ divides $2^n-1$ iff $d_p\mid n$, and then $v_p(2^n-1)=w_p+v_p(n)$ (Lemma~\ref{nw:lem:lte}), which is
+$\ge2$ iff $p\notin F$ or $p\mid n$. If $F$ is finite, every multiple of $Q$ lies in $E$. If $F$ is infinite and
+$a\ge1$, pick $q\in F$ with $q\nmid a$; then $n=ad_q$ has $d_q\mid n$ and $q\nmid n$, so $n\notin E$.
+\end{proof}
+
+The weaker statement ``$2^n-1$ is not powerful for infinitely many $n$'' is trivially true ($3\in F$, so
+$3\,\|\,2^{2\ell}-1$ for primes $\ell\ne3$); the correct reformulation of the target is the $\forall a\,\exists k$ form
+of Theorem~\ref{nw:thm:E}.
+
+\begin{theorem}[closure chain]\label{nw:thm:chain}
+Fix $a\ge1$, and put $m_1=a$, $m_{k+1}=\lcm\bigl(m_k,\prod\{q\in F:d_q\mid m_k\}\bigr)$. Then
+$E\cap a\Z\subseteq m_k\Z$ for all $k$. If $m_{k+1}=m_k=:m$ for some $k$, then $m=\min(E\cap a\Z)$, and there are at
+least $2^{\omega(m)}-1-2\omega(m)$ primes $p$ with $\ord_p(2)\mid m$ and $w_p\ge3$ odd. If the chain never stabilises,
+then $E\cap a\Z=\emptyset$ and $F$ is infinite.
+\end{theorem}
+\begin{proof}
+The product is finite, since each such $q$ divides $2^{m_k}-1$. If $n\in E\cap a\Z$ and $m_k\mid n$, then every
+$q\in F$ with $d_q\mid m_k$ has $d_q\mid n$, hence $q\mid n$ by Theorem~\ref{nw:thm:E}; so $m_{k+1}\mid n$. If
+$m_{k+1}=m_k=m$, then every $q\in F$ with $d_q\mid m$ divides $m$, so $m\in E$, and $m$ divides every element of
+$E\cap a\Z$. If the chain increases strictly, no integer is divisible by all $m_k$, and each strict step adds a new
+prime of $F$.
+
+For the count, let $d>1$ be a squarefree divisor of $m$ with $d\notin\mathcal R$. Then $P_d\equiv3\pmod4$ is not a
+square, so there is a prime $p_d$ of order $d$ with $w_{p_d}$ odd; distinct $d$ give distinct $p_d$. The squarefree
+$d\in\mathcal R$ are of the form $r\ord_r(2)$ with $r\mid m$: at most $\omega(m)$. If $p_d\in F$, then $p_d\mid m$
+because $m\in E$; this happens for at most $\omega(m)$ values of $d$. For all other $d$, $w_{p_d}\ge3$.
+\end{proof}
+
+For $a=2$ the chain begins $2,6,42,2\cdot3\cdot7\cdot43\cdot127\cdot337\cdot5419$, and $\omega(m_5)\ge59$ \lab{C}
+(\file{chain_m5.py}); so if it stabilises there are more than $5\cdot10^{17}$ primes with odd $w_p\ge3$. The chain
+also gives Granville's theorem~\cite{Granville86} (as reported in~\cite[Thm.~2]{Mollin87}; we have not seen the
+original): \emph{if there are only finitely many triples of consecutive powerful numbers $(2^k-1,2^k,2^k+1)$, then
+there are infinitely many non-Wieferich primes.} Indeed, $2k\in E$ iff $2^k-1$ and $2^k+1$ are both powerful, and if
+$F$ were finite with product $Q$ then $2Qj\in E$ for all $j\ge1$.
+
+\subsubsection*{Mersenne numbers with few prime factors}
+Rotkiewicz's criterion asks for squarefree Mersenne numbers. The fact that $2^n-1$ is not a perfect power allows up
+to six prime factors, with one exceptional shape.
+
+\begin{theorem}\label{nw:thm:omega4}
+Let $n\ge2$ with $\Omega(2^n-1)\le4$. Then some prime $p\,\|\,2^n-1$ is non-Wieferich. Consequently
+$\NW(2^L)\ge\#\{\ell\le L\text{ prime}:\Omega(2^\ell-1)\le4\}$, and if $\Omega(2^\ell-1)\le4$ for infinitely many primes
+$\ell$, then there are infinitely many non-Wieferich primes.
+\end{theorem}
+\begin{proof}
+$2^n-1$ is not a perfect power: it is $\equiv3\pmod4$, so not a square, and if $2^n-1=y^k$ with $k\ge3$ odd and
+$y>1$, then $2^n=(y+1)(y^{k-1}-y^{k-2}+\dots+1)$ with an odd second factor $>1$. A powerful number with $\Omega\le4$
+is $1$, $p^2$, $p^3$, $p^4$ or $p^2q^2$, hence a perfect power. So $2^n-1$ is not powerful, and some $p$ has
+$1=v_p(2^n-1)=w_p+v_p(n)$, i.e.\ $w_p=1$ (Lemma~\ref{nw:lem:lte}). For a prime $\ell$, every prime factor $p$ of
+$2^\ell-1$ has $\ord_p(2)=\ell$, so different $\ell$ give different $p$, and $p<2^\ell\le2^L$.
+\end{proof}
+
+\begin{theorem}\label{nw:thm:omega6}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item Let $n\ge2$ with $\Omega(2^n-1)\le6$. Then some prime $p\,\|\,2^n-1$ is non-Wieferich, or $2^n-1=p^3q^2$ with
+distinct primes $p,q$. Consequently
+$\NW(2^L)\ge\#\{\ell\le L\text{ prime}:\Omega(M_\ell)\le6,\ M_\ell\ne p^3q^2\}$.
+\item Let $\ell\ge3$ be prime with $M_\ell=p^3q^2$. Then $w_p=3$, $w_q=2$, $p\equiv q\equiv1\pmod{2\ell}$,
+$p\equiv7\pmod8$, $q\equiv\pm1\pmod8$, $p^3<2^\ell/(2\ell+1)^2$, and writing $p=1+2\ell s$, $q=1+2\ell t$, one has
+$3s+2t\equiv q_\ell(2)\pmod{2\ell}$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(a) Suppose no prime exactly divides $N=2^n-1$. Then $N$ is powerful and, by the previous proof, not a perfect
+power; so its exponents are $\ge2$, have $\gcd$ equal to $1$ and sum $\le6$. The exponent vectors with entries $\ge2$
+and sum $\le6$ are $(e)$, $(2,2)$, $(3,2)$, $(4,2)$, $(3,3)$, $(2,2,2)$, with $\gcd$ $e,2,1,2,3,2$; only $(3,2)$
+remains. If some $p\,\|\,N$, then $w_p=1$ as before, and the count follows as in Theorem~\ref{nw:thm:omega4}.
+(b) Every prime $r\mid M_\ell$ has $\ord_r(2)=\ell$, so $r\equiv1\pmod{2\ell}$, $r\nmid\ell$ and $w_r=v_r(M_\ell)$.
+Moreover $2\equiv(2^{(\ell+1)/2})^2\pmod r$, so $r\equiv\pm1\pmod8$; and $M_\ell\equiv7$, $p^3q^2\equiv p\pmod8$.
+Modulo $4\ell^2$, $p^3q^2\equiv1+2\ell(3s+2t)$ while $M_\ell=1+2\ell q_\ell(2)$. Finally $q\ge2\ell+1$.
+\end{proof}
+
+For $3\le\ell\le179$ all $M_\ell$ are squarefree, $37$ of these $40$ primes have $\Omega(M_\ell)\le4$, and the other
+three have $\Omega=5$ \lab{C}. The hypotheses are of almost-prime type and ask for no size information; but
+lower-bound sieves do not reach sequences as thin as $(2^\ell-1)$ (Theorem~\ref{ba:thm:sieve}), and no result of this
+kind is known. Under the $abc$ conjecture with any exponent $<2$ the shape $p^3q^2$ is excluded for large $\ell$,
+since $\rad(2^\ell M_\ell)=2pq<2^{\ell/2+1}$. Unconditionally it cannot be excluded by local information:
+
+\begin{lemma}[shape invisibility]\label{nw:lem:shapeinv}
+Let $M_0\ge1$, let $H\le(\Z/M_0)^\times$ be a subgroup, let $N$ be an integer with $N\bmod M_0\in H$, and let
+$a_1,\dots,a_k\ge1$ with $\gcd(a_1,\dots,a_k)=1$. Then there are distinct primes $P_1,\dots,P_k\nmid N$ with
+$P_i\bmod M_0\in H$ and $\prod_iP_i^{a_i}\equiv N\pmod{M_0}$.
+\end{lemma}
+\begin{proof}
+Choose integers $c_i$ with $\sum_ic_ia_i=1$ and put $y_i=N^{c_i}\in H$, so that $\prod_iy_i^{a_i}=N$ in
+$(\Z/M_0)^\times$; by Dirichlet's theorem there are distinct primes $P_i\equiv y_i\pmod{M_0}$ not dividing $N$.
+\end{proof}
+
+Apply this to $N=M_\ell$ with $8\ell^2\mid M_0$, $\gcd(M_0,M_\ell)=1$ and
+$H=\{x\equiv1\ (2\ell),\ x\equiv\pm1\ (8)\}$: the integer $\prod P_i^{a_i}$ has primes satisfying all congruence
+conditions of Theorem~\ref{nw:thm:omega6}(b), and agrees with $M_\ell$ modulo $M_0$. So no datum that depends only
+on $M_\ell\bmod M_0$, for any $M_0$ coprime to $M_\ell$ (Jacobi symbols $(\frac a{M_\ell})$, power residue classes at
+the primes of $M_0$, the congruence modulo $4\ell^2$), can exclude an exponent shape with $\gcd$ equal to $1$. If
+instead $\gcd(a_i)=g>1$, the product is a $g$-th power modulo $M_0$, which is what Theorem~\ref{nw:thm:jac} detects
+for $g=2$. This is why the congruence method stops at ``not a perfect power'': it sees exponents modulo an integer,
+not as integers. The lemma does not see the global condition $\ord_{P_i}(2)=\ell$, and excluding $2^\ell-1=p^3q^2$ is
+a question of the same kind as the original one.
+
+\subsection{Exact criteria I: Leibniz maps and the additivity defect}\label{nw:sec:leibniz}
+
+We now make the specification (S1) precise. Over $\Z$ there are Leibniz maps in abundance; what is missing is
+additivity. We show that on the triple $1+M_n=2^n$ the additivity defect of the arithmetic derivative \emph{is} the
+Wieferich divisor, and that the rungs are equivalent to the existence of Leibniz maps with small defect. The
+statements are exact, and for that reason they do not help: they are reformulations.
+
+\subsubsection*{Leibniz maps and Pasten's lattice}
+For integer weights $c=(c_p)_p$ put $D_c(N)=\sum_{p\mid N}c_p\,v_p(N)\,N/p$ for $N\ge1$. Then $D_c$ satisfies the
+Leibniz rule, $D_c(p)=c_p$, and every map $D:\Z\to\Z$ with $D(ab)=aD(b)+bD(a)$ is of this
+form~\cite[Thm.~1]{KOW03} \lab{L, read}; $c\equiv1$ gives the arithmetic derivative $N\mapsto N'$. Put
+\[
+Q(N)=\frac N{\rad N},\qquad E(N)=\prod_{p^v\|N,\ p\mid v}p,\qquad g(N)=\gcd_{p\mid N}\Bigl(v_p(N)\frac Np\Bigr),
+\]
+so that $\{D_c(N)\}_c=g(N)\Z$, and for the family $Q_n=Q(M_n)$, $G_n=\gcd(M_n,M_n')$, $g_n=g(M_n)$,
+$R(n)=\prod_{p\mid M_n}p^{w_p-1}$ (the Wieferich divisor of $M_n$) and $\Delta_n=n2^{n-1}-M_n'$. Additivity of
+${}'$ on $1+M_n=2^n$ would read $\Delta_n=0$. For a Leibniz map $D=D_c$ put
+\[
+e_n(D)=D(1)+D(M_n)-D(2^n)=D(M_n)-n2^{n-1}c_2,\qquad V_n(D)=2D(M_n)-nc_2M_n ;
+\]
+$e_n$ is the additivity defect, and $-2^{n-1}V_n=M_nD(2^n)-2^nD(M_n)$ is the Wronskian of $(M_n,2^n)$. In Pasten's
+theory~\cite{Pasten22} \lab{L, read} a weight vector $\psi$ supported on the primes of $abc$ is a \emph{derivation},
+$\|\psi\|=\sup_p|\psi(\xi_p)|$ is its norm ($\psi(\xi_p)=c_p$), and for coprime $a+b=c$ the lattice $\Tp(a,b)$
+consists of the $\psi$ that are additive on the triple; it has rank $\omega(abc)-1$. The Small Derivatives
+Conjecture~\cite[Conj.~3.9]{Pasten22} asserts that, apart from explicit exceptions, $\Tp(a,b)$ contains a $\psi$ with
+non-zero Wronskian and $\|\psi\|<c^\eta$, for some fixed $\eta<1$; it is equivalent to the $abc$
+conjecture~\cite[Thm.~4.5, Cor.~4.6]{Pasten22}. On our triple,
+\[
+\Tp(1,M_n)=\{\psi:\ e_n(D_\psi)=0\}=\Bigl\{(t,(c_p)_{p\mid M_n}):\ \sum_{p\mid M_n}c_p\,v_p(M_n)\frac{M_n}p=n2^{n-1}t\Bigr\},
+\qquad t=\psi(\xi_2),
+\]
+of rank $\omega(M_n)$, and the Wronskian is non-zero iff $t\ne0$.
+
+\begin{lemma}[valuations]\label{nw:lem:powerful}
+Let $N\ge1$ and $p^v\,\|\,N$, $v\ge1$. Then $v_p(D_c(N))\ge v-1$ for all integer weights, $v_p(N')=v-1$ if $p\nmid v$,
+and $v_p(N')\ge v$ if $p\mid v$. Hence $\gcd(N,N')=Q(N)E(N)$ divides $g(N)$, and $g(N)/\gcd(N,N')$ divides
+$\prod_{p\mid E(N)}p^{v_p(v_p(N))-1}$. For the family, $\log E(M_n)<2\sqrt n$ and $g_n/G_n\le n^{1.8\sqrt n}$.
+\end{lemma}
+\begin{proof}
+In $D_c(N)$ the $p$-term has valuation $\ge v-1+v_p(v)$, with equality for $c\equiv1$, and the other terms have
+valuation $\ge v$. So $v_p\gcd(N,N')$ is $v-1$ or $v$ according as $p\nmid v$ or $p\mid v$, and $v_p(g(N))$ is $v-1$
+if $p\nmid v$ and lies in $[v,v-1+v_p(v)]$ if $p\mid v$. If $p\mid v_p(M_n)$, then $v_p(M_n)\ge p$, so the set
+$\mathcal E$ of such primes has $\sum_{p\in\mathcal E}p\log p<n\log2$, and for $T=\sqrt{n/2}$,
+$\sum_{p\in\mathcal E}\log p<n\log2/T+\sum_{p<T}\log p<n\log2/T+T\log4<1.97\sqrt n$. Finally
+$p^{v_p(v)-1}\le v\le n$ and $|\mathcal E|<1.97\sqrt n/\log3$.
+\end{proof}
+
+\begin{lemma}[forced residues]\label{nw:lem:forced}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item Let $p$ be an odd prime, $p\nmid a$, $p\mid a^n-1$ and $v=v_p(a^n-1)$. Then
+\[
+\frac{a^n-1}p\equiv-n\,q_p(a)\pmod{p^v}.
+\]
+\item For integer weights and every odd prime $p\mid M_n$ with $v=v_p(M_n)$,
+\[
+e_n(D_c)\equiv-\frac n2\bigl(2v\,q_p(2)\,c_p+c_2\bigr)\pmod{p^v}.
+\]
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) Put $x=a^n-1$, $s=v_p(n)$ and $u=v_p(a^{p-1}-1)$, so $v=u+s$ by lifting the exponent and $v_p(pq_p(a))=u$.
+Modulo $p^{v+1}$ we have $(1+x)^{p-1}\equiv1+(p-1)x\equiv1-x$, since the terms with $j\ge2$ have valuation $\ge2v$.
+On the other hand $(1+x)^{p-1}=(1+pq_p(a))^n=1+npq_p(a)+\sum_{j\ge2}\binom njp^jq_p(a)^j$, and since
+$v_p\binom nj\ge s-v_p(j)$, the $j$-th term has valuation at least $s-v_p(j)+ju\ge s+u+1$ (use $j-1\ge v_p(j)+1$ for
+$j\ge2$ and odd $p$). So $-x\equiv npq_p(a)\pmod{p^{v+1}}$; divide by $p$.
+(b) Modulo $p^v$ only the $p$-term of $D_c(M_n)$ survives: $D_c(M_n)\equiv c_pvM_n/p\equiv-nvq_p(2)c_p$ by (a), and
+$2^{n-1}\equiv2^{-1}$.
+\end{proof}
+
+So the residue of the defect at each prime of $M_n$ is prescribed by the Fermat quotient: a rule that outputs the
+weight $c_p$ from $(n,p)$ alone, without the other prime factors of $M_n$, can make $e_n$ small only by a coincidence
+of all these local residues with one small integer. Part~(a) of Lemma~\ref{nw:lem:forced} has been formalised in Lean
+(Section~\ref{sec:comp}).
+
+\begin{lemma}[the additivity defect is the Wieferich divisor]\label{nw:lem:defect}
+Let $n\ge2$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $Q_n/\gcd(Q_n,\Delta_n)=R(n)$ and $G_n/\gcd(G_n,\Delta_n)=R(n)\,E(M_n)$. In particular
+$\Delta_n\equiv0\pmod{Q_n}$ if and only if no Wieferich prime divides $M_n$.
+\item Let $p\mid M_n$ with $v=v_p(M_n)$ and $p\nmid v$. If $p$ is Wieferich, then
+$v_p(\Delta_n)=v_p(n)<v-1=v_p(M_n')$. If $p$ is non-Wieferich, then $v_p(\Delta_n)\ge v-1$, with strict inequality if
+and only if $q_p(2)\equiv-1/(2v)\pmod p$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) By Lemma~\ref{nw:lem:powerful}, $Q_n\mid M_n'$, so $\gcd(Q_n,\Delta_n)=\gcd(Q_n,n)$ ($Q_n$ is odd). By
+Lemma~\ref{nw:lem:lte}, $v_p(Q_n)=w_p-1+v_p(n)\ge v_p(n)$, so $v_p(Q_n/\gcd(Q_n,n))=w_p-1$. For $G_n$: at $p\nmid v$
+the $p$-parts of $G_n$ and $Q_n$ agree; at $p\mid v$, $v_p(G_n)=v\le v_p(M_n')$ and $v_p(n2^{n-1})=v-w_p<v$, so
+$v_p(\Delta_n)=v-w_p$ and $v_p(G_n/\gcd(G_n,\Delta_n))=w_p$.
+(b) We have $v_p(M_n')=v-1$ and $v_p(n)=v-w_p$. If $w_p\ge2$, then $v_p(n)<v-1$. If $w_p=1$, then by
+Lemma~\ref{nw:lem:forced}(b) with $c\equiv1$, $\Delta_n=-e_n\equiv n\bigl(vq_p(2)+\frac12\bigr)\pmod{p^v}$, and
+$v_p(n)=v-1$.
+\end{proof}
+
+So the classical derivative is additive on the triple, modulo its own Leibniz divisibility, exactly when no
+Wieferich prime is involved. Over $\F_q[T]$ the defect is zero and the Wieferich divisor divides $t'$
+(Proposition~\ref{nw:prop:ff}). Archimedeanly additivity fails completely: $M_n'/M_n=\sum v_p/p=O(\tau(n)+\log n)$, so
+$\Delta_n\sim n2^{n-1}$.
+
+\begin{theorem}[Mason--Stothers with slack]\label{nw:thm:MSslack}
+Let $n\ge2$ and let $D=D_c$ have integer weights, with defect $e_n$ and $V_n=V_n(D)$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $G_n$ divides $D(M_n)$ and $V_n$, and $V_n=nc_2+2e_n$.
+\item If $V_n\ne0$, then $M_n/\rad M_n\le G_n\le|V_n|\le n|c_2|+2|e_n|$.
+\item Conversely, for every $k\in\Z$ there are integer weights with $c_2=k$, $V_n\ne0$ and $|e_n|<\frac32g_n$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(a) $g_n\mid D(M_n)$, $G_n\mid g_n$ (Lemma~\ref{nw:lem:powerful}) and $G_n\mid M_n$; and
+$2D(M_n)-nc_2(2^n-1)=2e_n+n2^nc_2-nc_2(2^n-1)$. (b) $Q_n\mid G_n\mid V_n\ne0$. (c) Choose $t\in\Z$ nearest to
+$n2^{n-1}k/g_n$, replaced by $t+1$ if $nk+2(g_nt-n2^{n-1}k)=0$, and weights on the primes of $M_n$ with
+$D(M_n)=g_nt$ (B\'ezout). Then $|e_n|\le\frac32g_n$, and equality cannot occur because $g_n$ is odd, so
+$2n2^{n-1}k/g_n$ is never an odd integer.
+\end{proof}
+
+\begin{corollary}\label{nw:cor:MSslack}
+Rung~$2$ holds if and only if there is $\varepsilon>0$ such that, for infinitely many $n$, some integer-weight Leibniz
+map $D$ with $D(2)=1$ and $2e_n(D)\ne-n$ has $|e_n(D)|\le2^{(1-\varepsilon)n}$. Likewise,
+$\rad M_n\ge M_n^{1/2+\delta}$ for some $\delta>0$ and infinitely many $n$ \textup(which
+implies~\eqref{nw:eq:Rhalf}\textup) if and only if the same holds with $|e_n(D)|\le M_n^{1/2-\delta'}$ for some
+$\delta'>0$. In Pasten's terms: if for some $\eta<1$ \textup(resp.\ $\eta<\frac12$\textup) and infinitely many $n$ the
+lattice $\Tp(1,M_n)$ contains a $\psi$ with $t\ne0$ and $\|\psi\|<2^{\eta n}$, then rung~$2$
+\textup(resp.~\eqref{nw:eq:Rhalf}\textup) holds; and $g_n/\gcd(g_n,n)$ divides $t$ for every $\psi\in\Tp(1,M_n)$.
+\end{corollary}
+\begin{proof}
+If such $D$ exist, Theorem~\ref{nw:thm:MSslack}(b) gives $Q_n\le n+2^{(1-\varepsilon)n+1}$, so
+$\rad M_n\ge2^{\varepsilon n-2}$ for large $n$. Conversely, if $\rad M_n\ge2^{\varepsilon n}$, then
+$G_n\le Q_ne^{2\sqrt n}\le2^{(1-\varepsilon/2)n}$ for large $n$, and Theorem~\ref{nw:thm:MSslack}(c) with
+Lemma~\ref{nw:lem:powerful} gives $|e_n|<\frac32G_nn^{1.8\sqrt n}\le2^{(1-\varepsilon/3)n}$. The second statement is the
+same computation. For $\psi\in\Tp(1,M_n)$ we have $e_n=0$ and $c_2=t$, so $Q_n\le n|t|\le n\|\psi\|$ by
+Theorem~\ref{nw:thm:MSslack}(b); and $n2^{n-1}t=D_\psi(M_n)\in g_n\Z$ with $g_n$ odd.
+\end{proof}
+
+Over $\F_q[T]$ the defect is $0$ and Theorem~\ref{nw:thm:MSslack}(b) is Mason--Stothers on $1+(t^n-1)=t^n$, with $c_2$
+in the role of $t'$. Over $\Z$, weights with small defect exist exactly when the rung holds, but part~(c) constructs
+them by B\'ezout from the factorisation of $M_n$. What would carry information is an \emph{upper} bound for the
+minimal defect, or for the minimal norm in $\Tp(1,M_n)$, obtained without factoring $M_n$; the lower bound
+$\|\psi\|\ge Q_n/n$ is a restatement. (For the classical derivative $|V_n|\asymp nM_n$.)
+
+\begin{remark}[partial fractions and the integer carry]\label{nw:rem:carry}
+Dividing $V_n=2D_c(M_n)-nc_2M_n$ by $2M_n$ gives $V_n/(2M_n)=\sum_{p\mid M_n}c_pv_p(M_n)/p-nc_2/2$. Thus prescribing
+the defect modulo $M_n$ prescribes the residues $c_p\bmod p^{w_p}$ as the partial-fraction numerators of a rational
+number (Lemma~\ref{nw:lem:forced}(b)), which is possible iff $G_n$ divides the intended value of $V_n$; and the
+actual defect differs from the intended one by $k_nM_n$ with an integer \emph{carry} $k_n$, which depends on the
+lifts of the $c_p$. Over $\F_q[T]$ the corresponding identity is the logarithmic derivative
+$(t^n-1)'/(t^n-1)=\sum_PP'/P$, whose partial fractions have no polynomial part: there is no carry. The carry is the
+archimedean feature of the integer case, and controlling it to within $\frac12$ without the factorisation of $M_n$ is
+the whole problem \lab{H}. Theorem~\ref{ba:thm:additive} shows that exact additivity on the whole family is impossible
+for structural reasons.
+\end{remark}
+
+\subsubsection*{The family Small Derivatives Conjecture for two prime factors}
+Put $N=n2^{n-1}$, $m_n=\min\{\|\psi\|:\psi\in\Tp(1,M_n),\ t\ne0\}$ and $\eta_n=\log_2m_n/n$. By
+Corollary~\ref{nw:cor:MSslack}, $\eta_n\le\eta<1$ infinitely often would give rung~2, and $\eta<\frac12$ would give
+infinitely many non-Wieferich primes. The extreme case of the lattice problem is rank~$2$, and there it can be solved
+completely. For the Mersenne primes, $\Tp(1,M_n)$ has rank~$1$ and $m_n=N$~\cite[Example~3.6]{Pasten22}.
+
+\begin{theorem}[family Small Derivatives Conjecture, $\omega(M_n)=2$]\label{nw:thm:sdc2}
+Let $M_n=pq$ with primes $p<q$. Then $\psi=(t,c_p,c_q)$ lies in $\Tp(1,M_n)$ if and only if $qc_p+pc_q=Nt$, and:
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $N/(p+q)\le m_n\le\max(N/q,\sqrt N)$; more precisely $m_n\le N/q$ if $q^2\le N$, and $m_n\le\sqrt N$
+otherwise.
+\item $\psi^*=(2p,\,np^2,\,n)$ lies in $\Tp(1,M_n)$; so $m_n\le np^2$.
+\item If $n$ is odd \textup(the only even case is $n=4$\textup), then
+\[
+\Tp(1,M_n)=\Bigl\{\Bigl(\beta,\ \frac{\alpha+\beta np}2,\ \frac{\beta n-\alpha q}{2p}\Bigr):\ \alpha,\beta\in\Z,\
+\alpha\equiv\beta\ (\mathrm{mod}\ 2),\ \alpha q\equiv\beta n\ (\mathrm{mod}\ p)\Bigr\},
+\]
+and $\Z(0,p,-q)\oplus\Z\psi^*$ has index $2p$ in it.
+\item If $n$ is odd, every element with $\alpha\ne0$ has norm $\ge q/(n+2p)$, and every element with $\alpha=0$ is a
+multiple of $\psi^*$. Hence, if $q>np^2(n+2p)$, then $m_n=np^2$, attained only by $\pm\psi^*$.
+\item With $\beta_n=\log_2p/n$,
+\[
+\beta_n+\frac{\log_2n-2}n\ <\ \eta_n\ \le\ \min\Bigl(2\beta_n+\frac{\log_2n}n,\ \frac12+\frac{\log_2(n/2)}n\Bigr).
+\]
+\item \textup(Sharpness.\textup) If $q^2\le N$ and $n\ge9$, then $\eta_n>\frac12+(\log_2n-3)/(2n)\ge\frac12$.
+\item \textup(Every small derivation is a factorisation.\textup) $(t,c_p,c_q)\in\Tp(1,M_n)$ if and only if
+$c_qp^2-Nt\,p+c_pM_n=0$. So every element with $t\ne0$ determines $p$: as a root of a known quadratic if $c_q\ne0$,
+and as $p=M_nc_p/(Nt)$ if $c_q=0$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+The equation is the definition, since $M_n/p=q$ and $M_n/q=p$. Projection to $(c_p,c_q)$ is injective on
+$\Tp(1,M_n)$, with image $\Lambda=\{(x,y):qx+py\equiv0\pmod N\}$ of index $N$ in $\Z^2$ (as $\gcd(p,q)=1$), and the
+elements with $t=0$ are the multiples of $(0,p,-q)$.
+
+(a) $N|t|\le\|\psi\|(p+q)$ and $t\ne0$ give the lower bound. Let $q^2\le N$. Choose $y\in[0,q)$ with
+$py\equiv N\pmod q$ and $x=(N-py)/q$; this is an element with $t=1$, and $0\le y<q\le N/q$,
+$x\in(N/q-p,N/q]$, so the norm is $\le N/q$. Let $q^2>N$. By Minkowski's theorem for the square
+$[-\sqrt N,\sqrt N]^2$ of area $4N$ there is $0\ne(x,y)\in\Lambda$ of sup norm $\le\sqrt N<q$; it is not a multiple of
+$(p,-q)$, so $t\ne0$, and $|t|=|qx+py|/N\le(p+q)\sqrt N/N\le\sqrt N$ because $p+q\le2^n\le N$.
+
+(b) $q\cdot np^2+p\cdot n=np(pq+1)=np2^n=2pN$.
+
+(c) The images $(p,-q)$ and $(np^2,n)$ in $\Lambda$ have determinant $pn+qnp^2=2pN$, so the sublattice has index
+$2p$, and every element of $\Tp(1,M_n)$ is $(\alpha(0,p,-q)+\beta\psi^*)/(2p)$ with $\alpha,\beta\in\Z$, which is the
+displayed triple. It is integral iff $\alpha\equiv\beta\pmod2$ (as $n,p,q$ are odd) and $\alpha q\equiv\beta n\pmod p$.
+
+(d) Let $R$ be the norm. Then $|\beta|\le R$ and $\alpha q=\beta n-2pc_q$, so $|\alpha|q\le(n+2p)R$. If $\alpha=0$,
+then $2p\mid\beta n$. Now $p\nmid n$: otherwise $v_p(M_n)=w_p+v_p(n)\ge2$ by Lemma~\ref{nw:lem:lte}. So $2p\mid\beta$
+and the element is $(\beta/2p)\psi^*$, of norm $|\beta/2p|\,np^2$.
+
+(e) Lower bound: $m_n\ge N/(p+q)>N/(2q)=Np/(2M_n)>np/4$. Upper bounds: $m_n\le np^2$ by (b), and by (a)
+$m_n\le\max(N/q,\sqrt N)\le\frac n22^{n/2}$, because $N/q=\frac n2(p+\frac1q)<\frac n2(p+1)$ and
+$(p+1)^2\le pq+1=2^n$ (as $q\ge p+2$).
+
+(f) $m_n>N/(2q)\ge\sqrt N/2$, so $4m_n^2>n2^{n-1}$.\quad (g) Multiply $qc_p+pc_q=Nt$ by $p$.
+\end{proof}
+
+So on squarefree two-prime $M_n$ the family conjecture holds for every exponent $\eta>\frac12$, and $\frac12$ cannot be
+lowered at any \emph{balanced} $n\ge9$ (those with $q^2\le N$; whether there are infinitely many is not known). This
+matches Pasten's unconditional exponent $\frac12+\varepsilon$ for triples with $a,b,c>1$~\cite[Thm.~2.8]{Pasten22}. If
+$q>np^2(n+2p)$ the exponent is $\eta_n=2\beta_n+\log_2n/n$, governed by the size of the small prime. For the $30$
+squarefree cases $n\le400$ the exact minima satisfy $0.145\le\eta_n\le0.625$, and $m_n=np^2$ in at least $14$ of them
+\lab{C} (\file{check_r76.gp}); e.g.\ $m_{49}=49\cdot127^2$ and $m_{83}=83\cdot167^2$. Part~(b), the lattice identities of~(c) and
+part~(d) have been formalised in Lean (Section~\ref{sec:comp}).
+
+For the rungs, however, the theorem is empty, for two reasons. First, a squarefree $M_n=pq$ has $\rad M_n=M_n$: such
+$n$ satisfy every rung trivially, and by~(g) a uniform recipe for a small $\psi$ would be a formula for $p$.
+Secondly, the only two-prime case with content is $M_n=p^aq^b$ with $a,b\ge2$ (both primes Wieferich). There the same
+two-dimensional argument, applied to the equation $aq\,c_p+bp\,c_q=(N/p^{a-1}q^{b-1})\,t$, gives
+$\eta_n=1-\log_2\max(p,q)/n+O(\log n/n)$ (we omit the routine details); so a bound $\eta_n\le\eta$ is equivalent to
+$P(M_n)\ge2^{(1-\eta)n-O(\log n)}$, a largest-prime-factor bound in disguise, and any upper bound for $m_n$ bounds
+$Q_n\le n\,m_n$. For $\omega(M_n)\ge3$ and $M_n$ squarefree, Minkowski's second theorem still gives
+$\eta_n\le\frac12+\log_2n/n$ (proof omitted), but going below $\frac12$ requires knowing which short lattice vectors have $t=0$, which
+is factorisation data. The exponent $\frac12$ is exactly where the family conjecture stops discriminating.
+
+\subsection{Exact criteria II: Frey curves and the modular degree}\label{nw:sec:frey}
+
+Finally we make (S3) precise. Throughout, $h_{\mathrm F}$ is the Faltings height and $n\ge5$.
+
+\begin{proposition}[Szpiro and height thresholds]\label{nw:prop:frey}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item The curve $T_n:y^2=x(x+1)(x+2^n)$ is semistable and has no CM. A global minimal model is
+$Y^2+XY=X^3+2^{n-2}X^2+2^{n-4}X$, and
+\[
+N_n=2\rad M_n,\qquad\Delta_{\min}(T_n)=2^{2n-8}M_n^2,\qquad j(T_n)=\frac{2^8(4^n-2^n+1)^3}{4^nM_n^2}.
+\]
+\item $h_{\mathrm F}(T_n)=\frac n2\log2-\frac12\log\bigl((n+4)\log2\bigr)+\frac12\log\pi-\log2\pi+o(1)$ as $n\to\infty$.
+\item Under \textup{(H)}, $\log|\Delta_{\min}(T_n)|\ge(8-o(1))\log N_n$ and
+$h_{\mathrm F}(T_n)\ge\log N_n-\frac12\log(n+4)-O_F(1)$. Hence each of
+$|\Delta_{\min}(T_n)|\le N_n^{8-\delta}$ and $h_{\mathrm F}(T_n)\le(1-\delta)\log N_n$, for some $\delta>0$ and infinitely many
+$n$, implies that there are infinitely many non-Wieferich primes.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(a) For $y^2=x(x^2+Ax+B)$ one has $\Delta=16B^2(A^2-4B)$ and $c_4=16(A^2-3B)$; here $(A,B)=(2^n+1,2^n)$,
+$\Delta=2^{2n+4}M_n^2$ and $c_4=16(4^n-2^n+1)$. For odd $p\mid M_n$, $4^n-2^n+1\equiv1\pmod p$, so $p\nmid c_4$: the
+model is minimal at $p$ with multiplicative reduction, and odd $p\nmid M_n$ are primes of good reduction. The
+substitution $x=4X$, $y=8Y+4X$ gives the stated model, integral for $n\ge4$, with $c_4'=4^n-2^n+1$ odd and
+$\Delta'=2^{2n-8}M_n^2$ even; so it is minimal at $2$ with multiplicative reduction, and still minimal at odd primes.
+A curve with a prime of multiplicative reduction has non-integral $j$, hence no CM.
+
+(b) We use the formula $12h_{\mathrm F}(E)=\log|\Delta_{\min}(E)|-\log\bigl(|\Delta(\tau)|(\operatorname{Im}\tau)^6\bigr)-12\log2\pi$,
+with $\tau$ in the fundamental domain and $j(\tau)=j(E)$ (Deligne's normalisation, cf.~\cite{Silverman86};
+\lab{L, recalled}). Here $j$ is real with $\log j=(2n+8)\log2+o(1)$, so $\tau$ is purely imaginary,
+$2\pi\operatorname{Im}\tau=\log j+o(1)$ and $|\Delta(\tau)|=j^{-1}(1+o(1))$. With
+$\log|\Delta_{\min}|=(4n-8)\log2+o(1)$ this gives
+$12h_{\mathrm F}(T_n)=(6n)\log2-6\log\bigl((n+4)\log2/\pi\bigr)-12\log2\pi+o(1)$. (Against the period lattice of the minimal
+model the error is $<0.007$ for $5\le n\le80$ \lab{C}.)
+
+(c) Under (H), $\log N_n\le\frac12\log M_n+O_F(1)=\frac n2\log2+O_F(1)$; compare with (a) and (b).
+\end{proof}
+
+The same computation for the three curves $2$-isogenous to $T_n$ gives thresholds $N_n^{10-\delta}$ for two of
+them; the height form is isogeny-invariant up to $O(1)$. By~(b), the height form in~(c) is an exact rewrite
+of~\eqref{nw:eq:Rhalf}: $h_{\mathrm F}(T_n)-\log N_n+\frac12\log n=\frac12\log M_n-\log\rad M_n+O(1)$. Known unconditional bounds
+for $h_{\mathrm F}(E)$ in terms of the conductor are exponentially weaker than what is needed; the best, due to
+Pasten~\cite{Pasten24}, is rung~0.
+
+\begin{proposition}[the modular degree is a dual encoding of $\rad M_n$]\label{nw:prop:moddeg}
+Let $\delta_n$ be the modular degree of the optimal curve in the isogeny class of $T_n$. Given the inputs named in the
+sketch below,
+\[
+\log\delta_n=\log N_n+2h_{\mathrm F}(T_n)+\log L(\operatorname{Sym}^2T_n,1)+O(1)=\log N_n+n\log2-\log n+O(\log\log N_n).
+\]
+Consequently rung~$2$ holds if and only if $\delta_n\le N_n^{B}$ for some $B$ and infinitely many $n$; and if
+$\delta_n\le N_n^{3-\delta}$ for infinitely many $n$, or merely $\delta_n\,n\log N_n=o(N_n^3)$ along a subsequence,
+then there are infinitely many non-Wieferich primes.
+\end{proposition}
+
+\noindent\emph{Sketch.} For the optimal parametrisation $\varphi:X_0(N)\to E$ with newform $f$, comparing
+$\int_E\omega\wedge\bar\omega$ with its pull-back gives $\deg\varphi\cdot\vol(E)=4\pi^2c^2\|f\|^2$ (Zagier), where $c$ is
+the Manin constant; $c=1$ for optimal semistable curves (Mazur; \v{C}esnavi\v{c}ius~\cite{Ces18} at $2$)
+\lab{L, recalled}; and $\|f\|^2=N\,L(\operatorname{Sym}^2f,1)/(8\pi^3)$ for squarefree $N$ (Rankin--Shimura;
+\lab{L, read} in~\cite{Watkins04,Delaunay03}). Since $h_{\mathrm F}(E)=-\frac12\log\vol(E)+O(1)$ and the degrees of cyclic
+$\Q$-isogenies are bounded~\cite{Kenku82}, this gives the first equality. The second follows from
+Proposition~\ref{nw:prop:frey}(b) and $(\log N)^{-1}\ll L(\operatorname{Sym}^2E,1)\ll(\log N)^3$ for non-CM $E$
+\lab{L, recalled; the lower bound is Goldfeld--Hoffstein--Lieman~\cite{GHL94}}. If $\log\delta_n\le B\log N_n$, then
+$(B-1)\log N_n\ge n\log2-O(\log n)$, which is rung~2; the converse is the same computation. If
+$\log\delta_n\le(3-\delta)\log N_n$, then $\log\rad M_n\ge\frac1{2-\delta}\log M_n-O(\log n)$, contradicting (H); and
+under (H), $\delta_n\gg_FN_n^3/(n\log N_n)$. We omit the routine details; the normalisation of the degree formula was
+checked numerically for $5\le n\le8$ (\file{check_r78.gp}). \qed
+
+\smallskip
+So an upper bound for $\delta_n$ \emph{is} a lower bound for $\rad M_n$, and conversely: the excess
+$\delta_n/N_n\approx2^n/n$ is the factor $e^{2h_{\mathrm F}(T_n)}$, the inverse area of the period lattice, and it is archimedean
+(numerically $v_2(\delta_n)=8$ for $n=13$ and $n=17$ \lab{C}). The modular formulation therefore has the same content as (S1) and
+(S2); Proposition~\ref{ba:prop:modular} explains why the known modular methods do not bound $\delta_n$ polynomially.
+
+\smallskip
+To summarise the section: the unconditional results count primes with \emph{odd} $w_p$, describe the powerful values
+of $2^n-1$, and reduce the problem to statements about $\SW$, about almost-prime Mersenne numbers, or about the three
+equivalent size inequalities (S1)--(S3). In each case the missing step is the same archimedean inequality for the
+single triples $1+M_n=2^n$, and none of the reformulations supplies it. Section~\ref{sec:twobases} therefore weakens
+the problem along a different axis, the number of bases.

@@ -1,0 +1,8 @@
+  ***   Warning: new maximum stack size = 2000003072 (1907.352 Mbytes).
+C1: n<=180 with Omega(2^n-1)<=4: 69; without NW prime p||2^n-1: 0; perfect powers: 0
+   primes l<=180 with Omega(M_l)<=4: 38 of 41
+shapes: [2, 3, 4, 2, 0]
+  *** factor: Warning: increasing stack size to 16000000.
+Pell 4^m-1, 2<=m<=110: 109 cases, not fundamental: 0
+Pell Fermat F_1..F_8 done
+halves: d=4m notin R, m<3000: 1483; with a square half: List([[3, 13, 1]])

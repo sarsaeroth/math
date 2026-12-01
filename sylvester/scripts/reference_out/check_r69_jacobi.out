@@ -1,0 +1,8 @@
+Lemma A: pairs 14725 failures 0
+contfrac normalisation violations: 0
+Lemma B: pairs 20599 failures 0
+CF reversal: pairs 48278 failures 0
+Theorem C: (d,k) pairs 738 failures 0; d<=700 with d notin R covered by some k: 169; odd d notin R: 344 problems 0
+mod 8 residues T<=2, d<=1500: failures 0
+d<=2000, d notin R, P_d square: []
+d<=2000 in R with P_d square: [6]

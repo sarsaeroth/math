@@ -1,0 +1,589 @@
+\section{Arithmetic of Sylvester's sequence and its prime divisors}\label{sec:arith}
+
+This section contains the theory that is specific to Sylvester's sequence. We ask three questions of decreasing
+strength: is every $s_n$ squarefree; are infinitely many $s_n$ squarefree \textup{(Q1)}; are infinitely many $s_n$ not
+powerful \textup{(L1)}. None of them is settled. The main result is an exact criterion
+(Theorem~\ref{ar:thm:mt}): for a prime $p\mid s_m$, outside a sparse explicit family, $p^2\mid s_m$ holds if and only
+if the Fermat quotient $q_p(2)$ equals a residue $\tau_p$ that is computed from the orbit of $2$ modulo $p$. Wieferich
+primes are the case of the fixed target $0$; here the target moves with $p$. We then show that the target cannot be
+removed by an invariant of the dynamics (Section~\ref{ar:sec:target}), that the same question over $\F_q[T]$ has a
+complete answer and why (Section~\ref{ar:sec:ff}), and we record what can be proved unconditionally over $\Z$
+(Section~\ref{ar:sec:partial}). These unconditional results are partial, and we say so in each case.
+
+\subsection{Basic facts and the set of prime divisors}\label{ar:sec:basic}
+
+\begin{lemma}[basic facts]\label{ar:lem:basic}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $s_{n+1}-1=s_n(s_n-1)=s_1s_2\cdots s_n$ and $4s_{n+1}-3=(2s_n-1)^2$.
+\item If $m<n$ then $s_n\equiv1\pmod{s_m}$. In particular the terms are pairwise coprime.
+\item The prime $3$ divides only $s_2$. If $p\mid s_{n+1}$ with $n\ge2$, then $s_n$ has multiplicative order $6$
+modulo $p$, and $p\equiv1\pmod6$.
+\item Let $p$ be an odd prime with $p\mid s_m$. Then $s_1,\dots,s_m$ are pairwise distinct modulo $p$, none of them is
+$\equiv1\pmod p$, and $p\ge2m-1$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) $f(x)-1=x(x-1)$ and $4f(x)-3=(2x-1)^2$. (b) $s_{m+1}\equiv f(0)=1\pmod{s_m}$, and $f(1)=1$. (c) The first claim
+follows from (b). For $p>3$, $p\mid\Phi_6(s_n)$ and $s_n\not\equiv-1$ (otherwise $p\mid3$), so $s_n$ has order exactly
+$6$. (d) If $s_a\equiv s_b$ with $a<b\le m$, the orbit modulo $p$ is periodic from index $a$ on, so the value
+$0\equiv s_m$ recurs; but after $0$ every term is $\equiv1$. If $s_a\equiv1$ with $a\le m$, then $s_m\equiv1$. Finally
+$s_2,\dots,s_{m+1}$ are $m$ distinct elements of $f(\F_p)$, and $\#f(\F_p)=(p+1)/2$ because $f(x)=f(1-x)$.
+\end{proof}
+
+By (b), every $p\in S$ divides exactly one term $s_{m(p)}$, and $W$ is the set of $p\in S$ with $p^2\mid s_{m(p)}$.
+Hence $s_n$ is squarefree if and only if no prime of $W$ has $m(p)=n$. Two classical facts fix the scale. First,
+$s_n=\lfloor E^{2^n}+\frac12\rfloor$ with $E=1.2640847\ldots$ \cite{AS73}, so $\log s_n\asymp2^n$ and
+\begin{equation}\label{ar:eq:count}
+\#\{n:\ s_n\le x\}=\log_2\log x+O(1).
+\end{equation}
+Second, $S$ is thin:
+
+\begin{theorem}[Odoni \cite{Odo85}; \lab{L, recalled}]\label{ar:thm:odoni}
+For every $n\ge1$ the iterate $f^n$ is irreducible over $\Q$, its Galois group is the full automorphism group of the
+binary rooted tree of depth $n$, of order $2^{2^n-1}$, and $S$ has natural density $0$.
+\end{theorem}
+
+No term $s_n$ with $n\ge2$ is a square, since $(s_{n-1}-1)^2<s_n<s_{n-1}^2$; in fact none is a perfect power
+\cite{MN24} \lab{L, recalled}. The exact computations are as follows \lab{C} (Section~\ref{sec:comp}). Computing the
+full orbit of $2$ modulo $p$ for every prime $p<1.62\times10^{10}$ shows that $S$ contains $14966$ odd primes below
+this bound and that
+\begin{equation}\label{ar:eq:record}
+\text{no prime } p<1.62\times10^{10}\text{ lies in } W .
+\end{equation}
+Below $10^{10}$ this re-checks the bound recorded in \cite{OEIS}, and the list of primes of $S$ below $10^{10}$ agrees
+with the one given there. A second search, restricted to indices $n\le100$, finds no $p<10^{13}$ with $p^2\mid s_n$.
+Unconditionally, only the trivial bound $\#\{p\in S:p\le x\}\ge\log_2\log x+O(1)$ is known, from \eqref{ar:eq:count} and
+coprimality. The data are consistent with $\#\{p\in S:p\le x\}\approx c\sqrt x/\log x$ \lab{H}; with the model
+``$p^2\mid s_{m(p)}$ with probability $1/p$'', the expected size of $W$ is $\sum_{p\in S}1/p<\infty$, and the expected
+number of elements of $W$ above $1.62\times10^{10}$ is of order $10^{-6}$ \lab{H}. So one expects every $s_n$ to be
+squarefree. This is a prediction of a model and proves nothing.
+
+\subsection{The Fermat-quotient criterion}\label{ar:sec:fq}
+
+The first exact statement expresses the multiplicity of $p$ in a term by a Fermat quotient whose base is the
+preceding term. For $p\in S$ odd, with $m=m(p)$, we call
+\[
+t_p:=\frac{s_m}{p}\bmod p
+\]
+the \emph{Sylvester quotient} of $p$. Thus $p\in W$ if and only if $t_p=0$. Recall that
+$q_p(ab)\equiv q_p(a)+q_p(b)\pmod p$.
+
+\begin{theorem}[Fermat-quotient criterion]\label{ar:thm:fq}
+Let $n\ge2$ and let $p$ be a prime with $p\mid s_{n+1}$. Then
+\[
+v_p(s_{n+1})=1+v_p\bigl(q_p(s_n)\bigr)=1+v_p\bigl(q_p(s_n-1)\bigr),\qquad
+t_p\equiv q_p(s_{n+1}-1)\equiv\sum_{k=1}^{n}q_p(s_k)\pmod p .
+\]
+In particular $p^2\mid s_{n+1}$ if and only if $q_p(s_n)\equiv0\pmod p$, if and only if
+$\sum_{k<n}q_p(s_k)\equiv0\pmod p$.
+\end{theorem}
+\begin{proof}
+By Lemma~\ref{ar:lem:basic}(c), $p\equiv1\pmod 6$, $s_n^3\equiv-1$ and $s_n\not\equiv-1\pmod p$. We use that
+$v_p(x^k-1)=v_p(x-1)$ when $x\equiv1\pmod p$ and $p\nmid k$. Since $s_n^3-1$ and $s_n+1$ are units,
+$v_p(s_n^6-1)=v_p(s_n^3+1)=v_p(s_n^2-s_n+1)=v_p(s_{n+1})$, and
+$v_p(s_n^{p-1}-1)=v_p\bigl((s_n^6)^{(p-1)/6}-1\bigr)=v_p(s_n^6-1)$. In the same way, $P=s_n-1$ satisfies
+$P^2+P+1=s_{n+1}$ and $P\not\equiv1$, so $v_p(P^{p-1}-1)=v_p(P^3-1)=v_p(s_{n+1})$. For the congruence, $p-1$ is even, so
+$(s_{n+1}-1)^{p-1}=(1-s_{n+1})^{p-1}\equiv1-(p-1)s_{n+1}\equiv1+s_{n+1}\pmod{p^2}$, hence
+$q_p(s_{n+1}-1)\equiv s_{n+1}/p$; and $s_{n+1}-1=s_1\cdots s_n$ by Lemma~\ref{ar:lem:basic}(a). The last statement
+follows from the two valuation formulas, since $s_n-1=s_1\cdots s_{n-1}$.
+\end{proof}
+
+Equivalently, $p^2\mid s_{n+1}$ if and only if $s_n$ has order $6$, and not $6p$, in $(\Z/p^2)^\times$; that is, if
+and only if $s_n$ is congruent modulo $p^2$ to its Teichm\"uller representative. This is a Wieferich condition, but
+the base $s_n$ (or $s_1\cdots s_n$) changes with the index. No single base controls all terms. The next theorem trades
+the moving base for the fixed base $2$ and a moving target.
+
+\subsection{The moving-target theorem}\label{ar:sec:mt}
+
+We now isolate the one quantity in the criterion that depends on the integer $2$ and not only on its residue modulo
+$p$. Let $p$ be an odd prime and write $\delta=\delta_p$ for Buium's $p$-derivation \cite{Bui97} on $\Zp$,
+$\delta(a)=(a-a^p)/p$. We use three elementary facts: $\delta(a+pt)\equiv\delta(a)+t\pmod p$, because
+$(a+pt)^p\equiv a^p\pmod{p^2}$; if $p\mid a$ then $\delta(a)\equiv a/p\pmod p$; and $\delta(2)=-2q_p(2)$. Put
+\[
+\Gamma(X)=\frac{f(X^p)-f(X)^p}{p}.
+\]
+
+\begin{lemma}[exact chain rule]\label{ar:lem:chain}
+$\Gamma\in\Z[X]$, and $\delta(f(a))=(a+a^p-1)\,\delta(a)+\Gamma(a)$ for every $a\in\Zp$. In particular
+$\Gamma(a)\bmod p$ depends only on $a\bmod p$, and $\delta(f(a))\equiv(2a-1)\delta(a)+\Gamma(a)\pmod p$.
+\end{lemma}
+\begin{proof}
+$f(X^p)\equiv f(X)^p\pmod p$ in $\Z[X]$, so $\Gamma\in\Z[X]$. Since $f(x)-f(y)=(x-y)(x+y-1)$,
+\[
+\delta(f(a))=\frac{f(a)-f(a^p)}{p}+\frac{f(a^p)-f(a)^p}{p}=(a+a^p-1)\,\delta(a)+\Gamma(a).\qedhere
+\]
+\end{proof}
+
+\begin{proposition}[the $p$-derivation along an orbit]\label{ar:prop:orbit}
+Let $x_1\in\Zp$, $x_{j+1}=f(x_j)$ and $m\ge2$. Then
+\[
+\delta(x_m)\equiv A_m\,\delta(x_1)+B_m\pmod p,\qquad A_m=\prod_{j<m}(2x_j-1),\quad
+B_m=\sum_{i<m}\Gamma(x_i)\prod_{i<j<m}(2x_j-1),
+\]
+and $A_m$, $B_m$ modulo $p$ depend only on $x_1$ modulo $p$.
+\end{proposition}
+\begin{proof}
+Induct on $m$ with Lemma~\ref{ar:lem:chain}. The residues $x_j\bmod p$ depend only on $x_1\bmod p$.
+\end{proof}
+
+From now on $A_m$, $B_m$ refer to the seed $x_1=2$, so $A_m=\prod_{j<m}(2s_j-1)$.
+
+\begin{definition}\label{ar:def:crit}
+Let $p\in S$ be odd and $m=m(p)$. The prime $p$ is \emph{critical} if $s_i\equiv\frac12\pmod p$ for some $i<m$, i.e.\
+if $p\mid A_m$, and \emph{generic} otherwise. By Lemma~\ref{ar:lem:basic}(d) the index $i$ is unique. For generic $p$
+the \emph{target} is $\tau_p=B_m/(2A_m)\in\F_p$.
+\end{definition}
+
+The target $\tau_p$ is a function of $p$ and of the orbit of $2$ in $\F_p$ only.
+
+\begin{theorem}[moving-target theorem]\label{ar:thm:mt}
+Let $p\in S$ be odd and $m=m(p)\ge2$. Then
+\begin{equation}\label{ar:eq:mt}
+t_p\equiv-2A_m\,q_p(2)+B_m\pmod p .
+\end{equation}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item \emph{Generic case.} If $p$ is generic, then $p^2\mid s_m$ if and only if $q_p(2)\equiv\tau_p\pmod p$.
+\item \emph{Critical case.} If $s_i\equiv\frac12\pmod p$ with $i<m$, and $k=m-i$, then $s_m\equiv c_k\pmod{p^2}$ in
+$\Zp$. Hence $p\mid C_k$, and $p^2\mid s_m$ if and only if $p^2\mid C_k$, independently of $q_p(2)$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Since $p\mid s_m$, $\delta(s_m)\equiv s_m/p\equiv t_p$, and $\delta(2)=-2q_p(2)$. So \eqref{ar:eq:mt} is
+Proposition~\ref{ar:prop:orbit} for $x_1=2$, and (a) follows because $2A_m$ is a unit modulo $p$.
+
+(b) We have $f(x)-f(\frac12)=(x-\frac12)^2$. With $u=s_i-\frac12\in p\Zp$ this gives
+$s_{i+1}=c_1+u^2\equiv c_1\pmod{p^2}$. The polynomial $f^{k-1}$ has integer coefficients, so it preserves congruences
+modulo $p^2$ in $\Zp$, and $s_m=f^{k-1}(s_{i+1})\equiv f^{k-1}(c_1)=c_k\pmod{p^2}$. Finally $C_k=2^{2^k}c_k$, and
+$2^{2^k}$ is a $p$-unit.
+\end{proof}
+
+So squarefreeness of $s_m$ at a generic prime is a \emph{moving-target Wieferich problem}: the Fermat quotient
+$q_p(2)$ must avoid one residue, which is $0$ for Wieferich primes and $\tau_p$ here. All the dynamics is in the
+target; the only input that is not determined by the orbit modulo $p$ is $q_p(2)$. The identity \eqref{ar:eq:mt} was
+checked in exact arithmetic at every odd prime factor of $s_2,\dots,s_9$ \lab{C}.
+
+\begin{corollary}[the bad lift]\label{ar:cor:lift}
+Let $p\in S$ be generic, $m=m(p)$. For $t\in\Z$ the seed $x=2+pt$ satisfies
+\[
+\frac{f^{m-1}(x)}{p}\equiv A_m\,(t-t^*)\pmod p,\qquad t^*\equiv2\bigl(q_p(2)-\tau_p\bigr).
+\]
+So exactly one of the $p$ lifts of $2\bmod p$ to $\Z/p^2$ gives $p^2\mid f^{m-1}(x)$, and the seed $2$ is this lift if
+and only if $q_p(2)\equiv\tau_p$. If $p$ is critical, then $f^{m-1}(x)\equiv c_k\pmod{p^2}$ for every lift.
+\end{corollary}
+\begin{proof}
+By Proposition~\ref{ar:prop:orbit} and $\delta(2+pt)\equiv\delta(2)+t$,
+$f^{m-1}(x)/p\equiv\delta(f^{m-1}(x))\equiv A_m(t-2q_p(2))+B_m=A_m(t-t^*)$. The critical case is the proof of
+Theorem~\ref{ar:thm:mt}(b), which uses only $x_i\equiv\frac12\pmod p$.
+\end{proof}
+
+At every generic prime there is thus one bad class of seeds modulo $p^2$ above $2$, and no datum modulo $p$ decides
+whether $2$ lies in it. Lifting the seed moves the Fermat quotient and leaves the target fixed.
+
+\paragraph{Critical primes.} These are the primes at which the answer is forced by the critical orbit, as it is in
+function fields (Section~\ref{ar:sec:ff}). They are rare and small.
+
+\begin{proposition}[critical primes]\label{ar:prop:crit}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item A critical prime $p>3$ satisfies $p\equiv1\pmod{12}$.
+\item If $p$ is critical and $p^2\mid s_m$, with $k$ as in Theorem~\textup{\ref{ar:thm:mt}(b)}, then
+$p<4\,s_m^{2^{-k}}$ and $\log p<0.59\sqrt{\log s_m}+1.4$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(a) $p\equiv1\pmod 3$ by Lemma~\ref{ar:lem:basic}(c). Also $p\mid2s_i-1$ with $i\ge2$, and
+$2(2s_i-1)=(2s_{i-1}-1)^2+1$ by Lemma~\ref{ar:lem:basic}(a), so $-1$ is a square modulo $p$.
+(b) Since $f$ maps $[\frac12,1)$ into $[\frac34,1)$, we have $0<C_k<2^{2^k}$, and $p^2\mid C_k$ gives
+$2\log p<2^k\log2$. Next, $p\le2s_i-1<4(s_i-1)$, and $s_{j+1}-1\ge(s_j-1)^2$ gives $s_m-1\ge(s_i-1)^{2^k}$, so
+$2^k\log(p/4)<\log s_m$. This is the first bound. Eliminating $2^k$ from the two inequalities gives
+$x^2-2x\log2<\frac{\log2}2\log s_m$ for $x=\log p$, which yields the second.
+\end{proof}
+
+Hence a prime $p\ge s_m^{\theta}$ with $p^2\mid s_m$ is generic once $s_m$ is large in terms of $\theta$, and
+statements such as ``$p^2\mid s_m$ implies $p<s_m^\theta$'' are statements about $q_p(2)\equiv\tau_p$ only.
+Computations \lab{C}: among the primes of $S$ below $1.62\times10^{10}$ exactly three are critical, namely $3$
+($s_1\equiv\frac12$, $m=2$), $13$ ($s_3\equiv\frac12$, $m=5$, $C_2=13$) and $6503835841$ ($m=120502$, $k=6074$), and
+none is in $W$; no prime $p<4.5\times10^9$ has $p^2\mid C_k$ for any $k$; and $C_1,\dots,C_8$ are squarefree, so
+$k\ge9$ in Proposition~\ref{ar:prop:crit}(b). Whether every $C_k$ is squarefree is an open problem of the same kind
+as the original one; by a theorem of Smith and Wolske \cite{SW24} (a preprint) \lab{L, recalled} it is equivalent to the
+monogenicity of all the rings $\Z[\alpha_n]$, $f^n(\alpha_n)=0$.
+
+\paragraph{Reductions.} Put $W(x)=\#\{p\in W:p\le x\}$. By Theorem~\ref{ar:thm:mt},
+$W=W_{\mathrm{crit}}\sqcup W_{\mathrm{gen}}$ with $W_{\mathrm{crit}}=\{p\text{ critical}:p^2\mid C_k\}$ and
+$W_{\mathrm{gen}}=\{p\in S\text{ generic}:q_p(2)\equiv\tau_p\}$.
+
+\begin{proposition}[reductions]\label{ar:prop:chain}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item \textup{(Q1)} holds if and only if $\{m(p):p\in W\}$ misses infinitely many indices. Every $s_n$ is
+squarefree if and only if $W=\emptyset$.
+\item If $\log_2\log x-W(x)$ is unbounded above, then \textup{(Q1)} holds.
+\item \textup{(L1)} holds if and only if $S\setminus W$ is infinite.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(a) $s_n$ is not squarefree exactly when $n=m(p)$ for some $p\in W$. (b) Choosing for each non-squarefree $s_n\le x$
+a prime $p\in W$ with $p^2\mid s_n$ is injective, so by \eqref{ar:eq:count} at least $\log_2\log x-W(x)+O(1)$ of the
+terms $s_n\le x$ are squarefree. (c) A term that is not powerful has a prime $p\,\|\,s_n$, which lies in
+$S\setminus W$, and distinct $n$ give distinct $p$; conversely each $p\in S\setminus W$ makes $s_{m(p)}$ not powerful.
+\end{proof}
+
+The two statements have different characters. \textup{(Q1)} is pointwise: it needs $q_p(2)\not\equiv\tau_p$ for all
+but about $\log_2\log x$ of the primes of $S$ up to $x$, a number of exceptions far below the error term of any
+known counting method \lab{H}. \textup{(L1)} asks only that $q_p(2)\not\equiv\tau_p$ for infinitely many $p\in S$,
+which a count with a positive proportion of successes would give.
+
+\subsection{Why the target cannot be computed away}\label{ar:sec:target}
+
+If $\tau_p$ could be expressed through $p$ and $q_p(2)$, or if the criterion reduced to a Wieferich condition for a
+fixed base, then $W_{\mathrm{gen}}$ would be a classical object. We give three reasons why this does not happen: there
+is no invariant of the lifted dynamics (Theorem~\ref{ar:thm:J}); the condition is not local on any thin set of primes
+(Proposition~\ref{ar:prop:profinite}); and no fixed-base relation is visible in the data.
+
+\paragraph{Arithmetic first integrals.} A function $H(x,\delta x,\dots,\delta^rx)$, given by one polynomial $H$ for
+all $p$ and invariant under $f$, would be constant along the orbit of $2$ and would express $\tau_p$ through $p$ and
+$q_p(2)$. Since $x\equiv y\pmod{p^{k+1}}$ implies $x^p\equiv y^p\pmod{p^{k+2}}$, $\delta^jx\bmod p$ depends only on
+$x\bmod p^{j+1}$. Put $\nabla_r(x)=(x,\delta x,\dots,\delta^rx)\bmod p\in\F_p^{r+1}$.
+
+\begin{lemma}[jet coordinates]\label{ar:lem:jet}
+The map $\nabla_r:\Z/p^{r+1}\to\F_p^{r+1}$ is a bijection, and there are functions $R_j:\F_p^{j}\to\F_p$, with
+$R_1=\Gamma\bmod p$, such that $\nabla_r(f(x))=F_r(\nabla_r(x))$ for
+\[
+F_r(\xi_0,\dots,\xi_r)=\bigl(f(\xi_0),\ (2\xi_0-1)\xi_1+R_1(\xi_0),\ \dots,\ (2\xi_0-1)\xi_r+R_r(\xi_0,\dots,\xi_{r-1})\bigr).
+\]
+\end{lemma}
+\begin{proof}[Sketch]
+Injectivity follows by induction on $r$ from $x=x^p+p\,\delta x$, and both sets have $p^{r+1}$ elements. For the
+shape of $F_r$, define $G_0=f(X_0)$ and
+$G_{j+1}=\bigl(G_j(X_0^p+pX_1,\dots,X_j^p+pX_{j+1})-G_j(X_0,\dots,X_j)^p\bigr)/p\in\Z[X_0,\dots,X_{j+1}]$; then
+$\delta^j(f(x))=G_j(x,\dots,\delta^jx)$. The variable $X_{j+1}$ enters only through the last argument, and a Taylor
+expansion there shows, by induction, that $G_{j+1}$ is congruent modulo $p$ to a polynomial in $X_0,\dots,X_j$ plus
+$(2X_0^{p^{j+1}}-1)X_{j+1}$. The induction is routine and we omit it; the case $j=0$ is Lemma~\ref{ar:lem:chain}.
+\end{proof}
+
+Every function $\Z/p^{r+1}\to\F_p$ is $x\mapsto H(\nabla_r(x))$ for a polynomial $H\in\F_p[X_0,\dots,X_r]$.
+
+\begin{theorem}[no arithmetic first integrals of degree $<p/2$]\label{ar:thm:J}
+Let $p$ be an odd prime, $r\ge0$, and $H\in\F_p[X_0,\dots,X_r]$ with $2\deg H<p$. Suppose that for some $a,b\in\F_p$
+\[
+H(\nabla_r(f(x)))=a\,H(\nabla_r(x))+b\qquad\text{for all }x\in\Z/p^{r+1}.
+\]
+Then $H$ is constant.
+\end{theorem}
+\begin{proof}
+The hypothesis is $H\circ F_r=aH+b$ as functions on $\F_p^{r+1}$. The $R_j$ are arbitrary functions, so we only ever
+compare two polynomials in one variable, of degree $<p$, that agree on $\F_p$; such polynomials are equal. Write
+$F_j$ also for the map on the first $j+1$ coordinates.
+
+\emph{Claim.} There are no $j\ge0$, $e\ge1$ and nonzero $g\in\F_p[X_0,\dots,X_j]$ with $\deg g+e\le\deg H$ and
+$g(F_j(\eta))\,(2\eta_0-1)^e=a\,g(\eta)$ for all $\eta\in\F_p^{j+1}$. We argue by induction on $j$. For $j=0$ the
+left side is a polynomial in $\eta_0$ of degree exactly $2\deg g+e\le2\deg H<p$, and the right side has degree at
+most $\deg g$, which is smaller; they agree on $\F_p$, a contradiction. For $j\ge1$: if $g$ does not involve $X_j$,
+the relation is one for $j-1$. Otherwise let $d'\ge1$ be the degree of $g$ in $X_j$ and $g'\ne0$ the coefficient of
+$X_j^{d'}$. Fix $\eta_0,\dots,\eta_{j-1}$. Both sides are polynomials in $\eta_j$ of degree $\le d'<p$, the last
+coordinate of $F_j(\eta)$ is $(2\eta_0-1)\eta_j$ plus a constant, and comparing the coefficients of $\eta_j^{d'}$
+gives $g'(F_{j-1}(\eta))(2\eta_0-1)^{e+d'}=a\,g'(\eta)$ on $\F_p^{j}$, with $\deg g'+e+d'\le\deg g+e$. This
+contradicts the induction hypothesis.
+
+Suppose now that $H$ involves some $X_k$ with $k\ge1$; take $k$ maximal, let $d\ge1$ be the degree of $H$ in $X_k$
+and $h\ne0$ the coefficient of $X_k^d$. Comparing the coefficients of $\xi_k^d$ in $H\circ F_r=aH+b$, as above, gives
+$h(F_{k-1}(\eta))(2\eta_0-1)^d=a\,h(\eta)$ with $\deg h+d\le\deg H$, which the claim excludes. Hence $H=H(X_0)$ and
+$H(f(x))=aH(x)+b$ on $\F_p$. The left side has degree $2\deg H<p$, the right side degree $\le\deg H$, so $\deg H=0$.
+\end{proof}
+
+A first integral that is uniform in $p$ is given by one $H$ with integer coefficients, so Theorem~\ref{ar:thm:J}
+excludes it for every $p>2\deg H$. Two limits of the theorem should be stated. It concerns invariance on the whole jet
+space, so a function that is invariant only along the orbit of $2$ is not excluded; and it concerns reductions modulo
+$p$, so a $p$-adic invariant whose reduction is constant is not excluded either. For the second point, Buium
+\cite{Bui06} \lab{L, read} states that $x^2$ and $x^2-2$ have $\delta$-invariants and that $x^2+c$ with $c\in\Z$ has
+none otherwise, referring to \cite{BZ05} for the precise statement. We have read only that survey statement and have
+not checked the original; moreover $f$ is conjugate to $w^2+\frac14$, with $c\notin\Z$, so it does not literally apply.
+
+\paragraph{The profinite seed.} The next statement shows that the problem is not local, even with infinitely many
+local conditions. Write $x_n(a)=f^{n-1}(a)$ for a seed $a$ in $\Z$ or in $\widehat\Z=\prod_p\Z_p$.
+
+\begin{proposition}[profinite-seed barrier]\label{ar:prop:profinite}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item For every $M\ge1$ and every finite set $I$ of indices $n\ge2$ there are infinitely many integers
+$a\equiv2\pmod M$ such that $x_n(a)$ is not squarefree for every $n\in I$.
+\item Let $T$ be a set of primes of density $0$. There is $\alpha\in\widehat\Z\setminus\Z$ whose component at every
+prime of $S\cup T$ is $2$ and which satisfies $p_n^2\mid x_n(\alpha)$ for every $n\ge2$, for distinct primes $p_n$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+The polynomial $f^{n-1}$ is irreducible (Theorem~\ref{ar:thm:odoni}), so by Chebotarev's theorem a positive density
+of primes $p$ give it a simple root modulo $p$, which lifts to a root in $\Z_p$. (a) Choose such primes
+$p_n\nmid M$, distinct for $n\in I$, and take $a\equiv2\pmod M$ and $a$ congruent modulo $p_n^2$ to the root for each
+$n\in I$. (b) $S\cup T$ has density $0$ by Theorem~\ref{ar:thm:odoni}, so the $p_n$ can be chosen distinct and
+outside $S\cup T$, for all $n\ge2$. Let the $p_n$-component of $\alpha$ be the $p_n$-adic root of $f^{n-1}$ and every
+other component $2$. If $\alpha$ were an integer, it would be $\equiv2$ modulo infinitely many primes, so
+$\alpha=2$; but $p_n\nmid s_n$ since $p_n\notin S$.
+\end{proof}
+
+So congruence conditions on the seed at any finite set of indices, and agreement with $2$ at every prime that
+divides a term, are compatible with a square factor in every term. What Proposition~\ref{ar:prop:profinite} excludes
+are arguments that produce a squarefree term within a bounded window of indices uniformly on a residue class of
+seeds; it does not exclude the statement that every integer seed has infinitely many squarefree terms. A proof of
+\textup{(Q1)} must use that the seed is an integer, at infinitely many indices at once.
+
+\paragraph{No fixed base.} Finally, a relation $\tau_p\equiv c_0+\sum_bc_b\,q_p(b)\pmod p$ with fixed integers would
+reduce $W_{\mathrm{gen}}$ to a fixed-base Wieferich set. A search over the $14963$ generic primes
+$5\le p<1.62\times10^{10}$ of $S$ found no such relation with $b$ running over the primes $\le29$ and $|c_b|\le5$, and
+the pairs $(q_p(2)/p,\tau_p/p)$ look uniform and independent on $[0,1)^2$ \lab{C}. This is evidence, not a proof.
+
+\subsection{The function-field contrast}\label{ar:sec:ff}
+
+Over $\F_q[T]$ both questions (squarefree terms, prime terms) are answered, and the proof shows what is missing
+over $\Z$. Let $q=p^r$ with $p$ odd, let $g\in\F_q[T]$ be nonconstant, and put $s_1=g$, $s_{n+1}=f(s_n)$. Write
+$\bar c_k\in\F_p$ for the reduction of $c_k$, so $\bar c_k=0$ if and only if $p\mid C_k$. The $C_k$ are pairwise
+coprime: if $p\mid C_j$ and $j<k$, then $\bar c_k=f^{k-j}(0)=1$. So there is at most one $k=k_p$ with $\bar c_k=0$.
+Let $\chi$ be the quadratic character of $\F_q$.
+
+\begin{theorem}[function fields]\label{ar:thm:ff}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item \emph{Seed $T$.} $s_n$ is squarefree if and only if $\bar c_k\ne0$ for $1\le k\le n-1$. Hence either every
+term is squarefree (if $p$ divides no $C_k$; this includes every $p\equiv5\pmod6$), or exactly $s_1,\dots,s_{k_p}$
+are.
+\item \emph{General seed with $g'\ne0$.} If $k_p$ exists, $s_n$ is not squarefree for every $n>k_p$. The remaining
+indices $n$ with $s_n$ not squarefree number at most $\deg g-1$. If $g'=0$, no term is squarefree.
+\item \emph{Prime terms, seed $T$} \textup{(Jones--Boston \cite{JB12})}. For $n\ge2$, $s_n$ is irreducible if and
+only if $-\bar c_1,\bar c_2,\dots,\bar c_{n-1}$ are non-squares in $\F_q$. Hence infinitely many terms are
+irreducible if and only if all are. This fails if $r$ is even or $p\not\equiv2\pmod3$, and it holds for $q=5^r$ with
+$r$ odd, where every term is irreducible and squarefree.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(a), (b). Since $\F_q$ is perfect, $A\in\F_q[T]$ is squarefree if and only if $\gcd(A,A')=1$, and the chain rule gives
+\begin{equation}\label{ar:eq:ffchain}
+s_n'=g'\prod_{i<n}(2s_i-1).
+\end{equation}
+Let $\theta\in\overline{\F}_q$ be a common root of $s_n$ and $s_n'$. If $(2s_i-1)(\theta)=0$ with $i<n$, then
+$0=s_n(\theta)=f^{n-i}(\frac12)=\bar c_{n-i}$, so $n-i=k_p$. Otherwise $g'(\theta)=0$; an irreducible polynomial
+divides at most one term, as in Lemma~\ref{ar:lem:basic}(b), so this happens for at most as many $n$ as $g'$ has
+irreducible factors, which is at most $\deg g-1$, and for no $n$ if $g=T$. Conversely, if $k=k_p$ exists and $n>k$,
+every root of the nonconstant polynomial $2s_{n-k}-1$ is a common root of $s_n$ and $s_n'$. If $g'=0$ then $g=h^p$
+and $s_n=f^{n-1}(h)^p$.
+
+(c) The case $n=2$ holds because $f=(x-\frac12)^2+\frac34$. Let $n\ge3$, suppose $f^{n-2}$ is irreducible, and let
+$\beta$ be a root. The roots of $f^{n-1}$ satisfy $(x-\frac12)^2=\beta-c_1$, so by Capelli's lemma $f^{n-1}$ is
+irreducible if and only if $\beta-\bar c_1$ is a non-square in $\F_q(\beta)$, i.e.\ if and only if its norm
+$f^{n-2}(\bar c_1)=\bar c_{n-1}$ is a non-square in $\F_q$. If $f^{m}=UV$ then $f^{m+j}=U(f^j)V(f^j)$, which gives the
+second statement. If $r$ is even, or $p\equiv1\pmod 3$, or $p=3$, then $-\bar c_1=-\frac34$ is a square or $0$ in
+$\F_q$. Modulo $5$ the critical orbit is $3,2,3,2,\dots$, so $-\bar c_1=3$ and all $\bar c_k\in\{2,3\}$ are
+non-squares in $\F_{5^r}$ for odd $r$, and (a) applies since $\bar c_k\ne0$.
+\end{proof}
+
+For $n>k_p$ and the seed $T$ one checks in the same way that
+$s_n=\frac14(2s_{n-k_p}-1)^2R_n$ with both factors separable and coprime, so every exponent is $1$ or $2$. The primes
+$p$ that divide some $C_k$ are $3$ or $\equiv1\pmod6$, and whether $5$ is the only $p$ over
+which every $f^n$ is irreducible is a case of a conjecture of Jones \cite{Jon10}. For general seeds, Stickelberger's
+parity theorem applied to \eqref{ar:eq:ffchain} determines the parity of the number of irreducible factors of a
+squarefree $s_n$ ($n\ge3$) by a sign $\chi(\bar c_{n-1})^{\deg g}\chi\bigl(\prod_{g'(\xi)=0}s_n(\xi)\bigr)$, which is
+eventually periodic in $n$ because it is computed from orbits in a finite field; if the value $+1$ occurs in the
+periodic part, infinitely many terms are reducible.
+
+\paragraph{The dictionary.} The proof of (a) uses three properties of $D=d/dT$: it detects squares at all primes
+simultaneously ($\pi^2\mid A$ if and only if $\pi\mid A$ and $\pi\mid DA$); it obeys an exact chain rule; and the
+critical orbit lies in the constant field, which is contained in every residue field, so that the single condition
+$\bar c_k\ne0$ controls every $\pi$ at once. Over $\Z$ no nonzero map is additive and satisfies the Leibniz rule.
+The substitute is $\delta_p$, which detects squares only at its own prime and is additive only up to the cocycle
+$(a^p+b^p-(a+b)^p)/p$:
+\begin{center}\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.2\textwidth}>{\raggedright\arraybackslash}p{0.33\textwidth}>{\raggedright\arraybackslash}p{0.37\textwidth}@{}}
+\toprule
+& $\F_q[T]$, operator $D=d/dT$ & $\Z$, operator $\delta_p$\\
+\midrule
+square test & $\pi^2\mid A\iff\pi\mid A,\ \pi\mid DA$ & $p^2\mid a\iff p\mid a,\ p\mid\delta_pa$\\
+along the orbit & $Ds_m=g'\prod_{j<m}(2s_j-1)$, exactly & $\delta_ps_m\equiv A_m\,\delta_p(2)+B_m\pmod p$\\
+generic primes & square iff $\pi\mid g'$; never for $g=T$ & square iff $q_p(2)\equiv\tau_p$: one class in $p$\\
+critical primes & square iff $\bar c_k=0$: one constant for all $\pi$ & square iff $p^2\mid C_k$: one condition per $p$\\
+\bottomrule
+\end{tabular}
+\end{center}
+At critical primes the two settings agree: the answer is forced by the critical orbit and is the same for every
+seed. They differ at generic primes. If $\Gamma$ vanished, that is, if $\delta_p$ commuted with $f$ as $D$ does up
+to the factor $f'$, then $B_m=0$ and a generic square would occur only for $p\mid\delta_p(2)$, i.e.\ at Wieferich
+primes. Over $\F_q[T]$ the analogue of $q_p(2)$ is $DT=1$ and the analogue of $\tau_p$ is $0$, and the two never
+coincide. In this precise sense the integer problem is created by the non-additivity of $\delta_p$, accumulated
+along the orbit in $B_m$; the same comparison for the base-$2$ problem is Proposition~\ref{nw:prop:ff}.
+
+\subsection{Unconditional partial results}\label{ar:sec:partial}
+
+We collect what can be proved about the square part of $s_n$. Each result is elementary or uses one deep input,
+and none comes near \textup{(Q1)} or \textup{(L1)}; the purpose of this subsection is to mark the present limit.
+
+\paragraph{Residues and the parity dichotomy.} The $2$-adic and $3$-adic places force prime factors with exponents
+not divisible by $2$, resp.\ $3$.
+
+\begin{theorem}[residues; parity dichotomy]\label{ar:thm:residues}
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item For $m\ge2$, $s_m\equiv3\pmod8$ if $m$ is even and $s_m\equiv7\pmod8$ if $m$ is odd. Hence $s_m$ has a prime
+factor $p\equiv3\pmod4$ with $v_p(s_m)$ odd; for $m\ge3$, $p\equiv7\pmod{12}$.
+\item For $m\ge3$, $s_m\equiv7\pmod9$. Hence $s_m$ has a prime factor $p\equiv4$ or $7\pmod9$ with
+$3\nmid v_p(s_m)$.
+\item For every $M\ge2$,
+$\#\{m\le M:\exists\,p\,\|\,s_m\}+\#\{m\le M:\exists\,p\mid s_m,\ v_p(s_m)\text{ odd, }\ge3\}\ge M-1$. Moreover
+$\#\{p\in S,\ p\le x:\ v_p(s_{m(p)})\text{ odd}\}\ge\log_2\log x-O(1)$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(i) $s_2=3$, and modulo $8$, $f(3)=7$ and $f(7)\equiv3$. Write $s_m=Dy^2$ with $D$ squarefree; $y$ is odd, so
+$D\equiv3\pmod4$ and $D$ has a prime factor $p\equiv3\pmod4$. For $m\ge3$, also $p\equiv1\pmod3$. (ii) $s_3=7$ and
+$f(7)=43\equiv7\pmod9$. The cubes among the units modulo $9$ are $\pm1$; if every $p$ with $3\nmid v_p(s_m)$ were
+$\equiv\pm1\pmod9$, then $s_m\equiv\pm1\pmod9$. As $p\equiv1\pmod3$, the remaining classes are $4$ and $7$.
+(iii) By (i) each $m\ge2$ has a prime with odd exponent, and these primes are distinct; use \eqref{ar:eq:count}.
+\end{proof}
+
+Part~(iii) is the Sylvester form of the dichotomy for $2^n-1$ that underlies Section~\ref{sec:nw}. It gives
+\textup{(L1)} under the hypothesis that only finitely many $p\in S$ have $v_p(s_{m(p)})$ odd and $\ge3$, in
+particular if $p^3\mid s_{m(p)}$ for only finitely many $p$; this is the mechanism of Murty and S\'eguin
+\cite{MurtySeguin19}. Residue arguments cannot give more: $s_2,s_3,s_4,s_6$ are prime, so no second prime with odd
+exponent can be forced, and a square class never certifies that an exponent is $1$.
+
+\paragraph{The Sylvester quotient avoids every value except $0$ and $1$.} Matsusaka and Seki \cite{MatsusakaSeki} (an unrefereed preprint)
+proved statements of this type for Fermat quotients. The value $0$, which is the one we want, is out of reach of the
+method.
+
+\begin{theorem}[Sylvester analogue of Matsusaka--Seki]\label{ar:thm:ms}
+Let $c=a/b\in\Q^\times$ with $\gcd(a,b)=1$, $b\ge1$ and $c\ne1$. Then $t_p\not\equiv c\pmod p$ for infinitely many
+$p\in S$. More precisely,
+\[
+\#\{m\le M:\ \exists\,p\mid s_m\text{ with }t_p\not\equiv c\pmod p\}\ \ge\ M-2b\log M-O_c(1).
+\]
+\end{theorem}
+\begin{proof}
+Let $\sigma_m=\sum_{p\mid s_m}1/p$. The primes dividing $s_1\cdots s_M<2^{2^M}$ are distinct and at most $2^M$ in
+number, so by Chebyshev's and Mertens' estimates \cite{RosserSchoenfeld62}
+$\sum_{m\le M}\sigma_m\le\log\log(C2^MM)+O(1)=\log M+O(1)$. Hence at most $2b\log M+O(b)$ indices $m\le M$ have
+$\sigma_m\ge1/(2b)$. Discard these and the $O_c(1)$ indices with $\gcd(s_m,ab)>1$ or $s_m\le4a^2$. Let $m$ be a
+remaining index and suppose $t_p\equiv c$ for every $p\mid s_m$. As $c\ne0$, $s_m$ is squarefree. Put
+$N_m=\sum_{p\mid s_m}s_m/p$. For $p\mid s_m$, all terms of $N_m$ except $s_m/p$ are divisible by $p$, so
+$bN_m-a\equiv bt_p-a\equiv0\pmod p$, and therefore $s_m\mid bN_m-a$. But $0<bN_m=bs_m\sigma_m<s_m/2$ and
+$|a|<s_m/2$, so $bN_m=a$. Thus $b=1$ and $N_m=a$. If $s_m$ is prime, then $N_m=1$ and $c=1$. If $s_m$ is composite,
+then $N_m\ge\sqrt{s_m}>2|a|$. Both are contradictions.
+\end{proof}
+
+For $c=1$ the proof shows that $t_p\not\equiv1$ for some $p\mid s_m$ whenever $s_m$ is composite and
+$\sigma_m<\frac12$; conversely $t_p=1$ when $s_m=p$ is prime. For $c=0$ the statement would be \textup{(L1)}. The
+argument compares the residue $t_p$ with the archimedean size of $N_m$, and for $c=0$ there is nothing to compare.
+
+\paragraph{Signed-residue exclusion.} The size of $s_n$ relative to $s_{n-2}$ excludes explicit residue classes of
+square divisors.
+
+\begin{theorem}[signed-residue exclusion]\label{ar:thm:sse}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item Let $n\ge4$. If $d>1$ and $d^2\mid s_n$, then $d\not\equiv\pm1\pmod{s_{n-2}}$.
+\item Let $n\ge9$. If $p$ is prime and $p^2\mid s_n$, then $p\not\equiv\pm b\pmod{s_{n-2}}$ for every odd
+$b\le2n-3$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(a) $s_4$, $s_5=13\cdot139$ and $s_6$ are squarefree, so let $n\ge7$ and $F=s_{n-2}\ge1807$; $F$ is odd. Put
+$A=f(F)$ and $N=f(A)=s_n$. Then $(A-1)^2<N<A^2$, $N<F^4$, and $N=A+F^2(F-1)^2\equiv1-F+F^2\pmod{4F^2}$. Suppose
+$d^2\mid N$ with $d=2Fk+\epsilon$, $k\ge1$, $\epsilon=\pm1$ ($d$ is odd). From $2kF\equiv-\epsilon\pmod d$ and
+$f^2(x)=x^4-2x^3+2x^2-x+1$ we get $d\mid R:=(2k)^4f^2(-\epsilon/2k)$, and $0<R\le(1+2k)^4$. If $k=1$ then $R\le81<d$,
+which is impossible; so $k\ge2$ and $d>2F$. The integer $Q=N/d^2$ is not $1$, because $N$ is not a square, and
+$Q\equiv1\pmod F$; write $Q=tF+1$ with $t\ge1$. Then $Q<F^4/(2F)^2$ gives $t<F/4$, and $Q>F$ gives $d^2<F^3$, hence
+$4k<2\sqrt F+1<F/4$. Expanding $N=d^2(tF+1)$ modulo $4F^2$ gives $N\equiv1+F(t+4\epsilon k)$, so
+$t+4\epsilon k\equiv F-1\pmod{4F}$. But $|t+4\epsilon k|<F/2$, while every integer $\equiv F-1\pmod{4F}$ has absolute
+value $\ge F-1$.
+
+(b) \emph{Idea.} The same argument with $d=2Fk+\epsilon b$: now $d\mid(2k)^4f^2(-\epsilon b/2k)\le(b+2k)^4$,
+$Q=Nb^2/d^2\equiv1\pmod F$, and the final congruence is $tb+4\epsilon k\equiv(F-1)b\pmod{4F}$. It goes through when
+$F>\bigl(b(1+2\lceil\sqrt b\rceil)\bigr)^4$, which holds for $F=s_{n-2}$, $n\ge9$ and $b\le2n-3$; note that
+$p\ge2n-1>b$ by Lemma~\ref{ar:lem:basic}(d). We omit the details, which are of the same kind.
+\end{proof}
+
+The argument uses only that $s_n=f^2(F)$ with $F$ odd and large, not that $F$ is a term; and
+$7^4\mid f^2(93)$ shows that values $f^2(F)$ do have square factors. So this excludes residue classes of square
+divisors; it does not bound their number.
+
+\paragraph{The squarefree part.} Write $s_n=u_ny_n^2$ with $u_n$ squarefree. Trivially $u_n\ge2n-1$ for $n\ge2$, by
+Lemma~\ref{ar:lem:basic}(d).
+
+\begin{theorem}[squarefree part]\label{ar:thm:sqfpart}
+There is an effectively computable absolute constant $c>0$ such that for all $n\ge3$
+\[
+\log s_n\ \le\ c^{-1}\,2^{-\omega(u_n)}\,u_n^{1/2}(\log u_n)^2,\qquad\text{hence}\qquad
+u_n\ \gg\ \frac{(\log s_n)^2}{(\log\log s_n)^4}\ \asymp\ \frac{4^n}{n^4}.
+\]
+\end{theorem}
+\begin{proof}[Sketch]
+Let $K=\Q(\omega)$, $\omega=e^{2\pi i/3}$, and $z=s_{n-1}+\omega$, so $N_{K/\Q}(z)=s_n$ and $z$, $\bar z$ are coprime.
+Since $\Z[\omega]$ is a principal ideal domain, $z=\delta^*\beta^2$ with $N(\delta^*)=u_n$. With $t=2s_{n-2}-1$ one
+has $4z=t^2+1+2\sqrt{-3}$, hence the norm equation $t^2-\delta^*(2\beta)^2=-3-4\omega$, of norm $13$. So
+$Z=t+2\beta\sqrt{\delta^*}$ generates a prime of norm $13$ in the quartic field $L=K(\sqrt{\delta^*})$, which has
+unit rank $1$ and discriminant $D_L\le144u_n$. The two conjugates $A,B$ of $Z$ over $K$ satisfy $|AB|=\sqrt{13}$ and
+$|A|\ge t$, so $\Lambda=A/\bar A-1$ is nonzero and $|\Lambda|\le2\sqrt{13}\,|A|^{-2}$. Writing $Z$ in a
+Lagrange--Gauss reduced basis of the rank-$2$ group of $\{13\}$-units of $L$, and applying Matveev's lower bound
+for linear forms in three logarithms in the form \cite[Prop.~3.10]{BEG13} \lab{L, read}, gives
+$\log s_n\le4\log|A|\ll R_L\log(R_L+2)$; the cost is the covolume of the unit lattice, which is $\asymp R_L$. This
+device is due to Pasten \cite{Pas26b} (an unrefereed, AI-assisted preprint, of which we use the idea and no
+result), who credits it to Okazaki \cite{Oka02} \lab{L, recalled}. Then the class number formula for $L/K$ with an elementary bound
+$L(1,\chi)\ll\log N\mathfrak f$ for Hecke characters of $K$ gives $h_LR_L\ll\sqrt{u_n}\log u_n$, and Chevalley's
+ambiguous class number formula gives $h_L\ge2^{\omega(u_n)-2}$. We omit the verification of these steps, which
+is lengthy but uses no further input.
+\end{proof}
+
+This bound is polylogarithmic in $s_n$, whereas squarefreeness means $u_n=s_n$. It is not progress on \textup{(Q1)}
+or \textup{(L1)}; it shows how little linear forms in logarithms give, even in their sharpest form.
+
+\paragraph{Consequences of abc.} For comparison we record what the abc conjecture gives.
+
+\begin{proposition}[abc]\label{ar:prop:abc}
+Assume the abc conjecture, and fix $K\ge1$ and $\varepsilon>0$. Then
+$s_n/\rad(s_n)\ll_{K,\varepsilon}s_{n-K}^{1+\varepsilon}$. Consequently, for $n\ge n_0(K)$ every prime $p$ with
+$p^2\mid s_n$ satisfies $p<s_{n-K}$; the product of the primes $p\,\|\,s_n$ is $\ge s_n^{1-\varepsilon}$ for large
+$n$, so all but finitely many $s_n$ are not powerful and \textup{(L1)} holds \textup{(cf.\ \cite{GNT13})}; and
+\textup{(Q1)} holds if $\liminf_{x\to\infty}\bigl(W(x)-\log_2\log x\bigr)<+\infty$.
+\end{proposition}
+\begin{proof}
+The iterate $f^K$ is separable: a repeated root $\alpha$ would have $f^j(\alpha)=\frac12$ for some $j<K$, and then
+$0=f^K(\alpha)=c_{K-j}\in[\frac34,1)$. By Langevin \cite{Lan93} \lab{L, recalled}, abc implies
+$\rad(F(x))\gg x^{\deg F-1-\varepsilon}$ for separable $F\in\Z[X]$. With $F=f^K$ and $x=s_{n-K}$ this is the first
+claim, since $s_n\le x^{2^K}$. The next two follow on replacing $K$ by $K+1$, resp.\ taking $K$ large, because the
+powerful part of $s_n$ is at most $(s_n/\rad s_n)^2$. For the last, suppose $s_n$ is not squarefree for all
+$n\ge N_0$, and let $p_n^2\mid s_n$. For $x$ large let $M$ be maximal with $s_M\le x^2$. Then $p_n\le x$ for
+$N_0\le n\le M$, and also for $M<n\le M+K$ by the bound just proved (with $K+1$), since $s_{n-K-1}\le s_{M-1}\le x$. These primes
+are distinct, so $W(x)\ge M+K-N_0\ge\log_2\log x+K-O(1)$ by \eqref{ar:eq:count}, for every $K$.
+\end{proof}
+
+Even abc therefore leaves \textup{(Q1)} open: it removes square factors $p^2$ with $p\ge s_{n-K}$, while the small primes
+of $S$ dividing $s_n$ are typically of size about $n^2$ \lab{H}, doubly exponentially smaller. Compared with
+Proposition~\ref{ar:prop:chain}(b), abc relaxes the condition on $W(x)-\log_2\log x$ from ``$\liminf=-\infty$'' to
+``$\liminf<+\infty$''. Both are pointwise sparsity statements about the same set $W$.
+
+\begin{remark}[the prime question]\label{ar:rem:prime}
+We do not study prime terms, and only record the state of knowledge. Among $s_1,\dots,s_{32}$ exactly
+$s_1,s_2,s_3,s_4,s_6$ are prime \cite{OEIS} \lab{L, recalled}. A Bateman--Horn model for the polynomials $f^{n-1}$
+predicts finitely many prime terms \lab{H}. Nothing is proved; it is not even
+known that infinitely many $s_n$ are composite, which, since no term is a perfect power, is equivalent by
+\eqref{ar:eq:count} to $\#\{p\in S:p\le x\}-\log_2\log x$ being unbounded. For the prime factors themselves:
+$P^-(s_n)\ge2n-1$ by Lemma~\ref{ar:lem:basic}(d), and Heath-Brown's bound for pre-cyclic paths of quadratic maps
+\cite{HB17} \lab{L, recalled} gives $P^-(s_n)\gg n\log\log n$, where $P^-$ is the least prime factor; for the largest
+prime factor, the preprint \cite{CBP25} (unrefereed, not checked by us) gives $P(s_n)\gg n^2/\log n$. On the Galois
+side, the critical primes are governed by the preimages of $\frac12$ instead of $0$; the polynomials
+$f^n(x)-\frac12$ are irreducible \cite{DHJMSS20} \lab{L, recalled}, and the method of Stoll and Jones
+\cite{Sto92,Jon08} shows that their Galois groups are again the full automorphism groups of the binary trees; we
+do not include that proof, and nothing here depends on it.
+\end{remark}
+
+\subsection{The stepping stone}\label{ar:sec:transition}
+
+We summarise the chain of reductions. By Proposition~\ref{ar:prop:chain}, every $s_n$ is squarefree if and only if
+$W=\emptyset$; \textup{(Q1)} holds if and only if $W$ misses infinitely many indices; and the weakest statement,
+\textup{(L1)}, holds if and only if $S\setminus W$ is infinite. By Theorem~\ref{ar:thm:mt}, apart from the critical
+primes, $W$ is the set of $p\in S$ with $q_p(2)\equiv\tau_p\pmod p$. So \textup{(L1)} says that
+\[
+q_p(2)\not\equiv\tau_p\pmod p\quad\text{for infinitely many }p\in S .
+\]
+Replace the moving target $\tau_p$ by the fixed target $0$, and the thin set $S$ by the set of all primes: the
+statement becomes ``$q_p(2)\not\equiv0\pmod p$ for infinitely many $p$'', the existence of infinitely many
+non-Wieferich primes. This classical problem is the exact analogue of \textup{(L1)}, with every feature that is
+special to Sylvester's sequence removed: the base is fixed, the target is fixed, the set of primes is not sparse, and
+the orders $\ord_p(2)$ give a structure that the orbit of $2$ under $f$ does not have. It is open, and it is implied
+by abc \cite{Silverman88}, as \textup{(L1)} is. Likewise \textup{(Q1)} corresponds to the infinitude of squarefree Mersenne numbers
+$2^\ell-1$, which is open even under abc as far as we know, just as \textup{(Q1)} is. Nothing in this section
+suggests that the Sylvester problems are easier than their fixed-target analogues, and we know of no approach to
+$q_p(2)\not\equiv\tau_p$ on $S$ that would not first have to handle the fixed target $0$ \lab{H}. We therefore turn
+to the non-Wieferich problem as the stepping stone. Section~\ref{sec:nw} determines what can be proved there and
+gives exact criteria for what is missing; the parity dichotomy of Theorem~\ref{ar:thm:residues}(iii) and the
+avoidance theorem~\ref{ar:thm:ms} are the Sylvester shadows of results proved there for $2^n-1$.

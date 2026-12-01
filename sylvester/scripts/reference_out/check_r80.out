@@ -1,0 +1,41 @@
+  ***   Warning: new maximum stack size = 800002048 (762.941 Mbytes).
+  y=  1000: sum log G(p)=  136.606  ratio to sum_{5<=p<=y} log p =0.1431  bad=21 of 166  PropD bound=55988.9
+  y=  3000: sum log G(p)=  353.320  ratio to sum_{5<=p<=y} log p =0.1206  bad=46 of 428  PropD bound=290023.1
+  y=  6000: sum log G(p)=  672.646  ratio to sum_{5<=p<=y} log p =0.1142  bad=80 of 781  PropD bound=834001.3
+  y= 20000: sum log G(p)= 1752.860  ratio to sum_{5<=p<=y} log p =0.0885  bad=184 of 2260  PropD bound=5076257.0
+  bad p <= 20000: 184 (claim 184);  of which p=11 mod 12 with 2p+1 prime: 162 (claim 162)
+Block 1: 0 failures   [0 s]
+  SG primes p=11 mod 12 up to 2e5: 1041 (claim 1041); violations of forcing: 0; other classes with 2p+1 | G(p): 0
+  C2 = 0.66016182   A (m<=10^6) = 0.768915   w(2)/A = 0.8586   [floating point]
+Block 2: 0 failures   [1 s]
+  V = 3.9395928548   c_M = 2/sqrt(V) = 1.0076375078
+  max log(l)/sqrt(p) over l | G(p), p <= 10^4: 0.9454 at p=11 (bound 1.00764)
+  max over 100 <= p <= 20000: 0.4868 at (p,l)=[131, 263]
+  max over 1000 <= p <= 20000: 0.2463 at (p,l)=[1931, 50207]
+  short vectors exhibited for 34 witness primes (p <= 2000)
+Block 3: 0 failures   [1 s]
+  E cap [5,400] = [5, 7, 13, 17, 19, 29, 31, 41, 47, 53, 59, 61, 67, 71, 89, 101, 103, 107, 109, 127, 137, 139, 149, 157, 167, 173, 193, 199, 227, 241, 257, 271, 293, 331, 347, 349, 379]
+  #E = 37 (claim 37); #(E cap (100,400]) = 22 (claim 22)
+  #E_24 cap [5,400] = 47 of 76 primes; E_24 \ E = [37, 73, 229, 233, 263, 277, 307, 317, 373, 383]
+Block 4: 0 failures   [0 s]
+  bad p <= 1500: 28 (claim 28);  p <= 1500 with q_p (BPSW-)prime: 7, all with G(p)=1
+Block 5: 0 failures   [0 s]
+  Lucas-Lehmer exponents <= 2281: [3, 5, 7, 13, 17, 19, 31, 61, 89, 107, 127, 521, 607, 1279, 2203, 2281]
+Block 6: 0 failures   [0 s]
+  D=  200  T/(D log D)=0.8426  L/(D log D)=0.6142
+  D=  500  T/(D log D)=0.9256  L/(D log D)=0.6524
+  D= 1000  T/(D log D)=0.9913  L/(D log D)=0.6850
+  D= 2000  T/(D log D)=1.0501  L/(D log D)=0.7113
+  D= 3000  T/(D log D)=1.0783  L/(D log D)=0.7255
+  D <= 3000 with T(D) < L(D): 0
+Block 7: 0 failures   [2 s]
+  partial sum to 10^6 = 0.490067603;  tail bound = 3.887 e-6;  c_W in [0.4900676, 0.4900715]  [floating point]
+Block 8: 0 failures   [0 s]
+  463/252 = 1.8373015873015873015873015873015873015873015873016;  5977/3276 = 1.8244810744810744810744810744810744810744810744811;  theta* = 0.82448107448107448107448107448107448107448107448107;  71/39 = 1.8205128205128205128205128205128205128205128205128
+Block 9: 0 failures
+  #=144  min=0.142  median=0.634  max=0.975  (median of middle pair 0.635)
+  A2 constant = 24.483
+Block 10: 0 failures   [0 s]
+  max over 5<=l<=300 of (least such q)/l^2 = 0.5918
+Block 11: 0 failures   [0 s]
+TOTAL: 0 failures

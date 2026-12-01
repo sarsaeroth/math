@@ -1,0 +1,8 @@
+collapse: g | 2^lcm(p-1) - 1: True ; v_1093(g) = 2: True
+K_p ideal identity, p<2000: failures 0
+Legendre identity: 1240 cases, 0 failures; D_{p-1} = 1 - 2p q_p(2) mod p^2 for p<700: ok
+offset law: 82636 cases, 0 failures
+formal group: n*b_n integral for log(1+x) trivially; first p-denominator index = p.
+N_1093 = 10, floor(log2 p) = 10, 2^k in T_p for 1<=k<=floor(log2 p): True
+N_3511 = 11, floor(log2 p) = 11, 2^k in T_p for 1<=k<=floor(log2 p): True
+p in [1e4,2e4]: mean N_p = 0.9903 over 1033 primes, max (5, 13691)

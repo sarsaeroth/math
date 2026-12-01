@@ -1,0 +1,12 @@
+(a) residue check n<=1500, failures: []
+(b) r-part failures: []
+    exceptional n (r=P(n) divides Phi_n(2)) up to 1500: 13, all of form P*ord_P(2): True
+(c) LTE w_p = v_p(2^ord-1) for p<2e5, failures: []
+    Wieferich primes < 2e5: [1093, 3511]
+(d) phi(n)<=64: 81 family n give an odd-exponent primitive prime; n with no certificate: [(6, 'sf', 3, 3)]
+    all such primes non-Wieferich: True ; exponents seen: [1]
+    #family n with phi(n)<=64: 82 ; (5/4)*64 = 80.0
+    no-certificate n=6 family=sf r=3 (r mod 8 = 3)
+(e) y=10000: #sf n>1 with phi<=y: 10011 (ratio 1.00110); #4m: 2503 (ratio 0.25030); total/y = 1.25140
+(e) y=100000: #sf n>1 with phi<=y: 100045 (ratio 1.00045); #4m: 25009 (ratio 0.25009); total/y = 1.25054
+(e) y=1000000: #sf n>1 with phi<=y: 1000061 (ratio 1.00006); #4m: 250041 (ratio 0.25004); total/y = 1.25010

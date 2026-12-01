@@ -1,0 +1,42 @@
+  ***   Warning: new maximum stack size = 2147483648 (2048.000 Mbytes).
+--- (0) reciprocity implementation vs definition, k <= 70
+  pairs 1493  failures 0
+--- (1) Proposition: k = AB, B | A, h = 1 + A u, g = gcd(u, B):  12 k s(h,k) = (gA-1)(gA-2) - 3A(B-g)
+  cases (A <= 60, all B | A, all u mod B; even A included) 3013  failures 0
+  same, s(h,k) from the definition, A <= 14: cases 164  failures 0
+--- (1a) square case n^2 (A = B = n): 12 s(h, n^2) = g^2 - 3 + 2/n^2, all n <= 151
+  cases 11475  failures 0
+--- (1b) prime-power case: J >= 2, h = 1 + p^{J-1} u, p !| u: 12 p^J s(h,p^J) = (N-1)(N-2) - 3(p-1)N, N = p^{J-1}
+  cases 349  failures 0
+--- (2) Wieferich indicator: 12 s(2^{p-1}, p^2) = -2 + 2/p^2 + [W_p](p^2-1), odd p < 10^6
+  primes 78497  failures 0  Wieferich: List([1093, 3511])
+--- (2a) cross-modulus form and Rademacher Phi, odd p < 1200 (exact 2^{p-1})
+  primes 195  failures 0
+--- (2b) one Dedekind sum per scale: n_X = prod_{3<=p<=X} p, E = lcm ord_p 2, g_X from s(2^E, n_X^2)
+  X=50: log10 n_X^2 = 35, g_X = [3, 1; 5, 1; 7, 1; 11, 1; 23, 1], consistent: 1
+  X=200: log10 n_X^2 = 163, g_X = [3, 1; 5, 1; 7, 1; 11, 1; 13, 1; 17, 1; 19, 1; 23, 1; 29, 1; 37, 1; 41, 1; 43, 1; 53, 1; 83, 1; 89, 1], consistent: 1
+  *** _+_: Warning: increasing stack size to 16000000.
+  X=1200: log10 n_X^2 = 1000, g_X = [3, 1; 5, 1; 7, 1; 11, 1; 13, 1; 17, 1; 19, 1; 23, 1; 29, 1; 31, 1; 37, 1; 41, 1; 43, 1; 47, 1; 53, 1; 59, 1; 61, 1; 67, 1; 71, 1; 73, 1; 79, 1; 83, 1; 89, 1; 97, 1; 101, 1; 103, 1; 107, 1; 109, 1; 113, 1; 127, 1; 131, 1; 137, 1; 139, 1; 149, 1; 151, 1; 163, 1; 173, 1; 179, 1; 181, 1; 191, 1; 193, 1; 199, 1; 233, 1; 239, 1; 251, 1; 277, 1; 281, 1; 293, 1; 359, 1; 419, 1; 431, 1; 443, 1; 491, 1; 509, 1; 593, 1; 1093, 1], consistent: 1
+  X=1500: log10 n_X^2 = 1269, g_X = [3, 1; 5, 1; 7, 1; 11, 1; 13, 1; 17, 1; 19, 1; 23, 1; 29, 1; 31, 1; 37, 1; 41, 1; 43, 1; 47, 1; 53, 1; 59, 1; 61, 1; 67, 1; 71, 1; 73, 1; 79, 1; 83, 1; 89, 1; 97, 1; 101, 1; 103, 1; 107, 1; 109, 1; 113, 1; 127, 1; 131, 1; 137, 1; 139, 1; 149, 1; 151, 1; 163, 1; 173, 1; 179, 1; 181, 1; 191, 1; 193, 1; 199, 1; 233, 1; 239, 1; 241, 1; 251, 1; 277, 1; 281, 1; 293, 1; 307, 1; 359, 1; 373, 1; 419, 1; 431, 1; 443, 1; 491, 1; 509, 1; 593, 1; 641, 1; 653, 1; 659, 1; 683, 1; 719, 1; 743, 1; 1093, 1], consistent: 1
+--- (3) localisation at J = 1: s(2,p) = (p-1)(p-5)/(24p); q_p(b+p) = q_p(b) - 1/b mod p
+  s(2,p): failures 0;  q_p(b+p): failures 0
+--- (A5) Fourier certificates
+  (a) Parseval identity, p <= 23, random weights: failures 0
+  (b,c) p=1009 w_p=1: X in [2,(p-1)/2] excluded by Parseval: 474, tested numerically: 29, certified X: [2]
+  (b,c) p=1093 w_p=2: X in [2,(p-1)/2] excluded by Parseval: 516, tested numerically: 29, certified X: []
+  (b,c) p=2003 w_p=1: X in [2,(p-1)/2] excluded by Parseval: 971, tested numerically: 29, certified X: [2]
+  (b,c) p=3511 w_p=2: X in [2,(p-1)/2] excluded by Parseval: 1725, tested numerically: 29, certified X: []
+--- (A1a) s_p = log<2>/log(1+p): v_p(s_p) = w_p - 1 and s_p = -q_p(2) mod p, odd p < 4000
+  primes 549  failures 0
+--- (A1b) h(T) = ((1+T)^{s_p}-1)/T: first unit coefficient binom(s_p,k) at k = p^{w_p-1}
+  odd p < 4000: failures 0 (k0 = 1093 at p = 1093, 3511 at p = 3511 included)
+--- (A1c) Lerch-Stickelberger: sum_{a<p} floor(ca/p) omega(a)^{-1} = (c - omega(c)) B_{1,omega^{-1}}, mod p^6
+  p=1093: identity 1, valuation 1
+  p=3511: identity 1, valuation 1
+  cases (5 <= p < 700, c = 2,3,5; and p = 1093, 3511, c = 2) 370  failures 0
+--- (A1f) pole index: (2^{2-p} - 2) B_{p-1} = 2 q_p(2) mod p, 5 <= p <= 1100
+  failures 0
+--- (A3) D_1(alpha) = sum_eta t_1(alpha eta) eta^{p-2} = abar (W_p + q_p(alpha)) mod p; D_0(1) = -1 mod p
+  5 <= p <= 1200, alpha in {1..7} and 3 random units mod p^3: cases 1938 failures 0; D_0(1) and Lerch sum: failures 0
+--- (A6) {f_2(p^2)} = {q_p(2)/p}; p^2 is a base-2 pseudoprime iff p is Wieferich
+  odd p < 10^5: failures 0, p with p^2 pseudoprime: List([1093, 3511])

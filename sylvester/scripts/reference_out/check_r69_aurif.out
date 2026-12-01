@@ -1,0 +1,13 @@
+  ***   Warning: new maximum stack size = 2000003072 (1907.352 Mbytes).
+k=4 g=x^2 - 2*x + 2 irreducible=1 h=1 r1=0 bnfcertify=1 N=6
+k=4 g=x^2 + 2*x + 2 irreducible=1 h=1 r1=0 bnfcertify=1 N=6
+k=8 g=x^4 - 2*x^2 + 2 irreducible=1 h=1 r1=0 bnfcertify=1 N=10
+k=8 g=x^4 + 2*x^2 + 2 irreducible=1 h=1 r1=0 bnfcertify=1 N=10
+k=12 g=x^6 - 2*x^3 + 2 irreducible=1 h=1 r1=0 bnfcertify=1 N=14
+k=12 g=x^6 + 2*x^3 + 2 irreducible=1 h=1 r1=0 bnfcertify=1 N=14
+k=16 g=x^8 - 2*x^4 + 2 irreducible=1 h=1 r1=0 bnfcertify=1 N=18
+k=16 g=x^8 + 2*x^4 + 2 irreducible=1 h=1 r1=0 bnfcertify=1 N=18
+d=4m patterns enumerated: density 0.31858327877640291345065779384245322293  (all d=4m: A/6 = 0.32393273947012653417617839376246057287)
+both halves certified: >= 0.15079749014800000000000000000000000000 ; exactly one: 0.15599810445964292118138271984425830580
+square-class inconsistencies between m0, m0*q, m0*q*q': 0
+adversarial u*gamma^2 trials 1153 false certificates 0

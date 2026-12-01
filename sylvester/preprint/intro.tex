@@ -1,0 +1,204 @@
+\section{Introduction}\label{sec:intro}
+
+\subsection{Sylvester's sequence and two open questions}
+Sylvester's sequence~\cite{Syl1880} is the orbit of $2$ under $f(x)=x^2-x+1$:
+\[
+s_1=2,\qquad s_{n+1}=s_n^2-s_n+1,\qquad (s_n)=2,\,3,\,7,\,43,\,1807,\,3263443,\,10650056950807,\dots
+\]
+It satisfies $s_{n+1}=1+s_1s_2\cdots s_n$, so its terms are pairwise coprime and $\sum_n1/s_n=1$, and it grows doubly
+exponentially: $s_n=\lfloor E^{2^n}+\frac12\rfloor$ with $E=1.2640\ldots$~\cite{AS73}. Two basic questions about it are
+open.
+\begin{itemize}[leftmargin=3em]
+\item[\textbf{Q1.}] Are infinitely many $s_n$ squarefree? (Is every $s_n$ squarefree?)
+\item[\textbf{Q2.}] Are infinitely many $s_n$ prime?
+\end{itemize}
+\emph{This paper does not answer either question.} Even much weaker statements are open: that infinitely many $s_n$
+are not powerful (this is known under the $abc$ conjecture~\cite{GNT13}), and that infinitely many $s_n$ are composite.
+What is known unconditionally is of a different kind. Every prime factor $p>3$ of a term is $\equiv1\pmod 6$; the primes
+dividing some term have density zero (Odoni~\cite{Odo85}); the known prime terms are $s_1,s_2,s_3,s_4,s_6$; and no prime
+$p<1.62\cdot10^{10}$ has $p^2\mid s_n$ for any $n$ \lab{C}. The heuristics favour every term being squarefree and only
+finitely many terms being prime \lab{H}.
+
+The aim of this paper is to give a coherent account of the theory around Q1: what the question is equivalent to, what
+can be proved near it, and why the available methods stop short of it. The account has four parts, which we now
+describe.
+
+\subsection{Squarefreeness is a moving-target Wieferich problem}
+Let $p$ be an odd prime dividing $s_m$. All of the orbit of $2$ modulo $p$ is visible to algebraic methods: Galois
+theory of the iterates, Chebotarev, heights. Whether $p^2$ divides $s_m$ is one further $p$-adic digit, and
+Section~\ref{sec:arith} determines it exactly. Apart from the finitely or sparsely many \emph{critical} primes, at
+which the orbit passes through $\frac12$ and the answer is governed by the critical orbit of $f$, one has
+(Theorem~\ref{ar:thm:mt})
+\[
+p^2\mid s_m\quad\Longleftrightarrow\quad q_p(2)\equiv\tau_p\pmod p,
+\]
+where $q_p(2)=(2^{p-1}-1)/p$ is the Fermat quotient of the seed and $\tau_p\in\F_p$ is computed from the orbit of $2$
+modulo $p$ alone. The classical Wieferich condition is the case of the fixed target $\tau=0$; for Sylvester's sequence
+the target moves with $p$. Everything except $q_p(2)$ is dynamics modulo $p$, and $q_p(2)$ is exactly the quantity that
+no known method controls at a single prime. This one statement explains the failure of each method we tried: a method
+that sees only the orbit modulo $p$ does not see $q_p(2)$, and exactly one of the $p$ lifts of the seed modulo $p^2$
+gives a square factor (Corollary~\ref{ar:cor:lift}); a method based on size cannot resolve one residue class modulo
+$p$ at primes far smaller than $s_m$. We also show that the target cannot be removed by a conserved quantity: the
+jet maps of $f$ have no arithmetic first integrals of degree below $p/2$ (Theorem~\ref{ar:thm:J}). Over $\F_q[T]$ the
+situation is the opposite. There the role of $p\mapsto q_p(2)$ is played by the derivative $d/dT$, which is additive,
+the analogue of the target never coincides with it, and both questions can be answered (Theorem~\ref{ar:thm:ff}).
+The integer barrier is thus located precisely: it is the non-additivity of Buium's $p$-derivation
+$\delta_p(x)=(x-x^p)/p$.
+
+Section~\ref{sec:arith} also records the unconditional partial results on the integer side: congruence obstructions
+and a parity dichotomy (Theorem~\ref{ar:thm:residues}), an analogue of the Matsusaka--Seki theorem for the Sylvester
+quotient (Theorem~\ref{ar:thm:ms}), the exclusion of square divisors $d^2\mid s_n$ with $d\equiv\pm1\pmod{s_{n-2}}$
+(Theorem~\ref{ar:thm:sse}), and the lower bound $u_n\gg(\log s_n)^2/(\log\log s_n)^4$ for the squarefree part $u_n$ of
+$s_n$ (Theorem~\ref{ar:thm:sqfpart}). These are genuine theorems, but they are polylogarithmic in $s_n$ or concern thin
+sets of divisors; none of them is progress on Q1 itself.
+
+\subsection{The stepping stone: non-Wieferich primes}
+A prime $p$ is \emph{Wieferich} if $p^2\mid2^{p-1}-1$. Whether there are infinitely many non-Wieferich primes is open;
+it is known under $abc$ (Silverman~\cite{Silverman88}) and under the hypothesis that only finitely many primes have
+$p^3\mid2^{p-1}-1$ (Granville~\cite{Granville85,Granville86}). This is the fixed-target case of Q1 and has the same
+shape: one must show that a sequence of pairwise coprime integers, here the primitive parts of $2^n-1$, is not
+eventually powerful. It has more structure than Sylvester's sequence (the cyclotomic factorisation, the Teichm\"uller
+lift of $2$), and every obstruction we found for it has an analogue for Sylvester's sequence. We therefore use it as
+the stepping stone: \emph{a method that cannot produce infinitely many non-Wieferich primes will not prove that
+infinitely many $s_n$ are squarefree}. Section~\ref{sec:nw} contains what we can prove about it.
+\begin{itemize}[leftmargin=*]
+\item \emph{Odd exponents.} Writing $w_p=v_p(2^{p-1}-1)$, the number of primes $p\le x$ with $w_p$ odd is at least
+$(C-o(1))\log_2x$, with $C=1.6478$ by hand, $2.2662$ with an exact finite computation and $2.5678$ with a
+computer-assisted refinement (Theorem~\ref{nw:thm:main}). The proof shows by Jacobi symbols that the primitive part of
+$\Phi_d(2)$ is not a square for every odd $d$ outside a thin exceptional set (Theorem~\ref{nw:thm:jac}). This makes
+Granville's dichotomy quantitative: a bound $\#\{p\le X:w_p\ge3\text{ odd}\}\le(3C-\delta)\log_2X$ for infinitely many
+$X$ would give infinitely many non-Wieferich primes (Corollary~\ref{nw:cor:main}).
+\item \emph{Powerful values and few prime factors.} We describe exactly the $n$ for which $2^n-1$ is powerful
+(Theorems~\ref{nw:thm:E} and~\ref{nw:thm:chain}), and show that if $\Omega(2^n-1)\le4$, or $\Omega(2^n-1)\le6$ and
+$2^n-1$ is not of the shape $p^3q^2$, then some prime $p\,\|\,2^n-1$ is non-Wieferich
+(Theorems~\ref{nw:thm:omega4} and~\ref{nw:thm:omega6}).
+\item \emph{Exact criteria.} The missing step is placed on a ladder of statements about $\rad(2^n-1)$
+(Section~\ref{nw:sec:ladder}), whose decisive rung is $\rad(2^n-1)>C\,2^{n/2}$ infinitely often for every $C$. We give
+three equivalent specifications of the tool that would prove it: an arithmetic Wronskian, made precise by Leibniz
+maps on $\Z$ whose additivity defect is exactly the Wieferich divisor (Lemma~\ref{nw:lem:defect},
+Theorem~\ref{nw:thm:MSslack}); a Hurwitz-type inequality for the orbit of $2$ under $t\mapsto t^n$
+(Lemma~\ref{nw:lem:etale}); and a weak Szpiro inequality for a single family of Frey curves
+(Proposition~\ref{nw:prop:frey}). On the extreme family $\omega(2^n-1)=2$ the Leibniz form can be proved, with the
+sharp exponent $\frac12$ (Theorem~\ref{nw:thm:sdc2}); there it turns out to carry no information about the rungs.
+\end{itemize}
+None of these results is a new rung of the ladder, and none proves that there are infinitely many non-Wieferich
+primes.
+
+\subsection{The base axis: where theorems are reachable}
+The problem can be weakened by allowing more than one base (Section~\ref{sec:twobases}). Is $2$ or $3$
+non-Wieferich at infinitely many primes? This is also open; indeed no base and no finite set of bases is known to
+have infinitely many non-Wieferich primes~\cite{Rosen18}. For two bases we find an exact certificate, the lattice gcd
+$g_p$ (Proposition~\ref{tb:prop:gp}), and an archimedean criterion in terms of the weighted count $M(y)$ of primes
+$\ell$ with $|\langle2,3\rangle\bmod\ell|\le y$ (Proposition~\ref{tb:prop:mcrit}); we also show that this criterion is
+circular (Remark~\ref{tb:rem:circular}), so that it is a correct implication and not a route. Dropping the square
+altogether leads to Silverman's problem~\cite{Silverman20}: is $G(n)=\gcd(2^n-1,3^n-1)=1$ infinitely often? At prime
+exponents every prime factor of $G(p)$ is below $e^{1.0077\sqrt p}$ (Lemma~\ref{tb:lem:M}), so $G(p)=1$ whenever
+$2^p-1$ has no prime factor below that bound, in particular at every Mersenne prime exponent
+(Theorem~\ref{tb:thm:rough}); and $\sum_{n\le D}\log\rad G(n)\le(2-\delta)D\log D$ for infinitely many $D$ would give
+$G(p)=1$ for infinitely many $p$ (Theorem~\ref{tb:thm:Tcrit}).
+
+Finally, letting the number of bases grow gives unconditional theorems. Erd\H{o}s's function $h(n)$~\cite{Erdos74} is
+the least $m>2$ with $\gcd(2^n-1,3^n-1,\dots,m^n-1)=1$; Erd\H{o}s asked whether $h(n)=3$ infinitely often (this is part
+of Problem~\#770~\cite{EP770}), and at a prime $p$ one has $h(p)=3$ exactly when $G(p)=1$. We prove
+(Theorems~\ref{tb:thm:F23}, \ref{tb:thm:F1} and~\ref{tb:thm:F4}):
+\begin{itemize}[leftmargin=*]
+\item $h(p)\ll_\varepsilon p^{1/(4\sqrt e)+\varepsilon}$ for all primes $p$, and $h(p)\le(8+o(1))\log^2p$ under GRH;
+\item for every $\alpha>\frac{5+\sqrt{37}}6=1.8471\ldots$ there is $\delta>0$ such that $h(p)\le(\log p)^\alpha$ for all but
+$O(y^{1-\delta})$ primes $p\le y$.
+\end{itemize}
+These are the strongest positive results of the paper. They rest on a confinement lemma (Lemma~\ref{tb:lem:F0}), the
+large sieve, and a two-prime tournament (Proposition~\ref{tb:prop:F4a}). They do not give $h(p)=3$, nor $h(p)\le B$ for
+any fixed $B$, for infinitely many $p$: every one of their inputs is vacuous for a fixed number of bases
+(Proposition~\ref{tb:prop:vacuous}).
+
+\subsection{Barriers}
+Section~\ref{sec:barriers} explains why the fixed-base problems resist. Each barrier theorem states precisely that a
+class of methods or inputs cannot distinguish the true situation from a counterfeit in which the conclusion fails.
+They are organised by a list of nine requirements \textup{(R1)--(R9)} that any proof must meet
+(Remark~\ref{ba:rem:need}), and fall into six groups.
+\begin{itemize}[leftmargin=*]
+\item \emph{Local and analytic methods.} All $p$-adic data of $2$ are shared by an element that is Wieferich at every
+prime, the Teichm\"uller fake (Theorem~\ref{ba:thm:teich}); averaging and square classes do not suffice
+(Lemma~\ref{ba:lem:averaging}); a sieve for pairwise coprime sequences needs an input at least as strong as its
+conclusion (Theorem~\ref{ba:thm:sieve}); uniform Fourier certificates are dominated by the orbit of $2$
+(Theorem~\ref{ba:thm:fourier}).
+\item \emph{Specific points.} Reformulations through orbits, continued fractions, digits and Dedekind sums are exact
+but local: they restate the condition at one prime (Theorem~\ref{ba:thm:orbit}).
+\item \emph{Arithmetic derivatives and floor recipes.} Leibniz maps are exactly additive on the family only in the
+trivial way (Theorem~\ref{ba:thm:additive}), and floor/remainder recipes reduce to base-free integers
+(Theorem~\ref{ba:thm:rem}).
+\item \emph{Modular methods.} Every unconditional modular bound pays for all eigen-systems at the level and sees only
+the level (Proposition~\ref{ba:prop:modular}).
+\item \emph{Counting with virtual primes.} For two bases the exponent $\frac32$ in the count $M(y)\ll y^{3/2}$ of
+C.~R.~Matthews (Lemma~\ref{tb:lem:matthews}) is optimal for every certificate that does not use the arithmetic of the
+individual primes (Proposition~\ref{ba:prop:blind}), and no input of the five types \textup{(I1)--(I5)} of
+Definition~\ref{ba:def:inputs} (congruences and sieves, bounded Kummer data, the archimedean budget, gcd sizes,
+GRH--Chebotarev counts) reaches $o(y^{3/2})$ (Theorem~\ref{ba:thm:virtual}); at prime indices one virtual witness per
+prime satisfies all of them (Proposition~\ref{ba:prop:walls}). For $r$ fixed bases the blind exponent is $1+\frac1r$, and
+for $r=3$ virtual configurations of mass $y^{4/3}$ satisfy the same inputs (Proposition~\ref{ba:prop:fixedrank}); for
+$r\ge4$ we only sketch this.
+\item \emph{The Invariance Lemma.} Per-prime data cannot separate real from virtual primes
+(Lemma~\ref{ba:lem:inv}).
+\end{itemize}
+Together with Section~\ref{sec:twobases} this gives a dichotomy along the base axis: when the number of bases grows
+with $p$ there are theorems, and for a fixed number of bases there are barriers.
+
+\subsection{What is not proved}
+We state the limits plainly. This paper does not prove that infinitely many terms of Sylvester's sequence are
+squarefree, or not powerful, or composite. It does not prove that there are infinitely many non-Wieferich primes,
+nor that $2$ or $3$ is non-Wieferich at infinitely many primes, nor that $\rad(2^n-1)\ge2^{\varepsilon n}$ infinitely
+often, unconditionally or under GRH. It does not prove that $\gcd(2^p-1,3^p-1)=1$ for infinitely many primes $p$, nor that $h(p)\le B$ for
+infinitely many $p$ for any fixed $B$. The
+conditional statements are implications from open hypotheses, recorded as criteria; Section~\ref{sec:suffice}
+collects them in one dependency table, from Q1 down to the open inputs. The barrier theorems are theorems about
+classes of methods, with their exact hypotheses; they do not show that the problems are undecidable or that no proof
+exists.
+
+Known results that we reprove are credited where they occur. Several cited works are preprints that have not been
+refereed; where a preprint states that it was prepared with the help of AI models, we say so at the point of
+citation. Our literature searches were not exhaustive, and ``apparently new'' means only that we found no prior
+statement.
+
+Sections~\ref{sec:arith}--\ref{sec:barriers} follow the four parts above, Section~\ref{sec:suffice} lists what would
+suffice, and Section~\ref{sec:comp} describes the accompanying computations and the statements formalised in Lean.
+
+\subsection{Notation and standing definitions}\label{sec:notation}
+Throughout, $p,q,\ell$ denote primes, $v_p$ is the $p$-adic valuation, $\ord_p(a)$ is the multiplicative order of $a$
+modulo $p$, $\Phi_n$ is the $n$-th cyclotomic polynomial, $P(n)$ is the largest prime factor of $n$, $\omega(n)$ and
+$\Omega(n)$ count prime factors without and with multiplicity, $\varphi,\mu,\tau$ are Euler's, M\"obius' and the divisor
+function, and $\theta(x)=\sum_{p\le x}\log p$. A positive integer is \emph{powerful} if every prime factor occurs with
+exponent at least $2$.
+
+\emph{Sylvester's sequence.} $f(x)=x^2-x+1$, $s_1=2$, $s_{n+1}=f(s_n)$. $S$ is the set of primes dividing some $s_n$;
+for $p\in S$ the unique such $n$ is $m(p)$. $W\subseteq S$ is the set of primes with $p^2\mid s_{m(p)}$. The critical
+orbit is $c_k=f^k(\frac12)$, and $C_k=2^{2^k}c_k\in\Z$.
+
+\emph{Fermat quotients.} For an odd prime $p$ and $p\nmid a$, $q_p(a)=(a^{p-1}-1)/p$ and $w_p(a)=v_p(a^{p-1}-1)\ge1$;
+$w_p=w_p(2)$. The prime $p$ is \emph{Wieferich} if $w_p\ge2$, \emph{non-Wieferich} if $w_p=1$, and
+\emph{super-Wieferich} if $w_p\ge3$. $M_n=2^n-1$. $\NW(x)=\#\{p\le x:w_p=1\}$ and
+$\SW(x)=\#\{p\le x:w_p\ge3\text{ odd}\}$. $F$ is the set of non-Wieferich primes, and \textup{(H)} is the hypothesis
+that $F$ is finite. Buium's $p$-derivation is $\delta_p(x)=(x-x^p)/p$, so $\delta_p(2)=-2q_p(2)$.
+
+\emph{Two bases.} For an integer $m$ prime to $6$, $\Lambda_m=\{e\in\Z^2:2^{e_1}3^{e_2}\equiv1\pmod m\}$ and
+$d(m)=[\Z^2:\Lambda_m]=|\langle2,3\rangle\bmod m|$. For a prime $\ell\ge5$: $d_\ell=d(\ell)$, $i_\ell=(\ell-1)/d_\ell$, and
+$w_\ell=\min\bigl(v_\ell(2^{d_\ell}-1),v_\ell(3^{d_\ell}-1)\bigr)$ (in Section~\ref{sec:twobases} and in the counting barriers of Section~\ref{sec:barriers}; the one-base
+exponent is $w_\ell(2)$). The prime $\ell$ is \emph{doubly Wieferich} \textup{(DW)}
+if $q_\ell(2)\equiv q_\ell(3)\equiv0\pmod\ell$, equivalently $w_\ell\ge2$. \textup{(2B)} is the statement that infinitely
+many primes are not DW, i.e.\ that $2$ or $3$ is non-Wieferich at infinitely many primes.
+$G(n)=\gcd(2^n-1,3^n-1)$. A prime $p$ is \emph{good} if $G(p)=1$ and \emph{bad} otherwise; a prime $\ell\mid G(p)$ is a
+\emph{witness} of $p$. $\cP_y$ is the set of primes in $(y/2,y]$.
+\[
+M(y)=\sum_{d_\ell\le y}w_\ell\log\ell,\quad T(D)=\sum_{n\le D}\log G(n),\quad
+T^\circ(D)=\sum_{n\le D}\log\rad G(n)=\sum_{\ell\ge5}\log\ell\,\Bigl\lfloor\frac D{d_\ell}\Bigr\rfloor .
+\]
+$V=3/(\log2\log3)=3.93959\ldots$ and $c_M=2/\sqrt V=1.007637\ldots$.
+
+\emph{Many bases.} $h(n)$ is Erd\H{o}s's function: the least $m>2$ with $\gcd(2^n-1,3^n-1,\dots,m^n-1)=1$. For a prime
+$p\ge5$ we write $b_p=h(p)$. A \emph{witness of $p$ for $r$} is a prime $\ell$ with $q^p\equiv1\pmod\ell$ for all primes
+$q\le r$. For a prime $\ell\equiv1\pmod p$, $H_\ell\le\F_\ell^\times$ is the subgroup of order $p$, $k_\ell=(\ell-1)/p$, and
+$n_\ell$ is the least positive integer not in $H_\ell$. $\Psi(x,r)$ counts the $r$-smooth integers $n\le x$.
+
+\emph{Status tags.} Every statement labelled theorem, proposition, lemma or corollary is proved in this paper
+\lab{P}, or is an exact computation \lab{C} reproduced by a script of Section~\ref{sec:comp}, unless it is explicitly
+attributed; where a proof is only sketched, the proof says so. Literature inputs are tagged \lab{L, read} when we read the statement in the source and
+\lab{L, recalled} when we did not check the original. Heuristics \lab{H} appear only in remarks.
