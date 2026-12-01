@@ -1,0 +1,297 @@
+%============================================================================
+\section{Discrepancy sequences of matrix classes}\label{sec:family}
+%============================================================================
+The sequence $c_n$ is the model case of a single question: how far can a $\pm1$ sign pattern be made to cancel against a
+structured quadratic or bilinear form? Varying the class of matrices, the test vectors and the form gives a family of
+sequences with the same shape, and most of the methods of this paper act on several of them at once. This section defines
+the family, records for each member the known bounds and the results of this paper that apply, and states the general tools
+once (Section~\ref{sec:fam-tools}), with Table~\ref{tab:family} as a map. It contains no new proofs: each statement either
+refers to a result proved elsewhere in the paper, or is marked as known (with a citation), as a sketch, as conjectural, or as
+open.
+
+For each order $n$ let $\mathcal K_n$ be a class of real matrices with entries in $\{0,\pm1\}$, let $\mathcal X_n$ be a set of
+test vectors, and let $\Phi_A$ be a form attached to $A\in\mathcal K_n$. Put
+\begin{equation}\label{eq:family}
+  a_n(\mathcal K,\mathcal X,\Phi)\;=\;\min_{A\in\mathcal K_n}\ \max_{x\in\mathcal X_n}\ \frac{|\Phi_A(x)|}{n^{\alpha}},
+\end{equation}
+where the exponent $\alpha$ is chosen so that the sequence stays bounded and bounded away from $0$; for all quadratic and
+bilinear members below $\alpha=3/2$. The sequence is defined on the set of orders where $\mathcal K_n\ne\emptyset$, which for
+the structured classes is a sparse set. We call $a_n$ the \emph{discrepancy sequence} of $(\mathcal K,\mathcal X,\Phi)$. Two
+operations connect the members. Restricting $\mathcal K_n$ to a subclass, with $\mathcal X$ and $\Phi$ unchanged, can only
+increase $a_n$, because the minimum is taken over fewer matrices. And along a family of matrices that attain a spectral bound to
+first order, the next term is a \emph{deficit}, which defines a second-order sequence (Section~\ref{sec:fam-deficit}).
+
+\subsection{The quadratic sequence \texorpdfstring{$c_n$}{c\_n}}\label{sec:fam-c}
+Take $\mathcal K_n=\cA_n$ (symmetric, zero diagonal, off-diagonal entries $\pm1$), $\mathcal X_n=\{\pm1\}^n$,
+$\Phi_A=Q_A=\tfrac12x^\top Ax$ and $\alpha=3/2$. Then $a_n=c_n$. Its equivalent forms (Seidel-switching discrepancy, covering
+radius of an augmented cut code, bias of a dense $2$-XOR system) are listed in Section~\ref{sec:intro-question}; the one-sided
+analogue is degenerate \cite{BollobasScott2006}.
+\begin{itemize}
+\item \emph{Known before this work:} the bounds \eqref{eq:old}, from one-step threshold rounding \eqref{eq:c1} and from Paley
+  conference matrices. For a uniformly random $A$, $M(A)/n^{3/2}$ tends to the Sherrington--Kirkpatrick ground-state constant
+  $0.7632\ldots$ \cite{Talagrand2006,CrisantiRizzo2002}, so typical matrices are far from extremal.
+\item \emph{In this paper:} $\liminf c_n\ge\Vbest$ (Corollary~\ref{cor:main}); the method cannot exceed $\Vstar=0.4797$
+  (Theorem~\ref{thm:cap}); linear lifts cannot certify $\limsup c_n<\tfrac12$ (Corollary~\ref{cor:nolift}); existence of the
+  limit is equivalent to Ces\`aro and Abel convergence (Theorem~\ref{thm:ex-taub}).
+\item \emph{Open:} whether $\liminf c_n=\tfrac12$, and whether $\lim c_n$ exists (Section~\ref{sec:ex-open}).
+\end{itemize}
+
+\subsection{The bilinear (Gale--Berlekamp) sequence}\label{sec:fam-gb}
+Take $\mathcal K_n=\{\pm1\}^{n\times n}$ (no symmetry or diagonal condition), $\mathcal X_n=\{\pm1\}^n\times\{\pm1\}^n$,
+$\Phi_A(x,y)=x^\top Ay$ and $\alpha=3/2$. With $\operatorname{GB}(A)=\max_{x,y}x^\top Ay$ this is
+$\mathrm{gb}_n=\min_A\operatorname{GB}(A)/n^{3/2}$, the Gale--Berlekamp switching game; the original game allows rectangular
+matrices \cite{BrownSpencer1971}, and we keep to square ones.
+\begin{itemize}
+\item \emph{Known:} $\mathrm{gb}_n\ge\sqrt{2/\pi}-o(1)$ by one-step rounding \cite{BrownSpencer1971}. Hadamard matrices are the
+  natural extremals: if $H$ is a Hadamard matrix of order $n$, then for all $x,y\in\{\pm1\}^n$
+  \begin{equation}\label{eq:fam-had}
+    |x^\top Hy|\le\|x\|\,\|Hy\|=\sqrt n\cdot n=n^{3/2},
+  \end{equation}
+  so $\mathrm{gb}_n\le1$ at every Hadamard order. Whether $\lim\mathrm{gb}_n=1$ is listed as open \cite{Dumitrescu2024}.
+\item \emph{Odd Sylvester matrices.} The Sylvester matrix $H_N$, $N=2^m$, has $\operatorname{GB}(H_N)=N^{3/2}$ for even $m$, and
+  $\operatorname{GB}(H_N)/N^{3/2}\to1$ along odd $m$ (Section~\ref{sec:sbox-sylv} and Theorem~\ref{thm:sbox-sylv}). So the
+  Sylvester family does not give $\lim\mathrm{gb}_n<1$.
+\item \emph{Symmetric coupling.} For $A\in\cA_n$, $2M(A)\le\operatorname{GB}(A)\le4M(A)$ (Proposition~\ref{prop:sandwich} and
+  Lemma~\ref{lem:polar}). So the bilinear sequence restricted to $\cA_n$ lies between $2c_n$ and $4c_n$, and by
+  Corollary~\ref{cor:main} its $\liminf$ is at least $2\cdot\Vbest$. This concerns the restricted class only; it says nothing
+  about $\mathrm{gb}_n$.
+\item \emph{Symmetric versus bilinear at second order.} For regular two-graphs with two eigenvalues of different moduli, the
+  symmetric value and the bilinear value attain their spectral bounds together (Proposition~\ref{prop:fr-gb}). For conference
+  matrices they separate: at $d=4k^2+1$ the integrality bound of Proposition~\ref{prop:MS} is attained by the bilinear excess
+  \cite[Thm.~1.2]{MomiharaSuda2017} but never by the symmetric value, by parity (Lemma~\ref{lem:parity} and
+  Proposition~\ref{prop:symeq}).
+\item \emph{Asymptotic theory.} Monotonicity, slow variation and the Tauberian equivalences hold verbatim for
+  $\mathrm{gb}_n$ (Remark~\ref{rem:ex-sinlog}); existence of $\lim\mathrm{gb}_n$ also appears to be open \cite{Dumitrescu2024}.
+\item \emph{Not addressed here:} whether fresh-seed roundings improve the Brown--Spencer constant $\sqrt{2/\pi}$ for
+  $\mathrm{gb}_n$. The proofs in Appendix~\ref{app:proofs} use the symmetric zero-diagonal structure.
+\end{itemize}
+
+\subsection{The subset sequence (Erd\H{o}s problem \#1028)}\label{sec:fam-subset}
+Take $\mathcal K_n=\cA_n$, test vectors the indicators of subsets $Y\subseteq[n]$, and
+$\Phi_A(Y)=S_A(Y):=\sum_{\{i,j\}\subseteq Y}a_{ij}$, with $\alpha=3/2$. Up to a factor $2$ (if the sum is read over ordered
+pairs), this is $H(n)/n^{3/2}$ for the quantity $H(n)$ of Erd\H{o}s problem \#1028 \cite{Erdos1028}
+(Section~\ref{sec:related}).
+\begin{itemize}
+\item \emph{Known:} $H(n)\gg n^{3/2}$, with non-explicit constants \cite{ErdosSpencer1971}; the problem is recorded as solved
+  \cite{Erdos1028}.
+\item \emph{Relation to $c_n$.} For $x=\mathbf 1_Y-\mathbf 1_{Y^c}$ one has $Q_A(x)=2S_A(Y)+2S_A(Y^c)-S_A([n])$, so
+  \begin{equation}\label{eq:fam-subset}
+    M(A)\;\le\;5\max_{Y\subseteq[n]}|S_A(Y)|\qquad(A\in\cA_n).
+  \end{equation}
+  Hence $H(n)\ge M_n/5$ in either reading of the sum, and Corollary~\ref{cor:main} gives
+  $\liminf_nH(n)/n^{3/2}\ge\Vbest/5$, a lower bound with an explicit constant. The two sequences have the same order but
+  different constants.
+\end{itemize}
+
+\subsection{Restricted classes}\label{sec:fam-restricted}
+Each class below is a subclass of $\cA_n$ with the quadratic form, so its sequence is at least $c_n$, and every lower bound
+for $c_n$ applies to it. In particular $\liminf\ge\Vbest$ for each of them by Corollary~\ref{cor:main}. What changes is the
+upper side, and the methods available.
+
+\paragraph{Cayley and circulant matrices.} For a finite group $G$ of order $n$ and a symmetric
+$\phi:G\setminus\{e\}\to\{\pm1\}$, the Cayley sign matrix $A_\phi=(\phi(g^{-1}h))_{g\ne h}$ lies in $\cA_n$; on $G=\mathbb Z_n$
+these are the symmetric circulants.
+\begin{itemize}
+\item \emph{Abelian groups.} Every eigenvalue satisfies $|\lambda|\le3M(A)/n$, so $M(A)\ge\tfrac13n\sqrt{n-1}$
+  (Theorem~\ref{thm:ntmobius}; the eigenvalue bound holds for one-dimensional characters of every group). As a bound on the
+  sequence this is weaker than Corollary~\ref{cor:main}; its interest is that it holds at every $n$ and bounds every eigenvalue.
+\item \emph{Exponent dividing $4$.} The characters give an orthogonal eigenbasis of $\pm1$ vectors, so the spectral bound is
+  attained exactly: $M(A)=\tfrac12n\|A\|\ge\tfrac12n\sqrt{n-1}$ (Proposition~\ref{prop:fr-hadamard}), with full spectral
+  stability at a linear rate (Theorem~\ref{thm:ex-E}).
+\item \emph{$G=\mathbb F_2^m$.} Cayley matrices are Boolean functions $h$, and
+  $\min_hM(A_h)=\tfrac12n(n-2\varrho_m+\theta)$ with $|\theta|\le1$, where $\varrho_m$ is the covering radius of $\mathrm{RM}(1,m)$;
+  every such matrix has $c\ge\tfrac12-\tfrac12n^{-1/2}$, and for even $m$ the minimum is $c=\tfrac12(1+2^{-m/2})$, attained by
+  the bent functions (Corollary~\ref{cor:sbox-dyadic}).
+\item \emph{Random symbols.} On every group, a uniformly random symmetric symbol has $c\ge2/\pi-o(1)$ with probability tending
+  to $1$ (Theorem~\ref{thm:fr-random}); typical Cayley matrices are far from extremal.
+\item \emph{Flatness.} For vertex-transitive matrices, $c\le\tfrac12-\eps$ allows at most $0.364\sqrt n/\delta$ eigenvalues
+  of modulus at least $\pi(\tfrac12-\eps+\delta)\sqrt n$, and the basic SDP value equals $\tfrac12n\lambda_{\max}$
+  (Theorem~\ref{thm:fr-edge}).
+\item \emph{Cyclic groups.} Symbols constant on the cosets of a subgroup of fixed index give $c\ge\tfrac12-o(1)$
+  (Theorem~\ref{thm:ntcyclo}); square waves give $M(C_p)\ge\frac12\cdot\frac8{\pi^2}L^*(2,\chi_p)p^{3/2}$ on Paley matrices
+  (Proposition~\ref{prop:ntsquare}).
+\item \emph{Open:} whether some family of abelian Cayley matrices has $c\le\tfrac12-\eps$ (compare problem~6 of
+  Section~\ref{sec:ex-open}).
+\end{itemize}
+
+\paragraph{Regular two-graphs.} Let $\mathcal K_n$ consist of the Seidel matrices $S\in\cA_n$ with exactly two eigenvalues,
+with $\rho_b,\rho_s,\theta,\mu_b,D_b,R_b$ as in Section~\ref{sec:fr-twographs}. Conference matrices are the case $\theta=1$.
+\begin{itemize}
+\item \emph{Spectral value.} $M(S)\le\tfrac12n|\rho_b|$ and $c_{\rm spec}=\tfrac12|\rho_b|/\sqrt n=\tfrac12\sqrt{(1-\frac1n)(1-\mu_b)/\mu_b}$,
+  which is at least $\tfrac12\sqrt{1-1/n}$ because $\mu_b\le\tfrac12$ (Proposition~\ref{prop:fr-attain}(i)).
+\item \emph{Attainment criterion.} $R_b=1$ if and only if the switching class contains a regular, hence strongly regular, graph
+  of degree $(n-1-\rho_b)/2$ (Proposition~\ref{prop:fr-attain}(iii)).
+\item \emph{Multiplicity window.} $R_b\ge2/\pi$ always, so $c(S)\ge\tfrac12$ for large $n$ whenever
+  $\mu_b\le\mu^*<4/(\pi^2+4)=0.2884\ldots$ (Proposition~\ref{prop:fr-attain}(ii)). Candidates for $c<\tfrac12$ must have
+  $\mu_b>0.2884$ and $R_b<1$.
+\item \emph{Families.} Orthogonal two-graphs attain the spectral bound for even $m$ and have $c\ge0.6574-o(1)$ for odd $m$
+  (Theorem~\ref{thm:fr-orth}); every doubly transitive real two-graph other than Paley has $c>\tfrac12$
+  (Corollary~\ref{cor:fr-dt}); Table~\ref{tab:fr-twographs} lists the families.
+\item \emph{Barrier.} Except in the Gerzon-extremal case, the degree-$4$ sum-of-squares relaxation equals the spectral value
+  (Corollary~\ref{cor:fr-sos4}).
+\item \emph{Open:} whether $D_b=o(n)$ for the orthogonal two-graphs with odd $m$ (Section~\ref{sec:fr-twographs}), and the
+  $k=2$ Steiner ETFs (Table~\ref{tab:fr-twographs}).
+\end{itemize}
+
+\paragraph{Trace-zero symmetric Hadamard matrices.} If $H=H^\top$, $H^2=NI$ and $\tr H=0$, then $A=H-\diag(H)\in\cA_N$ and
+$\tfrac12x^\top Ax=\tfrac12\sqrt N(N-2\|P_-x\|^2)$, so $M(A)\le\tfrac12N^{3/2}$, with equality if and only if $H$ has a
+$\pm1$ eigenvector (Section~\ref{sec:conf-spec}). These matrices play the role of conference matrices at orders where none
+exists.
+\begin{itemize}
+\item \emph{Sylvester matrices.} For even $m$ the self-dual bent functions are exact eigenvectors, so $c=\tfrac12$; for odd
+  $m$ the value is strictly smaller but tends to $\tfrac12$ (Section~\ref{sec:sbox-sylv} and Theorem~\ref{thm:sbox-sylv}).
+\item \emph{Constant diagonal.} In the other normalisation, a symmetric regular Hadamard matrix $H$ with constant diagonal
+  $\varepsilon$ gives $C=H-\varepsilon I\in\cA_n$ with $c(C)=\tfrac12+O(n^{-1/2})$ (Proposition~\ref{prop:sbox-had}).
+\item \emph{Rigidity.} A weak isolated cover of the even Sylvester matrices would force the number of self-dual bent functions
+  to be $2^{o(N)}$, and exponentially many of them would produce a flip gain (Proposition~\ref{prop:sbox-sdbent}).
+\end{itemize}
+
+\subsection{Second-order sequences: deficits along extremal families}\label{sec:fam-deficit}
+When a family $\mathcal C=(C_n)$ attains a spectral bound to first order, the next term is a deficit. For a symmetric
+conference matrix $C$ of order $n$, \eqref{eq:Ddef} gives
+\begin{equation}\label{eq:fam-deficit}
+  \Bigl(\frac12-\frac{M(C)}{n^{3/2}}\Bigr)\,n\;=\;\frac14+D(C)+O\Bigl(\frac{1+D(C)}n\Bigr),\qquad D(C)=\min_{x\in\{\pm1\}^n}\min_\pm\|P_\pm x\|^2,
+\end{equation}
+where $P_\pm$ are the spectral projections of $C$. So the \emph{deficit sequence} $D(C_n)$ along $\mathcal C$ decides
+whether the family reaches $\tfrac12$. The Conference Conjecture (CC, Conjecture~\ref{conj:CC}) is the statement $D=o(n)$ along
+every family; a family with $D\ge\eps n$ infinitely often would give $\liminf c_n<\tfrac12$.
+\begin{itemize}
+\item \emph{General conference matrices.} $D(C)$ is a regularity defect of the switching class, and $D_-(C)=0$ if and only if the
+  switching class contains a strongly regular graph with explicit parameters (Proposition~\ref{prop:regdef}); integrality gives
+  $D(C)\ge(1-u^2)/4$ approximately (Proposition~\ref{prop:MS}); equality needs an equitable partition with explicit quotient
+  and fails at $d=4k^2+1$ by parity (Proposition~\ref{prop:symeq}); signed equitable partitions give quotient bounds
+  (Theorem~\ref{thm:quot}); at square orders $D$ lies in $\frac2r\mathbb Z$ (Proposition~\ref{prop:fr-square}).
+\item \emph{Paley matrices.} $D(C_q)$ is arithmetic in $q$: it is $0$ at squares (Theorem~\ref{thm:paley2}(i)); it is bounded by
+  Jacobi-sum angles (Theorem~\ref{thm:paley2}(ii)--(iv) and Corollary~\ref{cor:paleyangles}), which give
+  $\liminf_qD(C_q)/n=0$ over primes and $D(C_q)=O(q^{0.238})$ along the Harman--Lewis primes; exact values for $n\le82$ are in
+  Table~\ref{tab:paley}; and $D(C_q)=o(n)$ along all orders (Theorem~\ref{thm:korobov}). \emph{Open:} whether $D(C_q)=O(1)$.
+\item \emph{CC beyond Paley.} Proved for Paley-type partial difference sets with a large multiplier field
+  (Theorem~\ref{thm:sbox-lift}, Corollary~\ref{cor:sbox-families}, Theorem~\ref{thm:sbox-index}), with bounds for Cayley
+  conference matrices (Theorem~\ref{thm:ntcayley}); net two-graphs have $D_-=0$ and an exact description of $D_+$
+  (Theorem~\ref{thm:sbox-nets}). \emph{Open} in general (problem~3 of Section~\ref{sec:ex-open}).
+\item \emph{Sylvester matrices.} For trace-zero Hadamard matrices the deficit is $D_H=\min_x\|P_-x\|^2$, and
+  $r_Q(m)=1-2D_H/N$. It vanishes for even $m$ and is $o(N)$ along odd $m$ (Theorem~\ref{thm:sbox-sylv}).
+\item \emph{Regular two-graphs.} $R_b=1-(1+\theta)D_b/n$ (Proposition~\ref{prop:fr-attain}(i)), so $D_b$ is the deficit sequence
+  of the family.
+\item \emph{The fully frustrated hypercube.} The same integrality argument gives Wang's bound \cite{Wang2026}, who proves that the
+  analogous deficit is $O(1)$ (remark after Proposition~\ref{prop:MS}, and Section~\ref{sec:fr-wang}).
+\end{itemize}
+
+\subsection{Other members, not treated here}\label{sec:fam-other}
+We record three further members only to place the problem; we prove nothing about them.
+\begin{itemize}
+\item \emph{Complex alphabets.} Replacing $\{\pm1\}^n$ by complex unit vectors (or $e$-th roots of unity) and $Q_A$ by
+  $\tfrac12x^*Ax$ can only increase the maximum, and the spectral upper bound $\tfrac12|x^*Ax|\le\tfrac12n\|A\|$ still holds.
+  For matrices with abelian structure the characters are complex eigenvectors; we expect the complex problem to be closer to
+  the spectral bound there (conjectural).
+\item \emph{Sparse supports.} Symmetric zero-diagonal $\{0,\pm1\}$ matrices with $d$ nonzero entries per row, normalised by
+  $n\sqrt d$; zero-diagonal symmetric weighing matrices ($A^2=dI$) play the conference role. Wang's fully frustrated hypercube
+  is an example (Section~\ref{sec:fr-wang}). Open.
+\item \emph{Higher-degree forms.} Cubic forms $\sum_{a,b,c}T_{abc}x_ax_bx_c$ with $\pm1$ tensors. For a Cayley tensor
+  $T_{abc}=\phi(a+b+c)$ on $\mathbb F_2^k$ (all triples, $n=2^k$, $\phi:\mathbb F_2^k\to\{\pm1\}$), the character
+  $x=((-1)^{u\cdot a})_a$ gives the value $n^2\hat\phi(u)$, which by Parseval is at least $n^{5/2}$ in modulus for some $u$,
+  while a union bound gives $O(n^2)$ for random symmetric tensors (sketch). So abelian structure, which supplies the extremal
+  examples of the quadratic problem (Paley cores are Cayley matrices on $\mathbb F_q$), is maximally bad in the cubic one. Open
+  beyond this remark.
+\end{itemize}
+
+\subsection{General tools and what they give}\label{sec:fam-tools}
+The tools below act on several members at once. Each is stated once here and proved where indicated.
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+\item \emph{Monotonicity and Tauberian equivalences} (Section~\ref{sec:ex-exist}). For $\cA_n$, $M_n\le M_{n+1}\le M_n+n$
+  (Lemma~\ref{lem:ex-mono}); the proof uses only closure of the class under principal submatrices and under bordering. Existence of the limit is then
+  equivalent to Ces\`aro convergence, to Abel convergence, and to near-minimisers along a ratio-dense set of orders; $\liminf$
+  and $\limsup$ are attained along every ratio-dense sequence; and the sequence varies slowly on the ratio scale
+  (Theorem~\ref{thm:ex-taub}, Proposition~\ref{prop:ex-slow}). These constraints alone cannot prove existence
+  (Remark~\ref{rem:ex-sinlog}). \emph{Covers:} $c_n$, and $\mathrm{gb}_n$ (Remark~\ref{rem:ex-sinlog}). The structured
+  classes are not closed under principal submatrices and are defined only on sparse sets of orders, so the tool is not
+  available for them.
+\item \emph{Spectral bounds and the second-order deficit identity} (Sections~\ref{sec:spectral} and~\ref{sec:conf}). From
+  below, $\|A\|^2\le8M(A)$ for every $A\in\cA_n$ (Theorem~\ref{thm:spectral}); this is the only input of the rounding theorem.
+  From above, a matrix with two eigenvalues has $|\Phi|$ at most the spectral value, with equality if and only if there is a
+  $\pm1$ eigenvector, and the gap is a quadratic deficit $\min_x\|Px\|^2$ for a spectral projection $P$
+  (\eqref{eq:Ddef}, Proposition~\ref{prop:fr-attain}(i), Section~\ref{sec:sbox-sylv}); the bilinear analogue is
+  \eqref{eq:fam-had}. Integrality (Proposition~\ref{prop:MS}), parity (Lemma~\ref{lem:parity}), quotients
+  (Theorem~\ref{thm:quot}) and the equality criteria (Propositions~\ref{prop:regdef}, \ref{prop:symeq}
+  and~\ref{prop:fr-attain}(iii)) constrain the deficit. \emph{Covers:} conference matrices, regular two-graphs, trace-zero
+  Hadamard matrices, Cayley matrices with Boolean eigenbases, and the bilinear sequence.
+\item \emph{Rounding lower bounds and their caps} (Section~\ref{sec:rounding}; proofs in Appendix~\ref{app:proofs}). Fresh-seed
+  roundings give $M(A)\ge n\sqrt{n-1}\,V_k-Cn^{5/4}$ for every $A\in\cA_n$ (Theorem~\ref{thm:main}), hence $\Vbest$
+  (Corollary~\ref{cor:main}). No fresh-seed scheme exceeds $\Vstar=0.4797$ (Theorem~\ref{thm:cap}), and no argument valid for the
+  random orthogonal model exceeds $\sqrt{15}/8=0.4841$ (Proposition~\ref{prop:ex-haar}); one-shot spectral roundings detect
+  only the far spectral tail (Theorem~\ref{thm:ex-T}). On structured classes, Gaussian rounding with a spectral covariance
+  gives $R_b\ge2/\pi$ for regular two-graphs (Proposition~\ref{prop:fr-attain}(ii)), $c\ge2/\pi-o(1)$ for random Cayley
+  matrices (Theorem~\ref{thm:fr-random}) and the flatness criterion for transitive matrices (Theorem~\ref{thm:fr-edge}).
+  \emph{Covers:} $c_n$ and every subclass of $\cA_n$; the subset sequence through \eqref{eq:fam-subset}; the bilinear sequence
+  restricted to $\cA_n$ through Proposition~\ref{prop:sandwich}. For unrestricted $\mathrm{gb}_n$ the corresponding one-step
+  result is that of Brown and Spencer \cite{BrownSpencer1971}.
+\item \emph{Relaxation ceilings for lifts} (Section~\ref{sec:lifts}; entrywise lifts and gluing in
+  Section~\ref{sec:ex-lifts}). Every gadget-linear lift is bounded by $R_{\rm cut}$ (Theorem~\ref{thm:ceiling}), and
+  $R_{\rm cut}(A)\ge\tfrac12n\sqrt{n-1}$ with equality exactly for conference matrices (Theorem~\ref{thm:rcut}). So no linear
+  lift (Corollary~\ref{cor:nolift}), entrywise lift (Theorem~\ref{thm:ex-E2}) or gluing ceiling (Proposition~\ref{prop:ex-glue})
+  certifies a value below $\tfrac12$. \emph{Covers:} upper bounds for $c_n$.
+\item \emph{Relaxation barriers} (Proposition~\ref{prop:sosbarrier}). The degree-$2$ relaxation is at least
+  $\tfrac12(n-1)\sqrt{n-2}$ for every $A\in\cA_n$, and the degree-$4$ sum-of-squares relaxation equals the spectral value
+  $\tfrac12n\sqrt{n-1}$ on every conference matrix of order $n\ge10$; the same holds for non-Gerzon regular two-graphs
+  (Corollary~\ref{cor:fr-sos4}), and for transitive matrices the basic SDP value is $\tfrac12n\lambda_{\max}$
+  (Theorem~\ref{thm:fr-edge}). \emph{Covers:} $c_n$, conference matrices, regular two-graphs, Cayley matrices: no low-degree
+  certificate shows a value below $\tfrac12$ on these classes.
+\item \emph{Stability and the landscape} (Sections~\ref{sec:ex-stab} and~\ref{sec:ex-land}). Random flips are small in the
+  cut norm but move the spectrum (Theorem~\ref{thm:ex-P}), so spectral stability is the whole problem
+  (Corollary~\ref{cor:ex-S}), with a quadratic rate barrier (Corollary~\ref{cor:ex-R}) and a viable cut-norm form
+  (Remark~\ref{rem:ex-Scut}). On flips of extremal matrices, rigid landscapes lose (Theorem~\ref{thm:ex-I}) and entropy gives a
+  gain (Theorem~\ref{thm:ex-J}). \emph{Covers:} $c_n$; Paley matrices (soft modes, Theorem~\ref{thm:ex-F}, and the conditional
+  Theorem~\ref{thm:ex-R}); Sylvester matrices (Proposition~\ref{prop:sbox-sdbent}); Cayley matrices of exponent dividing $4$
+  (Theorem~\ref{thm:ex-E}); structured near-optima of conference matrices (Theorem~\ref{thm:sbox-cap}).
+\item \emph{Arithmetic witnesses and constraints} (Sections~\ref{sec:conf}, \ref{sec:nt} and~\ref{sec:sbox}). Korobov-lattice
+  vectors (Theorem~\ref{thm:korobov}), Jacobi- and Gauss-sum class vectors (Theorem~\ref{thm:paley2}(iv),
+  Proposition~\ref{prop:ntnonsplit}), Hasse--Davenport phase alignment (Lemma~\ref{lem:sbox-align}), subfield lifts
+  (Theorem~\ref{thm:sbox-lift}), Euler products (Theorem~\ref{thm:ntmobius}) and Galois constraints (Lemma~\ref{lem:ntgalois},
+  Theorem~\ref{thm:ntcayley}). Their limits: inputs available at a single $q$ hold equally at square orders, where $D=0$
+  (Section~\ref{sec:conf-cc}), and Hecke equidistribution defeats uniform families of class vectors
+  (Corollary~\ref{cor:paleyangles}). \emph{Covers:} the deficit sequences of Paley, Paley-type and Sylvester matrices, and
+  Cayley matrices.
+\end{enumerate}
+
+\begin{table}[ht]\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{Family members against tools. Numbers refer to theorems, propositions, lemmas, corollaries, remarks, equations
+(in parentheses) or sections (\S) of this paper; ``lit.''\ marks a cited result; ``---'' means that the tool is not
+available or gives nothing new for that member. Tools: (i) monotonicity and Tauberian; (ii) spectral bounds and deficit
+identity; (iii) rounding lower bounds and caps; (iv) lift ceilings; (v) relaxation barriers; (vi) stability and landscape;
+(vii) arithmetic witnesses and constraints.}\label{tab:family}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.14\textwidth}*{7}{>{\raggedright\arraybackslash}p{0.106\textwidth}}@{}}\toprule
+member & (i) & (ii) & (iii) & (iv) & (v) & (vi) & (vii)\\\midrule
+$c_n$ & \ref{lem:ex-mono}, \ref{thm:ex-taub}, \ref{prop:ex-slow} & \ref{thm:spectral}, \eqref{eq:Ddef} &
+  \ref{thm:main}, \ref{cor:main}, \ref{thm:cap}, \ref{prop:ex-haar} & \ref{cor:nolift}, \ref{thm:ex-E2}, \ref{prop:ex-glue} &
+  \ref{prop:sosbarrier} & \ref{cor:ex-S}, \ref{thm:ex-I}, \ref{thm:ex-J} & \ref{thm:korobov} (upper side)\\
+$\mathrm{gb}_n$ (bilinear) & \ref{rem:ex-sinlog} & \eqref{eq:fam-had}, \ref{prop:sandwich}, \ref{prop:fr-gb} &
+  lit.\ \cite{BrownSpencer1971}; on $\cA_n$: \ref{prop:sandwich} + \ref{cor:main} & --- & --- & --- & \ref{thm:sbox-sylv}\\
+subset $H(n)$ & --- & --- & \eqref{eq:fam-subset} + \ref{cor:main}; lit.\ \cite{ErdosSpencer1971} & --- & --- & --- & ---\\
+Cayley, circulant & --- & \ref{prop:fr-hadamard}, \ref{cor:sbox-dyadic} &
+  \ref{cor:main}, \ref{thm:fr-random}, \ref{thm:fr-edge} & --- & \ref{thm:fr-edge} & \ref{thm:ex-E} &
+  \ref{thm:ntmobius}, \ref{thm:ntcyclo}, \ref{prop:ntsquare}\\
+regular two-graphs & --- & \ref{prop:fr-attain} & \ref{prop:fr-attain}(ii), \ref{cor:main} & --- & \ref{cor:fr-sos4} & --- &
+  \ref{thm:fr-orth}, \ref{cor:fr-dt}\\
+trace-zero Hadamard & --- & \S\ref{sec:sbox-sylv}, \ref{prop:sbox-had} & \ref{cor:main} & --- & --- & \ref{prop:sbox-sdbent} &
+  \ref{thm:sbox-sylv}\\
+deficit: conference, Paley & --- & \ref{prop:regdef}, \ref{prop:MS}, \ref{prop:symeq}, \ref{thm:quot} & --- & --- &
+  \ref{prop:sosbarrier}(ii) & \ref{thm:ex-F}, \ref{thm:ex-R}, \ref{thm:sbox-cap} &
+  \ref{thm:paley2}, \ref{cor:paleyangles}, \ref{thm:korobov}, \ref{thm:sbox-lift}\\
+deficit: Sylvester & --- & \S\ref{sec:sbox-sylv} & --- & --- & --- & \ref{prop:sbox-sdbent} &
+  \ref{lem:sbox-align}, \ref{thm:sbox-sylv}\\
+deficit: two-graphs & --- & \ref{prop:fr-attain}(i),(iii) & --- & --- & \ref{cor:fr-sos4} & --- & \ref{thm:fr-orth}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Two patterns stand out in Table~\ref{tab:family}. The lower-bound tools (iii) are uniform: they use only
+$\|A\|^2\le8M(A)$, so they bound every member that lives inside $\cA_n$ at once, and their caps (Theorem~\ref{thm:cap},
+Proposition~\ref{prop:ex-haar}) apply equally to every such member. The upper-side and second-order tools (ii), (vi) and (vii)
+are specific: they require exact spectral structure (two eigenvalues, Boolean eigenvectors) and, for the deficit sequences,
+arithmetic. On the upper side the barriers (iv) and (v) show, for $c_n$ and for the conference, two-graph and transitive
+classes, that neither linear lift ceilings nor low-degree relaxations can certify a value below $\tfrac12$.
+
+The rest of the paper follows this map. Section~\ref{sec:rounding} develops tool (iii) and Section~\ref{sec:lifts} tool (iv);
+together they show that both directions stall at or before $\tfrac12$. Section~\ref{sec:conf} applies tools (ii), (v) and (vii)
+to the extremal matrices at the meeting point, Section~\ref{sec:existence} develops tools (i) and (vi) for the sequence as a
+whole, and Sections~\ref{sec:frames}--\ref{sec:sbox} apply all of them to the restricted classes.

@@ -1,0 +1,432 @@
+%============================================================================
+\section{Connections with number theory}\label{sec:nt}
+%============================================================================
+For a conference matrix with a group structure, the deficit $D(C)$ is a statement about how much spectral mass a $\pm1$
+function on the group can put on a prescribed half of the characters (Lemma~\ref{lem:ntborder}). Section~\ref{sec:korobov}
+used the additive side of this picture, Weil bounds for linear forms, to show that Paley matrices reach $\tfrac12$. This
+section develops what the rest of number theory says about the central question, in five directions.
+\begin{itemize}
+\item \emph{Multiplicative structure.} Class vectors see $D$ only through the angles of Jacobi and relative Gauss sums.
+  These explain the exact optima at small orders (Table~\ref{tab:paley}), but they are equidistributed, so no fixed family of
+  class vectors reaches $\tfrac12$ along all primes.
+\item \emph{Euler products.} Phase-averaged square waves bound every eigenvalue of an abelian Cayley matrix linearly in $M$,
+  which gives $M\ge\tfrac13n\sqrt{n-1}$ on the whole abelian Cayley class.
+\item \emph{Galois theory.} Cayley conference matrices of non-square order live on groups whose abelianisation is an
+  $\ell$-group, and CC holds for them when $\ell$ grows.
+\item \emph{Half-sets.} Multiplicative invariance is what makes balancing possible; rank-one Bohr half-sets are obstructed by
+  a parity inequality, but such obstructions are always one-sided.
+\item \emph{Near-conference circulants.} Symbols of bounded multiplicative complexity reach $\tfrac12$ without exact conference
+  structure.
+\end{itemize}
+Notation is that of Section~\ref{sec:korobov}: $q\equiv1\pmod4$, $\chi$, $R$, $N$, $\psi$, and the spectral measure $\rho_f$.
+
+%----------------------------------------------------------------------------
+\subsection{Multiplicative structure: class vectors and Jacobi sums}
+Theorem~\ref{thm:paley2}(iv) expresses $\tfrac12x^\top Cx$ on $e$-class vectors through $J_k=J(\lambda^k,\chi)$. We record
+the symmetries of these data, the nonsplit analogue, and the closed forms they produce. Let $q$ be prime.
+
+\begin{proposition}[symmetries]\label{prop:ntjsym}
+$J_{e/2-k}=J_k$ and $J_{-k}=\overline{J_k}$. Hence the form of Theorem~\ref{thm:paley2}(iv) depends on at most
+$\lceil(e-2)/4\rceil$ independent phases. Odd $e$ gives $\tfrac12x^\top Cx\equiv0$ on $e$-class vectors.
+\end{proposition}
+\begin{proof}
+The identity $J(\alpha,\beta)=\alpha(-1)J(\alpha,\overline{\alpha\beta})$ with $\alpha=\chi$, $\beta=\lambda^k$ gives
+$J(\chi,\lambda^k)=\chi(-1)J(\chi,\lambda^{-k-e/2})=J(\chi,\lambda^{e/2-k})$, using $\chi=\lambda^{e/2}$ and $\chi(-1)=1$;
+$J$ is symmetric in its arguments. The second identity is complex conjugation. For odd $e$, the index-$e$ subgroup
+contains a non-square $\nu$, and $t\mapsto\nu t$ maps $C$ to $-C$ on these vectors.
+\end{proof}
+
+The nonsplit torus has an analogous reduction. Let $\mathbb F_{q^2}=\mathbb F_q(\delta)$ with $\delta^2\in N$, let $\gamma$
+generate $\mathbb F_{q^2}^*$, and index the points of $\mathbb P^1(\mathbb F_q)$ by the lines $\gamma^s\mathbb F_q^*$,
+$0\le s\le q$. For even $l\mid q+1$, an \emph{$l$-class vector} is $x_s=(-1)^{\lfloor s/l\rfloor}z_{s\bmod l}$ with
+$z\in\{\pm1\}^l$. These are exactly the vectors fixed up to sign by the subgroup of order $(q+1)/l$ of the nonsplit torus.
+(Shift-invariance alone is incompatible with the antiperiodicity below, and odd $l$ gives $Q\equiv0$.)
+
+\begin{proposition}[nonsplit reduction]\label{prop:ntnonsplit}
+Let $\xi_k=e^{i\pi(2k+1)/l}$, $c_k=\tfrac1l\sum_jz_j\xi_k^{-j}$, and let $\Lambda_k$ be the character of $\mathbb F_{q^2}^*$ with
+$\Lambda_k(\gamma)=\xi_k^{-1}$, so that $\Lambda_k|_{\mathbb F_q^*}=\chi$. Then on $l$-class vectors
+\[
+  \tfrac12x^\top Cx=(q+1)\operatorname{Re}\sum_{k=0}^{l/2-1}c_{k+l/2}\,\overline{c_k}\,\hat\beta_k,\qquad
+  \hat\beta_k=\sum_{a\in\mathbb F_q}\Lambda_k(a+\delta)=\frac{\chi(2)\,G'(\Lambda_k)}{g(\chi)},
+\]
+where $G'(\Lambda)=\sum_{v\in\mathbb F_{q^2}^*}\Lambda(v)\psi_q(\operatorname{Tr}_{q^2/q}(v/\delta))$ is a Gauss sum of
+$\mathbb F_{q^2}$. In particular $|\hat\beta_k|=\sqrt q$, there are no boundary terms, and $\hat\beta_{l/2-1-k}=\hat\beta_k$.
+\end{proposition}
+\begin{proof}[Proof sketch]
+In the coordinates $s$, the Paley matrix is, up to a signed permutation, the twisted circulant $C'(s,t)=(-1)^s\beta(t-s)$
+with $\beta(r)=\chi(b_r)$, $\gamma^r=a_r+b_r\delta$; here $\beta(r+q+1)=-\beta(r)$ because $\gamma^{q+1}\in N$. Expanding
+$z$ in the characters $\xi_k$ pairs mode $k$ with mode $k+l/2$ exactly as in the proof of Theorem~\ref{thm:paley2}(iv),
+with Fourier data $\hat\beta_k=\sum_{r=0}^q\beta(r)\xi_k^{-r}$. On $\gamma^r=b_r(a_r/b_r+\delta)$ one has
+$\chi(b_r)\Lambda_k(\gamma^r)=\Lambda_k(a_r/b_r+\delta)$, which gives the first expression. For the second, write
+$v=c(a+\delta)$ with $c\in\mathbb F_q^*$: since $\operatorname{Tr}(\delta^{-1})=0$, $\operatorname{Tr}((a+\delta)c/\delta)=2c$,
+so $G'(\Lambda)=\chi(2)g(\chi)\sum_a\Lambda(a+\delta)$, the line $\mathbb F_q^*$ contributing $\sum_c\chi(c)=0$. Then
+$|G'|=q$ and $|g|=\sqrt q$. The change of coordinates and the identities were also checked exactly for all primes up to
+$241$ and all even $l\le24$.
+\end{proof}
+
+For $l=2$ one gets $\hat\beta_0=\pm b\pm ai$ and $\tfrac12x^\top Cx=\tfrac12(q+1)a$, which is
+Theorem~\ref{thm:paley2}(ii) in one line. In both the split and the nonsplit case, Parseval turns the reductions into a
+single geometric problem: with $\theta_k$ the angle of the Jacobi or relative Gauss sum,
+\begin{equation}\label{eq:ntgeom}
+  \frac Dn=\sum_{\text{pairs }(k,k+e/2)}\tfrac12\bigl|c_{k+e/2}-e^{i\theta_k}c_k\bigr|^2+(\text{trivial modes})+O(q^{-1/2}),
+\end{equation}
+so one seeks $\pm1$ sequences whose discrete Fourier pairs are rotated by prescribed angles.
+
+\begin{proposition}[four classes]\label{prop:nte4}
+Let $q\equiv1\pmod4$ be prime and $J(\lambda,\chi)=a'+b'i$ with $\lambda$ quartic. Then $b'$ is even and
+$a'+b'\equiv3\pmod4$, and the maximum of $\tfrac12x^\top Cx$ over $4$-class vectors is
+\[
+  Q_4=\max\Bigl\{1+\tfrac{q-1}2|b'|,\ -1+\tfrac{q-1}4(5+a'),\ 1+\tfrac{q-1}4(3-a')\Bigr\}.
+\]
+\end{proposition}
+\begin{proof}
+The congruence follows from $J(\lambda,\chi)=\lambda(4)J(\lambda,\lambda)$, $\lambda(4)=\chi(2)$, and the primary
+normalisation of $-\lambda(-1)J(\lambda,\lambda)$ \cite{BerndtEvansWilliams1998}; we also verified it for all primes below
+$4000$. Running over the $64$ choices of $(z,u,w)$ in Theorem~\ref{thm:paley2}(iv) with $e=4$ gives $14$ distinct affine
+forms in $(a',b')$. Four of them are constants at most $q$; the congruence forces the larger of the second and third
+entries above to be at least $\min\bigl(2(q-1)-1,\ \tfrac32(q-1)-1\bigr)\ge q$, and the remaining forms are dominated
+termwise by the three listed.
+\end{proof}
+
+The first entry is Theorem~\ref{thm:paley2}(iii); the other two are new but only of size $\approx q|a|/4$, so asymptotically
+$D_4/n\to\tfrac12-\max(\tfrac12|\sin\theta|,\tfrac14|\cos\theta|)$. The six-class closed form and its floor $0.115\,n$ are
+stated after Theorem~\ref{thm:paley2}. For $e=8$, the data are the octic sum $J_1=J_3=c+d\sqrt{-2}$ ($q=c^2+2d^2$) and the
+quartic sum $J_2$. At $q=41$ ($a'=-5$, $c=3$, $|d|=4$) the $8$-class vector $z=(+,+,+,+,-,+,-,-)$, $u=-1$, gives
+$-1+\tfrac{q-1}{16}(9-a'+2c+8|d|)=129=M(C_{41})$. So the $A_5$-invariant optimum in Table~\ref{tab:paley} is read off the
+octic and quartic Jacobi sums. For $e=12$ the data reduce to the quartic and cubic sums and one sign $\varepsilon=\pm1$ with
+$J_1=\varepsilon J_3$ (numerical: both signs occur; not proved). The optimum at $n=62$ is a $20$-class vector, whose
+data are Jacobi sums of order $20$; we know no classical closed form for it.
+
+Table~\ref{tab:ntclass} shows what class vectors achieve for large primes. The best class vector has $D/n$ flat in
+$q$, so along bounded-order class vectors $D$ grows linearly. By \eqref{eq:ntgeom} this is expected: every fixed family
+depends on boundedly many equidistributed angles and is good only on a thin set of primes. Theorem~\ref{thm:korobov} shows
+that this says nothing about $D$ itself.
+
+\begin{table}[ht]\centering\small
+\caption{Best class vector over all split $e\le24$ and nonsplit $l\le24$ families, for all $30797$ primes
+$q\equiv1\pmod4$ below $7.7\cdot10^5$ (numerical; exact integer optimum per $q$, computed from cyclotomic periods). The
+lower tail comes almost entirely from the $4$-class and $2$-class (nonsplit) families, i.e.\ primes with a small Gaussian
+angle.}\label{tab:ntclass}
+\begin{tabular}{lrrrrr}\toprule
+$q$ range & \#$q$ & 10\% of $D/n$ & median $D/n$ & 90\% of $D/n$ & median $D$\\\midrule
+$10^2$--$10^3$ & 69 & 0.0046 & 0.0247 & 0.050 & 9.7\\
+$10^3$--$10^4$ & 529 & 0.0018 & 0.0215 & 0.047 & 82\\
+$10^4$--$10^5$ & 4174 & 0.0015 & 0.0208 & 0.050 & 860\\
+$10^5$--$2\cdot10^5$ & 4194 & 0.0015 & 0.0202 & 0.050 & 2960\\
+$2\cdot10^5$--$5\cdot10^5$ & 11754 & 0.0014 & 0.0204 & 0.050 & 6612\\
+$5\cdot10^5$--$7.7\cdot10^5$ & 10067 & 0.0014 & 0.0207 & 0.051 & 12973\\\bottomrule
+\end{tabular}
+\end{table}
+
+%----------------------------------------------------------------------------
+\subsection{Euler products: square waves and \texorpdfstring{$L(2,\chi)$}{L(2,chi)}}
+Let $G$ be a finite group and $A\in\cA_n$ a Cayley sign matrix, $A_{gh}=\phi(g^{-1}h)$ with $\phi(1)=0$,
+$\phi(g^{-1})=\phi(g)\in\{\pm1\}$. Every one-dimensional character $\chi$ of $G$ is an eigenvector with real eigenvalue
+$\lambda(\chi)=\sum_k\phi(k)\chi(k)$. For $\theta\in[0,2\pi)$ let $x_\theta(g)=\sgn\cos(\arg\chi(g)+\theta)$, a $\pm1$ vector for
+all but finitely many $\theta$.
+
+\begin{lemma}[phase-averaged square waves]\label{lem:ntphase}
+$\E_\theta\,x_\theta^\top Ax_\theta=n\,\frac8{\pi^2}\sum_{m\ge1\text{ odd}}\lambda(\chi^m)/m^2$.
+\end{lemma}
+\begin{proof}
+$\E_\theta\sgn\cos(a+\theta)\sgn\cos(b+\theta)=K(a-b)$, where $K$ is the $2\pi$-periodic triangle wave, $K(t)=1-2|t|/\pi$
+on $[-\pi,\pi]$, with absolutely convergent expansion $K(t)=\sum_{m\text{ odd}}\frac4{\pi^2m^2}e^{imt}$. Hence
+$\E_\theta x_\theta^\top Ax_\theta=\sum_{m\text{ odd}}\frac4{\pi^2m^2}\sum_{g,h}\phi(g^{-1}h)\chi^m(g^{-1}h)
+=n\sum_{m\text{ odd}}\frac4{\pi^2m^2}\lambda(\chi^m)$, and $\lambda(\chi^{-m})=\lambda(\chi^m)$.
+\end{proof}
+
+\begin{proposition}[square waves on Paley matrices]\label{prop:ntsquare}
+Let $p\equiv1\pmod4$ be prime and $L^*(2,\chi_p)=\sum_{m\ge1\text{ odd}}\chi_p(m)m^{-2}=\prod_{\ell\text{ odd}}(1-\chi_p(\ell)\ell^{-2})^{-1}$.
+Then
+\[
+  M(C_p)\ \ge\ \tfrac12\cdot\frac8{\pi^2}L^*(2,\chi_p)\,p^{3/2}\ \ge\ \tfrac13\,p^{3/2}.
+\]
+The constant $\tfrac12\cdot\frac8{\pi^2}L^*(2,\chi_p)$ tends to $\tfrac12$ along primes with $\chi_p(\ell)=1$ for all odd $\ell\le J$, $J\to\infty$,
+and is near $\tfrac13$ when $\chi_p(\ell)=-1$ for all small odd $\ell$.
+\end{proposition}
+\begin{proof}
+Apply Lemma~\ref{lem:ntphase} to the circulant core $S$ of $C_p$ on $\mathbb Z_p$ with $\chi(t)=e^{2\pi it/p}$:
+$\lambda(\chi^m)=\chi_p(m)\sqrt p$, including $m\equiv0$, where both sides vanish. So some $f=x_\theta$ has
+$f^\top Sf\ge\frac8{\pi^2}L^*(2,\chi_p)p^{3/2}$, and choosing $x_\infty=\sgn\sum f$ gives $x^\top C_px\ge f^\top Sf$. The
+lower bound follows from $L^*(2,\chi_p)\ge\prod_{\ell\text{ odd}}(1+\ell^{-2})^{-1}=\tfrac54\,\zeta(4)/\zeta(2)=\pi^2/12$, and
+the upper limit from $\prod_{\ell\text{ odd}}(1-\ell^{-2})^{-1}=\pi^2/8$.
+\end{proof}
+
+So the one-dimensional witnesses on Paley matrices see $\chi_p$ only through how much it ``pretends'' to be $1$ on small
+primes; a fixed square wave $\theta$ gives the same value up to $O(p^{-1/2}\log p)$ (standard Dirichlet-kernel estimates;
+checked numerically at $p=10009$, $40009$, $100049$). Prime orders whose small primes are all residues exist for
+every $J$, by reciprocity and Dirichlet's theorem, which gives a second proof, with rate $O(1/J)$, that $c\to\frac12$ along
+some primes. The Möbius-inverted form of Lemma~\ref{lem:ntphase} bounds every eigenvalue of an abelian Cayley matrix by
+$M$.
+
+\begin{theorem}[Euler-product bound]\label{thm:ntmobius}
+For every finite group $G$, every Cayley sign matrix $A\in\cA_n$ on $G$, and every one-dimensional character $\psi$ of $G$,
+\[
+  |\lambda(\psi)|\le\frac{3M(A)}n .
+\]
+For abelian $G$ this bounds every eigenvalue, so $\|A\|\le3M(A)/n$. Since $\|A\|^2\ge\tr A^2/n=n-1$, every abelian Cayley
+matrix has $M(A)\ge\tfrac13n\sqrt{n-1}$.
+\end{theorem}
+\begin{proof}
+Put $s(\chi)=\frac8{\pi^2}\sum_{m\ge1\text{ odd}}\lambda(\chi^m)m^{-2}$. By Lemma~\ref{lem:ntphase}, $|s(\chi)|\le2M(A)/n$
+for every one-dimensional $\chi$. The eigenvalues are bounded by $n$, so with the Möbius function $\mu_M$ all sums below
+converge absolutely and
+\[
+  \sum_{k\ge1\text{ odd}}\frac{\mu_M(k)}{k^2}\,s(\psi^k)=\frac8{\pi^2}\sum_{N\ge1\text{ odd}}\frac{\lambda(\psi^N)}{N^2}\sum_{k\mid N}\mu_M(k)
+  =\frac8{\pi^2}\lambda(\psi).
+\]
+Hence $|\lambda(\psi)|\le\frac{\pi^2}8\cdot\frac{2M}n\sum_{k\text{ odd squarefree}}k^{-2}=\frac{\pi^2}8\cdot\frac{2M}n\cdot\frac{12}{\pi^2}=\frac{3M}n$,
+since $\sum_{k\text{ odd squarefree}}k^{-2}=\prod_{\ell\text{ odd}}(1+\ell^{-2})=\tfrac45\,\zeta(2)/\zeta(4)=12/\pi^2$.
+\end{proof}
+
+Equivalently, $\cos t=\frac{\pi^2}8\sum_{k\text{ odd}}\mu_M(k)k^{-2}K(kt)$ writes the cosine as a combination of dilated
+Boolean autocorrelations with $\ell^1$ norm $\tfrac32$. Compared with the general spectral bound
+$\|A\|^2\le8M(A)$ (Theorem~\ref{thm:spectral}), Theorem~\ref{thm:ntmobius} is linear in $M$ and has no outlier term. If
+$c(A)\le\tfrac12+\eps$ then every eigenvalue of an abelian Cayley $A$ lies in $\pm\tfrac32(1+2\eps)\sqrt n$. For a character of order
+$r$, the best constant obtainable from Boolean functions of $\chi$ alone is $1$ for $r=4$, $\tfrac54$ for $r=3,6$, $\sqrt2$ for
+$r=8$, and lies in $[1.46,1.5]$ for $r=13,15$ (numerical, exhaustive linear programming over all $\pm1$ functions on
+$\mathbb Z_r$). So $\tfrac32$ is within $3\%$ of optimal among one-character witnesses.
+
+%----------------------------------------------------------------------------
+\subsection{Galois constraints on Cayley conference matrices}
+Call a symmetric conference matrix of order $q+1$ a \emph{bordered Cayley} conference matrix on a group $G$ of order $q$ if
+in normalised form its core is $S_{gh}=\phi(g^{-1}h)$. Equivalently, its descendant conference graph is a Cayley graph on
+$G$. For a linear character $\xi\ne1$ of $G$, $S\xi=\lambda(\xi)\xi$ and $S^2=qI-J$ give $\lambda(\xi)=s(\xi)\sqrt q$ with
+$s(\xi)\in\{\pm1\}$.
+
+\begin{lemma}[Galois order lemma]\label{lem:ntgalois}
+Let $q'$ be the squarefree part of $q$ and $e$ the exponent of $G^{\rm ab}$. For $u\in(\mathbb Z/e)^*$,
+$s(\xi^u)=\vartheta(u)s(\xi)$, where $\vartheta$ is the character of $\operatorname{Gal}(\mathbb Q(\zeta_e)/\mathbb Q)$ cutting out
+$\mathbb Q(\sqrt{q'})$ ($\vartheta\equiv1$ if $q$ is a square). Consequently, if $q$ is not a square and $G^{\rm ab}\ne1$,
+then $q'=\ell$ is prime and $G^{\rm ab}$ is an $\ell$-group. By the Feit--Thompson theorem \cite{nt:FeitThompson}
+$G^{\rm ab}\ne1$ always holds, since $q$ is odd.
+\end{lemma}
+\begin{proof}
+$\lambda(\xi)\in\mathbb Z[\zeta_e]$ and $\sigma_u(\lambda(\xi))=\lambda(\xi^u)$ because $\phi$ is integer-valued; and
+$\sigma_u(\sqrt q)=\vartheta(u)\sqrt q$. If $q$ is not a square, $\sqrt{q'}\in\mathbb Q(\zeta_e)$, and since
+$q'\equiv q\equiv1\pmod4$ the conductor of $\mathbb Q(\sqrt{q'})$ is $q'$, which divides $e$, and
+$\vartheta(u)=\prod_{r\mid q'}\chi_r(u)$. Let $r$ be a prime dividing $|G^{\rm ab}|$, with $\xi$ of order $r$, and suppose
+some prime $r'\mid q'$ differs from $r$. By the Chinese remainder theorem choose $u$ with $u\equiv1$ modulo the $r$-part
+and all other prime-power parts of $e$ except the $r'$-part, where $u$ is a non-residue. Then $\xi^u=\xi$ but
+$\vartheta(u)=-1$, so $s(\xi)=-s(\xi)$, a contradiction. Hence every prime of $q'$ equals every prime of $|G^{\rm ab}|$;
+since $q'>1$, both are one prime $\ell$.
+\end{proof}
+
+\begin{corollary}\label{cor:nt45}
+No conference graph on $45$ vertices is a Cayley graph.
+\end{corollary}
+\begin{proof}
+Every group of order $45=3^2\cdot5$ is abelian (its Sylow subgroups are normal), $45$ is not a square, and its squarefree
+part $5$ does not account for the factor $3$ of $|G^{\rm ab}|=45$. No Feit--Thompson is needed.
+\end{proof}
+Conference graphs on $45$ vertices exist (Mathon's construction \cite{nt:Mathon}); we have not found
+Corollary~\ref{cor:nt45} stated in the literature. For abelian $G$, Lemma~\ref{lem:ntgalois} says $q$ is a square or a prime
+power, and for $G=\mathbb Z_p$ that the matrix is Paley up to sign ($s=\pm\chi_p$).
+
+The Galois action also produces witnesses. Let $\xi$ be a linear character of order $m$ and $g:\mathbb Z_m\to\{\pm1\}$,
+and set $f=g\circ\xi$ (identifying the image of $\xi$ with $\mathbb Z_m$). The vectors $\xi^u$ are orthogonal eigenvectors of
+$S$ of squared norm $q$, so by Lemma~\ref{lem:ntborder}
+\begin{equation}\label{eq:ntlift}
+  D(x)=q\,\rho_g\bigl(\{u\ne0:s(\xi^u)=-1\}\bigr)+\frac{(|\sigma|-\sqrt q)^2}{2q},\qquad\sigma=\frac qm\sum g .
+\end{equation}
+
+\begin{theorem}[Cayley conference matrices]\label{thm:ntcayley}
+Let $C$ be a bordered Cayley conference matrix of order $q+1$ on $G$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item If $q$ is not a square, with $q'=\ell$ as in Lemma~\ref{lem:ntgalois}, then $D_\pm(C)\le q\,\delta(\ell)+\tfrac12$, where
+  $\delta(\ell)=\min_{g:\mathbb Z_\ell\to\{\pm1\}}\bigl[\rho_g(N_\ell)+\tfrac12\rho_g(0)\bigr]\to0$ as $\ell\to\infty$.
+\item If $q$ is a square and $G^{\rm ab}$ has an element of order $p^e$, then
+  $D(C)\le\tfrac12\bigl(\sqrt q/p^{\lceil e/2\rceil}-1\bigr)^2$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(i) Take $\xi$ of order $\ell$. By Lemma~\ref{lem:ntgalois}, $s(\xi^u)=\chi_\ell(u)s(\xi)$; replacing $\xi$ by $\xi^\nu$ with
+$\nu\in N_\ell$ if necessary, the bad set in \eqref{eq:ntlift} is $N_\ell$, and the border term is at most
+$\tfrac12\max(q\rho_g(0),1)$. That $\delta(\ell)\to0$ is the prime case $q=\ell$ of Theorem~\ref{thm:korobov}, read through
+\eqref{eq:ntfourier}.
+(ii) Now $\vartheta\equiv1$, so on the cyclic group $\langle\xi\rangle\cong\mathbb Z_{p^e}$ the sign $s(\xi^u)$ depends only on
+the \emph{layer} $j$ of $u$ (the order $p^j$ of $\xi^u$); call it $c_j$. Let $\varepsilon$ be the majority colour and choose
+$J\subseteq\{j:c_j=\varepsilon\}$ with $|J|=m=\lceil e/2\rceil$. Lemma~\ref{lem:ntlayer} gives $g$ on $\mathbb Z_{p^{j_1}}$,
+$j_1=\max J$, with spectrum on the layers in $J$ and $\sum g=p^{j_1-m}$. Lift it through $\xi^{p^{e-j_1}}$. In
+\eqref{eq:ntlift} for $\varepsilon C$ the bad mass is $0$ and $\sigma=q/p^m$.
+\end{proof}
+
+\begin{lemma}[layered functions]\label{lem:ntlayer}
+Let $J=\{j_1>\dots>j_m\}\subseteq\{1,\dots,e\}$ and let $w:\mathbb Z_p\to\{\pm1\}$ have $\sum w=1$. Define $g_\emptyset=1$ on
+$\mathbb Z_1$ and $g_J(t)=T(t\bmod p^b)\,w(\lfloor t/p^{j_1-1}\rfloor)$ on $\mathbb Z_{p^{j_1}}$, where $T=g_{\{j_2,\dots,j_m\}}$
+on $\mathbb Z_{p^b}$, $b=j_2$ ($b=0$ if $m=1$). Then $\hat g_J$ vanishes off the layers in $J$, and $\sum g_J=p^{j_1-m}$.
+\end{lemma}
+\begin{proof}
+Write $a=j_1$ and $t=c+kp^{a-1}$ with $0\le c<p^{a-1}$, $k\in\mathbb Z_p$. Then
+$\hat g(\eta)=\bigl[\sum_cT(c\bmod p^b)e^{-2\pi i\eta c/p^a}\bigr]\hat w(\eta\bmod p)$. Elements with $p\nmid\eta$ form layer $a\in J$.
+If $\eta=p\eta'$, then $\hat w(0)=1$ and the $c$-sum is a full character sum over $\mathbb Z_{p^{a-1}}$ of a $p^b$-periodic
+function: it vanishes unless $\eta'=p^{a-1-b}\eta''$, and then equals $p^{a-1-b}\hat T(\eta'')$, where $\eta''\in\mathbb Z_{p^b}$
+has the same order as $\eta$. So layers $b+1,\dots,a-1$ are empty and layers $\le b$ carry $\hat T$. Induction on $m$
+gives the support, and $\sum g=p^{a-1-b}\sum T$ gives $\sum g=p^{j_1-m}$.
+\end{proof}
+
+So $D=o(n)$ along every family of bordered Cayley conference matrices with $\ell\to\infty$ (non-square $q$), or with
+square $q$ and either a growing prime or a growing exponent in $G^{\rm ab}$. For square $q$ with $G^{\rm ab}$ of bounded
+exponent and growing rank, the vector-space Ramsey theorem of Graham, Leeb and Rothschild \cite{nt:GLR} gives a subspace on
+which $s$ is monochromatic, and the same lift gives $o(n)$ (conditional on that theorem; we have not re-derived it). For
+$q=r^2$ and $e=1$, (ii) recovers $D=0$ at $q=p^2$. Two cases remain open: non-square $q$ with $\ell$ bounded (for abelian
+$G$: Paley-type partial difference sets in $\mathbb F_\ell^k$ that are not Paley, if any exist), and square $q$ with
+bounded $G^{\rm ab}$.
+
+%----------------------------------------------------------------------------
+\subsection{Half-sets: Dirichlet--Fourier balancing and parity obstructions}
+Fix a prime $p$ and a symmetric set $B\subset\mathbb Z_p^*$ with $|B|=(p-1)/2$. By \eqref{eq:ntfourier}, the Paley problem
+is the case $B=N$ of the question
+\[
+  \text{is}\quad\min_{x\in\{\pm1\}^p}\rho_x(B\cup\{0\})=o(1)\,?
+\]
+(For $B$ alone the answer is trivially yes, by $x=\mathbf 1$; the point $0$ plays the role of the border.) This is the
+analogue of $D$ for the harmonic half-frame spanned by the characters outside $B$. Paley's $N$ is multiplicatively
+invariant, and the proof of Theorem~\ref{thm:korobov} uses only multiplicative structure. That extends as follows.
+
+\begin{theorem}[Dirichlet--Fourier criterion]\label{thm:ntdirichlet}
+Let $S\subset\mathbb Z_p^*$ be symmetric, write $\mathbf 1_S=\sum_\omega\hat s(\omega)\,\omega$ over the Dirichlet characters
+mod $p$ (with $\omega(0)=0$), and put $\delta=|S|/(p-1)$, $\|\hat s\|_1=\sum_\omega|\hat s(\omega)|$. With $r,K,L$ as in Case~II of
+Theorem~\ref{thm:korobov}, if $p>2K^2$ and $\sqrt p>8L^2(\|\hat s\|_1/\delta)^L$, then some $x\in\{\pm1\}^p$ has
+\[
+  \rho_x\bigl(\mathbb Z_p\setminus S\bigr)\le\frac{2r}K+\Bigl(\frac2p\Bigr)^r+2\Bigl(\frac25\Bigr)^r .
+\]
+In particular this holds for every symmetric union of cosets of a subgroup of index $e$, where $\|\hat s\|_1\le\sqrt{e\delta}$.
+\end{theorem}
+\begin{proof}[Proof sketch]
+Only the count of Lemma~\ref{lem:ntweil} changes. Expanding $\prod_{v\in U}\mathbf 1_S(v\cdot a)$, the all-trivial term is
+$\delta^L\#\{a:v\cdot a\ne0\ \forall v\}\ge\delta^L(p^r-Lp^{r-1})$. Every other term is bounded by slicing along lines as
+before. On a line the summand is $\omega(\prod_j(t-r_j)^{k_j})$ for a generator $\omega$ of the character group, which is not
+a $(p-1)$-th power when the roots are distinct, so Weil's bound applies; trivial factors cost at most $L$ per line. This
+gives $\#\{a:\ v\cdot a\in S\ \forall v\in U\}\ge\delta^Lp^r-\|\hat s\|_1^L(Lp^{r-1/2}+2L^2p^{r-1})>0$. The rest is Case~II verbatim, with
+$S$ in place of $R$.
+\end{proof}
+
+Without multiplicative structure the answer can be no. The obstruction is a parity inequality.
+
+\begin{lemma}[parity]\label{lem:ntparity}
+Let $c:\mathbb Z_p\to\mathbb Z$ have $\sum_jc_j$ odd and $P(\xi)=\sum_jc_je^{2\pi ij\xi/p}$. Then $\E_{\rho_x}|P|^2\ge1$ for every
+$x\in\{\pm1\}^p$.
+\end{lemma}
+\begin{proof}
+$y(t)=\sum_jc_jx(t+j)$ is odd, so $p\le\sum_ty(t)^2=p\sum_\xi\rho_x(\xi)|P(\xi)|^2$.
+\end{proof}
+
+\begin{theorem}[one-sided obstruction]\label{thm:ntobstruction}
+Let $P=\Phi_3\Phi_5=(1+z+z^2)(1+z+z^2+z^3+z^4)$, so $P(1)=15$. For $p\ge4000$ and $b\in\mathbb Z_p^*$, the set
+$B_0=\{\xi\ne0:|P(e^{2\pi ib\xi/p})|^2>0.8\}$ is symmetric with $|B_0|\le(p-1)/2$, and every symmetric $B\supseteq B_0$
+satisfies $\rho_x(B\cup\{0\})\ge0.2/224.2>8.9\cdot10^{-4}$ for all $x\in\{\pm1\}^p$.
+\end{theorem}
+\begin{proof}
+On $B\cup\{0\}$, $|P|^2\le225$; off it, $|P|^2\le0.8$. Lemma~\ref{lem:ntparity} applied to the coefficients of $P(z^b)$ gives
+$1\le0.8(1-\rho)+225\rho$. For the size, $\{\theta:|P(e^{2\pi i\theta})|^2\le0.8\}$ is a union of at most $12$ arcs of total
+measure at least $0.5079$; this measure bound is certified by a rigorous grid computation using a Lipschitz bound for
+$|P|^2$. Hence at least $0.5079p-13>(p+1)/2$ residues lie outside $B_0$.
+\end{proof}
+
+So a half-set that is a rank-one Bohr set, instead of a multiplicatively invariant set, is obstructed. Two remarks put
+this in context. First, if $C$ is a bordered abelian Cayley conference matrix, its sign set contains a subgroup
+annihilator $K^\perp\setminus0$ only if $|K|\ge\sqrt q$, by the clique bound for conference graphs, so subgroup versions of
+Lemma~\ref{lem:ntparity} give only $O(1)$ there; on $\mathbb Z_p$ the sign set is $R$ or $N$ anyway
+(Lemma~\ref{lem:ntgalois}). Second, the matrix problem is two-sided, $M(C)=\tfrac12n\sqrt d-\sqrt d\min(D_+(C),D_-(C))$ by \eqref{eq:Ddef}, and
+bounded-complexity parity certificates are always one-sided:
+
+\begin{proposition}[two-sided rescue]\label{prop:nttwosided}
+Let $\Phi=\sum_i\lambda_i|P_i|^2$ with $\lambda_i\ge0$, $\sum\lambda_i=1$, $P_i(\xi)=\sum_{j\in\mathcal J}c_{ij}e^{2\pi ij\xi/p}$,
+$\sum_jc_{ij}$ odd, $|\mathcal J|=r$, $\sum_j|c_{ij}|\le A$, and suppose $\Phi\le1-\eta$ on $\mathbb Z_p\setminus B$. Then some
+$x\in\{\pm1\}^p$ has $\rho_x(B^c\cup\{0\})\le8\pi A/(\eta Q)+p^{-2}$, where $Q=\lfloor(p-1)^{1/r}\rfloor$.
+\end{proposition}
+\begin{proof}
+By Dirichlet's pigeonhole principle there is $a\in\mathbb Z_p^*$ with $\|ja/p\|\le1/Q$ for all $j\in\mathcal J$. Take
+$x(t)=h(at)$, whose spectrum is $\mu_1$ pushed forward by $u\mapsto ua$. For $0<|u|\le K:=\eta Q/(4\pi A)$,
+$|P_i(ua)-P_i(0)|\le2\pi AK/Q$, so $|P_i(ua)|\ge1-\eta/2$, $\Phi(ua)>1-\eta$ and $ua\in B$. The rest has mass at most
+$\mu_1(|u|>K)+\mu_1(0)\le2/K+p^{-2}$.
+\end{proof}
+
+Hence certificates built from $r=o(\log p)$ parity constraints with bounded coefficients can never bound $D(C)=\min(D_+,D_-)$
+from below, for any abelian harmonic half-frame. A two-sided obstruction would need unbounded complexity.
+
+%----------------------------------------------------------------------------
+\subsection{Near-conference circulants and merit factors}
+The Korobov mechanism does not need exact conference structure. For a circulant $A\in\cA_p$, $A_{st}=\phi(t-s)$ with $\phi$
+even, write $R_\phi(t)=\sum_v\phi(v)\phi(v+t)$ for the periodic autocorrelation and $\lambda(\xi)=\sum_t\phi(t)e^{-2\pi i\xi t/p}$.
+Then
+\begin{equation}\label{eq:ntmerit}
+  \tfrac12x^\top Ax=\tfrac12\sum_t\phi(t)R_x(t),\qquad \|A^2-(p-1)I\|_F^2=p\sum_{t\ne0}R_\phi(t)^2 .
+\end{equation}
+So $A$ is near-conference exactly when $\phi$ has large periodic merit factor $p^2/\sum_{t\ne0}R_\phi(t)^2$, and $M(A)$ asks
+for a binary $x$ whose off-peak periodic autocorrelation aligns with $\phi$. Exact conference cores on $\mathbb Z_p$ are
+Paley (Lemma~\ref{lem:ntgalois}). The following covers symbols of bounded multiplicative complexity.
+
+\begin{theorem}[cyclotomic circulants]\label{thm:ntcyclo}
+Fix $e$. Let $p$ be prime, $H\le\mathbb Z_p^*$ of index $e$ with $-1\in H$, and $\phi$ constant on the cosets of $H$. Then
+$M(A)\ge(\tfrac12-o(1))\,p\max_\xi|\lambda(\xi)|\ge(\tfrac12-o(1))\,p^{3/2}$, with $o(1)$ depending only on $e$.
+\end{theorem}
+\begin{proof}[Proof sketch]
+$\lambda$ is constant on the cosets of $H$ in $\mathbb Z_p^*$. If the maximum of $|\lambda|$ is at $\xi=0$, take $x=\mathbf 1$.
+Otherwise let $S$ be the coset where $|\lambda|$ is maximal, with sign $\varepsilon$. Theorem~\ref{thm:ntdirichlet} ($\|\hat s\|_1\le1$,
+$\delta=1/e$) gives $x$ with $\rho_x(S)\ge1-\beta$, $\beta\to0$. Then
+$\varepsilon x^\top Ax=p\sum_\xi\varepsilon\lambda(\xi)\rho_x(\xi)\ge p\max|\lambda|(1-2\beta)$. Finally
+$\max_\xi\lambda(\xi)^2\ge\frac1p\sum_\xi\lambda(\xi)^2=p-1$.
+\end{proof}
+
+\begin{proposition}[a non-Paley near-conference family]\label{prop:ntquartic}
+Let $p\equiv1\pmod8$, let $C_0,\dots,C_3$ be the quartic classes and $\phi=+1$ on $C_0\cup C_1$, $-1$ on $C_2\cup C_3$. Write
+$J(\chi_4,\chi_4)=a+bi$, so $p=a^2+b^2$ with $b$ even. Then $\lambda$ takes the values $v_0,v_1,-v_0,-v_1$ on $C_0,\dots,C_3$,
+where $v_0^2=p+b'\sqrt p$ and $v_1^2=p-b'\sqrt p$ with $b'=\operatorname{Im}J(\chi_4,\chi_4)=\pm b$.
+\end{proposition}
+\begin{proof}
+With Gauss periods $\eta_j$ and $G=G(\chi_4)=\sum_ji^j\eta_j$, $\lambda=v_0=\operatorname{Re}G+\operatorname{Im}G$ on $C_0$ and
+$v_1=\operatorname{Im}G-\operatorname{Re}G$ on $C_1$. Then $v_0^2+v_1^2=2|G|^2=2p$ and
+$v_0^2-v_1^2=2\operatorname{Im}(G^2)$. Finally $G(\chi_4)^2=J(\chi_4,\chi_4)G(\chi_4^2)$ and $G(\chi_4^2)=\sqrt p$
+\cite{BerndtEvansWilliams1998}.
+\end{proof}
+Thus $\|A^2-(p-1)I\|_F^2\approx b^2p^2$: the matrix is near-conference (spectral law near $\pm1$) exactly when $b/\sqrt p\to0$,
+which happens along infinitely many primes $p\equiv1\pmod8$ by Hecke's equidistribution theorem (as in
+Corollary~\ref{cor:paleyangles}(a), with the congruence imposed in the ray class group). For $|b|=4$ (for example
+$p=457,641,857,977$) the defect is $O(p^2)$. Its sign set is a union of two adjacent quartic classes, never the residues, so
+the family is genuinely non-Paley. By Theorem~\ref{thm:ntcyclo} it still has $M(A)\ge(\tfrac12-o(1))p^{3/2}$. The same
+argument, combined with the sign/defect inequality
+$\varepsilon\langle\mu,\rho\rangle\ge1-2\rho(B_\varepsilon^c)-\langle||\mu|-1|,\rho\rangle$ for $\mu=\lambda/\sqrt{p-1}$ and
+$B_\varepsilon=\{\xi:\varepsilon\mu(\xi)\ge0\}$, extends
+to $o(p)$ symmetric flips of the Legendre symbol and of these symbols (proof sketch: the flips change $\mu$ by $O(\sqrt{\eps})$
+in $\ell^2$, and averaging over the Korobov family transfers the defect at cost $O(\delta^{-L})$). That is far beyond the range
+$\eps\ll p^{-1/2}$ where cut-norm continuity alone would suffice. In the merit-factor language of \eqref{eq:ntmerit}: for
+every even binary sequence in these families there is a binary $x$ with $\sum_t\phi(t)R_x(t)\ge(1-o(1))p^{3/2}$.
+
+%----------------------------------------------------------------------------
+\subsection{Barriers and outlook}\label{sec:nt-outlook}
+Theorems~\ref{thm:korobov}, \ref{thm:ntcayley} and~\ref{thm:ntcyclo} rule out the arithmetic families as sources of
+$\liminf c_n<\tfrac12$. A conference family with $D(C)\ge\eps n$ must avoid Paley matrices, Cayley structure
+with growing $\ell$ or growing $|G^{\rm ab}|$, and multiplicatively structured near-conference circulants. Known
+candidates are therefore the non-Cayley families, such as Mathon's (Corollary~\ref{cor:nt45} for $n=46$). Any certificate
+would also have to be of degree at least $4$ (Proposition~\ref{prop:sosbarrier}) and of unbounded complexity in the sense of
+Proposition~\ref{prop:nttwosided}.
+
+Any family of class vectors of bounded order has, by \eqref{eq:ntgeom}, a deficit that is a continuous function of
+boundedly many Jacobi-sum angles. So it can give $o(n)$ only on thin sets of primes, which is the pattern in
+Table~\ref{tab:ntclass}; per-$q$ inputs, on the other hand, cannot give a lower bound on $D$ at all
+(Section~\ref{sec:conf-cc}).
+
+\begin{remark}[Legendre-curve fourth moment; heuristic]
+A natural attempt at a lower bound uses flatness: $D(x)$ small means $Cx\approx\sqrt q\,x$, which would force
+$\sum_v(Cx)_v^4\approx nq^2$ instead of the Gaussian value $3nq^2$. Exactly, for pairwise distinct $u_1,\dots,u_4\in\mathbb F_q$,
+$\sum_v\chi\bigl(\prod_i(v-u_i)\bigr)=-1-\varepsilon(u)\,a_q(E_{\lambda(u)})$, where $E_\lambda:y^2=x(x-1)(x-\lambda)$ is the
+Legendre curve at the cross-ratio $\lambda(u)$ and $\varepsilon(u)=\pm1$ is a quadratic-twist sign (move $u_4$ to $\infty$ by a
+Möbius map; checked exhaustively for $q=13,29$). So small $D$ would require a $4$-linear correlation of size about $q^3$
+between $x^{\otimes4}$ and Frobenius traces of the Legendre family, while Cauchy--Schwarz with Deligne's bound controls such
+sums only to about $q^4$. The step from small $D$ to flatness of the fourth moment is not rigorous, since sparse
+moderate spikes keep $D$ small, and Theorem~\ref{thm:korobov} shows that no such route can give a linear lower bound at primes.
+We record the identity because it is where Frobenius traces of elliptic curves enter the problem.
+\end{remark}
+
+\paragraph{Summary and outlook.} Number theory explains why the arithmetic families reach $\tfrac12$: additive characters and
+Weil bounds supply near-eigenvectors along all Paley orders (Theorem~\ref{thm:korobov}); Galois and multiplier constraints
+force the abelianisation of a Cayley conference group to be an $\ell$-group, and there the same mechanism works once $\ell$ grows
+(Theorem~\ref{thm:ntcayley}); and Euler products give a uniform eigenvalue bound on the whole abelian Cayley class
+(Theorem~\ref{thm:ntmobius}). It also explains what cannot work: fixed multiplicative families fail by equidistribution, and
+per-order or bounded-complexity certificates fail at square orders or on one side. It leaves open the quantitative
+question ($D=O(1)$ for Paley matrices, Remark~\ref{rem:ntrate}), the bordered Cayley case with bounded $\ell$ or square $q$ with
+bounded $G^{\rm ab}$, and every non-Cayley conference family. The multiplier-poor abelian case is exactly where planar
+functions and partial difference sets enter, which is the subject of the next section.
+

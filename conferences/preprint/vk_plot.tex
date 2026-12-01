@@ -1,0 +1,32 @@
+% V_k against k: certified values (filled), numerical general-weight values (open),
+% numerical V_infinity (dotted), the cap C* (dashed) and the upper bound 1/2 (solid).
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.82\textwidth, height=0.5\textwidth,
+  xmode=log, log basis x=2,
+  xmin=0.85, xmax=64,
+  ymin=0.30, ymax=0.52,
+  xtick={1,2,4,8,16,32,64},
+  xticklabels={1,2,4,8,16,32,64},
+  ytick={0.30,0.34,0.38,0.42,0.46,0.50},
+  yticklabel style={/pgf/number format/fixed,/pgf/number format/fixed zerofill,/pgf/number format/precision=2},
+  xlabel={number of seeds $k$},
+  ylabel={$V_k$},
+  legend style={at={(0.5,-0.2)},anchor=north,font=\footnotesize,cells={anchor=west},legend columns=2,/tikz/every even column/.append style={column sep=8pt}},
+  grid=major, grid style={gray!20},
+]
+\addplot[only marks, mark=*, mark size=1.8pt, black] coordinates {
+  (1,0.3364933644) (2,0.3606495153) (3,0.3719416485) (4,0.3792600007)
+  (5,0.3842540508) (6,0.3878997710) (7,0.3906904242) (8,0.3929021734) (24,0.4052016051)};
+\addlegendentry{certified $V_k$ ($k=1$: previous bound)}
+\addplot[only marks, mark=o, mark size=2.2pt, black] coordinates {
+  (12,0.39821) (48,0.40884)};
+\addlegendentry{numerical, general weights}
+\addplot[densely dotted, thick, black, domain=0.85:64, samples=2] {0.413};
+\addlegendentry{numerical $V_\infty\approx0.413$}
+\addplot[dashed, thick, black, domain=0.85:64, samples=2] {0.4796961};
+\addlegendentry{cap $C^*=0.4797$}
+\addplot[solid, thick, black, domain=0.85:64, samples=2] {0.5};
+\addlegendentry{upper bound $\tfrac12$}
+\end{axis}
+\end{tikzpicture}

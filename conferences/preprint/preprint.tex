@@ -1,0 +1,1976 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.6cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=green!35!black,urlcolor=blue!50!black]{hyperref}
+
+\setlist{itemsep=1pt,topsep=3pt}
+\setlength{\emergencystretch}{3em}
+\newcommand{\file}[1]{\path{#1}}
+
+% ---------------------------------------------------------------------------
+% The best certified constant: k = 24, general (Gaussian-sum) weights, certified
+% enclosure [0.405201605061545513, 0.405201605061545690]
+% (work/step4_cert/k24g/certV24g.log).
+\newcommand{\Vbest}{0.4052016}
+\newcommand{\Vbestk}{24}
+\newcommand{\Vbestint}{[0.405201605061545513,\ 0.405201605061545690]}
+% ---------------------------------------------------------------------------
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\clip}{\operatorname{clip}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cD}{\mathcal{D}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\cU}{\mathcal{U}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\had}{\circ}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Vstar}{C^{*}}
+\newcommand{\lab}[1]{\textup{[#1]}}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{hypothesis}[theorem]{Hypothesis}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\theoremstyle{plain}
+\newtheorem{conjecture}[theorem]{Conjecture}
+
+
+\title{Distribution properties of conference matrices\\ and the quadratic sign discrepancy}
+\author{}
+\date{1 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For a symmetric $n\times n$ matrix $A$ with zero diagonal and off-diagonal entries $\pm1$, let
+$M(A)=\max_{x\in\{\pm1\}^n}|\tfrac12x^\top Ax|$, and let $c_n=\min_AM(A)/n^{3/2}$. We ask how far a $\pm1$ sign pattern can be
+made to cancel against a structured quadratic or bilinear form. The sequence $c_n$ is the model case, and it sits in a family
+of discrepancy sequences that also contains the Gale--Berlekamp game, the subset problem of Erd\H{o}s and Spencer, restrictions
+to classes of sign matrices, and second-order deficit sequences along extremal matrices.
+
+Two directions meet at $\tfrac12$. From below, randomised roundings driven by $k$ fresh sign vectors give
+$M(A)\ge n\sqrt{n-1}\,V_k-Cn^{5/4}$ for every $A$, using only the spectral bound $\|A\|^2\le8M(A)$; interval arithmetic
+certifies $\liminf c_n\ge\Vbest$, against the previous $0.3364933644$. But no fresh-seed scheme exceeds $0.4797$, and no
+argument that is also valid for the random orthogonal model exceeds $\sqrt{15}/8=0.4841$. From above, conference matrices give
+$\limsup c_n\le\tfrac12$, and every lift built linearly from a fixed matrix is bounded by a convex relaxation $R_{\rm cut}$ with
+$R_{\rm cut}(A)\ge\tfrac12n\sqrt{n-1}$, with equality exactly for conference matrices; so linear constructions cannot go
+below $\tfrac12$.
+
+At the meeting point, the second-order term of a conference matrix is a deficit $D$: a regularity defect of its switching
+class, subject to integrality, parity and quotient constraints. For Paley matrices $D$ is governed by Jacobi sums and vanishes
+at square orders, and additive Korobov-lattice vectors give $D=o(n)$ along every order. Trace-zero Sylvester matrices of odd
+order also reach $\tfrac12$, because Hasse--Davenport lifts align the phases of Gauss sums. So neither classical family gives
+$\liminf c_n<\tfrac12$. For the sequence as a whole, existence of $\lim c_n$ is equivalent to its Ces\`aro and Abel versions;
+every spectral form of stability already contains the whole problem; on random perturbations of an extremal matrix the
+outcome is decided by rigidity against entropy of its near-optima; and a linear, chart-invariant inverse theorem for Paley
+near-optima would give $\liminf c_n<\tfrac12$.
+
+Frame theory, number theory and the theory of perfect nonlinear functions each explain part of this picture. Equiangularity,
+not tightness, carries the problem; Euler products give $M\ge\tfrac13n\sqrt{n-1}$ on abelian Cayley matrices, and Galois
+constraints restrict the groups that carry Cayley conference matrices; multiplier arguments prove the Conference Conjecture for new
+families of Paley-type partial difference sets; and dyadic Cayley matrices and doubly transitive two-graphs other than
+Paley never go below $\tfrac12$, while random Cayley matrices have $c\ge2/\pi-o(1)$ with high probability. We end with the open problems this leaves. All exact algebraic
+identities are formalised in Lean~4.
+\end{abstract}
+
+\tableofcontents
+
+%============================================================================
+\section{Introduction and main results}\label{sec:intro}
+%============================================================================
+
+\subsection{The question}\label{sec:intro-question}
+Let $\cA_n$ be the set of symmetric $n\times n$ matrices $A=(a_{ij})$ with $a_{ii}=0$ and $a_{ij}\in\{-1,1\}$
+for $i\ne j$; we call such matrices \emph{admissible}. For $x\in\R^n$ put
+\[
+  Q_A(x)=\tfrac12 x^{\top}Ax=\sum_{i<j}a_{ij}x_ix_j,\qquad
+  M(A)=\max_{x\in\{\pm1\}^n}|Q_A(x)|,\qquad
+  M_n=\min_{A\in\cA_n}M(A),
+\]
+and $c_n=M_n/n^{3/2}$. The quantity $M(A)$ is the largest imbalance between the positive and negative pairs that
+a single $\pm1$ labelling can produce. Equivalently, it is a two-sided Seidel-switching discrepancy of the graph of
+positive entries; it is $N-2\rho$ for the covering radius $\rho$ of an augmented cut code of length $N=\binom n2$
+\cite{SoleZaslavsky1994}; and, reading $a_{ij}=(-1)^{b_{ij}}$, it is the best bias of the complete $2$-XOR system
+$\{x_i+x_j=b_{ij}\}_{i<j}$ (Section~\ref{sec:sbox-crypto}). It is the symmetric, two-sided relative of the Gale--Berlekamp
+switching game \cite{BrownSpencer1971} and of the Erd\H{o}s--Spencer imbalance problem \cite{ErdosSpencer1971,Erdos1028}.
+So $c_n$ measures how far a $\pm1$ sign pattern can be made to cancel against the most cancelling quadratic form with $\pm1$
+coefficients. The natural question is whether $c_n$ converges, and to what.
+
+The best bounds known before this work were
+\begin{equation}\label{eq:old}
+  0.3364933644\ldots\;\le\;\liminf_{n\to\infty}c_n\;\le\;\limsup_{n\to\infty}c_n\;\le\;\tfrac12 .
+\end{equation}
+The upper bound comes from Paley conference matrices $C$ ($C^2=(n-1)I$), which have $M(C)\le n\sqrt{n-1}/2$,
+together with the prime number theorem in progressions and monotonicity of $M_n$ under principal submatrices. The
+lower bound comes from one-step \emph{threshold rounding}: with $\eps$ a uniform sign vector and
+$z=W\eps$, $W=A/\sqrt{n-1}$, the vertices with $|z_i|\le t$ receive their seed sign and the others receive
+$\sgn(z_i)$. Its value is $2\varphi(t)(2\Phi(t)-1)$, maximised where $t(2\Phi(t)-1)=2\varphi(t)$, so that
+\begin{equation}\label{eq:c1}
+  c_1:=\max_{t\ge 0}2\varphi(t)\bigl(2\Phi(t)-1\bigr)=\frac{4\varphi(t)^2}{t}=0.3364933644\ldots,\qquad t=0.8769010\ldots,
+\end{equation}
+where $\varphi,\Phi$ are the standard normal density and distribution function. Among roundings in which each
+vertex is rounded independently given $(\eps_i,z_i)$, this Gaussian value is optimal, so improving it requires more than one
+step.
+
+\subsection{A family of sequences}\label{sec:intro-family}
+The same question can be asked for other classes of matrices, other test vectors and other forms. For each order $n$ one fixes
+a class $\mathcal K_n$ of sign matrices, a set $\mathcal X_n$ of test vectors and a form $\Phi_A$, and minimises over
+$A\in\mathcal K_n$ the largest value of $|\Phi_A|$ on $\mathcal X_n$ (Section~\ref{sec:family}). Besides $c_n$ the family
+contains the Gale--Berlekamp sequence (square sign matrices with the bilinear form), the subset version of Erd\H{o}s and
+Spencer, and the restrictions of $c_n$ to Cayley matrices, to regular two-graphs and to trace-zero symmetric Hadamard
+matrices. One level down it contains the second-order \emph{deficit sequences}: along a family of extremal matrices
+(conference, Paley, Sylvester) the distance of $c$ from $\tfrac12$, in units of $1/n$. The tools of this paper (monotonicity
+and Tauberian arguments, spectral bounds and deficit identities, rounding bounds and their caps, relaxation ceilings and
+barriers, stability and landscape statements, arithmetic constructions) act on several members at once;
+Table~\ref{tab:family} records which tool covers which member. The story below is told for $c_n$.
+
+\subsection{Two directions that meet at \texorpdfstring{$\tfrac12$}{1/2}}
+\noindent\textbf{From below: rounding, and why it stalls (Section~\ref{sec:rounding}).} Randomised roundings driven by $k$
+fresh sign vectors give $M(A)\ge n\sqrt{n-1}\,V_k-Cn^{5/4}$ for every admissible $A$ (Theorem~\ref{thm:main}). Interval
+arithmetic certifies the constants $V_k$, and at $k=24$ this gives
+\[
+  \liminf_{n\to\infty}c_n\;\ge\;\Vbest
+\]
+(Corollary~\ref{cor:main}), against the previous $0.3364933644$. The proof uses only the spectral bound $\|A\|^2\le8M(A)$
+(Theorem~\ref{thm:spectral}), so the bound holds on every subclass of admissible matrices and transfers to the subset and
+symmetric bilinear members of the family. The method provably stalls below $\tfrac12$: no fresh-seed scheme exceeds
+$\Vstar=0.4797$ (Theorem~\ref{thm:cap}), numerically it saturates near $0.414$, and no argument that is also valid for the
+random orthogonal model exceeds $\sqrt{15}/8=0.4841$ (Proposition~\ref{prop:ex-haar}).
+
+\noindent\textbf{From above: extremal matrices, and why linear constructions stall (Section~\ref{sec:lifts}).} The upper
+bound $\tfrac12$ is the spectral value of matrices with two eigenvalues $\pm\sqrt{n-1}$: conference matrices, and at orders
+$N\equiv0\pmod 4$ trace-zero symmetric Hadamard matrices. Every lift built linearly from a fixed $A\in\cA_n$ (tensor products,
+blow-ups, Hadamard doublings) has $c$ at most $R_{\rm cut}(A)/n^{3/2}+O(n^{-1/2})$, where
+$R_{\rm cut}(A)=\max\{\tfrac12\tr A(P-N):P,N\succeq0,\ P+N\in\mathrm{CUT}_n\}$ (Theorem~\ref{thm:ceiling}). We prove
+$R_{\rm cut}(A)\ge\tfrac12n\sqrt{n-1}$ for every admissible $A$, with equality exactly for conference matrices
+(Theorem~\ref{thm:rcut}). Consequently no such lift of any finite matrix certifies $\limsup c_n<\tfrac12$
+(Corollary~\ref{cor:nolift}); the same holds for entrywise lifts and gluings (Theorem~\ref{thm:ex-E2},
+Proposition~\ref{prop:ex-glue}), and no degree-$4$ sum-of-squares certificate shows $c<\tfrac12$ on a conference matrix
+(Proposition~\ref{prop:sosbarrier}).
+
+\subsection{The extremal matrices at second order}
+At the meeting point everything is decided by the second-order term (Section~\ref{sec:conf}). For a symmetric conference
+matrix $C$ of order $n$, $(\tfrac12-c(C))\,n=\tfrac14+D(C)+O((1+D(C))/n)$, where the \emph{deficit} $D(C)$ is a regularity
+defect of the switching class (\eqref{eq:Ddef} and Proposition~\ref{prop:regdef}). It obeys the integrality bound of Momihara
+and Suda (Proposition~\ref{prop:MS}), a parity constraint that makes the symmetric problem strictly harder than the bilinear
+one at $d=4k^2+1$ (Lemma~\ref{lem:parity}, Proposition~\ref{prop:symeq}), and quotient constraints (Theorem~\ref{thm:quot}).
+For Paley matrices $D$ is governed by Jacobi sums (Theorem~\ref{thm:paley2}) and vanishes at square orders. Two arithmetic
+mechanisms bring the classical families to $\tfrac12$:
+\begin{itemize}
+\item additive Korobov-lattice vectors, with Weil bounds for linear forms, give $D(C_q)=o(n)$ along every Paley order
+  (Theorem~\ref{thm:korobov});
+\item for trace-zero Sylvester matrices of odd order, Hasse--Davenport lifts align the phases of Gauss sums, so the deficit is
+  $o(N)$ and the Gale--Berlekamp values approach $N^{3/2}$ (Theorem~\ref{thm:sbox-sylv}).
+\end{itemize}
+So neither classical Hadamard-type family gives $\liminf c_n<\tfrac12$. Whether every conference family has $D=o(n)$ is the
+Conference Conjecture (Conjecture~\ref{conj:CC}).
+
+\subsection{The asymptotic theory}
+Section~\ref{sec:existence} asks what the sequence as a whole does and what any proof must contain. Existence of $\lim c_n$ is
+equivalent to Ces\`aro and to Abel convergence and to near-minimisers along ratio-dense orders, and it follows from
+$\liminf c_n=\tfrac12$ (Theorem~\ref{thm:ex-taub}). Random entry flips are small in the cut norm but move the spectrum, so
+every spectral stability statement for near-minimisers already implies $\liminf c_n=\tfrac12$ (Corollary~\ref{cor:ex-S}).
+On random flips of an extremal matrix, the outcome is decided by the geometry of its near-optimal set: rigid landscapes lose
+(Theorem~\ref{thm:ex-I}) and exponentially many separated near-optima win (Theorem~\ref{thm:ex-J}). A linear inverse theorem
+for Paley near-optima would give $\liminf c_n<\tfrac12$ (Theorem~\ref{thm:ex-R}); it must be chart-invariant, because the
+fixed-chart version is false.
+
+\subsection{Three neighbouring fields}
+Sections~\ref{sec:frames}, \ref{sec:nt} and~\ref{sec:sbox} view the same objects from frame theory, number theory and the
+theory of perfect nonlinear functions. A conference matrix is a real equiangular tight frame of redundancy $2$, and $D$ is its
+balancing constant; generic tight frames do not balance, harmonic frames do (exactly, on groups of exponent dividing $4$:
+Proposition~\ref{prop:fr-hadamard}), and every doubly transitive real two-graph other
+than Paley has $c>\tfrac12$ (Corollary~\ref{cor:fr-dt}); random Cayley sign matrices on any group have $c\ge2/\pi-o(1)$
+(Theorem~\ref{thm:fr-random}). Euler products bound every eigenvalue of an abelian Cayley matrix linearly in $M$, so
+$M\ge\tfrac13n\sqrt{n-1}$ on that class (Theorem~\ref{thm:ntmobius}), and Galois constraints force a Cayley conference
+matrix of non-square order to live on a group whose abelianisation is an $\ell$-group (Lemma~\ref{lem:ntgalois}). On $\mathbb F_2^m$ the minimum is the covering
+radius of $\mathrm{RM}(1,m)$ (Corollary~\ref{cor:sbox-dyadic}), and multiplier arguments of the kind used for planar functions
+prove CC for new families of Paley-type partial difference sets (Theorems~\ref{thm:sbox-lift} and~\ref{thm:sbox-index}). Each
+of these sections opens with what its field explains about the central question and closes with what it leaves open.
+
+\subsection{Notation and conventions}\label{sec:notation}
+Throughout, $A\in\cA_n$, $d=n-1$, $W=A/\sqrt d$, $\nu_A$ is the spectral law of $W$, $c(A)=M(A)/n^{3/2}$,
+$\operatorname{GB}(A)=\max_{x,y\in\{\pm1\}^n}x^\top Ay$ and $K(A)=\|A\|_{\infty\to1}$. A \emph{symmetric conference matrix} is a
+$C\in\cA_n$ with $C^2=dI$; its spectral projections are $P_\pm=\tfrac12(I\pm C/\sqrt d)$, with ranges $E_\pm$. The one-sided
+deficits are $D_\pm(C)=\min_x\|P_\pm x\|^2$, the \emph{deficit} is $D(C)=\min(D_+,D_-)$, so that
+$M(C)=\tfrac12n\sqrt d-\sqrt d\,D(C)$ \eqref{eq:Ddef}, and for a single vector $D(x)=\|P_-x\|^2$. The analogous deficits of
+regular two-graphs and trace-zero Hadamard matrices are $D_b$ and $D_H$. The \emph{Conference Conjecture} (CC,
+Conjecture~\ref{conj:CC}) asserts $D=o(n)$ along every family of conference matrices. A \emph{near-optimum} of $A$ at
+\emph{depth} $\beta$ is an $x$ with $|Q_A(x)|\ge M(A)-\beta n^{3/2}$ (Section~\ref{sec:ex-land}). For $f:\Gamma\to\{\pm1\}$ on a
+finite abelian group, $\rho_f(\xi)=|\hat f(\xi)|^2/|\Gamma|^2$ is its spectral measure; Korobov vectors have dimension $r$
+(Section~\ref{sec:korobov}). A \emph{chart} is a $\mathrm{PSL}(2,q)$-image of the affine coordinate on $\mathbb P^1(\mathbb F_q)$.
+The letter $\kappa$ denotes the isolation constant of the landscape (Definition~\ref{def:ex-cover}); its only other use is for
+the weights $\kappa^r$ of the fresh-seed schemes.
+
+\subsection{Nature of the results}\label{sec:status}
+Each statement indicates which of the following kinds it is.
+\begin{itemize}
+\item \emph{Formalised.} The exact identities (multilinear expansions, the own-flip identity, the sign-swap symmetry,
+  the label algebra for two and three seeds, the cube bound, the spectral bound $\|A\|^2\le8M(A)$, the lift identity, the
+  scalar inequalities behind Theorem~\ref{thm:rcut}, and the conference-matrix arithmetic of Section~\ref{sec:conf}) are
+  formalised in Lean~4 with Mathlib. There is no \texttt{sorry}, and only the standard axioms are used
+  (Appendix~\ref{app:lean}).
+\item \emph{Proved.} Proofs on paper. The analytic estimates (Theorems~\ref{thm:F} and \ref{thm:Fk}) are written at the level
+  of explicit order bounds: every error term is bounded by an explicit inequality with constants depending on $(K,k)$, but the
+  constants are not tracked. The same standard applies to the cap, the lift and relaxation theorems, and the results of
+  Sections~\ref{sec:conf}--\ref{sec:sbox}, unless a statement is marked otherwise.
+\item \emph{Proof sketch.} The argument is given in outline (``Proof sketch'', or ``(sketch)'' in the statement); the omitted
+  steps are routine, but they have not been written out.
+\item \emph{Conditional.} The statement depends on a stated hypothesis (for example (IT) in Theorem~\ref{thm:ex-R}) or on a
+  cited result that we use without re-deriving it (for example the state evolution of \cite{Fan2022} in
+  Section~\ref{sec:amp}, the lifting lemma of \cite{frames_MohantyRaghavendraXu2019} in Remark~\ref{rem:fr-Q}, or the
+  random-matrix bounds behind the weak form of Corollary~\ref{cor:ex-S}); the dependence is stated where it occurs.
+\item \emph{Computer-assisted.} The constants $V_k$ are certified by interval arithmetic (Arb) with explicit quadrature
+  and interpolation error bounds (Appendix~\ref{sec:cert}). Exact values of $M$ for explicit matrices come from exhaustive
+  branch-and-bound or exact integer arithmetic.
+\item \emph{Numerical.} Floating-point computations without certificates, labelled \emph{numerical}.
+\item \emph{Formal or heuristic.} Derivations without error control (the continuum PDE and its dual, labelled \emph{formal})
+  and heuristic explanations (labelled \emph{heuristic}). Nothing else in the paper depends on them.
+\end{itemize}
+Section~\ref{sec:family} contains no new proofs. Each of its statements refers to a result proved elsewhere in the paper, or is
+marked as known (with a citation), as a sketch, as conjectural, or as open.
+
+\subsection{Related work}\label{sec:related}
+The subset version $H(n)=\min_f\max_{X\subseteq[n]}|\sum_{x\ne y\in X}f(x,y)|$ is Erd\H{o}s problem
+\#1028 \cite{Erdos1028}; Erd\H{o}s and Spencer \cite{ErdosSpencer1971} proved $H(n)\gg n^{3/2}$, with non-explicit
+constants, and the problem is recorded as solved. Since $Q(x)=2S(X)+2S(X^c)-S(V)$ in the obvious notation,
+$M(A)\le5\max_Y|S(Y)|$, so the two quantities are of the same order but different constants. Bollob\'as and Scott
+survey discrepancy in graphs \cite{BollobasScott2006}; the one-sided analogue is degenerate. The covering-radius
+formulation is in the framework of Sol\'e and Zaslavsky \cite{SoleZaslavsky1994}, for whom the one-sided version
+is the frustration index of $K_n$; adding the all-ones word is what makes our problem non-trivial. The closest
+classical relative is the Gale--Berlekamp switching game, the rectangular analogue for unrestricted $\pm1$
+matrices, where Brown and Spencer \cite{BrownSpencer1971} proved the lower bound $(\sqrt{2/\pi}+o(1))n^{3/2}$ by
+one-step rounding, and whether the constant is $1$ is listed as open \cite{Dumitrescu2024}. We found no source that
+poses $\lim c_n$, or any bound beating \eqref{eq:old}. The rounding schemes here are related to approximate message
+passing (AMP) and to the incremental AMP algorithms of Montanari and of El~Alaoui, Montanari and Sellke for spin
+glasses \cite{Montanari2019,ElAlaouiMontanariSellke2021}; the difference is discussed in Section~\ref{sec:amp}. For random
+$A$, $M(A)/n^{3/2}$ tends to the Sherrington--Kirkpatrick ground-state constant $0.7632\ldots$
+\cite{Talagrand2006,CrisantiRizzo2002}, so typical matrices are far from extremal. Related work on conference matrices,
+equiangular tight frames, the fully frustrated hypercube, partial difference sets and S-boxes is cited where it is used.
+
+\subsection{Roadmap}
+The paper follows the story above.
+\begin{itemize}
+\item \emph{The question.} Section~\ref{sec:family} sets up the family of discrepancy sequences and states the general tools
+  once, with Table~\ref{tab:family} as a map.
+\item \emph{The two directions.} Section~\ref{sec:rounding} gives the rounding lower bounds and the reasons they stall below
+  $\tfrac12$ (proofs in Appendix~\ref{app:proofs}); Section~\ref{sec:lifts} gives the relaxation ceilings that stop linear
+  constructions at $\tfrac12$.
+\item \emph{The meeting point.} Section~\ref{sec:conf} studies the extremal matrices at second order: the deficit, its
+  integrality, parity and quotients, and the two arithmetic mechanisms that bring Paley and Sylvester matrices to $\tfrac12$.
+\item \emph{The sequence as a whole.} Section~\ref{sec:existence} treats existence, stability, the landscape and the inverse
+  theorem that would decide $\liminf c_n<\tfrac12$, and ends with a map of equivalences and barriers
+  (Tables~\ref{tab:ex-equiv} and~\ref{tab:ex-barriers}).
+\item \emph{Three neighbouring fields.} Sections~\ref{sec:frames}, \ref{sec:nt} and~\ref{sec:sbox}: frame theory, number theory,
+  and perfect nonlinear functions and S-boxes.
+\item \emph{The open problems.} Section~\ref{sec:open} collects them, in the order of the story.
+\end{itemize}
+Appendix~\ref{app:lean} lists what is formalised in Lean, and Appendix~\ref{app:repro} describes the code needed to recheck the
+computer-assisted statements.
+
+\input{family}
+
+%============================================================================
+\section{Rounding bounds and their limits}\label{sec:rounding}
+%============================================================================
+We start from below. This section develops tool (iii) of Section~\ref{sec:fam-tools}: it proves the new lower bound
+$\liminf c_n\ge\Vbest$, and it explains why this kind of argument stalls well below $\tfrac12$. A rounding scheme turns
+random sign vectors into a random point $X\in[-1,1]^n$, and the cube bound converts $\E Q_A(X)$ into a lower bound for $M(A)$.
+The only property of $A$ that the analysis may use is the spectral bound $\|A\|^2\le8M(A)$: either $M(A)$ is already large, or
+$A$ has small operator norm, and then the rounding can be analysed. Because nothing else about $A$ is used, every bound proved
+here holds on every subclass of $\cA_n$, and through \eqref{eq:fam-subset} and Proposition~\ref{prop:sandwich} it transfers to
+the subset and symmetric bilinear members of the family. The section states the fresh-seed theorem, its corollary and the
+cap, gives the certified constants, and summarises the limits of the method. The proofs are in Appendix~\ref{app:proofs}.
+Throughout, $d=n-1$ and $W=A/\sqrt d$.
+
+\subsection{Multilinearity}\label{sec:multilin}
+\begin{lemma}[Cube bound]\label{lem:cube}
+If $A$ has zero diagonal then $\max_{x\in[-1,1]^n}|Q_A(x)|=\max_{x\in\{\pm1\}^n}|Q_A(x)|=M(A)$. Consequently, for
+every random vector $X$ with values in $[-1,1]^n$,
+\begin{equation}\label{eq:cube}
+  |\E Q_A(X)|\le\E|Q_A(X)|\le M(A).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Since $a_{ii}=0$, $Q_A$ is affine in each coordinate separately, so for fixed values of the other coordinates
+$|Q_A|$ is convex in $x_i$ and is maximised at $x_i=\pm1$. Moving the coordinates to $\pm1$ one at a time gives the
+first claim, and the second follows. (Lean: \texttt{QuadSec1.cube\_bound}.)
+\end{proof}
+
+Every function $f$ of finitely many signs $s_1,\dots,s_m\in\{\pm1\}$ is a polynomial in them,
+$f=\sum_{S\subseteq[m]}\hat f(S)\prod_{a\in S}s_a$, and we always extend it to real arguments by this multi-affine
+formula. In particular a function of two signs is $f(e,h)=f_0+ef_1+hf_2+ehf_3$, and
+$f(e,h)-f(-e,-h)=2(ef_1+hf_2)$ (Lean: \texttt{QuadStep2.flip\_decomp}, \texttt{flip\_odd}).
+
+\subsection{The spectral bound}\label{sec:spectral}
+Let $K(A)=\|A\|_{\infty\to1}=\max_{x,y\in\{\pm1\}^n}x^\top Ay$.
+
+\begin{lemma}[Polarisation]\label{lem:polar}
+For $A\in\cA_n$ and $x,y\in[-1,1]^n$, $|x^{\top}Ay|\le 4M(A)$. In particular $K(A)\le 4M(A)$.
+\end{lemma}
+\begin{proof}
+Put $a=(x+y)/2$ and $b=(x-y)/2$, both in $[-1,1]^n$. By symmetry of $A$,
+$x^\top Ay=a^\top Aa-b^\top Ab=2Q_A(a)-2Q_A(b)$, and $|Q_A|\le M(A)$ on the cube by Lemma~\ref{lem:cube}. (Lean:
+\texttt{polarization}, \texttt{bilinear\_bound}.)
+\end{proof}
+
+\begin{theorem}[Spectral norm and discrepancy]\label{thm:spectral}
+Let $A$ be a real $n\times n$ matrix with $|a_{ij}|\le1$, and let $K\ge0$ satisfy $|x^{\top}Ay|\le K$ for all
+$x,y\in[-1,1]^n$. Then $(u^{\top}Av)^2\le 2K\|u\|^2\|v\|^2$ for all real $u,v$. Consequently, for every
+$A\in\cA_n$,
+\[
+  \|A\|^2\;\le\;2\|A\|_{\infty\to1}\;\le\;8M(A).
+\]
+\end{theorem}
+\begin{proof}
+\emph{Complexification.} Let $x,y\in\mathbb C^n$ with all $|x_i|,|y_j|\le1$. Choose $\theta$ with
+$|y^{\top}Ax|=\mathrm{Re}(e^{i\theta}y^{\top}Ax)$ and replace $y$ by $e^{i\theta}y$. Then
+$\mathrm{Re}(y^\top Ax)=(\mathrm{Re}\,y)^{\top}A(\mathrm{Re}\,x)-(\mathrm{Im}\,y)^{\top}A(\mathrm{Im}\,x)$, and both
+real vectors lie in $[-1,1]^n$, so $|y^{\top}Ax|\le 2K$.
+
+\emph{Three lines.} By homogeneity let $\|u\|=\|v\|=1$; then $|u_i|,|v_j|\le1$. Put
+$\phi_i(z)=\sgn(u_i)\,|u_i|^{2z}=\sgn(u_i)\exp(2z\log|u_i|)$ for $u_i\neq0$ and $\phi_i\equiv0$ otherwise, define
+$\psi_j$ likewise from $v$, and let $\Psi(z)=\sum_{i,j}a_{ij}\phi_i(z)\psi_j(z)$. Then $\Psi$ is entire and bounded
+on the strip $0\le\mathrm{Re}\,z\le1$ (each $|\phi_i|\le1$ there), and $\Psi(\tfrac12)=u^{\top}Av$. On
+$\mathrm{Re}\,z=0$ all $|\phi_i|,|\psi_j|\le 1$, so $|\Psi|\le2K$ by the complexification step. On
+$\mathrm{Re}\,z=1$, $|\phi_i|=u_i^2$ and $|\psi_j|=v_j^2$, so $|\Psi|\le\sum_{i,j}u_i^2v_j^2=1$. Hadamard's
+three-lines theorem gives $|\Psi(\tfrac12)|\le(2K)^{1/2}\cdot1^{1/2}$. The last claim follows from
+Lemma~\ref{lem:polar}, with $K=4M(A)$. (Lean: \texttt{QuadSec1.bilin\_sq\_le}, \texttt{bilin\_sq\_le\_general},
+\texttt{bilin\_sq\_le\_M}, using Mathlib's three-lines theorem.)
+\end{proof}
+
+\begin{corollary}\label{cor:norms}
+If $M(A)\le n^{3/2}$ and $n\ge 9$, then $\|A\|\le\sqrt8\,n^{3/4}$ and $\|W\|\le3n^{1/4}$.
+\end{corollary}
+\begin{proof}
+$\|A\|^2\le8n^{3/2}$ by Theorem~\ref{thm:spectral}, and $\|W\|=\|A\|/\sqrt d\le\sqrt8\,(n/(n-1))^{1/2}n^{1/4}\le 3n^{1/4}$
+for $n\ge9$.
+\end{proof}
+
+\begin{remark}\label{rem:sharp}
+(i) The exponent $3/4$ cannot be improved using only $M(A)=O(n^{3/2})$: planting an all-$(+1)$ principal block of
+size $s=\theta n^{3/4}$ in a Paley matrix gives $M(A)\le(\tfrac12+\theta^2+o(1))n^{3/2}$ and $\|A\|\ge s-1$.
+(ii) A similar elementary argument gives $\tr A^4\le n\,d\,\|A\|_{\infty\to1}\le 4ndM(A)$: write
+$\tr A^4=\sum_j\|Aa_j\|^2$ with $a_j$ the $j$-th column, and use
+$\|Aa_j\|^2\le\|Aa_j\|_\infty\|Aa_j\|_1\le d\,K(A)$ (Lean: \texttt{trace\_fourth\_le\_M}). It is not used below.
+(iii) For minimisers, $M(A)\le(\tfrac12+o(1))n^{3/2}$ gives $\|A\|\le(2+o(1))n^{3/4}$.
+\end{remark}
+
+\subsection{The fresh-seed schemes}
+We use $k\ge 2$ independent uniform sign vectors $\eps=\eta^0,\eta^1,\dots,\eta^{k-1}\in\{\pm1\}^n$. Write
+$d=n-1$ and $W=A/\sqrt d$. Each vertex $i$ owns the coins $c_i=(\eta^0_i,\dots,\eta^{k-1}_i)$. The scheme computes
+fields
+\begin{equation}\label{eq:scheme-intro}
+  w^0=z=W\eps,\qquad w^r=W(\kappa^r\odot\eta^r)\quad(1\le r\le k-1),
+\end{equation}
+where the weight $\kappa^r_i=\omega_r(c_i^{<r};w^0_i,\dots,w^{r-1}_i)$ depends only on the coins of $i$ of earlier
+stages and on the earlier fields at $i$, and rounds
+\[
+  X_i=F(c_i;w^0_i,\dots,w^{k-1}_i)\in[-1,1].
+\]
+Each new sign vector is used exactly once, as the seed of one new linear field; we call such seeds \emph{fresh}. The
+role of the seeds is to make every second-order dependence between fields pass through an independent sign, so that
+integration by parts always produces an extra factor of $W$. This is what lets the error terms be controlled by the
+operator norm of $A$ alone.
+
+For each scheme define the \emph{Gaussian functional}
+\begin{equation}\label{eq:Vk-intro}
+  V_k(F,\omega)=\sum_{r=0}^{k-1}\E\bigl[\kappa^r\eta^rF\bigr]\,\E\bigl[\partial_{w^r}F\bigr],
+  \qquad \kappa^0\equiv 1,
+\end{equation}
+computed in the model where the coins are uniform signs and the fields are independent centred Gaussians
+$w^r\sim N(0,v_r)$, independent of the coins, with $v_0=1$ and $v_r=\E(\kappa^r)^2$; the derivatives are total
+derivatives at fixed coins (precise definitions in Section~\ref{sec:Fk}).
+
+\subsection{The fresh-seed theorem and the cap}\label{sec:fs-main}
+\begin{theorem}[Fresh-seed lower bound]\label{thm:main}
+Fix $k\ge 2$ and $K<\infty$, and let $(F,\omega)$ satisfy Hypothesis~\ref{hyp:K} (bounded weights, $C^3$ weights and $C^4$
+rule with derivatives bounded by $K$). There is $C=C(K,k)<\infty$ such that for every $n\ge2$ and every
+$A\in\cA_n$,
+\[
+  M(A)\;\ge\;\min\bigl\{\,n^{3/2},\;n\sqrt{n-1}\;V_k(F,\omega)-C\,n^{5/4}\bigr\}.
+\]
+\end{theorem}
+
+\begin{corollary}\label{cor:main}
+For every $k\ge 2$ and every $(F,\omega)$ as in Theorem~\ref{thm:main} with $V_k(F,\omega)<1$,
+$\liminf_{n}c_n\ge V_k(F,\omega)$. At the explicit 24-seed point of Section~\ref{sec:cert} the functional is certified
+in interval arithmetic to lie in $\Vbestint$, so
+\[
+  \liminf_{n\to\infty}\frac{M_n}{n^{3/2}}\;\ge\;\Vbest .
+\]
+\end{corollary}
+
+The certified values for $k=2,\dots,8$ are in Table~\ref{tab:cert} and Figure~\ref{fig:vk}. The case $k=2$
+(Theorem~\ref{thm:F}, Section~\ref{sec:F}) already gives $0.3606495$; it is proved there in full, and its proof contains
+every idea of the general case except the bookkeeping of long chains.
+
+\begin{theorem}[A cap for all fresh-seed schemes]\label{thm:cap}
+Let $G\sim N(0,1)$ and $\clip(x)=\max(-1,\min(1,x))$. For every fresh-seed scheme in the general sense
+of Section~\ref{sec:cap} (any number of stages, weights depending on any earlier coins and fields, any rule
+$|F|\le1$),
+\[
+  V(F)\;\le\;\Vstar:=\sup_{\lambda>0}\sqrt{1-\E\clip(\lambda G)^2}\;\E\bigl[G\clip(\lambda G)\bigr]
+  =0.4796961\ldots,
+\]
+the supremum being attained at $\lambda^*=0.85073\ldots$. In particular no lower bound obtained from Theorem~\ref{thm:main} can exceed $\Vstar<\tfrac12$.
+\end{theorem}
+Writing $a=1/\lambda$ and integrating the clip out gives $\E[G\clip(\lambda G)]=\operatorname{erf}(a/\sqrt2)/a$ and
+$1-\E\clip(\lambda G)^2=\operatorname{erf}(a/\sqrt2)(1-a^{-2})+2\varphi(a)/a$, so
+\[
+  \Vstar=\max_{a>0}\frac{\operatorname{erf}(a/\sqrt2)}{a}\sqrt{\operatorname{erf}(a/\sqrt2)\Bigl(1-\frac1{a^2}\Bigr)+\frac{2\varphi(a)}{a}},
+\]
+attained at $a^*=1.175461867027\ldots$, with $\Vstar=0.479696060760606\ldots$.
+This has the same form as the one-step constant $c_1=4\varphi(t)^2/t$, $t\operatorname{erf}(t/\sqrt2)=2\varphi(t)$: an
+elementary expression in $\varphi$ and $\operatorname{erf}$, evaluated at the root of a transcendental optimality equation.
+By contrast, the limit $V_\infty$ of the method (Section~\ref{sec:cap}) is known only as the value of a variational problem.
+
+\noindent\textbf{Numerical limit of the method.} The certified values increase with $k$, and at large $k$ the gain from
+doubling $k$ roughly halves with each doubling. A direct numerical optimisation of the fresh-seed class (Section~\ref{sec:limits}) gives $V_k\ge 0.40520$ at
+$k=24$ and $V_k\ge0.40884$ at $k=48$ (both with general weights, optimiser stopped before
+convergence); extrapolation gives $V_\infty\approx 0.413\pm0.004$, and a discretisation of the continuum control
+problem for the general fresh-seed class gives about $0.414$ (all numerical). So the method's limit lies well below the cap.
+Going further appears to require iterates that reuse earlier fields with Onsager corrections; for those, the
+universality theory needed for general $A$ is not available (Section~\ref{sec:amp}).
+
+\subsection{The certified constants}\label{sec:cert-short}
+The constants $V_k$ are evaluated through an exact one-dimensional recursion (Proposition~\ref{prop:recursion}) and enclosed in
+ball arithmetic, with explicit quadrature, tail and interpolation error bounds; every certified point satisfies
+Hypothesis~\ref{hyp:K}. Table~\ref{tab:cert} lists the enclosures and Figure~\ref{fig:vk} shows them against the cap. The
+parameter families, the recursion and the two certifiers are described in Appendix~\ref{sec:cert}.
+
+\begin{table}[ht]
+\centering\small
+\caption{Certified enclosures of $V_k$ at the frozen parameter points. All points satisfy Hypothesis~\ref{hyp:K}, so each
+lower endpoint is a lower bound for $\liminf c_n$ by Theorem~\ref{thm:main}. For $k=1$ the value is the one-step constant
+\eqref{eq:c1}, shown for comparison. Rows marked (g) use general Gaussian-sum weights and the density-table certifier
+described below. ${}^*$Gain over $k=8$.}\label{tab:cert}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}rllll@{}}
+\toprule
+$k$ & certified enclosure of $V_k$ & method & time & gain\\
+\midrule
+1 & $0.3364933644\ldots$ (closed form) & --- & --- & ---\\
+2 & $0.36064951529482835\pm5\cdot10^{-18}$ & 1-D Arb quadrature & --- & $+0.0242$\\
+3 & $0.3719416485\pm1.06\cdot10^{-11}$ & 2-D nested Arb & --- & $+0.0113$\\
+4 & $[0.3792599971,\ 0.3792600043]$ & 2-D cubature + tables & 38 s & $+0.0073$\\
+5 & $[0.3842540500701,\ 0.3842540515390]$ & recursion & 74 s & $+0.0050$\\
+6 & $[0.3878996633136,\ 0.3878998786556]$ & recursion & 129 s & $+0.0036$\\
+7 & $[0.3906904230305,\ 0.3906904254482]$ & recursion & 268 s & $+0.0028$\\
+8 & $[0.3929021680349,\ 0.3929021787236]$ & recursion & 778 s & $+0.0022$\\
+\midrule
+7 (g) & $0.391086997672258\pm6.9\cdot10^{-19}$ & density recursion & 473 s & ---\\
+24 (g) & $[0.405201605061545513,\ 0.405201605061545690]$ & density recursion & 8990 s & $+0.0123^*$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\input{vk_plot.tex}
+\caption{Lower bounds for $\liminf c_n$ from $k$ fresh seeds. Filled circles: certified $V_k$, $k\le8$ and $k=24$ ($k=1$ is the
+previous bound \eqref{eq:c1}). Open circles: numerical values with general weights at $k=12,48$ (lower bounds from
+unconverged optimisation, not certified). Dotted: numerical $V_\infty\approx0.413$. Dashed: the cap
+$\Vstar=0.4797$ of Theorem~\ref{thm:cap}. Solid: the upper bound $\tfrac12$.}\label{fig:vk}
+\end{figure}
+
+\subsection{The limits of the method in short form}\label{sec:limits-short}
+The full discussion, with proofs and all numerical details, is in Appendix~\ref{sec:limits}; we summarise it here.
+
+\emph{The functional as a quadratic form.} In the Gaussian model the seeds, normalised, are orthonormal and orthogonal to every
+function of the fields, and the fields are orthonormal. So $V(F)=\tfrac12\langle F,\mathcal WF\rangle$ for the operator
+$\mathcal W$ that swaps seeds and fields, and maximising $V$ is an indefinite Grothendieck-type problem in Wiener space
+(Appendix~\ref{sec:cap}, \eqref{eq:Vquad}). Bessel's inequality gives $V\le\tfrac12$, the Gaussian shadow of
+$\limsup c_n\le\tfrac12$. The cap $\Vstar$ of Theorem~\ref{thm:cap} comes from a sharper accounting: the fields enter only
+through the first Wiener chaos of $H=\E[F\mid\text{fields}]$, a bounded function cannot put all its variance there, and the
+seeds may use only the variance $1-\|H\|^2$ left over by $H$.
+
+\emph{The continuum limit (formal).} In a diffusive scaling the bump-chain family becomes a mean-field control problem of
+McKean--Vlasov type with a forward--backward constraint, and the general fresh-seed class becomes the control of a bounded
+one-dimensional martingale, \eqref{eq:Pgen}, as in the incremental AMP control problem of \cite{ElAlaouiMontanariSellke2021}.
+A formal Parisi-type dual is a curvature-capped heat equation with a Huber terminal condition; with a constant multiplier it
+returns exactly $\Vstar$ (Appendix~\ref{sec:continuum}).
+
+\emph{The numerical value of the method (numerical).} Optimised schemes reach $V_{48}\ge0.40884$ (about $0.40927$ after a smooth refit), extrapolation gives
+$V_\infty\approx0.413\pm0.004$, and a discretisation of \eqref{eq:Pgen} gives about $0.414$ (Appendix~\ref{sec:numV}). So
+the method saturates well below the cap; heuristically, the gap is the price of causality, since each seed must be chosen
+before its own and all later fields are seen.
+
+\emph{Comparison with AMP.} Incremental AMP reuses the output increment as the seed, with Onsager corrections, and for the
+Sherrington--Kirkpatrick model reaches $0.763>\tfrac12$ \cite{Montanari2019,ElAlaouiMontanariSellke2021}. With fresh seeds only
+the cross term between seeds and fields counts, which is why every value is at most $\Vstar$. A two-step divergence-free AMP
+scheme gives at least $0.391694$ (a quadrature value) for orthogonally invariant $W$, conditionally on the state evolution
+of \cite{Fan2022}; for general
+admissible $A$ the known universality theorem \cite{WangZhongFan2024} needs entrywise control that is not available. A direct
+proof for deterministic $A$ fails at five-edge pattern sums such as $P_5$, whose only a-priori bound is of the order of the
+main term. Going beyond about $0.414$ therefore requires non-fresh, Onsager-reusing iterates, and with them a universality
+theorem for general admissible $A$ (Appendix~\ref{sec:amp}).
+
+\emph{Numerical validation.} On explicit families (Paley, Paley with a planted block, random, and a trace-heavy blow-up) the
+sampled rounding values agree with the certified $V_k$ to within about two standard errors (Appendix~\ref{sec:numerics},
+Table~\ref{tab:num}).
+
+\paragraph{Summary and outlook.} The lower bound $\Vbest$ is unconditional and uses only $\|A\|^2\le8M(A)$, but the method
+that gives it cannot reach $\tfrac12$: the fresh-seed cap $\Vstar=0.4797$ is a theorem, the saturation near $0.414$ is
+numerical, and every argument that is also valid for the random orthogonal model is capped at $\sqrt{15}/8=0.4841$
+(Proposition~\ref{prop:ex-haar}). Closing the gap from below therefore requires using the Boolean structure of $A$ beyond its
+spectrum. The next section shows that the upper side stalls at $\tfrac12$ from the other direction.
+
+\input{lifts}
+\input{conference}
+\input{existence}
+\input{frames}
+\input{numbertheory}
+\input{sboxes}
+
+%============================================================================
+\section{Open problems}\label{sec:open}
+%============================================================================
+The story ends where it began: is $\liminf c_n=\tfrac12$, and does the limit exist? This section collects the open
+problems in the order of the paper: the limit and the extremal matrices, the methods, and the questions raised by the three
+neighbouring fields. Tables~\ref{tab:ex-equiv} and~\ref{tab:ex-barriers} map the equivalent forms and the barriers.
+
+\subsection{The limit and the extremal matrices}\label{sec:ex-open}
+In decreasing order of importance:
+\begin{enumerate}
+\item \emph{Is $\liminf c_n=\tfrac12$?} The bounds are $\Vbest\le\liminf c_n\le\limsup c_n\le\tfrac12$, and Paley matrices reach
+  $\tfrac12$ along every Paley order (Theorem~\ref{thm:korobov}). A positive answer implies existence of the limit; it is
+  equivalent to no admissible family staying below $\tfrac12-\eps$, and it requires CC and flat CC.
+\item \emph{Does $\lim c_n$ exist?} If $\liminf c_n<\tfrac12$, Theorem~\ref{thm:ex-taub} requires near-minimisers along ratio-dense
+  orders. Do nonlinear lifts or gluings with anti-alignment (Section~\ref{sec:ex-lifts}) produce them?
+\item \emph{CC beyond Paley.} Is $D(C)=o(n)$ for every family of symmetric conference matrices (Conjecture~\ref{conj:CC})?
+\item \emph{Rigidity or entropy of the Paley landscape.} Prove (IT) of Theorem~\ref{thm:ex-R}, which would give
+  $\liminf c_n<\tfrac12$, or find $e^{hn}$ near-optima at depth $\ll\sqrt\eps$ with $hs(1-s)\gtrsim\eps$. A concrete first case:
+  is $\#\{x:P_-x=0\}=e^{o(q)}$ at square $q$?
+\item \emph{Cut-norm stability.} Identify a class $\mathcal X$ for (S$_{\rm cut}$) on which $c\ge\tfrac12-o(1)$ can be proved.
+\item \emph{Transitive stability.} Beyond abelian groups of exponent dividing $4$, find a Boolean spectral-concentration lemma
+  for Cayley symbols with spread spectral law.
+\item \emph{Spectral lift ceilings.} Can a relaxation that uses the joint numerical range of the gadgets certify a value below
+  $\tfrac12$ for linear or entrywise lifts with $\delta<(\sqrt n+1)^{-2}$?
+\end{enumerate}
+
+\subsection{The methods}\label{sec:open-methods}
+\begin{enumerate}
+\item Certify larger $k$, for instance the frozen $k=48$ general-weight point: a smooth (Gaussian-sum) refit of the $k=48$ optimum, which has $V\approx0.40927$ (numerical, stable to $10^{-12}$ under grid refinement) but no completed interval certificate. The method
+  cannot exceed $\Vstar=0.4797$, and numerically it saturates near $0.413$--$0.414$.
+\item Make the continuum problem \eqref{eq:Pgen} rigorous: prove that $\lim_kV_k^{\sup}$ equals its value, prove the dual
+  bound, and decide whether the value has a closed form. Is the cap $\Vstar$ strictly above the limit for a provable
+  reason (causality)?
+\item Prove universality for a non-fresh (Onsager-reusing) scheme on general admissible $A$, for instance by bounding
+  pattern sums such as $P_5$ under the available averaged hypotheses ($\|W\|\le3n^{1/4}$,
+  $\sum_{i\ne j}\rho_{ij}^2=O(n^{3/2})$). This would give at least $0.391694$ by a different route, and numerically
+  about $0.455$ with deeper schemes. Any scheme whose value is universal is capped by $\sqrt{15}/8$
+  (Proposition~\ref{prop:ex-haar}).
+\item Improve the rate $c_n\ge V_k-O(n^{-1/4})$ and track $C(K,k)$; the remark after Lemma~\ref{lem:gauss2} shows that the
+  Gaussianisation step alone can be made $O(n^{3/4})$.
+\item On the upper side, is there an admissible family with $\limsup M(A)/n^{3/2}<\tfrac12$? No gadget-linear or entrywise
+  lift ceiling, and no $R_{\rm cut}$-type gluing ceiling, can certify one (Corollary~\ref{cor:nolift},
+  Theorem~\ref{thm:ex-E2}, Proposition~\ref{prop:ex-glue}). Do the lift values themselves stay $\ge\tfrac12$?
+\end{enumerate}
+
+\subsection{Questions from the neighbouring fields}\label{sec:open-fields}
+\begin{enumerate}
+\item \emph{Quantitative CC for Paley.} Is $D(C_q)=O(1)$, or even $O(\log q)$? The Korobov argument gives only
+  $D/n\ll\exp(-c\sqrt{\log\log q})$ at primes (Remark~\ref{rem:ntrate}). If Paley matrices at generic primes behaved like
+  the Haar model, $\liminf c_n$ would be about $0.4841$ (Section~\ref{sec:fr-haar}); Theorem~\ref{thm:korobov} rules this out
+  along Paley orders, but not for other conference families.
+\item \emph{Non-Cayley and bounded-arithmetic conference matrices.} Decide CC for non-Cayley families such as Mathon's, for
+  bordered Cayley conference matrices with bounded $\ell$, and for square $q$ with bounded $G^{\rm ab}$
+  (Section~\ref{sec:nt-outlook}).
+\item \emph{The multiplier-poor abelian case.} Prove a twisted pattern lemma for Paley-type partial difference sets whose
+  multiplier fields are bounded or of large index (Remark~\ref{rem:sbox-R1}). Must abelian groups of non-square order that
+  carry Paley-type partial difference sets be elementary abelian?
+\item \emph{Two-graphs beyond conference matrices.} Is $D_b=o(n)$ for the orthogonal two-graphs with odd $m$? What happens for
+  the $k=2$ Steiner ETFs (Table~\ref{tab:fr-twographs})?
+\item \emph{Quasirandom group frames.} Prove or refute Conjecture~Q (Remark~\ref{rem:fr-Q}).
+\item \emph{Self-dual bent functions.} Is $\mathrm{sd}(2k)=2^{o(4^k)}$? This decides the rigidity route for even Sylvester
+  matrices (Proposition~\ref{prop:sbox-sdbent}).
+\item \emph{The bilinear sequence.} Do fresh-seed roundings improve the Brown--Spencer constant $\sqrt{2/\pi}$ for
+  $\mathrm{gb}_n$ (Section~\ref{sec:fam-gb})?
+\end{enumerate}
+
+\appendix
+%============================================================================
+\section{Proofs of the fresh-seed theorems}\label{app:proofs}
+%============================================================================
+This appendix contains the proofs behind Section~\ref{sec:rounding}: the preliminaries used in the proofs
+(Section~\ref{sec:prelim}), the two-seed theorem (Section~\ref{sec:F}), the $k$-seed theorem, which is
+Theorem~\ref{thm:main} (Section~\ref{sec:Fk}), the exact recursion and the certification of the constants
+(Section~\ref{sec:cert}), the limits of the method, including the proof of Theorem~\ref{thm:cap}
+(Section~\ref{sec:limits}), and numerical validation on explicit matrices (Section~\ref{sec:numerics}).
+
+\subsection{Preliminaries for the proofs}\label{sec:prelim}
+The cube bound and the spectral bound are in Sections~\ref{sec:multilin} and~\ref{sec:spectral}. Here we fix notation, make
+the case split, and collect the probabilistic tools.
+
+\subsubsection{Notation}
+Throughout, $A\in\cA_n$, $d=n-1$ and $W=A/\sqrt d$. Thus
+\[
+  W_{ii}=0,\qquad W_{ij}^2=\tfrac1d\ (i\ne j),\qquad \sum_jW_{ij}^2=1,\qquad a_{ij}W_{ij}=d^{-1/2}\ (i\ne j).
+\]
+We write $W_{\cdot l}$ for the $l$-th column of $W$, $u\had v$ for the entrywise product, $\|\cdot\|$ for the
+Euclidean norm of vectors and the operator norm of matrices, and $\|\cdot\|_F$ for the Frobenius norm. A random
+variable is \emph{of bounded moments} if all its moments are bounded by constants depending only on the
+parameters $(K,k,p)$ of the scheme; $C$ denotes such a constant and may change from line to line.
+For a vertex $l$, the coins of $l$ are its \emph{own coins} (or \emph{own slots}), and a function is
+\emph{local to $i$} if it depends only on the own coins of $i$ and the fields at $i$.
+
+\subsubsection{The case split}\label{sec:casesplit}
+All lower bounds below have the form $M(A)\ge\min\{n^{3/2},\,n\sqrt d\,V-Cn^{5/4}\}$. If $M(A)>n^{3/2}$ there is
+nothing to prove; for $n<9$ the bound is absorbed into $C$. \emph{From now on we assume $M(A)\le n^{3/2}$ and
+$n\ge9$.} By Corollary~\ref{cor:norms} we then have
+\begin{equation}\label{eq:normbounds}
+  \|A\|\le\sqrt8\,n^{3/4},\qquad\|W\|\le 3n^{1/4}.
+\end{equation}
+This is the only place where $M(A)$ enters the proofs. All error bounds use only \eqref{eq:normbounds},
+$|a_{ij}|=1$, $W_{ij}^2=1/d$ and $\sum_jW_{ij}^2=1$; in particular no information on $\tr A^4$, on $W^3$ or $W^4$, on
+flatness of diagonals, or on orthogonal invariance is used. Two consequences used repeatedly are
+$\|W\mathbf 1\|^2\le\|W\|^2n\le 9n^{3/2}$ and $\|A\mathbf 1\|^2\le 8n^{5/2}$, and, for any vector $g$ with bounded
+entries, $\|Wg\|^2\le Cn^{3/2}$ and $\|Ag\|\le C n^{5/4}$.
+
+\subsubsection{Probabilistic tools}\label{sec:tools}
+We collect the standard facts used. Below $\eta$ is a Rademacher sign, $\xi\sim N(0,1)$ or $\xi\sim N(0,I_m)$.
+\begin{enumerate}[label=(T\arabic*),leftmargin=*]
+\item\label{T:rad} \emph{Rademacher interpolation.} If $\Psi$ is affine in $\eta$, then
+  $\E[\eta\Psi(\eta)]=\tfrac12(\Psi(1)-\Psi(-1))=\tfrac12\int_{-1}^1\partial_\theta\Psi(\theta)\,d\theta$
+  (Lean: \texttt{QuadStep2.rademacher\_ibp}).
+\item\label{T:ibp} \emph{Gaussian integration by parts.} $\E[\xi_l\Phi]=\E[\partial_{\xi_l}\Phi]$ for $\Phi$ of class
+  $C^1$ with polynomial growth. In particular $\E[\xi g(c+\sigma\xi)]=\sigma\E g'(c+\sigma\xi)$, and if
+  $w\sim N(0,v)$ then $\E\partial_wF=\E[wF]/v$ (Stein's identity).
+\item\label{T:poinc} \emph{Gaussian Poincaré inequality.} $\Var\Phi(\xi)\le\E\|\nabla\Phi(\xi)\|^2$
+  \cite{BoucheronLugosiMassart2013}.
+\item\label{T:es} \emph{Efron--Stein inequality.} For independent coordinates $y_1,\dots,y_m$ and $y^{(k)}$ obtained by
+  resampling the $k$-th, $\Var f(y)\le\tfrac12\sum_k\E(f(y)-f(y^{(k)}))^2$ \cite{BoucheronLugosiMassart2013}.
+\item\label{T:lind} \emph{Lindeberg replacement.} If $b,b'$ are independent of $Y$, with equal first and second
+  moments, and $g\in C^3$, then $|\E g(Y+b)-\E g(Y+b')|\le\tfrac16\sum_{\beta\in\{b,b'\}}\E\bigl[|\beta|^3
+  \sup_{|t|\le|\beta|}|g'''(Y+t)|\bigr]$ \cite{Chatterjee2006}. For a single linear form $\sum_m W_{lm}\eps_m$ with
+  $\sum_mW_{lm}^2=1$ and $\max|W_{lm}|=d^{-1/2}$, this gives $|\E h(\sum_mW_{lm}\eps_m)-\E h(Z)|\le
+  C\|h'''\|_\infty d^{-1/2}$.
+\item\label{T:hyper} \emph{Hypercontractivity.} If $X$ is a polynomial of degree at most $q$ in independent Gaussian
+  and Rademacher variables, then $\|X\|_{L^p}\le(p-1)^{q/2}\|X\|_{L^2}$ for $p\ge2$ \cite{Janson1997}.
+\item\label{T:div} \emph{Divergence inequality (Lemma Q(a)).} For $c=c(\xi)\in\mathbb D^{1,2}(\R^m)$,
+  \[\E(\xi\cdot c)^2\le 2\E\|c\|^2+2\E\|\nabla c\|_F^2+2\E(\nabla\cdot c)^2.\]
+  \emph{Proof.} The Skorokhod integral is $\delta(c)=\xi\cdot c-\nabla\cdot c$, and
+  $\E\delta(c)^2=\E\|c\|^2+\E\tr((\nabla c)^2)\le\E\|c\|^2+\E\|\nabla c\|_F^2$ \cite{NourdinPeccati2012}; then
+  $(\xi\cdot c)^2\le 2\delta(c)^2+2(\nabla\cdot c)^2$. In $L^p$, Meyer's inequality gives
+  $\|\delta(c)\|_{L^p}\le C_p(\|c\|_{L^p(\ell^2)}+\|\nabla c\|_{L^p(\mathrm{HS})})$ \cite{Pisier1988}.
+\item\label{T:dec} \emph{Decoupling (Lemma Q(b)).} If $a\in\R^m$ is independent of $\xi$ and $Y\in\mathbb D^{2,1}$,
+  then $\E[(\xi\cdot a)^2Y]=|a|^2\E Y+\E[\partial_a^2Y]$, where $\partial_a=a\cdot\nabla_\xi$.
+  \emph{Proof.} By \ref{T:ibp} twice:
+  $\E[(\xi\cdot a)(\xi\cdot a)Y]=\sum_ia_i\E[a_iY+(\xi\cdot a)\partial_iY]=|a|^2\E Y+\E[(\xi\cdot a)\partial_aY]
+  =|a|^2\E Y+\E[\partial_a^2Y]$.
+\item\label{T:freeze} \emph{Freezing.} If $X$ is $\cG$-measurable and $Y$ is independent of $\cG$, then
+  $\E[\Psi(X,Y)\mid\cG]=\psi(X)$ with $\psi(x)=\E\Psi(x,Y)$, for bounded measurable $\Psi$.
+\end{enumerate}
+
+\emph{$L^p$ bounds.} Every estimate below is first proved in $L^2$; where an $L^p$ bound with $p>2$ is used, it
+follows from the $L^2$ bound by \ref{T:hyper} applied to the Gaussian (and Rademacher) chaos in question, which
+has degree bounded in terms of $k$, or, for quantities defined through a divergence, by Meyer's inequality in
+\ref{T:div}. Polynomial weights $\prod_m(1+|\xi_m|)^p$ over a bounded number of vertices are absorbed by
+Cauchy--Schwarz.
+
+%============================================================================
+\subsection{The two-seed scheme}\label{sec:F}
+%============================================================================
+
+This section proves the case $k=2$ in full. It is the pedagogical core: the proof of Theorem~\ref{thm:main} in
+Section~\ref{sec:Fk} follows the same plan, and differs only in the bookkeeping of longer chains of fields.
+
+\subsubsection{Setting and statement}
+\begin{hypothesis}[two-seed admissibility]\label{hyp:K2}
+Fix $K<\infty$. The rule $F:\{\pm1\}\times\R\times\{\pm1\}\times\R\to[-1,1]$, written $F(\eps,z,\eta,w)$, is
+$C^4$ in $(z,w)$ for each $(\eps,\eta)$, with all partial derivatives of order $\le4$ bounded by $K$. The weight
+$\omega:\{\pm1\}\times\R\to\R$ satisfies $|\omega|\le K$, and $\omega(\eps,\cdot)$ is $C^3$ with derivatives of
+order $\le3$ bounded by $K$.
+\end{hypothesis}
+
+\emph{Own-slot expansions.} By multilinearity,
+\begin{equation}\label{eq:F-own}
+  F=F_0+\eps F_1+\eta F_2+\eps\eta F_3,\qquad \omega(\eps,z)=\omega_0(z)+\eps\omega_1(z),
+\end{equation}
+with $F_m=F_m(z,w)$ and $\omega_m$ explicit averages, which inherit the $C^4$ and $C^3$ bounds.
+
+\emph{The scheme.} Let $\eps,\eta\in\{\pm1\}^n$ be independent and uniform. Put
+\[
+  z=W\eps,\qquad w=W\bigl(\omega(\eps,z)\odot\eta\bigr),\qquad X_i=F(\eps_i,z_i,\eta_i,w_i)\in[-1,1],
+\]
+where $\omega(\eps,z)=(\omega(\eps_k,z_k))_k$. Since $W_{ii}=0$, $z_i$ does not involve $\eps_i$ and $w_i$ does not
+involve $\eta_i$.
+
+\emph{The Gaussian functional.} Let $\eps,\eta$ be uniform signs and $Z,N$ standard normals, all independent; put
+$v_*=\E\omega(\eps,Z)^2=\E[\omega_0(Z)^2+\omega_1(Z)^2]$ and $w_*=\sqrt{v_*}N$. With $F$ evaluated at
+$(\eps,Z,\eta,w_*)$, define
+\begin{equation}\label{eq:VF}
+  V(F,\omega)=\E[\eps F]\,\E[\partial_zF]+\E[\omega(\eps,Z)\eta F]\,\E[\partial_wF].
+\end{equation}
+Here $\partial_z$ is the partial derivative in the second argument, including any dependence of $F$ on $z$
+through $\omega(\eps,z)$. By \eqref{eq:F-own} and independence,
+\begin{equation}\label{eq:VF2}
+  V=\E[F_1]\,\E[\partial_zF_0]+\bigl(\E[\omega_0F_2]+\E[\omega_1F_3]\bigr)\,\E[\partial_wF_0],
+  \qquad F_m=F_m(Z,w_*).
+\end{equation}
+
+\begin{theorem}[Two seeds]\label{thm:F}
+Under Hypothesis~\ref{hyp:K2} there is $C=C(K)$ such that for every $n\ge2$ and every $A\in\cA_n$,
+\[
+  M(A)\;\ge\;\min\bigl\{n^{3/2},\;n\sqrt d\,V(F,\omega)-Cn^{5/4}\bigr\}.
+\]
+Consequently $\liminf_nc_n\ge V(F,\omega)$ whenever $V(F,\omega)<1$.
+\end{theorem}
+
+\begin{corollary}\label{cor:F}
+At the explicit point of Section~\ref{sec:Fpoint}, $V\in[0.36064951529482835\pm5\cdot10^{-18}]$, so
+$\liminf_nc_n\ge0.3606495$.
+\end{corollary}
+
+By Section~\ref{sec:casesplit} we assume $M(A)\le n^{3/2}$, $n\ge9$, and \eqref{eq:normbounds}. Constants depend only on
+$K$.
+
+\subsubsection{Three cube vectors and the exact identities}
+Besides $X$ we use
+\[
+  X^\circ_i=F(-\eps_i,z_i,-\eta_i,w_i),\qquad
+  \hat X_i=F(-\eps_i,z_i,-\eta_i,\hat w_i),\quad \hat w=W\bigl(\omega(-\eps,z)\odot\eta\bigr).
+\]
+$X^\circ$ flips the own slots and keeps the field; $\hat X$ also flips the own slots inside the weights. All three
+lie in $[-1,1]^n$, so by \eqref{eq:cube}
+\begin{equation}\label{eq:basic}
+  M(A)\ge\tfrac12\bigl|\E Q(X)-\E Q(\hat X)\bigr|,\qquad
+  \E Q(X)-\E Q(\hat X)=\underbrace{\E Q(X)-\E Q(X^\circ)}_{=:2T_R}+\underbrace{\E Q(X^\circ)-\E Q(\hat X)}_{=:B_R}.
+\end{equation}
+
+\begin{lemma}[Own-flip identity]\label{lem:ownflip}
+Put $F^o=\eps F_1+\eta F_2$ and $F^e=F_0+\eps\eta F_3$. Then $X=F^e+F^o$, $X^\circ=F^e-F^o$, and
+$Q(X)-Q(X^\circ)=2(F^o)^{\top}AF^e$. Hence $T_R=\sum_{i\ne j}a_{ij}\E[F^o_iF^e_j]$.
+\end{lemma}
+\begin{proof}
+$Q(e+o)-Q(e-o)=\tfrac12[(e+o)^\top A(e+o)-(e-o)^\top A(e-o)]=2o^\top Ae$ by symmetry of $A$. (Lean:
+\texttt{QuadStep2.flip\_odd}, \texttt{flip\_split}.)
+\end{proof}
+
+\emph{Field-swap form of $B_R$.} For $s\in\{\pm1\}$ and a sign vector $\sigma$, put
+\begin{gather*}
+  G_i(x)=F(-\eps_i,z_i,-\eta_i,x)=F_0-\eps_iF_1-\eta_iF_2+\eps_i\eta_iF_3\quad\text{(at $(z_i,x)$)},\\
+  w^{s,\sigma}=W\bigl((\omega_0(z)+s\,\sigma\odot\omega_1(z))\odot\eta\bigr),
+\end{gather*}
+and $f_R(s,\sigma)=\E Q(G(w^{s,\sigma}))$. Since $\omega_0\pm\eps\omega_1=\omega(\pm\eps,\cdot)$,
+$B_R=f_R(1,\eps)-f_R(-1,\eps)$.
+
+\subsubsection{Gaussianisation of the fresh seed}
+\begin{lemma}[Lemma 2]\label{lem:gauss2}
+Fix $\eps$ and a weight vector $c\in[-K,K]^n$. Replace $\eta$ by $y\in\R^n$ and put $w(y)=W(c\odot y)$. Let
+\[
+  U_i=u^0_i(z_i,w_i)+y_iu^1_i(z_i,w_i),\qquad V_j=v^0_j(z_j,w_j)+y_jv^1_j(z_j,w_j),
+\]
+where the $u^m_i,v^m_j$ are $C^3$ in $w$ with derivatives of order $\le3$ bounded by $K$, and let
+$\Psi(y)=\sum_{i\ne j}a_{ij}U_iV_j$. If $\eta$ is Rademacher and $\xi\sim N(0,I_n)$, then
+$|\E\Psi(\eta)-\E\Psi(\xi)|\le Cn^{5/4}$.
+\end{lemma}
+\begin{proof}
+Swap the coordinates one at a time. At step $k$ let $Y$ be the hybrid vector with $k$-th coordinate $0$, and put
+$g(t)=\Psi(Y+te_k)$. The swapped variable $b\in\{\eta_k,\xi_k\}$ is independent of $Y$ with $\E b=0$, $\E b^2=1$,
+so by \ref{T:lind} the step costs at most $\tfrac16\sum_b\E[|b|^3\sup_{|t|\le|b|}|g'''(t)|]$.
+
+The coordinate $y_k$ enters linearly through the own slot of $k$, and through $w_m$ with
+$\partial_{y_k}w_m=W_{mk}c_k$, which vanishes for $m=k$. Hence for $i\ne k$,
+$|\partial^a_{y_k}U_i|\le Cd^{-a/2}(1+|y_i|)$, while $\partial U_k=u^1_k$ is bounded and $\partial^aU_k=0$ for
+$a\ge2$; likewise for $V$. Write $p^{(a)}=(\partial^aU_i)_i=\tilde p^{(a)}+\mathbf 1_{a=1}u^1_ke_k$ and similarly
+$r^{(b)}$. Since $a_{kk}=0$,
+\[
+  g'''=\sum_{a+b=3}\binom3a\,(p^{(a)})^{\top}Ar^{(b)}.
+\]
+Let $S=\sum_i(1+|y_i|)^2$. The off-own parts are bounded by $\|A\|\,\|\tilde p^{(a)}\|\,\|\tilde r^{(b)}\|\le
+Cn^{3/4}d^{-3/2}S$, since each derivative off the own vertex costs $d^{-1/2}$. The own entry $e_k$ pairs only with a
+vector of order $\ge2$, giving at most $|\sum_ja_{kj}\tilde r^{(2)}_j|\le Cd^{-1}\sum_j(1+|y_j|)\le C(1+S/n)$. Along
+$|t|\le|b|$ we have $S\le S_{-k}+(1+|b|)^2$ with $\E S_{-k}\le Cn$ and $S_{-k}$ independent of $b$. So each step
+costs $\le Cn^{1/4}$, and the $n$ steps cost $\le Cn^{5/4}$.
+\end{proof}
+
+\begin{remark}
+Since the seeds are symmetric, third moments also match, and a fourth-order expansion gives $O(n^{3/4})$. This is
+not needed: the final rate $n^{5/4}$ is set by Lemma~\ref{lem:lln2}.
+\end{remark}
+
+\emph{Application.} For $T_R$ take $U=F^o$, $V=F^e$ and $c=\omega(\eps,z)$; for $f_R(s,\eps)$ take $U=V=G$ and
+$c=\omega_0+s\eps\odot\omega_1$. Conditioning on $\eps$ (the bound is uniform in $\eps$) gives
+$T_R=T+O(n^{5/4})$ and $B_R=B+O(n^{5/4})$, where $T$ and $B$ are the same expressions in the \emph{Gaussian model}:
+$\eta$ replaced by $\xi\sim N(0,I)$, both in the field and in the multi-affinely extended own slots.
+
+\subsubsection{Gaussian-model tools}
+\emph{Setting.} In the Gaussian model, $\eps$ is uniform, $\xi\sim N(0,I)$, and possibly $\pi$ is an independent
+uniform sign vector. The fields are $z=W\eps$ and $w=W(\kappa\odot\xi)$ with $\kappa_k=\kappa_k(z_k)$ a random
+function determined by the own signs $(\eps_k,\pi_k)$, with $|\kappa_k|,|\kappa_k'|,|\kappa_k''|\le K$; write
+$\kappa_k=\kappa^0_k+\eps_k\kappa^1_k$. Then:
+\begin{itemize}
+\item given $(\eps,\pi)$, $w_i$ is centred Gaussian, independent of $\xi_i$, with variance
+  $v_i=d^{-1}\sum_{l\ne i}\kappa_l(z_l)^2$;
+\item $\Gamma:=W\diag(\xi\odot\kappa'(z))W$, i.e.\ $\Gamma_{mi}=\sum_lW_{ml}W_{li}\xi_l\kappa_l'(z_l)$, is given
+  $(\eps,\pi)$ a centred Gaussian matrix with $\E\Gamma_{mi}^2\le K^2\sum_lW_{ml}^2W_{li}^2\le K^2/d$, and $\Gamma_{mi}$
+  does not involve $\xi_m$ or $\xi_i$.
+\end{itemize}
+
+\begin{lemma}[Lemma 3]\label{lem:tools2}
+\begin{enumerate}[label=(\alph*)]
+\item \emph{Integration by parts.} $\E[\xi_l\Phi]=\E[\partial_{\xi_l}\Phi]$, where $\partial_{\xi_l}w_m=W_{ml}\kappa_l$
+  and $\partial_{\xi_l}$ also acts on the own slot of $l$.
+\item \emph{Own-slot interpolation.} If $\Phi$ is affine in $\eps_i$, then
+  $\E[\eps_i\Phi]=\tfrac12\int_{-1}^1\E_\theta[\partial_\theta\Phi]\,d\theta$, where $\E_\theta$ sets $\eps_i=\theta$
+  (so $z=W\eps$ with $\eps_i=\theta$), and
+  $\partial_\theta z_m=W_{mi}$, $\partial_\theta w_m=\Gamma_{mi}+W_{mi}\xi_i\kappa^1_i(z_i)$.
+\item \emph{Per-pair shift.} Fix $i$, and let $\Phi$ be a function of the fields $(z_m,w_m)_{m\in J}$ and of the own
+  slots of $m\in J\setminus\{i\}$, whose field gradient is bounded by $C\prod_{m\in J}(1+|\xi_m|)^p$. Then
+  \[
+    \sup_{\theta,\theta'\in[-1,1]}|\E_\theta\Phi-\E_{\theta'}\Phi|\le C\sum_{m\in J}\bigl(|W_{mi}|+(\E\Gamma_{mi}^2)^{1/2}
+    +|W_{mi}|\,\E|\xi_i\kappa^1_i|\bigr)\le C|J|d^{-1/2}.
+  \]
+  In particular $|\E[\eps_i\Phi]|\le C|J|d^{-1/2}$, and $|\tfrac12\int\E_\theta\Phi\,d\theta-\E\Phi|\le
+  C|J|d^{-1/2}$, because $\E\Phi=\tfrac12(\E_1\Phi+\E_{-1}\Phi)$.
+\item \emph{Two-path terms.} Let $\Psi_{ij}$ be a function of the fields and own slots of $i,j$ with gradient bounded
+  by polynomial weights, and let $c_l=\kappa_l(z_l)\kappa_l'(z_l)$. Then
+  \begin{align*}
+    \E_\theta[\Psi_{ij}\Gamma_{ji}]&=d^{-1}\E_\theta\bigl[(Wc)_j\,\partial_{w_i}\Psi_{ij}+(Wc)_i\,\partial_{w_j}\Psi_{ij}\bigr]+O(d^{-1}),\\
+    \E_\theta[\Psi_{ij}\Gamma_{ii}]&=d^{-1}\E_\theta\bigl[(Wc)_i\,\partial_{w_i}\Psi_{ij}+(Wc)_j\,\partial_{w_j}\Psi_{ij}\bigr]+O(d^{-1}),
+  \end{align*}
+  and consequently $\sum_{i\ne j}\sup_\theta|\E_\theta[\Psi_{ij}\Gamma]|\le Cn^{5/4}$ for $\Gamma\in\{\Gamma_{ji},\Gamma_{ii}\}$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) is \ref{T:ibp}, and (b) is \ref{T:rad} with the chain rule: moving $\eps_i$ moves $z_m$ by $W_{mi}$, the weight
+$\kappa_m(z_m)$ of every $m$ by $\kappa'_mW_{mi}$ (hence $w$ by $\Gamma_{\cdot i}$), and the own weight of $i$ by
+$\kappa^1_i$ (hence $w_m$ by $W_{mi}\xi_i\kappa^1_i$).
+
+(c) By (b) and the mean value theorem, $|\E_\theta\Phi-\E_{\theta'}\Phi|\le2\sup_\vartheta|\E_\vartheta\partial_\vartheta\Phi|$,
+and $\partial_\vartheta\Phi=\sum_{m\in J}(\partial_{z_m}\Phi\,W_{mi}+\partial_{w_m}\Phi\,(\Gamma_{mi}+W_{mi}\xi_i\kappa^1_i))$.
+Apply Cauchy--Schwarz against the polynomial weights and use $\E\Gamma_{mi}^2\le K^2/d$.
+
+(d) $\xi_l$ enters $\Gamma$ linearly. Integrating by parts in each $\xi_l$ with $l\notin\{i,j\}$, $\partial_{\xi_l}$
+hits $w_i$ (factor $W_{il}\kappa_l$) or $w_j$ (factor $W_{jl}\kappa_l$); $z$ and the weights do not involve $\xi$.
+Since $W_{jl}W_{li}W_{il}=W_{jl}/d$ and $W_{jl}W_{li}W_{jl}=W_{li}/d$, the sum over $l$ is the displayed
+$d^{-1}(Wc)$-terms; the excluded indices $l\in\{i,j\}$ contribute $O(d^{-1})$. The $\Gamma_{ii}$ case is the same. Hence
+$|\E_\theta[\Psi_{ij}\Gamma]|\le Cd^{-1}(1+\sup_\theta(\E_\theta(Wc)_i^2)^{1/2}+\sup_\theta(\E_\theta(Wc)_j^2)^{1/2})$.
+Changing $\theta$ moves $(Wc)_i$ by at most $C\sum_l|W_{il}||W_{li}|=C$, so
+$\sum_i\sup_\theta\E_\theta(Wc)_i^2\le2\E\|Wc\|^2+Cn\le C\|W\|^2n\le Cn^{3/2}$. Summing over the $\le n^2$ pairs
+and using Cauchy--Schwarz over $i$,
+$\sum_{i\ne j}|\E_\theta[\Psi_{ij}\Gamma]|\le Cd^{-1}(n^2+n\sqrt n\,(n^{3/2})^{1/2})\le Cn^{5/4}$.
+\end{proof}
+
+\begin{lemma}[Lemma 4: law of large numbers, rate $n^{-1/4}$]\label{lem:lln2}
+In the setting above assume $\E[\kappa_l(z)^2\mid z]=\omega_0(z)^2+\omega_1(z)^2$ for all but at most two vertices
+$l$. (This holds for every weight used below, because the sign multiplying $\omega_1$ is independent of $z_l$.) Let
+$u_i=\phi(\eps_i,\xi_i,z_i,w_i)$, where $\phi$ is affine in $\xi$ with coefficients $C^3$ in $(z,w)$ with bounded
+derivatives, and $|\phi|\le C(1+|\xi_i|)$. Put $S_u=\sum_iu_i$ and $\bar u=\E\phi(\eps,\xi,Z,w_*)$ with all arguments
+independent. Then
+\begin{enumerate}[label=(\roman*)]
+\item $\Var S_u\le Cn^{3/2}$;
+\item $|\E u_i-\bar u|\le Cn^{-1/4}$ for every $i$, hence $|\E S_u-n\bar u|\le Cn^{3/4}$;
+\item for two such $u,v$, $\sum_{i\ne j}\E[u_iv_j]=n^2\bar u\bar v+O(n^{7/4})$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) \emph{Variance given the signs.} Given $(\eps,\pi)$, by \ref{T:poinc},
+$\Var_\xi S_u\le\E\|\nabla_\xi S_u\|^2$, and $\partial_{\xi_l}S_u=\partial_\xi\phi_l+\kappa_l(W\partial_w\phi)_l$, so
+$\|\nabla\|^2\le Cn+C\|W\|^2n\le Cn^{3/2}$.
+\emph{Variance of the conditional mean.} $\E[S_u\mid\eps,\pi]=\sum_i\hat\phi(\eps_i,z_i,v_i)$ with
+$\hat\phi(\eps,z,s)=\E\phi(\eps,\xi,z,\sqrt sN)$; $\hat\phi$ is $C^2$ in $z$ and Lipschitz in $s$, since
+$\partial_s\hat\phi=\tfrac12\E\partial_w^2\phi$. Apply \ref{T:es} in $(\eps,\pi)$, flipping the $k$-th sign. The
+change of the $z_i$ by $2W_{ik}$ contributes $-2\eps_k(W\partial_z\hat\phi)_k+O(1)$; the own slot of $k$ contributes
+$O(1)$; every $v_i$ moves by the common amount $D_k=d^{-1}\sum_l(\kappa_l^2(z_l)-\kappa_l^2(z_l'))$ up to
+$Cd^{-1}(|W_{ik}|+1)$, and $|D_k|\le2d^{-1}|(Wg)_k|+C/d$ with $g_l=(\kappa_l^2)'(z_l)$; flipping $\pi_k$ moves each
+$v_i$ by $O(1/d)$. In total $\sum_k\E\Delta_k^2\le C(\|W\|^2n+(n/d)^2\|W\|^2n+n)\le Cn^{3/2}$.
+
+(ii) By the same Efron--Stein bound, $\Var v_i\le C(\|W\|^2n/d^2+1/d)\le Cn^{-1/2}$. Also
+$\E\kappa_l(z_l)^2=\E[\omega_0^2+\omega_1^2](z_l)$ is within $Cd^{-1/2}$ of $v_*$ by \ref{T:lind} for the single
+form $z_l$. Hence $\E|v_i-v_*|\le Cn^{-1/4}$. Finally $|\E\hat\phi(\eps_i,z_i,v_*)-\bar u|\le Cd^{-1/2}$, again by
+\ref{T:lind}, using that $\eps_i$ is independent of $z_i$.
+
+(iii) $\sum_{i\ne j}\E[u_iv_j]=\E S_u\,\E S_v+\Cov(S_u,S_v)-\sum_i\E[u_iv_i]$; apply (i), (ii) and Cauchy--Schwarz.
+\end{proof}
+
+A rate $n^{-1/2}$ in (ii) would need second-order control of $v_i-v_*$; it is not claimed, and $n^{-1/4}$ suffices.
+
+\subsubsection{The own-flip part}\label{sec:Fown}
+In the Gaussian model with $\kappa_k=\omega(\eps_k,\cdot)$, write $F^{(i)}_m=F_m(z_i,w_i)$,
+$P_i=\eps_iF_1^{(i)}+\xi_iF_2^{(i)}$, $R_j=F_0^{(j)}+\eps_j\xi_jF_3^{(j)}$, and
+$T=\sum_{i\ne j}a_{ij}\E[P_iR_j]=T_1+T_2+T_3+T_4$, where:
+\begin{itemize}
+\item $T_2=\sum a_{ij}\E[\xi_iF_2^{(i)}F_0^{(j)}]$. By Lemma~\ref{lem:tools2}(a) in $\xi_i$, which enters only $w_j$, with
+  factor $W_{ji}\omega(\eps_i,z_i)$ (as $W_{ii}=0$),
+  \[T_2=d^{-1/2}\sum_{i\ne j}\E[\omega_0(z_i)F_2^{(i)}\partial_wF_0^{(j)}]+d^{-1/2}\sum_{i\ne j}\E[\eps_i\,\omega_1(z_i)F_2^{(i)}\partial_wF_0^{(j)}].\]
+  The bracket of the second sum has no own slot of $i$, so by Lemma~\ref{lem:tools2}(c) each term is $O(d^{-1/2})$ and
+  the sum is $O(n)$.
+\item $T_1=\sum a_{ij}\E[\eps_iF_1^{(i)}F_0^{(j)}]$. By Lemma~\ref{lem:tools2}(b), with $\partial_\theta z_i=0$ and
+  $\partial_\theta w_i=\Gamma_{ii}$,
+  \begin{multline*}\E[\eps_iF_1^{(i)}F_0^{(j)}]=\tfrac12\!\int\!\E_\theta\bigl[W_{ji}F_1^{(i)}\partial_zF_0^{(j)}+W_{ji}\xi_i\kappa^1_iF_1^{(i)}\partial_wF_0^{(j)}\\
+  +\partial_wF_1^{(i)}F_0^{(j)}\Gamma_{ii}+F_1^{(i)}\partial_wF_0^{(j)}\Gamma_{ji}\bigr]d\theta.\end{multline*}
+  The first term has $a_{ij}W_{ji}=d^{-1/2}$, and by Lemma~\ref{lem:tools2}(c) equals
+  $d^{-1/2}(\E[F_1^{(i)}\partial_zF_0^{(j)}]+O(d^{-1/2}))$; summed, $d^{-1/2}\sum_{i\ne j}\E[F_1^{(i)}\partial_zF_0^{(j)}]+O(n)$.
+  In the second, integration by parts in $\xi_i$ hits $w_j$ with $W_{ji}\kappa_i$, giving $O(d^{-1})$ per pair and
+  $O(n)$ in total. The $\Gamma$ terms are $O(n^{5/4})$ in total by Lemma~\ref{lem:tools2}(d).
+\item $T_3=\sum a_{ij}\E[\eps_i\eps_j\xi_jF_1^{(i)}F_3^{(j)}]$. Integration by parts in $\xi_j$ hits only $w_i$, with
+  $W_{ij}\kappa_j$, giving $d^{-1/2}\sum\E[\eps_i\cdot(\eps_j\kappa_j\partial_wF_1^{(i)}F_3^{(j)})]$; then
+  Lemma~\ref{lem:tools2}(c) in $\eps_i$ gives $O(d^{-1/2})$ per pair, so $T_3=O(n)$.
+\item $T_4=\sum a_{ij}\E[\xi_i\xi_j\eps_jF_2^{(i)}F_3^{(j)}]$. Integration by parts in $\xi_i$ and then in $\xi_j$
+  produces $W_{ji}W_{ij}=1/d$, so $T_4=O(n)$.
+\end{itemize}
+By Lemma~\ref{lem:lln2}(iii) with $(u,v)=(F_1,\partial_zF_0)$ and $(\omega_0F_2,\partial_wF_0)$,
+\begin{equation}\label{eq:T}
+  T=n^2d^{-1/2}\bigl\{\E[F_1]\E[\partial_zF_0]+\E[\omega_0F_2]\E[\partial_wF_0]\bigr\}+O(n^{5/4}).
+\end{equation}
+
+\subsubsection{The field-swap part}\label{sec:Fswap}
+In the Gaussian model put $f(s,\sigma)=\E Q(G(w^{s,\sigma}))$, with the own slots $\eta$ replaced by $\xi$ in $G$;
+then $B=f(1,\eps)-f(-1,\eps)$.
+
+\emph{Exact evenness.} Let $\pi$ be uniform and independent of everything. It enters $f(s,\pi)$ only through
+$s\pi\odot\omega_1$, and $\pi\mapsto-\pi$ preserves its law, so $f(s,\pi)=f(-s,\pi)$ (Lean:
+\texttt{QuadStep2.sign\_sum\_neg}). Hence
+\begin{equation}\label{eq:swap}
+  B=[f(1,\eps)-f(1,\pi)]-[f(-1,\eps)-f(-1,\pi)].
+\end{equation}
+
+\emph{Hybrids.} Let $\sigma^{(l)}=(\eps_1,\dots,\eps_l,\pi_{l+1},\dots,\pi_n)$, so
+$f(s,\eps)-f(s,\pi)=\sum_l[f(s,\sigma^{(l)})-f(s,\sigma^{(l-1)})]$. Fix $l$, and define the base field $w^H$ in which
+vertex $l$ has weight $\omega_0(z_l)$ and every $m\ne l$ has weight $\omega_0+s\sigma^{(l)}_m\omega_1$. Put
+$\Delta=s\,\omega_1(z_l)\xi_lW_{\cdot l}$ and $\Phi(x)=Q(G(x))$. The two hybrids have fields $w^H+\eps_l\Delta$ and
+$w^H+\pi_l\Delta$. Taylor's theorem at $t=\pm1$ gives
+$\Phi(w^H+t\Delta)=\Phi(w^H)+tD_1+\tfrac12t^2D_2+R_t$ with $D_1=\sum_{i\ne j}a_{ij}G_i'\Delta_iG_j$ and
+\[
+  |R_t|\le\tfrac16\sup\Bigl|\sum_{i\ne j}a_{ij}\bigl(G_i'''\Delta_i^3G_j+3G_i''\Delta_i^2G_j'\Delta_j\bigr)\Bigr|
+  \le C\|A\|d^{-3/2}|\xi_l|^3S,
+\]
+where $S$ is a polynomial sum with $\E S\le Cn$. Since $t^2=1$ for both hybrids, and $\E[\pi_lD_1]=0$ because $\pi_l$
+appears neither in $w^H$, nor in $\xi$, $\eps$ or the own slots,
+\[
+  f(s,\sigma^{(l)})-f(s,\sigma^{(l-1)})=\E[\eps_lD_1]+O(n^{1/4}).
+\]
+
+\emph{Integration by parts in $\xi_l$.} In the base, $\xi_l$ enters $w^H_m$ with factor $W_{ml}\omega_0(z_l)$ and enters
+the own slot of $G_l$. Since $W_{ll}=0$ only $i\ne l$ contributes, and $\E[\eps_lD_1]=s(M_l+J^1_l+J^2_l)$ with
+\begin{align*}
+  M_l&=d^{-1/2}\sum_{i\ne l}\E[u_lv_i],\qquad u_l=\eps_l\omega_1(z_l)\,\partial_\xi G_l=\eps_l\omega_1(z_l)(-F_2+\eps_lF_3)^{(l)},\qquad v_i=G_i',\\
+  J^1_l&=d^{-1}\E\Bigl[\eps_lc(z_l)\sum_{i\ne j,\,i\ne l}a_{ij}G_i''G_j\Bigr],\qquad c=\omega_0\omega_1,\\
+  J^2_l&=\E[\eps_lc(z_l)K_l],\qquad K_l=\sum_{i\ne j}a_{ij}W_{il}W_{jl}G_i'G_j'.
+\end{align*}
+
+\emph{Junk terms (influence of one sign).} In the base, $\eps_l$ enters only through $z$ ($\partial_\theta z_m=W_{ml}$),
+through the weights ($\partial_\theta w_m=\Gamma_{ml}$), and through the own slot of $G_l$; neither $c(z_l)$ nor the
+base weight at $l$ involves $\eps_l$. Apply Lemma~\ref{lem:tools2}(b).
+\begin{itemize}
+\item $J^1$: the field part is at most $d^{-1}\|A\|\,\E[\|(W_{\cdot l}+\Gamma_{\cdot l})\had\mathrm{poly}\|\,S^{1/2}]\le
+  Cd^{-1}n^{5/4}$, using $\E[(1+|\xi_i|)^2\Gamma_{il}^2]\le C/d$ (as $\Gamma_{il}$ does not involve $\xi_i$). The own
+  part is at most $d^{-1}C\sum_i\E|G_i''|\,\mathrm{poly}\le C$. Summed over $l$: $O(n^{5/4})$.
+\item $J^2$: $K_l$ alone can be of order $n^{3/4}$, but it has no own slot of $l$, and
+  $\E|\partial_\theta K_l|\le2\|A\|(\E d^{-1}\sum_i(W_{il}^2+\Gamma_{il}^2)\mathrm{poly}_i)^{1/2}(\E d^{-1}\sum_jG_j'^2)^{1/2}\le Cn^{3/4}n^{-1/2}$.
+  So $|J^2_l|\le Cn^{1/4}$ and the sum is $O(n^{5/4})$.
+\end{itemize}
+
+\emph{Main term, per $l$.} Each $l$ has its own hybrid law $P^{(l)}$; Lemma~\ref{lem:lln2} applies to $P^{(l)}$
+uniformly in $l$, since $l$ is the single exceptional weight. Write
+$\sum_{i\ne l}\E[u_lv_i]=\E[u_l]\E[S_v]+\Cov(u_l,S_v)-\E[u_lv_l]$. Here
+$|\Cov(u_l,S_v)|\le(\Var u_l)^{1/2}(\Var S_v)^{1/2}\le Cn^{3/4}$, $\E S_v=n\bar v+O(n^{3/4})$ and
+$\E u_l=\bar u+O(n^{-1/4})$, so $M_l=d^{-1/2}(n\bar u\bar v+O(n^{3/4}))$. Moreover $\bar u=\E[\omega_1F_3]$, since
+$\E[\eps\omega_1F_2]=0$, and $\bar v=\E[\partial_wF_0]$, since the own-slot terms average to zero. Summing over $l$,
+$f(s,\eps)-f(s,\pi)=s\,n^2d^{-1/2}\E[\omega_1F_3]\E[\partial_wF_0]+O(n^{5/4})$, and by \eqref{eq:swap}
+\begin{equation}\label{eq:B}
+  B=2n^2d^{-1/2}\,\E[\omega_1F_3]\,\E[\partial_wF_0]+O(n^{5/4}).
+\end{equation}
+
+\subsubsection{Conclusion and error accounting}
+By Lemma~\ref{lem:gauss2}, \eqref{eq:T}, \eqref{eq:B} and \eqref{eq:VF2},
+$\E Q(X)-\E Q(\hat X)=2T+B+O(n^{5/4})=2n^2d^{-1/2}V(F,\omega)+O(n^{5/4})$. By \eqref{eq:basic},
+$M(A)\ge n^2d^{-1/2}V-Cn^{5/4}\ge n\sqrt d\,V-Cn^{5/4}$ when $V\ge0$, and the bound is trivial if $V<0$. With the
+case split this proves Theorem~\ref{thm:F}. \hfill$\qed$
+
+\begin{table}[ht]
+\centering\small
+\caption{Error accounting for Theorem~\ref{thm:F}. All bounds use only \eqref{eq:normbounds}, $|a_{ij}|=1$ and
+$W_{ij}^2=1/d$.}\label{tab:errF}
+\setlength{\tabcolsep}{4pt}\begin{tabular}{@{}p{5.0cm}p{2.5cm}p{1.4cm}p{5.9cm}@{}}
+\toprule
+term & where & order & bound used\\
+\midrule
+Rademacher $\to$ Gaussian fresh seed & Lemma~\ref{lem:gauss2} & $n^{5/4}$ & $\|A\|\le\sqrt8n^{3/4}$; $W_{ik}^2=1/d$\\
+$T_2$: $\eps_i\omega_1$ part & Section~\ref{sec:Fown} & $n$ & per-pair shift; $n^2$ pairs\\
+$T_1$: $\E_\theta\to\E$; $W_{ji}\xi_i\kappa^1$ term & Section~\ref{sec:Fown} & $n$ & per-pair shift; IBP, $W_{ji}^2=1/d$\\
+$T_1$: $\Gamma_{ii},\Gamma_{ji}$ two-path terms & Lemma~\ref{lem:tools2}(d) & $n^{5/4}$ & $\|W\|^2\le9\sqrt n$\\
+$T_3$, $T_4$ & Section~\ref{sec:Fown} & $n$ & IBP and per-pair shift\\
+LLN for the main terms of $T$ & Lemma~\ref{lem:lln2} & $n^{5/4}$ & Poincaré, Efron--Stein, $\|W\|^2\le 9\sqrt n$\\
+sign-swap Taylor remainder & Section~\ref{sec:Fswap} & $n^{5/4}$ & $\|A\|$; $|\Delta_i|\le K|\xi_l|d^{-1/2}$\\
+$J^1$, $J^2$ (one-sign influence) & Section~\ref{sec:Fswap} & $n^{5/4}$ & $\|A\|$; $\E\|\Gamma_{\cdot l}\|^2\le C$\\
+main-term LLN per hybrid & Section~\ref{sec:Fswap} & $n^{5/4}$ & $\Cov(u_l,S_v)\le Cn^{3/4}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{remark}[Why a fresh seed, and why two pieces]
+Every second-order dependence of the second field passes through an independent Gaussian sign, so integration by
+parts always produces an extra factor $W$. An AMP-type second field $W\,r(\eps,z)$ lacks this, and its value
+involves pattern sums such as $\sqrt d\sum_{j\ne k}W_{jk}\rho_{jk}^2$ that are not controlled (Section~\ref{sec:amp}). The
+own-flip identity alone can only use weights blind to the vertex's own coin, which gives $0.342066$; the sign-swap
+part adds $\E[\omega_1F_3]\E[\partial_wF_0]$, which is exactly the gain from targeting the marginal vertices, those
+with $\eps z\approx-t$.
+\end{remark}
+
+\subsubsection{The certified two-seed constant}\label{sec:Fpoint}
+Take $g(u)=\exp(-\tfrac12((u+0.9192)/0.4741)^4)$, $\omega(\eps,z)=g(\eps z)$, and
+\[
+  F=2\Phi\bigl((0.9196\,\eps+z+1.0692\,\eta\,g(\eps z)+1.5987\,w)/0.01\bigr)-1.
+\]
+Both are $C^\infty$ with bounded derivatives, so Hypothesis~\ref{hyp:K2} holds for some $K$. An Arb computation
+(\texttt{acb.integral} on $[-12,12]$ with Gaussian tails bounded explicitly; the $w$-integral in closed form) gives
+$v_*=0.22325503328\ldots$, $\E[\eps F]=0.52643496684\ldots$, $\E[\partial_zF]=0.48414987781\ldots$,
+$\E[\omega\eta F]=0.18788928665\ldots$, $\E[\partial_wF]=0.56297031252\ldots$, and
+\[
+  V\in[0.36064951529482835\pm5\cdot10^{-18}],
+\]
+in agreement with an independent double-precision Gauss--Legendre value $0.3606495152948$. The numerical optimum over
+this two-seed family is about $0.36068$.
+
+%============================================================================
+\subsection{The \texorpdfstring{$k$}{k}-seed theorem}\label{sec:Fk}
+%============================================================================
+
+\subsubsection{Setting and statement}
+Fix $k\ge2$; the stages are $r=0,1,\dots,k-1$.
+\begin{itemize}
+\item \emph{Coins.} $\eta^0:=\eps$ and fresh $\eta^1,\dots,\eta^{k-1}\in\{\pm1\}^n$, all independent and uniform. The own
+  coins of $i$ are $c_i=(\eta^0_i,\dots,\eta^{k-1}_i)$, and $c_i^{<r}=(\eta^0_i,\dots,\eta^{r-1}_i)$.
+\item \emph{Weights.} $\kappa^0\equiv1$ and $\kappa^r_i=\omega_r(c_i^{<r};w^0_i,\dots,w^{r-1}_i)$ for $r\ge1$.
+\item \emph{Fields.} $w^r=W(\kappa^r\odot\eta^r)$; so $w^0=z=W\eps$.
+\item \emph{Rule.} $X_i=F(c_i;w^0_i,\dots,w^{k-1}_i)\in[-1,1]$.
+\end{itemize}
+
+\begin{hypothesis}[admissibility, $K$]\label{hyp:K}
+For each value of the own coins: $|\omega_r|\le K$, and $\omega_r$ is $C^3$ in the fields with derivatives
+bounded by $K$; $F$ takes values in $[-1,1]$ and is $C^4$ in the fields with derivatives bounded by $K$. All
+own-coin dependence is replaced by its multi-affine interpolation, which is exact on $\{\pm1\}$.
+\end{hypothesis}
+
+\emph{Stage monotonicity (S1).} A coin $\eta^r_m$ enters the fields of other vertices only through $w^r$,
+multiplied by $\kappa^r_m$, and a field $w^r$ influences only weights $\kappa^{r'}$ with $r'>r$. Hence every path
+along which a coin of $l$ influences a field of $i$ passes through strictly increasing stages, and every internal
+vertex $m$ of the path contributes its fresh coin of the stage being entered.
+
+\emph{The Gaussian functional.} In the model where the coins are uniform signs and the fields are independent
+$w^r\sim N(0,v_r)$, independent of the coins, with $v_0=1$ and $v_r=\E(\kappa^r)^2$ computed in the same model, put
+\begin{equation}\label{eq:Vk}
+  V_k(F,\omega)=\sum_{r=0}^{k-1}\E[\kappa^r\eta^rF]\,\E[\partial_{w^r}F],
+\end{equation}
+with total derivatives at fixed coins; by Stein, $\E\partial_{w^r}F=\E[w^rF]/v_r$. Split
+$\kappa^r=\kappa^r_{\mathrm{ev}}+\kappa^r_{\mathrm{odd}}$ according to the parity of the own-coin monomials. Then
+$V_k=V_T+V_B$ with $V_T=\sum_r\E[\kappa^r_{\mathrm{ev}}\eta^rF]\E\partial_rF$ and
+$V_B=\sum_r\E[\kappa^r_{\mathrm{odd}}\eta^rF]\E\partial_rF$. For $k=2$ this is \eqref{eq:VF}.
+
+\begin{theorem}[Theorem F$_k$]\label{thm:Fk}
+Under Hypothesis~\ref{hyp:K} there is $C=C(K,k)$ such that for every $A\in\cA_n$,
+$M(A)\ge\min\{n^{3/2},\,n\sqrt d\,V_k(F,\omega)-Cn^{5/4}\}$.
+\end{theorem}
+This is Theorem~\ref{thm:main}. By Section~\ref{sec:casesplit}, assume $M\le n^{3/2}$, so that \eqref{eq:normbounds} holds; these
+are the only inputs about $A$.
+
+\subsubsection{Cube vectors, labels and exact identities}\label{sec:labels}
+Let $X^\circ_i=F(-c_i;\text{fields}_i)$ (the own flip), and let $\hat X$ be the scheme run on $-W$ with seeds $-c$,
+so that $\hat w^r=W(\omega_r(-c^{<r};\hat w^{<r})\odot\eta^r)$. Then $X,X^\circ,\hat X\in[-1,1]^n$,
+$M(A)\ge\tfrac12|\E Q(X)-\E Q(\hat X)|$, and with the even/odd parts $F^e,F^o$ of $F$ under $c\mapsto-c$,
+\[
+  T_R:=\tfrac12(\E Q(X)-\E Q(X^\circ))=\sum_{i\ne j}a_{ij}\E[F^o_iF^e_j],\qquad B_R:=\E Q(X^\circ)-\E Q(\hat X)
+\]
+(Lemma~\ref{lem:ownflip}).
+
+\emph{Labels.} Expand each $\omega_r$ in the monomials $m_S(c^{<r})=\prod_{a\in S}\eta^a$, $S\subseteq\{0,\dots,r-1\}$.
+\emph{Freeze} the even monomials ($|S|$ even) at their true values; they are invariant under $c\mapsto-c$. Give each
+odd monomial $S$ a \emph{label} $\lambda_S$, shared by all weights, and write
+\[
+  \kappa^r(\lambda)=\sum_{S\text{ even}}\mathrm{coef}^r_S\,m_S(c)+\sum_{S\text{ odd}}\mathrm{coef}^r_S\,\lambda_S,
+\]
+with coefficients that are functions of the fields, recomputed from $w^{<r}(\lambda)$. Let
+$f(\lambda)=\E Q(G(\text{fields}(\lambda)))$ with $G_i=F(-c_i;\cdot)$. Since $m_S(-c)=(-1)^{|S|}m_S(c)$, $X^\circ$
+corresponds to $\lambda_S=m_S(c)$ and $\hat X$ to $\lambda_S=-m_S(c)$. With independent Rademacher labels $\pi_S$,
+$f(\pi)=f(-\pi)$, so
+\begin{equation}\label{eq:swapk}
+  B_R=[f(m(c))-f(\pi)]-[f(-m(c))-f(-\pi)]
+\end{equation}
+(the $k$-label forms of Lean \texttt{QuadStep3.label\_weight\_neg} and \texttt{swap\_decomp}).
+
+\subsubsection{Gaussianisation}
+\begin{lemma}[Lemma 2$_k$]\label{lem:gaussk}
+Replacing each fresh coordinate $\eta^r_m$ ($r\ge1$) by an independent $N(0,1)$ variable $\xi^r_m$, in the fields and
+in the multi-affinely extended own slots, changes each of $\E Q(X)$, $\E Q(X^\circ)$, $\E Q(\hat X)$ (and every hybrid
+below) by at most $Cn^{5/4}$.
+\end{lemma}
+\begin{proof}
+As in Lemma~\ref{lem:gauss2}, one coordinate at a time. A coordinate $y^r_m$ enters the own slot of $m$ (affinely), the
+$w^r$-weight of $m$ (through $W_{\cdot m}$, affinely), and, by (S1), later weights and fields through chains. Each
+derivative of a local variable of $i\ne m$ is an entry of an $m$-direction (Lemma~\ref{lem:D} below), so by (D3) the bound
+$\|A\|\|p^{(a)}\|\|r^{(b)}\|\le Cn^{3/4}n^{-1/2}$ of Lemma~\ref{lem:gauss2} holds per coordinate; the own entry pairs with
+an order-two vector and costs $\sum_j|a_{mj}||r^{(2)}_j|\le C$. There are $(k-1)n$ coordinates.
+\end{proof}
+From now on all fresh coins are Gaussian, $\xi^r$; $\eps$ stays Rademacher.
+
+\subsubsection{Directions}
+\begin{lemma}[Lemma D$_k$: $l$-directions]\label{lem:D}
+Moving one coin of $l$ moves the fields of every $m\ne l$ along vectors of two kinds: \emph{length one},
+$W_{\cdot l}$ times a bounded function of $(c_l,\text{fields}_l)$; and \emph{chains}
+$V=W\diag(\xi^r\odot g)\,u$, where $u$ is an $l$-direction moving only stages $<r$ and $g=\partial\omega_r$ is
+evaluated at fields of stages $<r$. Call these vectors, and their multiples by bounded functions of $(c_l,\text{fields}_l)$,
+the \emph{$l$-directions} $\cD_l$. For $v,v^{(1)},\dots\in\cD_l$ and all $p$:
+\begin{enumerate}[label=(D\arabic*)]
+\item $\E\|v\|^{2p}\le C$;
+\item $\E v_i^{2p}\le Cd^{-p}$ for every $i$;
+\item $\E\|v^{(1)}\had\cdots\had v^{(q)}\|^2\le Cnd^{-q}$;
+\item[(D2$'$)] for a chain $V$ and a direction $v'$, $\partial_{v'}V$ has entries of order $d^{-1}$ in $L^p$ and
+  $\E\|\partial_{v'}V\|^2\le C/d$. Only directions $v'$ of stages $<r$ act on $V$, and these carry no $\xi^r$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For $W_{\cdot l}$ all of this is exact. By (S1) neither $u$ nor $g$ involves $\xi^r$, so conditionally on the coins
+of stages $<r$, $V=W\diag(g\had u)\xi^r$ is a centred Gaussian vector, with entry variances
+$\sum_mW_{im}^2g_m^2u_m^2\le(K^2/d)\|u\|^2$ and covariance trace $\sum_mg_m^2u_m^2\le K^2\|u\|^2$. For a Gaussian
+vector $Y$ with covariance $\Sigma$, $\E\|Y\|^{2p}\le C_p(\tr\Sigma)^p$ and $\E Y_i^{2p}\le C_p\Sigma_{ii}^p$. By
+induction on the length (at most $k$), using (D1) for $u$, this gives (D1) and (D2) for $V$. (D3) follows from (D2) by
+Hölder entrywise. For (D2$'$), $\partial_{v'}V=W\diag(\xi^r\odot\partial g\odot v')u+W\diag(\xi^r\odot g)\partial_{v'}u$;
+the first term is conditionally Gaussian with entry variance
+$\sum_mW_{im}^2(\partial g)^2v_m'^2u_m^2\le K^2d^{-1}\sum_mv_m'^2u_m^2$, whose expectation is $\le Cd^{-2}$ by (D2), and the
+second is handled by induction. Higher moments follow from \ref{T:hyper}, the chains being Gaussian chaoses of degree
+at most $k$.
+\end{proof}
+
+For $k=3$ the directions are explicit: moving $\eps_l$ moves $z$ by $2W_{\cdot l}$, $w^1$ by $2\Gamma^1_{\cdot l}$
+(plus $2W_{\cdot l}\beta_l\xi^1_l$ when $l$'s $w^1$-weight carries $\eps_l$), and $w^2$ by
+$2\Gamma^{z2}_{\cdot l}+2\Gamma^3_{\cdot l}+2W_{\cdot l}e_l\xi^1_l\xi^2_l$, where $\Gamma^1=W\diag(\xi^1\odot\partial_z\kappa^1)W$,
+$\Gamma^{z2}=W\diag(\xi^2\odot\partial_z\kappa^2)W$, $\Gamma^2=W\diag(\xi^2\odot\partial_{w^1}\kappa^2)W$ (the
+\emph{chain}), $\Gamma^3=W\diag(\xi^2\odot\partial_{w^1}\kappa^2)\Gamma^1$ (the $3$-path), and $e_l$ is the coefficient of
+$\eps\eta^1$ in $\kappa^2_l$.
+
+\subsubsection{Laws of large numbers and field sums}
+For a hybrid index $l$ (Section~\ref{sec:Bk}), $P^{(l)}$ denotes the $l$-th hybrid law and $\E^{(l)}$ its expectation; for
+the own-flip part a single law is used.
+
+\begin{lemma}[Lemma 4$_k$: reverse conditioning]\label{lem:llnk}
+Let $u_i=\phi(c_i;\text{fields}_i)$ be multi-affine in the own coins with $C^3$ coefficients, let $r\in[-1,1]^n$ be
+any weight vector and $S=\sum_ir_iu_i$. Uniformly over $r$ and over the hybrid laws: (i) $\Var S\le Cn^{3/2}$;
+(ii) $|\E u_i-\bar u|\le Cn^{-1/4}$ for every $i$, hence $|\E S-\bar u\sum_ir_i|\le Cn^{3/4}$.
+\end{lemma}
+\begin{proof}
+By induction on $k$; $k=2$ is Lemma~\ref{lem:lln2} (the weights $r_i$ enter only through $|r_i|\le1$).
+\emph{Last stage.} Given the coins of stages $<k-1$, by \ref{T:poinc} in $\xi^{k-1}$:
+$\partial_{\xi^{k-1}_m}S=r_m\partial_{\eta^{k-1}}u_m+\kappa^{k-1}_m(W^\top(r\had\partial_{w^{k-1}}u))_m$, so
+$\Var(S\mid\cdot)\le C(n+\|W\|^2n)\le Cn^{3/2}$; stage $k-1$ influences nothing later. Given the earlier coins,
+$w^{k-1}_i\sim N(0,v_{k-1,i})$ exactly, with $v_{k-1,i}=d^{-1}\sum_{m\ne i}(\kappa^{k-1}_m)^2$, so
+$\E[S\mid\cdot]=\sum_ir_i\hat\phi(c_i^{<k-1};\text{fields}^{<k-1}_i;v_{k-1,i})$ with $\hat\phi$ Lipschitz in the variance.
+\emph{Freeze the variance first.} $v_{k-1,i}-v_{k-1}=d^{-1}\sum_m((\kappa^{k-1}_m)^2-v_{k-1})+O(d^{-1})$, and
+$(\kappa^{k-1})^2$ is local in the $(k-1)$-stage world, so the induction hypothesis gives
+$\E(v_{k-1,i}-v_{k-1})^2\le Cd^{-2}(n^{3/2}+(n^{3/4})^2)\le Cn^{-1/2}$. Replacing $v_{k-1,i}$ by $v_{k-1}$ costs
+$\le Cn\cdot n^{-1/4}$ in mean and $\le(\sum_i\|\hat\phi(v_{k-1,i})-\hat\phi(v_{k-1})\|_{L^2})^2\le Cn^{3/2}$ in variance.
+\emph{Recurse.} $\sum_ir_i\hat\phi(\cdot;v_{k-1})$ is a weighted sum of local functions in the $(k-1)$-stage world;
+apply the induction hypothesis and combine by the law of total variance.
+\emph{Hybrid laws.} Every hybrid weight has the same conditional mean square $\sum_S(\mathrm{coef}^r_S)^2$ given the
+fields, because labels and frozen monomials are $\pm1$ or have second moment $1$; so the constants are uniform.
+\end{proof}
+
+\begin{remark}
+A global Poincaré inequality in all fresh coins fails: for $k=3$ the chain Jacobian
+$\partial w^2/\partial\xi^1=\Gamma^2\diag(\alpha)$ can have norm of order $\|W\|^2\asymp n^{1/2}$. This is why the
+conditioning runs backwards from the last seed.
+\end{remark}
+
+\begin{lemma}[Lemma H$_k$: field sums under hybrid laws]\label{lem:H}
+For bounded local $f$ and the local $G$: $\sum_l\E^{(l)}[(Wf)_l^2]\le Cn^{3/2}$ and
+$\sum_l\E^{(l)}[(AG)_l^2]\le Cn^{5/2}$.
+\end{lemma}
+\begin{proof}
+Fix $l$ and work under $P^{(l)}$; write $\E X^2=\Var X+(\E X)^2$. Since $\sqrt d(Wf)_l=\sum_ja_{lj}f_j$ has weights in
+$[-1,1]$, Lemma~\ref{lem:llnk}(i) gives $\Var(Wf)_l\le Cn^{1/2}$. By Lemma~\ref{lem:llnk}(ii),
+$\E(Wf)_l=\bar f(W\mathbf1)_l+\sum_jW_{lj}\delta_j$ with $|\delta_j|\le Cn^{-1/4}$, and
+$|\sum_jW_{lj}\delta_j|\le\|W_{l\cdot}\|\|\delta\|\le Cn^{1/4}$. Summing over $l$ and using
+$\|W\mathbf1\|^2\le9n^{3/2}$ gives the first bound. For $(AG)_l$ the same argument gives $\Var\le Cn^{3/2}$ and a
+mean $\bar G(A\mathbf1)_l+O(n^{3/4})$, and $\|A\mathbf1\|^2\le8n^{5/2}$. Each bound is uniform in the law.
+\end{proof}
+
+\begin{lemma}[Lemma W: whitened field sums]\label{lem:W}
+For every $l$-direction $u$ of length $q\ge1$ ($q=1$ means $u=W_{\cdot l}$) and every bounded local $f$ with
+bounded field derivatives, $\sum_l\E^{(l)}(u_{\cdot l}^{\top}f)^2\le Cn^{3/2}$.
+\end{lemma}
+\begin{proof}
+By induction on $q$; $q=1$ is Lemma~\ref{lem:H}. For $q\ge2$ write $u=W\diag(\xi^{r'}\odot g')u'$ with $u'$ of length
+$q-1$. Then $u_{\cdot l}^{\top}f=\sum_m\xi^{r'}_mc'_m$ with $c'_m=g'_mu'_m(Wf)_m$. Since $f$ may depend on
+$\xi^{r'}$, use \ref{T:div} (not \ref{T:dec}), for each $l$:
+\begin{itemize}
+\item $\E\|c'\|^2$: for $q=2$, $u'=W_{\cdot l}$ and this is $\le(C/d)\|Wf\|^2\le(C/d)\|W\|^2K^2n=Cn^{1/2}$
+  deterministically. For $q\ge3$, decouple $u_m'^2$ by \ref{T:dec} in its own last coin, which is legitimate because
+  that coin is not $\xi^{r'}$; again $\le Cn^{1/2}$.
+\item $\|\nabla c'\|_F^2$: $\partial_{\xi^{r'}_{m''}}(Wf)_m=\sum_pW_{mp}f'_pW_{pm''}\kappa_{m''}+(\text{chains})$, so the main
+  part is $\sum_mu_m'^2\|(WF'W)_{m\cdot}\|^2\le(C/d)\|WF'W\|_F^2\le(C/d)\|W\|^2\|F'W\|_F^2\le Cn^{1/2}$, with
+  $F'=\diag(f')$ (decouple $u'$ for $q\ge3$).
+\item $\nabla\cdot c'=\sum_mg'_mu'_m\partial_{\xi^{r'}_m}(Wf)_m$. The diagonal hit is
+  $\partial_{\xi^{r'}_m}(Wf)_m=\kappa^{r'}_m\bar F'+\chi_m$ with $\bar F'=d^{-1}\sum_pf'_p$ ($|\bar F'|\le C$) and $\chi_m$ a
+  chain diagonal. The $\chi_m$ are not conditionally Gaussian, because $f'$ depends on the later coin; apply
+  \ref{T:div} to them as a $\xi$-linear form. The square term is $(C/d)\|W\|^2\|F'W\|_F^2\le Cn^{1/2}$, the gradient
+  term is smaller, and the divergence correction $\sum_m(d^{-1}(Wf'')_m(W(g''\kappa))_m)^2$ is bounded using the
+  entrywise row bound $|(W(g''\kappa))_m|\le\sum_p|W_{mp}|C\le C\sqrt n$:
+  it is $\le d^{-2}Cn\|Wf''\|^2\le d^{-2}Cn\|W\|^2n\le Cn^{1/2}$. (Two $\ell^2$ norms alone would only give $Cn$.) So
+  $\nabla\cdot c'=\bar F'\,(u'^{\top}_{\cdot l}f_2)+\sum_mg'_mu'_m\chi_m$ with $f_2=g'\kappa^{r'}$ bounded and local.
+  The first part satisfies the induction hypothesis, giving $\sum_l\le Cn^{3/2}$; the second is
+  $\le\|u'\|(\sum\chi^2)^{1/2}$, of second moment $\le Cn^{1/2}$ per $l$.
+\end{itemize}
+Summing over $l$: $\sum_l\E^{(l)}(u_{\cdot l}^{\top}f)^2\le n\cdot Cn^{1/2}+n\cdot Cn^{1/2}+Cn^{3/2}$.
+\end{proof}
+
+\begin{lemma}[Lemma O: own-type linear forms]\label{lem:O}
+Let $V=W\diag(\xi^r\odot g)u$ be a chain $l$-direction of length $q\ge2$, with $u$ of length $q-1$, and let $h$ be a
+local vector with bounded field derivatives. Put $U_l=\sum_iW_{il}V_{il}h_i$. Then
+\[
+  \sum_l\E^{(l)}U_l^2\le Cn^{1/2}\qquad\text{and}\qquad\E^{(l)}V_{ll}^2\le C/d\ \text{ for every }l.
+\]
+\end{lemma}
+\begin{remark}
+Only the summed form is claimed. A per-$l$ bound $\E U_l^2\le Cn^{-1/2}$ would need \ref{T:dec} applied to
+$u^{\top}f$ with $f=g\kappa^r$, which is illegitimate for $q\ge3$ because $f$ depends on the last coin of $u$; the
+correct per-$l$ quantity is $O(n^{-1/2})$ only on average over $l$. Every use needs only the sum: each use is
+$\sum_l\E|Y_l\sqrt dU_l|$ with $Y$ of bounded moments, and
+$\sum_l\E|Y_l\sqrt dU_l|\le C\sqrt d\sqrt n(\sum_l\E U_l^2)^{1/2}\le Cn^{5/4}$.
+\end{remark}
+\begin{proof}
+Write $U_l=\sum_m\xi^r_mc_m$ with $c_m=g_mu_mX_m$ and $X=W\diag(h)We_l$, so $\|X\|\le\|W\|K\le Cn^{1/4}$. Apply
+\ref{T:div} in $\xi^r$, for each $l$, under $P^{(l)}$.
+\begin{itemize}
+\item $\E\|c\|^2$: for $q=2$, $u_m^2\le C/d$ and $\E\|c\|^2\le(C/d)Cn^{1/2}$. For $q\ge3$ write
+  $u_m=\xi^{r'}\cdot a^{(m)}$ with $a^{(m)}$ independent of $\xi^{r'}$ (it is built from $g',u'$ and $W$, functions of
+  stages $<r'$), and apply \ref{T:dec} to $\E[u_m^2X_m^2]$; the second-derivative terms contribute $\le Cn^{-1/2}$ in
+  total, and the recursion has depth $\le k$. So $\E\|c\|^2\le Cn^{-1/2}$ for every $l$.
+\item $\|\nabla c\|_F^2$: $\partial_{\xi^r_{m'}}c_m=g_mu_m\kappa^r_{m'}T_{mm'}$ plus own-slot and chain terms, with
+  $T=W\diag(W_{\cdot l}\had h')W$. For $q=2$, $\sum_{m,m'}u_m^2T_{mm'}^2\le(C/d)\|T\|_F^2\le(C/d)\|W\|^2\|W_{\cdot l}\had
+  h'\|^2\le Cn^{-1/2}$; for $q\ge3$ decouple $u_m^2$ as above. Own slots contribute $\le Cn^{-1}$, chain parts one
+  more direction factor.
+\item $\nabla\cdot c=\sum_mg_mu_m\partial_{\xi^r_m}X_m$. The move $\partial_{\xi^r_m}$ shifts $w^r_i$ by $W_{im}\kappa^r_m$
+  plus chains, so $\nabla\cdot c=d^{-1}(W_{\cdot l}^{\top}h')(u_{\cdot l}^{\top}f)+\rho_l$, $f=g\kappa^r$, where
+  $\rho_l=\sum_mg_mu_m\chi'_m$ collects the chain diagonals $\chi'_m=\sum_iW_{mi}h'_i(\mathrm{chain})_{im}W_{il}$. These are
+  not conditionally Gaussian ($h'$ depends on the later coin), so apply \ref{T:div} to $\chi'$: the square term gives
+  $\sum_m\E\chi_m'^2\le(C/d)\|W\|^2\|W_{\cdot l}\had h'\|^2\le Cn^{-1/2}$, and the divergence correction, of type
+  $d^{-1}(Wh'')_m(W(g''\kappa))_m$, is $\le Cn^{-1/2}$ per $l$ after summing over $m$, using the entrywise row bound
+  $|(W(g''\kappa))_m|\le C\sqrt n$. So $\E^{(l)}\rho_l^2\le Cn^{-1/2}$. With $|W_{\cdot l}^\top h'|\le C\sqrt n$ and
+  Lemma~\ref{lem:W},
+  $\sum_l\E^{(l)}(\nabla\cdot c)^2\le(Cn/d^2)\sum_l\E^{(l)}(u_{\cdot l}^{\top}f)^2+n\,Cn^{-1/2}\le Cn^{1/2}$.
+\end{itemize}
+Combining, $\sum_l\E^{(l)}U_l^2\le n\,Cn^{-1/2}+n\,Cn^{-1/2}+Cn^{1/2}$. Finally $V_{ll}=\sum_mW_{lm}\xi^r_mg_mu_m$ is
+conditionally Gaussian with variance $\le(K^2/d)\|u\|^2$, and $\E^{(l)}\|u\|^2\le C$.
+\end{proof}
+
+\subsubsection{The cavity parity lemma}
+Fix a hybrid index $l$. Let $\cC_l$ be the $\sigma$-algebra of all randomness except the coins
+$c_l=(\eps_l,\xi^1_l,\dots,\xi^{k-1}_l)$ of $l$. (The $\pi$-labels of $l$ are absent at the base; where they appear they
+are independent of everything and are handled exactly.)
+
+\emph{Vertex-$l$ contributions.} Put $t_0=\eps_l$ and $t_r=\kappa^r_l\xi^r_l$ for $r\ge1$, where $\kappa^r_l$ is
+$l$'s base weight: constants plus frozen even monomials of $c_l^{<r}$, with coefficients that are functions of
+$\text{fields}_l$. Every field $w^{r'}_m$ ($m\ne l$) equals its cavity value plus $W_{ml}t_{r'}$ plus chain terms
+driven by $t_{r''}$, $r''<r'$. The fields at $l$ depend on $t$ only through \emph{return paths}:
+$\text{fields}_l(t)-\text{fields}_l(0)=O(d^{-1/2})$ in $L^p$.
+
+\begin{lemma}[Lemma C: cavity parity]\label{lem:C}
+Let $\Phi=\Phi(\text{fields}(t))$ be a function of the fields of the vertices $m\ne l$ that contains no own slot of
+$l$. Let $P=P(c_l;f)$ be a polynomial in $c_l$ whose coefficients are bounded smooth functions of a field argument
+$f$ (and may contain $\cC_l$-measurable factors with all moments), evaluated at $f=\text{fields}_l(t)$. Write
+$t_a=t_a(c_l;f)$ and $f_0=\text{fields}_l(0)$, which is $\cC_l$-measurable. All norms are $L^p$ norms, and sups are
+over the segment from $0$ to $t$; $\partial_a$ is the variation of $\Phi$ along the $l$-directions driven by $t_a$,
+chains included.
+\begin{enumerate}[label=(C\arabic*)]
+\item If $\E[P(c_l;f)\mid\cC_l]=0$ for every $f$, then $|\E[P\Phi]|\le C(\sup_a\|\partial_a\Phi\|+d^{-1/2}\|\Phi\|)$.
+\item[(C2$'$)] If moreover $\E[P(c_l;f)\,t_a(c_l;f')\mid\cC_l]=0$ for every $f$, $f'$ and every $a$, then
+  \[|\E[P\Phi]|\le C\bigl(\sup_{a,b}\|\partial_a\partial_b\Phi\|+d^{-1/2}\sup_a\|\partial_a\Phi\|+d^{-1}\|\Phi\|\bigr).\]
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) \emph{Return path.} $\text{fields}_l$ depends on $t$ only through the weights of the other vertices:
+$\Delta:=\text{fields}_l(t)-f_0=\sum_aR_at_a+E_2$, with $R_a=\sum_mW_{lm}\xi_m\partial\kappa_m(\mathrm{dir}_a)_m$ (one
+component per stage). $R_a$ is $\cC_l$-measurable, since the directions at $t=0$ and the coins of $m\ne l$ are cavity
+quantities; it is conditionally Gaussian with variance $\le(C/d)\E\|\mathrm{dir}_a\|^2$, so $\|R_a\|\le Cd^{-1/2}$. The
+second-order term $E_2$ is a Gaussian form with entries $\sum_mW_{lm}\xi_m\partial^2\kappa_m(\mathrm{dir})_m^2$, so
+$\|E_2\|\le Cd^{-1}$. No fixed point is needed: by (S1), $t_r=\kappa^r_l(c_l^{<r};\text{fields}_l^{<r})\xi^r_l$ depends
+only on fields of stages $<r$, which depend only on $t_{<r}$; so $t$ is defined stage by stage, and
+$\Delta=O(d^{-1/2})$ follows by induction on the stage.
+
+(ii) \emph{Expand.} Write $P=P_0+\partial_fP_0\cdot\Delta+O(\Delta^2)$ with $P_0=P(c_l;f_0)$,
+$t=\hat t+\partial_f\hat t\cdot\Delta+O(\Delta^2)$ with $\hat t=t(c_l;f_0)$, and
+$\Phi(t)=\Phi(0)+\sum_a\partial_a\Phi(0)t_a+O(|t|^2\partial^2\Phi)$. Then
+\[
+  \E[P\Phi]=\E[P_0\Phi(0)]+\E[P_0\partial_a\Phi(0)\hat t_a]+\E[\partial_fP_0\cdot\textstyle\sum_aR_a\hat t_a\,\Phi(0)]+\text{rest}.
+\]
+
+(iii) \emph{The three leading terms vanish.} $\E[P_0\Phi(0)]=\E[\Phi(0)\E[P(c;f_0)\mid\cC_l]]=0$ by (C1) at $f=f_0$.
+$\E[P_0\hat t_a\partial_a\Phi(0)]=0$ by (C2$'$) at $f=f'=f_0$. And
+$\E[\partial_fP_0R_a\hat t_a\Phi(0)]=\E\bigl[R_a\Phi(0)\,\partial_f\E[P(c;f)t_a(c;f_0)\mid\cC_l]\big|_{f=f_0}\bigr]=0$:
+here the identity (C2$'$) is differentiated in the first argument $f$ alone, keeping $f'=f_0$, which is why (C2$'$)
+must hold for independent $f,f'$. Without this step the term is $d^{-1/2}\|\Phi\|$, which for the first-order bulk is
+$Cn^{3/4}$ per vertex and $n^{7/4}$ in total.
+
+(iv) \emph{The rest.} Every remaining term carries at least two of the small factors $\{\partial\Phi$ (one gain, of
+relative size $n^{-1/2}$), $R$ or $\Delta$ ($d^{-1/2}$), $E_2$ ($d^{-1}$)$\}$:
+$\E[P_0O(\hat t^2)\partial^2\Phi]\le C\sup\|\partial^2\Phi\|$;
+$\E[\partial_fP_0\Delta\,\hat t\,\partial\Phi]\le Cd^{-1/2}\sup\|\partial\Phi\|$;
+$\E[P_0\partial_a\Phi\,(\partial_f\hat t_a\cdot\Delta)]\le Cd^{-1/2}\sup\|\partial\Phi\|$;
+$\E[(O(\Delta^2)+\partial_fP_0E_2)\Phi(0)]\le Cd^{-1}\|\Phi\|$. The third item is bounded absolutely; moving
+$\xi^{r''}_l$ into the prefactor would not give (C2$'$) for it (for $P=\eps\xi^1$ with $\kappa^3_l$ containing the
+frozen monomial $\eps\xi^1$, $\E[P\xi^3t_3]\ne0$), which is why it is bounded absolutely.
+
+Under (C1) only, the same expansion stops one order earlier, and the return-path term
+$\E[\partial_fP_0\Delta\,\Phi(0)]$ is $\le Cd^{-1/2}\|\Phi\|$.
+\end{proof}
+
+\emph{Orthogonality, checked for every $P$ that occurs.} The expectation is over $c_l$ given $\cC_l$. Gaussian and
+Rademacher coins share the facts used: odd moments vanish and $\E[m_Sm_T]=\delta_{ST}$. Every check uses only the coin
+monomials; the coefficients are arbitrary functions of the field arguments, so (C1) and (C2$'$) hold identically in
+$f$ and $f'$.
+\begin{itemize}
+\item \emph{First-order label terms}, $P=m_S(c_l)\xi^r_l\,b(\text{fields}_l)$ with $S$ odd, $S\subseteq\{0,\dots,r-1\}$:
+  $\E P=0$ since $\xi^r_l$ appears once; $\E[Pt_0]=\E[m_S\xi^r\eps]=0$ likewise; for $r'\ne r$, $\E[Pt_{r'}]=0$ since
+  $\xi^{r'}$ appears once ($\kappa^{r'}_l$ contains no $\xi^{r'}$, and $m_S,\xi^r$ contain none); and
+  $\E[Pt_r]=b(f)\E[m_S(\xi^r)^2\kappa^r_l(f')]=b(f)\sum_{T\text{ even}}\mathrm{coef}_T(f')\E[m_Sm_T]=0$ since $S$ is odd and $T$
+  even. So (C2$'$) holds.
+\item \emph{Second-order label terms}, $P=(\lambda_S\lambda_{S'})\xi^r_l\xi^{r'}_l\,b$: $X^\circ$-labels with $S\ne S'$
+  give $m_{S\triangle S'}$, even and non-empty; with $S=S'$ they give $\prod_{a\in S}(\xi^a)^2-1$ for Gaussian coins,
+  against $\pi_S^2=1$; $\pi$-labels give products of independent $\pi$'s. In each case $\E P=0$: either $\xi^r$ or
+  $\xi^{r'}$ appears once, or ($r=r'$) $\E m_{S\triangle S'}=0$, or $\E[\prod\xi^2-1]=0$. So (C1) holds.
+\end{itemize}
+Frozen monomials enter $\Phi$ only through $t_r=\kappa^r_l\xi^r_l$, i.e.\ only as coefficients of a field move along
+$W_{\cdot l}$, which is itself a gain. Lemma C never asks which coin is spent; it only needs the orthogonality of $P$ to
+$1$ and to each $t_a$, identically in the field arguments.
+
+\subsubsection{Variations of the bulk object}
+\begin{lemma}[size of variations]\label{lem:var}
+Let $U$ be an $l$-direction, and let $\Phi=\sum_{i\ne l}U_{il}\,\partial G_i\,(AG^{(-l)})_i$, where $G^{(-l)}$ is $G$
+with entry $l$ set to $0$ and $\partial G$ is a field derivative of $G$. Then, uniformly in the hybrid law, for
+$l$-directions $v,v'$:
+\[
+  \|\Phi\|\le Cn^{5/4},\qquad\|\partial_v\Phi\|\le Cn^{3/4},\qquad\|\partial_v\partial_{v'}\Phi\|\le Cn^{1/4}.
+\]
+\end{lemma}
+\begin{proof}
+$|\Phi|\le\|U_{\cdot l}\|\|AG\|\le C\|A\|\sqrt n$. Expanding by the product rule, with $\psi=\partial G\had AG$ and
+$\|AG\|\le\|A\|\sqrt n$, the first variation consists of $\|U\had v\|\|AG\|\le(nd^{-2})^{1/2}n^{5/4}$,
+$\|U\|\|A\|\|v\|\le n^{3/4}$ and $\|\partial_vU\|\|AG\|\le d^{-1/2}n^{5/4}$, by (D1)--(D3), (D2$'$). The second
+variation consists of
+\begin{itemize}
+\item $U\cdot(G'''\had v\had v')\had AG\le\|U\had v\had v'\|\|AG\|\le(nd^{-3})^{1/2}Cn^{5/4}=Cn^{1/4}$;
+\item $U\cdot(G''\had v)\had A(G'\had v')\le\|U\had v\|\|A\|\|v'\|\le Cn^{-1/2}n^{3/4}$;
+\item $U\cdot G'\had A(G''\had v\had v')\le\|U\|\|A\|\|v\had v'\|\le Cn^{3/4}n^{-1/2}$;
+\item $(\partial_vU)\cdot(G''\had v')\had AG\le\|\partial_vU\had v'\|\|AG\|\le(nd^{-3})^{1/2}n^{5/4}$;
+\item $(\partial_vU)\cdot G'\had A(G'\had v')\le\|\partial_vU\|\|A\|\|v'\|\le d^{-1/2}n^{3/4}$;
+\item $(\partial_v\partial_{v'}U)\cdot\psi\le\|\partial^2U\|\|AG\|\le Cd^{-1}n^{5/4}$;
+\item derivatives of a direction along another direction are again $l$-directions with an extra $d^{-1/2}$ (D2$'$).
+\end{itemize}
+Each is $\le Cn^{1/4}$. Since $\partial_vU$ arises only with $v$ moving earlier stages, (D2$'$) applies and the
+conditional Gaussianity is not spoilt by a $v$ depending on the coin of $U$.
+\end{proof}
+
+\subsubsection{The own-flip part}\label{sec:Tk}
+\begin{lemma}[Lemma 3$_k$: chains in $T$]\label{lem:3k}
+Let $p_i$ and $r_j$ be local with bounded moments and $V^{(i)}$ a chain $i$-direction. Then
+$\sum_{i\ne j}a_{ij}\E[p_ir_jV^{(i)}_j]=O(n^{5/4})$.
+\end{lemma}
+\begin{proof}
+Per $i$ the sum is $\sqrt d\,\E[p_iU_i]$ with $U_i=\sum_jW_{ij}r_jV^{(i)}_j$. By Lemma~\ref{lem:O} (with $l\to i$, $h\to r$,
+a single law) and Cauchy--Schwarz over $i$, $\sum_i\sqrt d\,\E|p_iU_i|\le C\sqrt d\sqrt n(\sum_i\E U_i^2)^{1/2}\le
+C\sqrt d\sqrt n\,n^{1/4}=Cn^{5/4}$.
+\end{proof}
+This replaces, for every path length, the middle-coin integration by parts that suffices for $k=2$; it is a per-vertex
+inner product, so no Hadamard or trace form arises.
+
+\begin{proposition}\label{prop:Tk}
+$T_R=n\sqrt d\,V_T+O(n^{5/4})$, i.e.\ $\E Q(X)-\E Q(X^\circ)=2n\sqrt d\,V_T+O(n^{5/4})$.
+\end{proposition}
+\begin{proof}
+After Lemma~\ref{lem:gaussk}, $T=\sum_{i\ne j}a_{ij}\E[F^o_iF^e_j]$ with $F^o_i=\sum_{S\text{ odd}}m_S(c_i)F_S(\text{fields}_i)$.
+Fix an odd $S$ and let $r=\max S$. The coin $\eta^r_i$ is absorbed by one link into a field of $j$: for $r=0$
+(so $S=\{0\}$) by interpolation in $\eps_i$ (Lemma~\ref{lem:tools2}(b)), which moves $z_j$ by $W_{ji}$; for $r\ge1$ by
+integration by parts in $\xi^r_i$, which moves $w^r_j$ by $W_{ji}\kappa^r_i$. Since $a_{ij}W_{ji}=d^{-1/2}$, the
+leading term is $d^{-1/2}\E[m_{S\setminus r}(c_i)\kappa^r_iF_S^{(i)}\,\partial_{w^r}F^e_j]$. The remaining own-coin factors
+of $i$ pair off with the weight: $\E[m_{S\setminus r}\kappa^r_i\mid\text{fields}]=\mathrm{coef}^r_{S\setminus r}$, since
+$\E[m_{S\setminus r}m_T]=\delta_{S\setminus r,T}$ for Rademacher and Gaussian coins alike, and $S\setminus r$ is even.
+Summing over $S$ and pairs and applying Lemma~\ref{lem:llnk} as in \eqref{eq:T}, the leading terms give
+$n^2d^{-1/2}V_T+O(n^{5/4})$, since $\E[\kappa^r_{\mathrm{ev}}\eta^rF]=\sum_{T\text{ even}}\E[\mathrm{coef}^r_TF_{T\cup\{r\}}]$
+and odd parts of $\partial F^e$ average to zero.
+
+The other terms fall into the classes of Section~\ref{sec:Fown}: terms with two links carry $d^{-1}$ per pair and are $O(n)$;
+the interpolation shifts (replacing $\E_\theta$ by $\E$, and the other own coins of $i$ moving fields of $j$ by
+$O(d^{-1/2})$) are $O(n)$ by the per-pair shift with $W_{\cdot i}$ replaced by any $i$-direction, valid by (D2); the
+coins of $j$ absorbed into fields of $i$ give $\E[\partial F^o]=0$ up to per-pair shifts, $O(n)$; and every
+multi-path (the absorbed coin moving a field of $j$, or a field of $i$ itself, through a chain) is
+$O(n^{5/4})$ by Lemma~\ref{lem:3k}. A chain returning to $i$ itself gives terms
+$\sum_i\E[V^{(i)}_{ii}\,p_i\,(Ar)_i]$, which are at most $Cd^{-1/2}\sqrt n\,(\E\|Ar\|^2)^{1/2}\le Cn^{5/4}$ by
+$\E (V^{(i)}_{ii})^2\le C/d$ (Lemma~\ref{lem:O}), Hölder, and $\E\|Ar\|^2\le\|A\|^2\E\|r\|^2\le Cn^{5/2}$.
+\end{proof}
+
+\subsubsection{The sign-swap part}\label{sec:Bk}
+\emph{Hybrids.} Order the vertices. Vertices $m<l$ carry the $X^\circ$-labels $(m_S(c_m))_S$; vertices $m>l$ carry
+$(\pi_{S,m})_S$. At the base, vertex $l$ has the weights $\kappa^r_l$ (constants plus frozen even monomials), and its
+labels enter only through the perturbations
+\[
+  \delta_r=s\sum_{S\text{ odd}\subseteq\{0,\dots,r-1\}}\mathrm{coef}^r_S\,\lambda_{S,l},\qquad r\ge1,
+\]
+one per weight stage. The map $\phi_l(\delta)=Q(G(\text{fields}(\delta)))$ moves $w^r$ by $\delta_r\xi^r_lW_{\cdot l}$
+and all later stages by the induced chains. Expand to second order with a third-order remainder. The zeroth orders of
+the two hybrids agree, and the first-order $\pi$-terms vanish because $\pi_{S,l}$ is independent of everything else.
+
+\emph{First order.} The first-order term of label $S$ at stage $r$ is
+$s\,\E[m_S(c_l)\mathrm{coef}^r_S\xi^r_l\,\Phi^{(1)}_l]$ with
+$\Phi^{(1)}_l=\sum_iU_{il}\psi^{(r')}_i$, summed over the directions $U\in\{W_{\cdot l}\text{ (into $w^r$)}\}\cup
+\{\text{chains from $w^r$ into later $w^{r'}$}\}$, where $\psi^{(r')}=\partial_{w^{r'}}G\had AG$. Split $\Phi^{(1)}_l$
+according to the own slots of $l$:
+\begin{enumerate}[label=(\alph*)]
+\item $i=l$: $U_{ll}\psi_l$, with $U_{ll}=0$ for $W$ and $\E U_{ll}^2\le C/d$ for chains (Lemma~\ref{lem:O}). By
+  Cauchy--Schwarz and Lemma~\ref{lem:H}, $\le Cd^{-1/2}\sum_l(\E(AG)_l^2)^{1/2}\le Cd^{-1/2}\sqrt n(n^{5/2})^{1/2}=Cn^{5/4}$.
+\item $G_l$ inside $AG$: the $W$-part is $G_l\,d^{-1/2}\sum_{i\ne l}\partial_{w^r}G_i$, which contains the main term;
+  the chain part is $G_l\sqrt d\,U_l$ with $U_l=\sum_iW_{il}V_{il}\partial G_i$, and Lemma~\ref{lem:O} with Cauchy--Schwarz
+  over $l$ gives $\sum_l\sqrt d\,\E|PG_lU_l|\le C\sqrt d\sqrt n(\sum_l\E U_l^2)^{1/2}\le Cn^{5/4}$.
+\item \emph{Bulk:} $\sum_{i\ne l}U_{il}\partial G_i(AG^{(-l)})_i$, which contains no own slot of $l$. Here the
+  directions $U$ avoid $l$; chains through $l$ are treated below. $P=m_S\xi^r_l\mathrm{coef}$ satisfies (C2$'$), so by
+  Lemmas~\ref{lem:C} and \ref{lem:var} this term is $\le C(n^{1/4}+d^{-1/2}n^{3/4}+d^{-1}n^{5/4})=Cn^{1/4}$ per $l$, $Cn^{5/4}$ in total.
+  This covers at once the direct terms ($U=W_{\cdot l}$; $J^1,J^2$ of Section~\ref{sec:Fswap}) and all chain terms.
+\end{enumerate}
+
+\emph{Chains through $l$ in the first-order object.} Some chains driven by $l$'s stage-$r$ weight move pass through
+$l$ itself: $l\to m$ (stage $r'$) $\to$ the stage-$r'$ field of $l$ $\to$ all $j$ via $l$'s own stage-$r''$ weight
+($r<r'<r''$). That piece is exactly
+\[
+  \E\bigl[m_S(c_l)\xi^r_l\,\mathrm{coef}^r_S\,R^{(r')}_r\,\partial_f\kappa^{r''}_l\,\xi^{r''}_l\,\Phi^{W,r''}\bigr],
+\]
+where $R^{(r')}_r=\sum_mW_{lm}\xi^{r'}_m\partial\kappa^{r'}_m(\mathrm{dir}_r)_m$ is a return factor ($\cC_l$-measurable,
+$\|R\|\le Cd^{-1/2}$) and $\Phi^{W,r''}=\sum_iW_{il}\partial_{w^{r''}}G_i\,(AG)_i$ is the raw stage-$r''$ first-order
+object (with its own onward chains). It contains $l$'s coin $\xi^{r''}_l$ outside $t$ and has only one small factor,
+so the absolute bound is only $d^{-1/2}n^{5/4}=n^{3/4}$ per vertex, i.e.\ $n^{7/4}$ in total; it must be bounded by
+cancellation. Apply (C1) with the prefactor
+$P''=m_S\xi^r_l\xi^{r''}_l\,\mathrm{coef}^r_S(f)\,\partial_f\kappa^{r''}_l(c_l^{<r''};f)\,R^{(r')}_r$:
+\begin{itemize}
+\item $\E[P''\mid\cC_l]=0$ identically in $f$: $\xi^{r''}_l$ appears exactly once in $P''$, since $m_S$ uses coins
+  $<r$, $r<r''$, and $\partial_f\kappa^{r''}_l$ is a combination of monomials in $c_l^{<r''}$;
+\item the own-slot pieces of $\Phi^{W,r''}$ ($i=l$, and $G_l$ inside $AG$) carry $\xi^{r''}_l$ through $G_l$'s own slot,
+  so (C1) is not used for them; they are bounded absolutely by $\|R\|d^{-1/2}n\le C$ per vertex;
+\item the bulk $\sum_{i\ne l}W_{il}\partial G_i(AG^{(-l)})_i$ depends on $\xi^{r''}_l$ only through the field move
+  $W_{\cdot l}t_{r''}$, i.e.\ through $t$, so (C1) applies; its remainders are
+  $\|P''\|\sup\|\partial\Phi^{W,r''}\|\le Cd^{-1/2}n^{3/4}$ and the return path of $P''$,
+  $\le Cd^{-1/2}d^{-1/2}n^{5/4}$, both $Cn^{1/4}$ per vertex;
+\item chains passing through $l$ twice carry two return factors, $O(d^{-1})$, and the absolute bound gives
+  $d^{-1}n^{5/4}=n^{1/4}$.
+\end{itemize}
+In the second-order terms and in Lemma~\ref{lem:O}, pieces through $l$ carry $R$ next to a raw size $\le n^{3/4}$, so the
+absolute bound already gives $n^{1/4}$.
+
+\emph{Main term.} It is $\E[m_S\xi^r_lG_l\,d^{-1/2}S_G(t)]$ with $S_G=\sum_{i\ne l}\partial_{w^r}G_i$. Expanding $S_G(t)$
+in $t$, $|\partial_aS_G|\le\sqrt n\|u\|$, so the first-order correction is $\le d^{-1/2}\sqrt n=O(1)$ per $l$. The
+leading part is $d^{-1/2}\E[m_S\mathrm{coef}^r_S\xi^r_lG_l]\,\E S_G(0)$ up to the per-hybrid covariance
+$\Cov(\cdot,S_G(0))\le Cn^{3/4}$ of Section~\ref{sec:Fswap}. Summed over $S$, $l$ and both brackets of \eqref{eq:swapk}, with
+Lemma~\ref{lem:llnk}, it is $2n\sqrt d\,V_B+O(n^{5/4})$. The identification of $\E[m_S\xi^rG]$ with the coefficient of
+$-F$ is as in Section~\ref{sec:Fswap}.
+
+\emph{Second order.} Here $P$ is $1$-orthogonal (C1), and $\Phi^{(2)}_l$ is a bilinear form in two $l$-directions
+$v,v'$ (chains allowed): K-type $\sum a_{ij}(v\had x)_i(v'\had y)_j\le\|A\|\|v\|\|v'\|=Cn^{3/4}$, or J-type
+$\sum_i(v\had v'\had x)_i(AG)_i\le\|v\had v'\|\|AG\|\le Cn^{-1/2}n^{5/4}$. The own-slot pieces are the J-type through
+$a_{il}G_l$, $\sqrt d\sum_iW_{il}v_iv'_ix_i\le\sqrt d\,d^{-1/2}\|v\|\|v'\|=C$, and the K-type with $i=l$,
+$v_l\sum_ja_{lj}(v'\had y)_j\le d^{-1/2}\sqrt d\|v'\|=C$. The bulk is handled by (C1): its first variation is
+$\le Cn^{1/4}$ and $d^{-1/2}\|\Phi^{(2)}\|\le Cn^{1/4}$. In total $O(n^{5/4})$. For $k=3$ this term contains the cross
+terms of the labels of $\eps$ and $\eta^1$, and, with $\eta^1$ Gaussian against a Rademacher label, the term
+$\tfrac12\E[((\xi^1_l)^2-1)c_l^2\partial^2_2\phi]$; both are covered (Lean: \texttt{QuadStep3.label\_sq},
+\texttt{label\_sq\_real}, \texttt{label\_mixed}).
+
+\emph{Third-order remainder.} Three $l$-directions, including the second-order chain parts
+$W\diag(\xi\,\partial^2\omega)(v\had v')$, whose entries are of order $d^{-1}$: $\|A\|\|v\had v'\|\|v''\|\le Cn^{1/4}$ and
+$\|v\had v'\had v''\|\|AG\|\le Cn^{-1}n^{5/4}$, so $Cn^{5/4}$ in total.
+
+\subsubsection{Conclusion and error accounting}
+$\E Q(X)-\E Q(\hat X)=2n\sqrt d(V_T+V_B)+O(n^{5/4})=2n\sqrt d\,V_k+O(n^{5/4})$, and the case split gives
+Theorem~\ref{thm:Fk}. \hfill$\qed$
+
+\begin{table}[ht]
+\centering\small
+\caption{Error accounting for Theorem~\ref{thm:Fk} (fixed $k$, $C=C(K,k)$). Every term is either a per-vertex inner product
+bounded by Cauchy--Schwarz, or a global $\|A\|$, $\|W\|$ bound; no operator-norm bound on a Hadamard or trace form is
+used.}\label{tab:errFk}
+\setlength{\tabcolsep}{4pt}\begin{tabular}{@{}p{5.0cm}p{2.5cm}p{1.4cm}p{5.9cm}@{}}
+\toprule
+term & where & order & bound used\\
+\midrule
+Gaussianisation of $\eta^1,\dots,\eta^{k-1}$ & Lemma~\ref{lem:gaussk} & $n^{5/4}$ & $\|A\|$; (D3)\\
+$T$: two links, shifts, $j$-coins & Proposition~\ref{prop:Tk} & $n$ & (D2)\\
+$T$: chains of any length & Lemma~\ref{lem:3k} & $n^{5/4}$ & Lemmas~\ref{lem:O} and \ref{lem:W}; C--S over $i$\\
+LLN, $k$ reverse stages, freezing $v_r$ & Lemma~\ref{lem:llnk} & $n^{5/4}$ & $\|W\|^2n$\\
+$B$ first order, $i=l$ & Section~\ref{sec:Bk}(a) & $n^{5/4}$ & $\E U_{ll}^2\le C/d$; Lemma~\ref{lem:H}\\
+$B$ first order, chain own pieces & Section~\ref{sec:Bk}(b) & $n^{5/4}$ & Lemma~\ref{lem:O} summed; C--S over $l$\\
+$B$ first order, bulk & Section~\ref{sec:Bk}(c) & $n^{5/4}$ & (C2$'$); Lemma~\ref{lem:var}\\
+$B$ first order, chains through $l$ & Section~\ref{sec:Bk} & $n^{5/4}$ & (C1) with $P''$; $\|R\|\le Cd^{-1/2}$\\
+$B$ main term, per-hybrid LLN & Section~\ref{sec:Bk} & $n^{5/4}$ & $\Cov\le Cn^{3/4}$ (Lemma~\ref{lem:llnk})\\
+$B$ second order & Section~\ref{sec:Bk} & $n^{5/4}$ & (C1); $\|A\|$; (D3); own pieces crude\\
+$B$ third-order remainder & Section~\ref{sec:Bk} & $n^{5/4}$ & $\|A\|$; (D3)\\
+return path, first order & Lemma~\ref{lem:C}(iii) & $0$ (exact) & (C2$'$) differentiated in $f$\\
+return path, rest & Lemma~\ref{lem:C}(iv) & $n^{5/4}$ & $\|R_a\|\le Cd^{-1/2}$; one gain from $\partial\Phi$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{remark}[Constants]
+$C(K,k)$ grows with $k$ (the number of label pairs and chain directions grows exponentially in $k$), and the smoothing
+of the sign rule at scale $\tau$ (Section~\ref{sec:cert}) costs a factor polynomial in $1/\tau$. Neither affects
+$\liminf c_n$, and neither is tracked.
+\end{remark}
+
+%============================================================================
+\subsection{The exact recursion and the certified constants}\label{sec:cert}
+%============================================================================
+
+\subsubsection{The bump-chain family}
+The certified points for $k\ge3$ belong to the following family (the $k=2$ point is that of
+Section~\ref{sec:Fpoint}, and the $k=3$ point is written out below). Let $\tau=0.01$ and let
+$\mu_1,s_1,d_1,d_2,d_3,b_1,\dots,b_{k-1},h_2,\dots,h_{k-1},a_2,\dots,a_{k-1}$ be fixed reals.
+\begin{itemize}
+\item Stages 0 and 1: $z=W\eps$, $\omega_1=\exp(-(\eps z-\mu_1)^2/(2s_1^2))$, $w^1=W(\omega_1\odot\eta^1)$, and
+  $L_2=d_1\eps+d_2z+d_3\eta^1\omega_1+b_1w^1$.
+\item For $r=2,\dots,k-1$: $\omega_r=\exp(-L_r^2/(2h_r^2))$, $w^r=W(\omega_r\odot\eta^r)$,
+  $L_{r+1}=L_r+a_r\eta^r\omega_r+b_rw^r$.
+\item Rule: $X_i=F=2\Phi(L_k/\tau)-1$.
+\end{itemize}
+The weights are Gaussian bumps of fixed positive width, so they are $C^\infty$ with bounded derivatives and
+$0<\omega\le1$; $F$ is $C^\infty$ with bounded derivatives, and $L_k$ is a smooth function of the fields with bounded
+derivatives. (S1) holds because $\omega_r$ depends on $(c^{<r};w^{<r})$ only through $L_r$, and $w^r$ enters only
+$L_{r+1},L_{r+2},\dots$. So Hypothesis~\ref{hyp:K} holds for some $K$. The marginal set targeted at stage one is
+$\eps z\approx\mu_1\approx-0.95$; later stages re-randomise the vertices whose current statistic $L_r$ is near $0$.
+
+\subsubsection{The recursion}
+In the Gaussian model let $Z,U_1,\dots,U_{k-1}$ be iid $N(0,1)$ independent of the signs, $w^r=\sqrt{v_r}U_r$, and
+$\sigma_r=b_r\sqrt{v_r}$. Put $c_1=d_1\eps+d_2Z+d_3\eta^1\omega_1(\eps,Z)$ and $L_2=c_1+\sigma_1U_1$, and for
+$2\le r\le k-1$, $c_r=L_r+a_r\eta^r\omega_r(L_r)$ and $L_{r+1}=c_r+\sigma_rU_r$. Let $\cG_2=\sigma(\eps,\eta^1,Z,U_1)$ and
+$\cG_{r+1}=\sigma(\cG_r,\eta^r,U_r)$. Then $L_r$ is $\cG_r$-measurable and $(\eta^r,U_r,\dots,\eta^{k-1},U_{k-1})$ is
+independent of $\cG_r$.
+
+\begin{proposition}[Exact one-dimensional recursion]\label{prop:recursion}
+Let $S=\sqrt{\tau^2+\sigma_{k-1}^2}$ and define, by downward recursion,
+\begin{align*}
+  f_{k-1}(L)&=\tfrac12\textstyle\sum_{\eta=\pm1}\bigl[2\Phi\bigl((L+a_{k-1}\eta\,\omega_{k-1}(L))/S\bigr)-1\bigr],\\
+  T_r(c)&=\E f_{r+1}(c+\sigma_rU),\qquad f_r(L)=\tfrac12\textstyle\sum_{\eta=\pm1}T_r\bigl(L+a_r\eta\,\omega_r(L)\bigr)\qquad(2\le r\le k-2),
+\end{align*}
+and $T_1(c)=\E f_2(c+\sigma_1U)$. Then $\E[F\mid\cG_r]=f_r(L_r)$, and every term of $V_k$ is an iterated
+one-dimensional Gaussian integral of explicit functions built from $f_r$, $T_r$ and their derivatives:
+\begin{enumerate}[label=(\roman*)]
+\item $\E[\eps F]=\E[\eps T_1(c_1)]$, $\E[ZF]=\E[ZT_1(c_1)]$, $\E[\eta^1\omega_1F]=\E[\eta^1\omega_1T_1(c_1)]$;
+\item for $r\ge2$, $\E[\eta^r\omega_rF]=\E f^{O_r}_r(L_r)$ with
+  $f^{O_r}_r(L)=\tfrac12\sum_\eta\eta\,\omega_r(L)\,T_r(L+a_r\eta\omega_r(L))$ (with $T_{k-1}$ replaced by $2\Phi(\cdot/S)-1$);
+\item $\E\partial_{w^1}F=b_1\E[T_1'(c_1)]$; for $2\le r\le k-2$, $\E\partial_{w^r}F=b_r\E f^{P_r}_r(L_r)$ with
+  $f^{P_r}_r(L)=\tfrac12\sum_\eta T_r'(L+a_r\eta\omega_r(L))$; and
+  $\E\partial_{w^{k-1}}F=\E[\tfrac12\sum_\eta2b_{k-1}\varphi(M/S)/S]$ with $M=L_{k-1}+a_{k-1}\eta\omega_{k-1}(L_{k-1})$;
+\item $v_1=\tfrac12\sum_{e=\pm1}\E\exp(-(eZ-\mu_1)^2/s_1^2)$ and, for $r\ge2$, $v_r=\E\omega_r(L_r)^2$, where
+  $\E_U\exp(-(c+\sigma U)^2/h^2)=(1+2\sigma^2/h^2)^{-1/2}\exp(-c^2/(h^2+2\sigma^2))$;
+\end{enumerate}
+and for any bounded $g$, $\E g(L_r)$ is obtained by applying the same recursion (``plain propagation'') to $g$
+down to $\E_Z\,\mathrm{avg}_{\eps,\eta^1}T^g_1(c_1)$. The order $v_1,\sigma_1,v_2,\dots,v_{k-1},S$ is well founded.
+\end{proposition}
+\begin{proof}
+\emph{Conditional expectations.} By \ref{T:freeze}, $\E[F\mid\cG_r]=f_r(L_r)$ with $f_r(L)=\E\Psi_r(L;\eta^r,U_r,\dots)$.
+Conditioning first on $\cG_{r+1}$ and using the tower property gives the recursion. At the top,
+$\E_U[2\Phi((c+\sigma U)/\tau)-1]=2\Phi(c/S)-1$ exactly, because $\Phi((c+\sigma U)/\tau)=\Prob(\tau N\le c+\sigma U)$ and
+$\tau N-\sigma U\sim N(0,\tau^2+\sigma^2)$. Since $U_1$ is independent of $(\eps,\eta^1,Z)$,
+$\E[F\mid\eps,\eta^1,Z]=T_1(c_1)$, which gives (i), as $\eps$, $Z$, $\eta^1\omega_1$ are $\sigma(\eps,\eta^1,Z)$-measurable.
+
+(ii) $\omega_r(L_r)$ is $\cG_r$-measurable and $\E[\eta^rF\mid\cG_r]=\tfrac12\sum_\eta\eta\,T_r(L_r+a_r\eta\omega_r(L_r))$ by
+the computation in the recursion.
+
+(iii) By Stein, $\E\partial_{w^r}F=\E[U_rF]/\sqrt{v_r}$. $U_r$ is $\cG_{r+1}$-measurable, so
+$\E[U_rF]=\E[U_rf_{r+1}(c_r+\sigma_rU_r)]$ with $c_r$ $\cG_r$-measurable and $U_r$ independent of $\cG_r$; Gaussian
+integration by parts gives $\sigma_r\E[f_{r+1}'(L_{r+1})]$. This needs $f_{r+1}\in C^1$ with $f_{r+1},f'_{r+1}$
+bounded, which holds by downward induction: each $T_r$ is a Gaussian convolution of a bounded function, hence entire,
+with $T_r'(c)=\E f'_{r+1}(c+\sigma_rU)$; from the recursion
+$f'_r(L)=\tfrac12\sum_\eta(1+a_r\eta\omega_r'(L))T_r'(L+a_r\eta\omega_r(L))$ with $|\omega_r'|\le e^{-1/2}/h_r$; and at
+the top $f'_{k-1}(L)=\tfrac12\sum_\eta2\varphi(M/S)S^{-1}(1+a_{k-1}\eta\omega'_{k-1}(L))$. For $r=k-1$,
+$\E_U[U(2\Phi((c+\sigma U)/\tau)-1)]=\sigma\cdot2\varphi(c/S)/S$ exactly.
+
+(iv) The displayed Gaussian integral is exact. $v_r$ depends only on $v_1,\dots,v_{r-1}$ through
+$\sigma_1,\dots,\sigma_{r-1}$.
+
+Every integrand is bounded ($|\omega|\le1$, $|2\Phi-1|\le1$, and the derivative chains are bounded as above), so every
+exchange of integrals is justified by Fubini.
+\end{proof}
+
+\subsubsection{Rigorous evaluation}
+Only the one-dimensional convolutions $T^Q_j(c)=\E f^Q_{j+1}(c+\sigma_jU)$, for the finitely many ``chains''
+$Q\in\{X,DX,W,O_r,P_r,V_r\}$ of Proposition~\ref{prop:recursion}, and the final $Z$-integrals are computed numerically. They are
+enclosed rigorously as follows, in ball arithmetic (Arb \cite{Johansson2017}, through python-flint, at 80 bits for $k=5,6$ and 110 bits for
+$k=7,8$).
+\begin{enumerate}[label=(\arabic*)]
+\item \emph{Quadrature.} Every integral over $[-R,R]$ ($R=8$ for $k=5,6$, $R=10$ for $k=7,8$) is an adaptive composite Gauss--Legendre sum with Arb
+  nodes and weights, with the error bound of \cite[Thm.~19.3]{Trefethen2019}: for an $n$-point rule on an interval of
+  half-length $h$, $|I-Q_n|\le h\cdot\frac{64}{15(\rho^2-1)\rho^{2(n-1)}}\sup_{E_\rho}|g|$ (counted conservatively),
+  where the sup over the Bernstein ellipse $E_\rho$ is computed in Arb over a rectangle covering its upper half (the
+  integrands are real-analytic, so $|g|$ is conjugation-symmetric).
+\item \emph{Tails.} The part $|u|>R$ adds at most $\sup_{\R}|f|\cdot\Prob(|U|>R)$.
+\item \emph{Complex bounds.} Each $T^Q_j$ is entire: $T(x+iy)=\int f(\sigma t)\varphi(t-(x+iy)/\sigma)\,dt$, hence
+  $|T(x+iy)|\le\sup_\R|f|\,e^{y^2/(2\sigma^2)}$. This bounds the integrands on the ellipses in (1) and gives the
+  Chebyshev interpolation error $|T-p|\le4M\rho^{-n}/(\rho-1)$, $M=\sup_\R|f|\,e^{B^2/(2\sigma^2)}$, on each piece
+  \cite[Thm.~8.2]{Trefethen2019}.
+\item \emph{Tables.} Each $T^Q_j$ is tabulated on the real range reachable at level $j$ as a piecewise Chebyshev
+  interpolant (pieces of width $1/4$, overlapping, of degree $24$ for $k=5,6$ and $32$ for $k=7,8$, at Chebyshev points of the
+  second kind). Node values are enclosed by (1)--(2).
+  The interpolant through the midpoints of the node balls differs from the true interpolant by at most the Lebesgue
+  constant $\le\frac2\pi\log(n+1)+1$ \cite[Thm.~15.2]{Trefethen2019} times the largest node radius. Evaluation uses
+  exact midpoint coefficients with Clenshaw's recurrence plus the sum of the coefficient radii ($|T_k|\le1$). A lookup
+  outside the tabulated range raises an error.
+\item \emph{Sup norms} propagate exactly, $\sup|T|\le\sup|f|$, with the factors in the derivative chain bounded by
+  $1+|a|e^{-1/2}/h$.
+\end{enumerate}
+For $k=2$ and $k=3$ the functionals were enclosed directly with nested \texttt{acb.integral} (on $[-12,12]$ and
+$[-10,10]^2$, Gaussian tails bounded by $\sup\times$mass, the last field integrated in closed form). For $k=4$ an
+independent method was used: a two-dimensional adaptive tensor Gauss--Legendre cubature over $(z,u_1)$ with the
+two-dimensional version of the bound in (1), and Chebyshev tables of the exact Gaussian convolutions in the third
+variable. The $k=4$ value obtained through Proposition~\ref{prop:recursion},
+$[0.37926000108830,\,0.37926000111029]$, lies inside the cubature enclosure. In addition, the floating-point reference values of the frozen points, computed
+by a separate one-dimensional grid code, lie inside the enclosures (for $k=8$: $0.3929021733793$), and for $k=5$ a
+double-precision evaluation straight from the scheme on a tensor grid over $(z,u_1,\dots,u_{k-2})$, with no use of
+the recursion, gives $0.3842540508$, also inside the enclosure. These agreements are consistency checks; they are not
+used in the proof.
+
+
+\emph{The points.} The $k=2$ point is that of Section~\ref{sec:Fpoint}. The $k=3$ point is
+$\omega_1=\exp(-(\eps z+0.93563)^2/(2\cdot0.45523^2))$, $\omega_2=\exp(-L_2^2/(2\cdot0.065186^2))$ with
+$L_2=0.16581\eps+0.17648z+0.23646\eta^1\omega_1+0.30502w^1$, and
+$F=2\Phi((L_2+0.20140\eta^2\omega_2+0.35879w^2)/0.01)-1$. The $k\ge4$ points are bump chains; their parameters are
+given as exact decimal literals in the reproducibility files (Section~\ref{app:repro}). For example, the $k=8$ point has
+$(\mu_1,s_1,d_1,d_2,d_3)=(-0.96597\ldots,0.54491\ldots,0.17185\ldots,0.17648\ldots,0.27524\ldots)$ and $\tau=0.01$, and
+its parts are $\E[\eps F]=0.341187\ldots$, $\E\partial_zF=0.331914\ldots$, and
+$(\E[\eta^r\omega_rF],\E\partial_{w^r}F)$ decreasing from $(0.13960,0.53183)$ at $r=1$ to $(0.03397,0.34189)$ at $r=7$.
+Each run printed and checked $V_k>V_{k-1}$ on the certified endpoints.
+
+\emph{General weights and $k=24$.} The points marked (g) in Table~\ref{tab:cert} have weights $\omega_r(L)$ that are finite
+positive sums of Gaussians in $L_r$ (narrowest width $h=0.04$). They satisfy Hypothesis~\ref{hyp:K}. For them the
+derivative chains of the bump certifier grow too fast (a factor of about $8$ per level), so a second certifier
+is used. It (i) tabulates the forward densities of $L_r$ and the backward functions with Chebyshev interpolants whose
+errors are bounded on Bernstein ellipses, using the off-axis bound $|p(x+iy)|\le e^{y^2/2\sigma^2}p(x)$, valid because
+each density is a Gaussian smoothing of a positive measure; (ii) replaces every derivative term by the exact
+$U$-weighted Stein identity $\E\partial_{w^r}F=\E[U_rF]/\sqrt{v_r}$, so no derivative chains occur; (iii) evaluates
+the Gaussian-sum weights exactly in ball arithmetic with an explicit lattice tail; (iv) propagates the uncertainty of the
+scales $\sigma_r=b_r\sqrt{v_r}$ through the triangular system $v_1,\dots,v_{k-1}$ with explicit Lipschitz constants
+($|\partial_\sigma\E H|\le\sqrt7\sup|H|/\sigma$); and (v) bounds values outside each table's range by Gaussian tail
+bounds. Its cost is linear in $k$. It was validated on the bump points $k=5$ and $k=8$, where its enclosures lie
+inside those of the first certifier. The $k=24$ run used $180$-bit balls and quadrature tolerance $10^{-36}$; the
+scale errors grow by about a factor $5$ per level, ending at $|\sigma^*-\tilde\sigma|\le6\cdot10^{-20}$.
+
+%============================================================================
+\subsection{Limits of the method}\label{sec:limits}
+%============================================================================
+
+\subsubsection{The functional as a quadratic form}\label{sec:cap}
+Work in the Gaussian model: signs $\eps,\eta^1,\eta^2,\dots$ and Gaussians $U_0=Z,U_1,U_2,\dots$, all independent.
+A \emph{fresh-seed scheme} in the general sense consists of seeds $s_0=\eps$ and $s_r=\eta^r\omega_r$, where
+$\omega_r$ is any square-integrable function of the coins and Gaussians that come before $\eta^r$ (earlier coins
+and earlier fields), together with any measurable rule $F$ with $|F|\le1$. Its value is
+\begin{equation}\label{eq:Vquad}
+  V(F)=\sum_r\langle F,\hat s_r\rangle\,\langle F,U_r\rangle,\qquad \hat s_r=s_r/\|s_r\|,\quad\|s_r\|^2=v_r,
+\end{equation}
+where $\langle X,Y\rangle=\E[XY]$. For the schemes of Section~\ref{sec:Fk}, with $w^r=\sqrt{v_r}U_r$, this is exactly
+\eqref{eq:Vk}, since $\E[\kappa^r\eta^rF]\E[w^rF]/v_r=\langle F,\hat s_r\rangle\langle F,U_r\rangle$. Two facts are
+immediate. The $\hat s_r$ are orthonormal and every $\hat s_r$ is orthogonal to $L^2(\cU)$, $\cU=\sigma(Z,U_1,U_2,\dots)$,
+because $\eta^r$ is independent of $\omega_r$, of all the $U$'s and of all earlier seeds; and the $U_r$ are
+orthonormal. Hence $V=\tfrac12\langle F,\mathcal W F\rangle$ for the operator $\mathcal W$ that swaps $\hat s_r$ and
+$U_r$: maximising $V$ is maximising an indefinite quadratic form over $|F|\le1$, a Grothendieck-type problem in
+Wiener space. Cauchy--Schwarz and Bessel give $V\le\tfrac12(\sum\langle F,\hat s_r\rangle^2+\sum\langle
+F,U_r\rangle^2)\le\tfrac12\Var F\le\tfrac12$, the Gaussian shadow of $\limsup c_n\le\tfrac12$.
+
+\subsubsection{The cap}
+\begin{proof}[Proof of Theorem~\ref{thm:cap}]
+Let $H=\E[F\mid\cU]$ and $q=\|H\|^2$. Since $\langle F,U_r\rangle=\langle H,U_r\rangle$, the $U$-sum satisfies
+$\sum_r\langle F,U_r\rangle^2\le\|\Pi_1H\|^2$, where $\Pi_1$ is the projection onto the closed linear span of the
+$U_r$ (the first Wiener chaos). Since $\hat s_r\perp L^2(\cU)$, $\langle F,\hat s_r\rangle=\langle F-H,\hat
+s_r\rangle$, so by Bessel $\sum_r\langle F,\hat s_r\rangle^2\le\|F-H\|^2=\|F\|^2-\|H\|^2\le1-q$. Cauchy--Schwarz in
+\eqref{eq:Vquad} gives $V\le\sqrt{(1-q)}\,\|\Pi_1H\|$. If $\Pi_1H\ne0$, let $G=\Pi_1H/\|\Pi_1H\|$; it is a unit vector of
+the first chaos, hence $N(0,1)$, and $\|\Pi_1H\|=\E[HG]$. Now $|H|\le1$ and $\E H^2=q$, and
+$\max\{\E[hG]:|h|\le1,\ \E h^2\le q\}$ is attained at $h=\clip(\lambda G)$ with $\E\clip(\lambda G)^2=q$: the program is
+concave, and pointwise maximisation of $hG-\tfrac\mu2h^2$ over $h\in[-1,1]$ gives $h=\clip(G/\mu)$. Hence
+$V\le\sqrt{1-q(\lambda)}\;\E[G\clip(\lambda G)]$ with $q(\lambda)=\E\clip(\lambda G)^2$, and optimising over $\lambda$
+gives $V\le\Vstar$. Numerically the supremum is at $\lambda^*=0.850729$, with $q=0.449820$,
+$(\E[G\clip(\lambda^*G)])^2=0.418242$, and $\Vstar=0.4796961$.
+\end{proof}
+
+The obstruction is concrete: the fields enter $V$ only through the first-chaos part of $H=\E[F\mid\text{fields}]$;
+because $H$ is bounded, its first-chaos share $\|\Pi_1H\|^2/\|H\|^2$ is less than $1$ (at the optimum about $0.93$,
+and it tends to $2/\pi$ as $H\to\sgn$); and the seeds must be orthogonal to every function of the fields, so they can
+use only the leftover variance $1-\|H\|^2$, not $1-\|\Pi_1H\|^2$. The cap is probably not attained, because of a
+timing constraint: seed $r$ is formed before $U_r$ and every later field is seen (Section~\ref{sec:numV}).
+
+\subsubsection{The continuum limit (formal)}\label{sec:continuum}
+\emph{The statements in this subsection are derived formally, without error control.} Consider the bump family of
+Section~\ref{sec:cert} in the form $L_{r+1}=L_r+a_r\eta^r\omega_r(L_r)+b_rw^r$, with $F=g(L_k)$, $g=\sgn$ ($\tau\to0$). By
+Proposition~\ref{prop:recursion},
+$\E[\eta^r\omega_rF]=\E[\omega_r(L)\tfrac12(T_r(L+a_r\omega_r)-T_r(L-a_r\omega_r))]$ and
+$\E\partial_{w^r}F=b_r\E[\tfrac12\sum_\eta T_r'(L+a_r\eta\omega_r)]$, with $T_r=f_{r+1}*N(0,b_r^2v_r)$.
+
+\emph{Diffusive scaling.} Put $a_r=\alpha(t)\sqrt{dt}$, $b_r=\beta(t)\sqrt{dt}$ and $\omega_r=\omega(t,\cdot)$. Then
+the $\eta$-term is $a_r\omega^2T'+O(a^3)$, the field contributes variance $b_r^2v_r$, both noises are of order
+$\sqrt{dt}$ per step, and the $\eta$-increments become Brownian. With the seed amplitude $j=\alpha\omega$ and the
+field amplitude $s(t)=\beta\sqrt{v(t)}$ one obtains
+\begin{align}
+  &\partial_tp=\tfrac12\partial_L^2\bigl[(j^2+s^2)p\bigr],\qquad p(t_0)=\text{law of $L$ after stage 1},\notag\\
+  &\partial_tf+\tfrac12(j^2+s^2)\partial_L^2f=0,\qquad f(T,\cdot)=g,\label{eq:pde}\\
+  &V=(\text{stage-0/1 terms})+\int s(t)\,\frac{\langle p_t,j^2\partial_Lf\rangle\,\langle p_t,\partial_Lf\rangle}{\langle p_t,j^2\rangle^{1/2}}\,dt.\notag
+\end{align}
+The field noise $s\,dB$ is additive in $L$; the seed weight is the same function $j$ that drives $L$; and since
+$s=\beta\sqrt{\E\omega^2}$ depends on the law, the dynamics are of McKean--Vlasov type. The objective is a product of
+two linear functionals of $p_t$, each weighted by $\partial_Lf$, so this is a mean-field control problem with a
+forward--backward constraint and a reward bilinear in $(p,\partial f)$; there is no Bellman principle in $L$ alone.
+Time reparametrisation is a symmetry. At small $k$ the optimiser prefers a \emph{kick} regime, in which $a_r\omega_r$
+is of order one on a window of small mass; finite jumps triggered at local-time rate survive in the limit, and
+\eqref{eq:pde} does not cover that regime.
+
+\emph{The general class as a control of the magnetisation.} In continuous time write $m_t=\E[F\mid\cF_t]$, with
+Brownian motions $N$ (seed signs) and $B$ (fields), so that $dm=p\,dN+q\,dB$. With the optimal adaptive seed weight
+$p_t/\|p_t\|$ (Cauchy--Schwarz in \eqref{eq:Vquad}), the general fresh-seed class with instantaneous pairing leads to
+\begin{equation}\label{eq:Pgen}
+  P_{\mathrm{gen}}=\sup\int\|p_t\|_{L^2}\,\E[q_t]\,dt\quad\text{over $[-1,1]$-valued martingales $m$ with }dm=p\,dN+q\,dB.
+\end{equation}
+Markov feedback in $m$ suffices, so this is a McKean--Vlasov control of a one-dimensional bounded martingale, as in
+the incremental AMP control problem of \cite{ElAlaouiMontanariSellke2021}. The family of Section~\ref{sec:cert} is the
+sub-case $q=s(t)\partial_Lf$, $p=j\,\partial_Lf$, with seed weight $j$ instead of $j\,\partial_Lf$; it is restricted by
+additive field noise and by a misaligned seed weight.
+
+\emph{A Parisi-type dual (formal).} Using $\sqrt{AB}\le\tfrac12(\lambda A+B/\lambda)$ and
+$B/\lambda=\sup_c(2c\sqrt B-\lambda c^2)$, for fixed multipliers $\lambda(t)>0$ and $c(t)$ the inner problem is the
+standard control $\sup\E\int(cq+\tfrac12\lambda p^2)\,dt$ over $m\in[-1,1]$, whose value $\Upsilon(t,m)$ satisfies
+the variational inequality $\Upsilon_t-c^2/(2\Upsilon_{mm})=0$ where $\Upsilon_{mm}<-\lambda$,
+$\Upsilon_{mm}\le-\lambda$ everywhere, $\Upsilon(T,m)=\tfrac12\lambda(T)(1-m^2)$. The Legendre transform
+$\Phi(t,x)=\sup_m[xm+\Upsilon(t,m)]$ turns this into a curvature-capped heat equation with a Huber terminal condition,
+\[
+  \partial_t\Phi+\tfrac12c(t)^2\partial_x^2\Phi=0\ \text{ subject to }\ \partial_x^2\Phi\le1/\lambda(t),\qquad
+  \Phi(T,x)=\begin{cases}x^2/(2\lambda)+\lambda/2,&|x|\le\lambda,\\|x|,&|x|>\lambda,\end{cases}
+\]
+with the cap enforced by a semiconcave projection, and
+$P_{\mathrm{gen}}\le\inf_{\lambda(\cdot)}\sup_{c(\cdot)}[\Phi_{\lambda,c}(0,0)-\tfrac12\int\lambda c^2\,dt]$. With $\lambda$
+constant the cap is preserved by the heat flow, $\Phi(0,0)=\E\,\mathrm{Huber}_\lambda(\sqrt QG)$, and the bound is exactly
+$\Vstar$; time-varying $\lambda$ encodes the timing constraint. This is an analogue, not a copy, of the zero-temperature
+Parisi PDE $\partial_t\Phi+\tfrac12\xi''(\partial^2\Phi+\gamma(\partial\Phi)^2)=0$, $\Phi(1,x)=|x|$, behind the
+algorithmic threshold of \cite{ElAlaouiMontanariSellke2021}: the field schedule $c(t)^2$ plays the role of $\xi''$, the
+multiplier $\lambda(t)$ that of the order parameter $\gamma$, and $|x|$ becomes a Huber function; but the nonlinearity is
+a one-sided curvature constraint rather than a drift, and the value is a product of the seed norm and the mean field
+derivative rather than $\E\int\xi''u$.
+
+\subsubsection{The numerical value of the method}\label{sec:numV}
+\emph{All values in this subsection are numerical} (float64, \texttt{jax}; optimisation by L-BFGS-B with $d_2$ and
+$\tau=0.01$ fixed).
+\begin{itemize}
+\item \emph{General weights at small $k$.} Replacing the Gaussian bumps by free grid functions gains only about
+  $5\cdot10^{-4}$ at every $k\le7$: $V_k^*=0.37247,\,0.37981,\,0.38479,\,0.38842,\,0.39119,\,0.39330$ for $k=3,\dots,8$.
+  An extended family with $L$-dependent field coefficients gains a further $3\cdot10^{-6}$ at $k=7$. A frozen
+  general-weight point at $k=7$ with entire (Gaussian-sum) weights has $V=0.3910870$.
+\item \emph{Large $k$.} Started from broad weights with small $a,b$, the optimiser reaches $V_{12}\ge0.39819$,
+  $V_{24}\ge0.40520$ and $V_{48}\ge0.40884$ (runs stopped before convergence). A frozen $k=24$ point with entire
+  weights, inside the hypotheses of Theorem~\ref{thm:main}, has $V=0.4052016$; it is certified in Table~\ref{tab:cert}. At large $k$ the
+  optimum is not a refinement of the bump chain: the stage-$0$ term falls from $0.123$ at $k=7$ to $0.013$ at
+  $k=48$, and the value is spread over all stages, with diffusive early steps and a terminal layer of kicks.
+\item \emph{Extrapolation.} The increments $V_{24}-V_{12}\approx0.0068$ and $V_{48}-V_{24}\ge0.0036$ shrink by a factor
+  of about $0.53$ per doubling, which gives $V_\infty\approx0.413\pm0.004$.
+\item \emph{The general class.} A discretisation of \eqref{eq:Pgen} gives $P_{\mathrm{gen}}\approx0.414$ (stable to
+  about $\pm0.0015$ across grids of $20$, $30$, $40$ Chebyshev points, the larger runs still rising when stopped). This suggests (numerically and heuristically) that the two
+  restrictions of the bump family cost about $0.002$ or less in the limit.
+\end{itemize}
+The optimiser of \eqref{eq:Pgen} has a clear structure: undecided vertices ($|m|\lesssim\tfrac12$) receive pure fresh-seed
+noise, and the fields generated by their seeds are spent on vertices that already lean one way. \emph{Heuristically},
+the gap between $0.414$ and $\Vstar=0.480$ is the price of causality: a vertex that has decided can no longer absorb
+field noise, a field can be used only through its first chaos, and each seed must be chosen before its own and all later
+fields are seen. We see no reason for a closed form for $V_\infty$; given the numerical uncertainty, closeness to named
+constants would be numerology.
+
+\subsubsection{Comparison with AMP, and why non-fresh iterates are needed}\label{sec:amp}
+\emph{Incremental AMP.} In the incremental AMP (IAMP) algorithms of Montanari and El~Alaoui--Montanari--Sellke
+\cite{Montanari2019,ElAlaouiMontanariSellke2021}, the increment that plays the role of our seed \emph{is} the output
+increment, reused with Onsager corrections; this buys a factor-two normalisation, and for the SK model the algorithm
+reaches $0.763>\tfrac12$. With fresh seeds only the cross term between seeds and fields counts, so every value is at
+most $\tfrac12$ (Section~\ref{sec:cap}), and in fact at most $\Vstar$. An idealised non-fresh fixed point has value
+$\sqrt{2/\pi}\sqrt{1-2/\pi}=0.48097$, just above $\Vstar$. The fixed-step conference cap $\sqrt{15}/8=0.484$ is a
+different object.
+
+\emph{A conditional bound.} A two-step divergence-free AMP scheme (no Onsager terms) has, for orthogonally invariant
+$W=O^\top\Lambda O$ with any compactly supported spectral law $\mu$ of mean $0$ and variance $1$, state-evolution value
+$0.391694+\kappa_3\cdot(\text{a term odd in }W)$, given the rotationally invariant state evolution of Fan
+\cite{Fan2022}; since $M(A)=M(-A)$, $\max(J(W),J(-W))\ge0.391694$ for every such $\mu$, and the worst law is
+$\tfrac12(\delta_{-1}+\delta_1)$ (the conference law). The constant $0.391693766824$ is a quadrature value (stable in
+the number of nodes), not an interval certificate. For a general admissible $A$ the same bound would follow if the state
+evolution of this specific scheme were universal; the known universality theorem of Wang, Zhong and Fan
+\cite{WangZhongFan2024} needs pointwise $n^{-1/2+\epsilon}$ control of the entries of every power of $W$, whereas only
+averaged control is available here, and admissible matrices with moderately large eigenvalues spread over $\Theta(n)$
+vertices, or with non-invariant higher-order structure, are not covered. For symmetric conference matrices the
+conditioning and universality steps go through modulo the cited theorem, giving
+$\liminf M(C)/(n\sqrt d)\ge0.39169$; deeper divergence-free schemes reach about $0.455$ there (numerical, $30$ steps).
+The bound $\Vbest$ of Corollary~\ref{cor:main} is unconditional and exceeds $0.391694$.
+
+\emph{The $P_5$ obstruction.} A direct proof of the AMP value for deterministic $A$ fails at a specific place. In the
+AMP second field $g_j=\sum_kW_{jk}r(\eps_k,z_k)$ there is no fresh sign, so the two-path terms
+$\sum_kW_{jk}W_{ki}\partial_zr_k(\cdots)$ cannot be integrated by parts. Divergence-freeness kills their mean, but
+expanding the fluctuations to next order produces five-edge pattern sums such as
+\[
+  P_5=\sqrt d\sum_{j\ne k}W_{jk}\rho_{jk}^2\qquad\text{and}\qquad\sqrt d\sum_{i,j,k}W_{ij}W_{jk}W_{ki}\rho_{ik},\qquad\rho=W^2-I,
+\]
+whose only a-priori bound, $|P_5|\le\|\rho\|_F^2\le5n^{3/2}$, is of the order of the main term. We know no admissible
+family where $P_5\asymp n^{3/2}$ while $M$ is not already large, so this is a gap in the proof, not a counterexample.
+Fresh seeds sidestep the gap at the price of the cap. Going beyond about $0.414$ (towards the conference value
+$0.455$) therefore requires non-fresh, Onsager-reusing iterates, and with them a universality theorem for general
+admissible $A$ that controls such pattern sums.
+
+%============================================================================
+\subsection{Numerical validation on explicit matrices}\label{sec:numerics}
+%============================================================================
+
+\emph{This section is numerical.} For explicit admissible families we sampled the seeds and computed the statistic
+$D=(Q(X)-Q(\hat X))/(2n\sqrt d)$, whose mean is $V_k+O(n^{-1/4})$ by the proofs above. The families are: the Paley
+matrix of prime order $q\equiv1\pmod4$ (the Legendre-symbol circulant, $n=q$); the same with a planted all-$(+1)$
+principal block of size about $q^{3/4}$, the extremal case for Theorem~\ref{thm:spectral}; a uniformly random symmetric sign
+matrix; and the ``trace-heavy'' blow-up $J_q\otimes(P_q+I)-I$ with $n=q^2$, which has $\|A\|=q(1+\sqrt q)-1$, so
+$\|A\|/n^{3/4}\approx1.10$ at $q=101$, inside the norm hypothesis \eqref{eq:normbounds}, but large $\tr A^3$.
+Seeds for the Paley and Paley-plus-block matrices of the same $q$ are paired.
+
+\begin{table}[ht]
+\centering\small
+\caption{Mean of $D$ $\pm$ one standard error, against the certified $V_k$. Seeds per entry: 2048, except $k=2$ Paley
+(4096), $k=4$ Paley and block (16384), $k=4$ blow-up (4096), and $k=2,3$ blow-up (65536). ``---'': not run.}\label{tab:num}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}rlllll@{}}
+\toprule
+$k$ & $V_k$ & Paley, $n=16001$ & Paley$+$block, $n=16001$ & random, $n=4000$ & blow-up, $n=10201$\\
+\midrule
+2 & 0.360650 & $0.36063\pm0.00002$ & $0.36068\pm0.00014$ & $0.36062\pm0.00013$ & $0.36138\pm0.00052$\\
+3 & 0.371942 & $0.37196\pm0.00003$ & $0.37205\pm0.00023$ & $0.37189\pm0.00014$ & $0.37289\pm0.00055$\\
+4 & 0.379260 & $0.37926\pm0.00001$ & $0.37924\pm0.00009$ & --- & $0.3788\pm0.0023$\\
+5 & 0.384254 & $0.38424\pm0.00002$ & $0.38426\pm0.00026$ & $0.38426\pm0.00013$ & $0.3865\pm0.0033$\\
+6 & 0.387900 & $0.38790\pm0.00002$ & $0.38776\pm0.00027$ & $0.38814\pm0.00013$ & $0.3902\pm0.0035$\\
+7 & 0.390690 & $0.39068\pm0.00002$ & $0.39066\pm0.00028$ & $0.39073\pm0.00013$ & $0.3874\pm0.0035$\\
+8 & 0.392902 & $0.39288\pm0.00002$ & $0.39264\pm0.00027$ & $0.39301\pm0.00013$ & $0.3942\pm0.0034$\\
+7 (g) & 0.391087 & $0.39108\pm0.00002$ & $0.39117\pm0.00028$ & $0.39112\pm0.00013$ & $0.3917\pm0.0034$\\
+24 (g) & 0.405202 & $0.40516\pm0.00002$ & $0.40492\pm0.00030$ & $0.40533\pm0.00013$ & $0.4070\pm0.0034$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+All entries are within $1.9\sigma$ of $V_k$, except the $k=24$ (g) Paley entry, which is $4\cdot10^{-5}$ ($2\sigma$) low, within the $O(n^{-1/4})$ finite-size term of Theorem~\ref{thm:main}. The
+$k=2,3$ blow-up entries are $1.4\sigma$ and $1.7\sigma$ high at 65536 seeds; on that family the excess for $k=3$ is $+2.8\cdot10^{-3}$, $+0.95\cdot10^{-3}$ and
+$-0.2\cdot10^{-3}$ at $n=3721$, $10201$, $160801$, and the two-seed scheme shows the same shrinking excess, so it is a
+finite-size effect common to both. For $k=3$, fourteen families (also bent and random Walsh--Cayley matrices, random
+circulants, a Paley pair blow-up and Paley$\otimes$mixed $2\times2$ blocks) were all within $2.5\sigma$; for $k=5,\dots,8$
+bent and random Walsh--Cayley matrices ($n=1024$, $4096$) were within $2.4\sigma$. Paired block-minus-control
+differences are zero within $2\sigma$ for every $k$ (e.g.\ $-0.000019\pm0.000088$ at $q=4001$ and
+$+0.000023\pm0.000087$ at $q=16001$ for $k=4$, on fresh seeds).
+
+The two pieces of the proof are also visible separately: for $k=3$, the own-flip part tends to $V_T=0.29337$ and the
+sign-swap part to $V_B=0.07857$ (Paley $n=16001$: $0.29330\pm0.00004$ and $0.07867$). The individual error terms
+behave as the proofs predict. The signed chain terms of the sign-swap part are zero within about $2\sigma$ on all
+families, against unsigned sizes $0.3$--$21$ (normalised by $2n\sqrt d$); on the blow-up family the unsigned terms
+grow like $n^{0.5}$--$n^{0.55}$, below the raw bound $n^{3/4}$. The chain-through-$l$ term of Section~\ref{sec:Bk} has an
+unsigned size that is flat in $n$ on the blow-up family (so its absolute bound really is $n^{3/2}$ in total), while its
+signed value is zero within $2\sigma$: this is the (C1) cancellation. The quantity $\sum_lU_l^2/n^{1/2}$ of
+Lemma~\ref{lem:O} is bounded (decreasing from $0.66$ to $0.33$ on Paley, flat at $2.6$--$2.9$ on the blow-up family),
+whereas $\max_l|U_l|n^{1/4}$ grows slowly on the blow-up family; this is why Lemma~\ref{lem:O} is stated in summed form.
+
+%============================================================================
+\section{What is formalised in Lean}\label{app:lean}
+%============================================================================
+The files in \file{lean/} form one Lake project (library \texttt{QuadraticDiscrepancy}, toolchain \texttt{v4.37.0-rc1}, with Mathlib; build with \texttt{lake build}, and \file{Axioms.lean} prints the axioms). They build with no \texttt{sorry}
+and depend only on the standard axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}). Only
+exact, finite statements are formalised.
+\begin{description}[style=nextline,leftmargin=1.5em]
+\item[\texttt{Sec1Bounds.lean} (\texttt{QuadSec1})] \texttt{cube\_bound} (Lemma~\ref{lem:cube}); \texttt{polarization},
+  \texttt{bilinear\_bound} ($|x^\top Ay|\le4M$ on the cube, Lemma~\ref{lem:polar}); \texttt{eig\_cube} ($|\lambda|^3\le2dM$ for
+  real eigenpairs); \texttt{gauss\_diag}, \texttt{gauss\_diff}, \texttt{arcsin\_sub\_ge} (Gaussian rounding algebra);
+  \texttt{rounding\_cross} (the threshold-rounding cross-term identity).
+\item[\texttt{Sec1Spectral.lean}] \texttt{CubeBound}, \texttt{cubeBound\_of\_M}; \texttt{complex\_bilin\_le} (the
+  complexification step); \texttt{bilin\_sq\_le}, \texttt{bilin\_sq\_le\_general} ($(u^\top Av)^2\le2K\|u\|^2\|v\|^2$ for
+  $|a_{ij}|\le1$, via Mathlib's Hadamard three-lines theorem); \texttt{bilin\_sq\_le\_M} ($(u^\top Av)^2\le8M(A)$ for
+  unit $u,v$, Theorem~\ref{thm:spectral}); \texttt{trace\_fourth\_le}, \texttt{trace\_pow\_four}, \texttt{trace\_fourth\_le\_M}
+  ($\tr A^4\le4n(n-1)M$, Remark~\ref{rem:sharp}).
+\item[\texttt{Step2Fresh.lean} (\texttt{QuadStep2})] \texttt{flip\_decomp}, \texttt{flip\_odd} (the expansion
+  \eqref{eq:F-own} on $\{\pm1\}^2$ and its odd part); \texttt{flip\_split} ($Q(e+o)-Q(e-o)=2o^\top Ae$,
+  Lemma~\ref{lem:ownflip}); \texttt{rademacher\_ibp} (\ref{T:rad}); \texttt{sign\_sum\_neg} (the evenness in \eqref{eq:swap});
+  \texttt{two\_path\_matrix} ($\sum_{ijl}a_{ij}u_iv_jW_{jl}f_l=u^\top A(v\odot Wf)$); \texttt{link\_weight}
+  ($a\cdot a/\sqrt d=1/\sqrt d$ for $a=\pm1$).
+\item[\texttt{Step3Seed.lean} (\texttt{QuadStep3})] \texttt{label\_weight}, \texttt{label\_weight\_neg} (two-label
+  multilinear weights and the frozen-product swap); \texttt{swap\_decomp} (the decomposition \eqref{eq:swapk} for two
+  labels); \texttt{label\_sq}, \texttt{label\_sq\_real}, \texttt{label\_mixed} (second-order label coefficients);
+  \texttt{cross\_avg} and \texttt{cross\_influence}
+  ($|\tfrac14\sum_{\eps,\eta=\pm1}\eps\eta\Psi(\eps,\eta)|\le\tfrac14(|\Psi(1,1)-\Psi(-1,1)|+|\Psi(1,-1)-\Psi(-1,-1)|)$).
+\item[\texttt{ExistenceLift.lean}] \texttt{lift\_decomp} (the identity \eqref{eq:liftdecomp}), \texttt{block\_split},
+  \texttt{bil\_transpose}, \texttt{double\_swap} (block algebra of lifts and doublings).
+\item[\texttt{Rcut.lean}] \texttt{g\_ge}, \texttt{g\_le}, \texttt{g\_sq\_le}, \texttt{offdiag\_le\_half} (the scalar facts behind
+  Lemma~\ref{lem:G}(i),(ii)); \texttt{pos\_part\_sq\_add\_le} ($(\mu-\frac12)_+^2+(\mu-\frac12)_+\le\mu^2$);
+  \texttt{row\_cubic\_le} (the row bound of Lemma~\ref{lem:G}(iii), in the cruder form $\sqrt{t/2}(1-t)\le\sqrt{2/27}$);
+  \texttt{abs\_sub\_sin\_le} ($|x-\sin x|\le|x|^3/6$); \texttt{margin\_row} ($1-\pi/4-(\pi^3/48)\cdot0.2723>0$, which suffices
+  for Step~1 even with the cruder row bound); \texttt{lift\_threshold} (the rearrangement in Corollary~\ref{cor:nolift}).
+\item[\texttt{ConfWeighing}, \texttt{ConfParity}, \texttt{ConfQuotient}, \texttt{ConfCube}]
+  With \texttt{ConfRefinement} and \texttt{ConfSmall} (namespace \texttt{Quadratic.Conference}).
+  \begin{itemize}
+  \item \texttt{halfForm\_modEq}, \texttt{halfForm\_odd} (Lemma~\ref{lem:parity}).
+  \item \texttt{deficit\_identity}, \texttt{sum\_field\_sq} (Proposition~\ref{prop:regdef}).
+  \item \texttt{conf\_form\_bound}, \texttt{odd\_sq\_bound\_eq\_iff} (Proposition~\ref{prop:MS} and its equality case).
+  \item \texttt{halfForm\_le\_of\_four\_sq\_add\_one} and \texttt{no\_symeq\_four\_sq\_add\_one} (the $d=4k^2+1$
+    non-attainment, by parity and by the equitable partition).
+  \item \texttt{symeq\_iff}, \texttt{symeq\_count}, \texttt{symeq\_parity} (Proposition~\ref{prop:symeq}).
+  \item \texttt{quot\_int}, \texttt{quot\_sq}, \texttt{quot\_K\_symm}, \texttt{quot\_deficit} (Theorem~\ref{thm:quot}).
+  \item \texttt{two\_orbit}, \texttt{two\_orbit\_value\_abs} (the arithmetic of Corollary~\ref{cor:twoorb}).
+  \item For Wang's fully frustrated hypercube: \texttt{Acube\_sq} ($A_n^2=nI$), the Clifford relations, the
+    frustration-index bound \texttt{Fcube\_bound}, \texttt{pow\_four\_of\_spectral\_attained}, the refinement
+    identities \texttt{pair\_refinement}, and $F_4=8$ by kernel computation.
+  \end{itemize}
+\item[\texttt{Sec2SDP.lean}] \texttt{interp\_one}, \texttt{interp\_abs} (monotonicity of $M_n$ under principal submatrices).
+\item[\texttt{Sec4Conference.lean}] \texttt{conf\_uncertainty\_minus}, \texttt{conf\_uncertainty\_plus} (the degree-$2$
+  certificate $\tfrac12n\sqrt d-\tfrac12x^\top Cx=\sqrt d\|P_-x\|^2$ of Proposition~\ref{prop:sosbarrier}); \texttt{conf\_trace\_four}
+  ($\tr C^4=nd^2$).
+\item[\texttt{Sec56Paley.lean}] kernel-checked instances of Theorem~\ref{thm:paley2}(i) at $q=9,25,49$: for $q=9$, symmetry,
+  $C^2=dI$, the $\pm1$ eigenvector and the value; for $q=25$, symmetry, $C^2=dI$ and the eigenvector; for $q=49$, the
+  eigenvector and the value $350$.
+\item[\texttt{Step1SE.lean}] \texttt{theta\_collapse}, \texttt{divfree\_value}: ring identities behind the
+  state-evolution value of the divergence-free scheme of Section~\ref{sec:amp}.
+\end{description}
+\emph{Not formalised} (Section~\ref{sec:conf}): the strongly-regular-graph half of Proposition~\ref{prop:regdef}, the
+group theory behind Corollary~\ref{cor:twoorb}, Proposition~\ref{prop:sosbarrier} (except the degree-$2$ certificate), the Paley results beyond the three square instances, and
+Wang's lifting theorem and exact values $F_{r^2+1}$, $F_9$. \emph{Not formalised} (elsewhere): the $k$-label versions of the label identities (the same ring identities; a short addition);
+the orthogonality facts of Lemma~\ref{lem:C} (finite sums over sign patterns for Rademacher coins); every probabilistic or
+asymptotic estimate (Lindeberg, Gaussian integration by parts, Poincaré, Efron--Stein, hypercontractivity, the
+divergence inequality, and all bounds of Sections~\ref{sec:F} and \ref{sec:Fk}); Corollary~\ref{cor:norms}, which is elementary arithmetic, is not stated in Lean; the cap; and all quadrature. The Arb
+computations are rigorous numerical certificates, not Lean proofs.
+
+%============================================================================
+\section{Reproducibility}\label{app:repro}
+%============================================================================
+All code needed to recheck the computer-assisted statements is in the accompanying repository.
+\begin{itemize}
+\item \file{scripts/certify/}: the interval-arithmetic certifier for fresh-seed points with general weights
+  (Section~\ref{sec:cert}), with a description of its error analysis and the certificate logs.
+\item \file{scripts/certify_bump/}: the certifier for the bump-weight family, the exact one-dimensional recursion
+  (Proposition~\ref{prop:recursion}), and the frozen parameters and logs for $k=2,\dots,8$.
+\item \file{scripts/points/}: the frozen parameter files. Their decimal literals define the certified points exactly.
+\item \file{scripts/exact/}: the exact branch-and-bound solver used for Table~\ref{tab:paley}.
+\item \file{lean/}: the Lean~4 project (Appendix~\ref{app:lean}).
+\end{itemize}
+
+\bibliographystyle{plain}
+\bibliography{refs}
+
+\end{document}

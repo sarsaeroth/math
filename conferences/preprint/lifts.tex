@@ -1,0 +1,191 @@
+%============================================================================
+\section{Linear lifts and the cut relaxation}\label{sec:lifts}
+%============================================================================
+On the upper side, the natural way to push $c_n$ below $\tfrac12$ is to find one good matrix and lift it to all large
+orders. This section shows that every linear construction of this kind is governed by a convex relaxation $R_{\rm cut}$, and
+that $R_{\rm cut}$ never drops below the conference value; it is tool (iv) of Section~\ref{sec:fam-tools}.
+$M_n$ is nondecreasing in $n$: averaging $Q$ over the coordinates outside a principal submatrix removes the cross
+terms. So $\lim c_n$ would exist if every admissible $A$ of order $n$ could be \emph{lifted} to all large
+orders $N$ with $c_N\le c(A)+o(1)$. Moreover, $\limsup c_n<\tfrac12$ would follow from a single explicit $A$
+whose lifts stay below $\tfrac12$. The natural constructions are tensor products, blow-ups and Hadamard
+doublings. We show that all of them are governed by a convex relaxation $R_{\rm cut}$ of $M$, and that
+$R_{\rm cut}(A)\ge\tfrac12n\sqrt d$ for every $A$. So no lift of this kind, applied to any finite matrix,
+certifies $\limsup c_n<\tfrac12$. Throughout, $\mathrm{CUT}_n=\operatorname{conv}\{xx^\top:x\in\{\pm1\}^n\}$.
+
+\subsection{Gadget-linear lifts and their ceiling}
+\begin{definition}[gadget-linear lift]\label{def:lift}
+Let $A\in\cA_n$, let $\tilde P$ be a symmetric $m\times m$ matrix with all entries (diagonal included) in
+$\{\pm1\}$, and let $G_1,\dots,G_n\in\cA_m$. The lift $L=L(A;\tilde P,G)\in\cA_{nm}$ is indexed by $[n]\times[m]$, with
+$L_{(i,a),(j,b)}=A_{ij}\tilde P_{ab}$ for $i\ne j$ and $L_{(i,a),(i,b)}=(G_i)_{ab}$.
+\end{definition}
+This class contains the product $(A+I)\otimes(P+I)-I$ for a conference matrix $P$ ($\tilde P=P+I$, $G_i=P$). It also
+contains the 2$\times$2 Hadamard doubling $\bigl(\begin{smallmatrix}A&A+I\\A+I&-A\end{smallmatrix}\bigr)$ after reindexing,
+and its Sylvester iterates. For $X\in\{\pm1\}^{n\times m}$ with rows $X_i$, a direct expansion gives
+\begin{equation}\label{eq:liftdecomp}
+  Q_L(X)=\tfrac12\tr\bigl(AX\tilde PX^\top\bigr)+\sum_iQ_{G_i}(X_i).
+\end{equation}
+
+\begin{definition}\label{def:rcut}
+For $A\in\cA_n$,\quad $R_{\rm cut}(A):=\max\bigl\{\tfrac12\tr A(P-N):\ P,N\succeq0,\ P+N\in\mathrm{CUT}_n\bigr\}$.
+\end{definition}
+Writing $Y=P+N$ and $S=P-N$, the constraint is $-Y\preceq S\preceq Y$. Hence
+$R_{\rm cut}(A)=\max_{Y\in\mathrm{CUT}_n}\tfrac12\|Y^{1/2}AY^{1/2}\|_*$. For every $Z$ with $Z\succeq\pm A$ we have
+$\tr A(P-N)\le\tr Z(P+N)$, so weak duality gives
+\begin{equation}\label{eq:rcutdual}
+  R_{\rm cut}(A)\le\tfrac12\max_{x\in\{\pm1\}^n}x^\top Zx\qquad\text{whenever }Z\succeq\pm A
+\end{equation}
+(equality holds for the best $Z$: for fixed $Y$ this is conic duality, with Slater point $Z=cI$ for large $c$, and the minimum is attained since $\{Z\succeq\pm A\}$ meets every sublevel set of $Z\mapsto\max_xx^\top Zx$ in a compact set; then exchange $\max_Y$ and $\min_Z$ by Sion's theorem, $\mathrm{CUT}_n$ being compact and convex). $R_{\rm cut}$ is the support function of a compact convex set, so
+it is convex in $A$.
+
+\begin{proposition}[sandwich]\label{prop:sandwich}
+$M(A)\le\tfrac12\operatorname{GB}(A)\le R_{\rm cut}(A)$, where $\operatorname{GB}(A)=\max_{x,z\in\{\pm1\}^n}x^\top Az$.
+If $A^2=dI$, then $R_{\rm cut}(A)=\tfrac12n\sqrt d$.
+\end{proposition}
+\begin{proof}
+The first inequality is $z=x$. For the second, put $a=(x+z)/2$ and $b=(x-z)/2$, which have disjoint supports, and
+take $P=aa^\top$ and $N=bb^\top$. Then $P+N=\tfrac12(xx^\top+zz^\top)\in\mathrm{CUT}_n$ and $\tr A(P-N)=x^\top Az$.
+If $A^2=dI$, then $Z=\sqrt d\,I\succeq\pm A$ in \eqref{eq:rcutdual} gives $R_{\rm cut}\le\tfrac12n\sqrt d$; the
+reverse inequality is Theorem~\ref{thm:rcut}.
+\end{proof}
+
+\begin{theorem}[ceiling for linear lifts]\label{thm:ceiling}
+For every gadget-linear lift with $\lambda=\|\tilde P\|$,
+\[
+  M(L)\;\le\;\lambda m\,R_{\rm cut}(A)+\sum_iM(G_i),\qquad\text{so}\qquad
+  c(L)\;\le\;\frac{\lambda}{\sqrt m}\,\frac{R_{\rm cut}(A)}{n^{3/2}}+\max_i\frac{c(G_i)}{\sqrt n}.
+\]
+\end{theorem}
+\begin{proof}
+Write $\tilde P=P^+-P^-$ with $P^\pm\succeq0$ and $P^++P^-=|\tilde P|\preceq\lambda I$. Put
+$G_\pm=XP^\pm X^\top/(\lambda m)$ and $\Delta=X(\lambda I-|\tilde P|)X^\top/(\lambda m)$; all three are PSD. Then
+$P:=G_++\Delta/2$ and $N:=G_-+\Delta/2$ are PSD, with $P-N=X\tilde PX^\top/(\lambda m)$ and
+$P+N=XX^\top/m$. The latter is the average of $X_{\cdot a}X_{\cdot a}^\top$ over the columns $a$, so it lies in
+$\mathrm{CUT}_n$. Hence $\tfrac12\tr(AX\tilde PX^\top)\le\lambda mR_{\rm cut}(A)$. The same holds with $-\tilde P$,
+and \eqref{eq:liftdecomp} completes the proof.
+\end{proof}
+Since $\|\tilde P\|^2\ge\|\tilde P\|_F^2/m=m$, we always have $\lambda/\sqrt m\ge1$. Paley gadgets $\tilde P=C+I$ give
+$\lambda=\sqrt{m-1}+1$, and bent (Sylvester) gadgets give $\lambda=\sqrt m$. The ceiling is not a floor. For Paley-square
+gadgets of order $m=q^2+1$ one can show (we do not prove it here) that the normalised lift value is at least
+$\tfrac12\operatorname{GB}(A)/n^{3/2}-O(n^{-1/2})$ as $q\to\infty$. Whether richer gadgets realise all of $R_{\rm cut}$ is open.
+
+\subsection{The cut relaxation never drops below the conference value}
+\begin{theorem}\label{thm:rcut}
+Let $A\in\cA_n$ with $n\ge2$, let $g(\lambda)=\max(|\lambda|/\sqrt d,\tfrac12)$, and let $G=g(A)$ (functional calculus).
+Put $\Lambda=\diag(1-G_{ii})$. Then $\Lambda\succeq0$ and
+\[
+  R_{\rm cut}(A)\;\ge\;\tfrac12n\sqrt d+\tfrac12\bigl\|\Lambda^{1/2}A\Lambda^{1/2}\bigr\|_*\;\ge\;\tfrac12n\sqrt d .
+\]
+The second inequality is strict unless $A$ is a conference matrix ($A^2=dI$), in which case $R_{\rm cut}(A)=\tfrac12n\sqrt d$.
+\end{theorem}
+Thus, at every order where a conference matrix exists, the conference matrices are exactly the minimisers of $R_{\rm cut}$
+over $\cA_n$. At other orders (for example $n=4,5,7,8$) the minimum is strictly above $\tfrac12n\sqrt d$.
+
+The proof rests on three facts about $G$. Write $\mu=|\lambda|/\sqrt d$. The spectral measure $\nu_i$ of $e_i$ with
+respect to $\mu(A)$ is a probability measure with $\int\mu^2\,d\nu_i=(A^2)_{ii}/d=1$, because $A$ has zero diagonal and
+$\pm1$ off-diagonal entries.
+
+\begin{lemma}\label{lem:G}
+\textup{(i)} $G\succeq\pm A/\sqrt d$. \textup{(ii)} $\tfrac12\le G_{ii}\le1$ and $G\succeq\tfrac12I$; hence $|G_{ij}|\le\tfrac12$ for $i\ne j$.
+\textup{(iii)} Let $E=G-\diag G$ and $\gamma_3=\max_i\sum_{j\ne i}|E_{ij}|^3$. Then
+\[
+  \gamma_3\;\le\;\max_{0\le t\le1/2}\sqrt{t/2}\,(1-t-t^2)\;=\;0.24333\ldots,
+\]
+with the maximum attained at $t=(\sqrt{29}-3)/10$.
+\end{lemma}
+\begin{proof}
+(i) $g(\lambda)\ge\pm\lambda/\sqrt d$ pointwise. (ii) $\tfrac12\le g\le(1+\mu^2)/2$, so
+$\tfrac12\le G_{ii}\le\tfrac12\int(1+\mu^2)\,d\nu_i=1$. A PSD $2\times2$ principal minor of $G-\tfrac12I$ gives
+$|G_{ij}|\le\sqrt{(G_{ii}-\tfrac12)(G_{jj}-\tfrac12)}\le\tfrac12$.
+(iii) Let $h=G-\tfrac12I=(\mu-\tfrac12)_+(A)\succeq0$ and $t_i=h_{ii}\in[0,\tfrac12]$. For $j\ne i$, $E_{ij}=h_{ij}$ and
+$|h_{ij}|\le\sqrt{t_it_j}\le\sqrt{t_i/2}$. For $\mu\ge0$ we have $(\mu-\tfrac12)_+^2+(\mu-\tfrac12)_+\le\mu^2$ (for
+$\mu\ge\tfrac12$ the left side is $\mu^2-\tfrac14$). Integrating against $\nu_i$ gives
+$\sum_{j\ne i}E_{ij}^2=(h^2)_{ii}-t_i^2\le1-t_i-t_i^2$. Hence
+$\sum_{j\ne i}|E_{ij}|^3\le\max_j|E_{ij}|\sum_jE_{ij}^2\le\sqrt{t_i/2}(1-t_i-t_i^2)$. The stationarity condition is
+$5t^2+3t-1=0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:rcut}]
+\emph{Step 1: a correlation matrix.} Let $\Gamma=I+\sin\circ(\tfrac\pi2E)$, entrywise, and
+$R=\tfrac\pi2E-\sin\circ(\tfrac\pi2E)$, so that $\Gamma=I+\tfrac\pi2E-R$. By Lemma~\ref{lem:G}(ii),
+$E\succeq\tfrac12I-\diag G\succeq-\tfrac12I$, so $I+\tfrac\pi2E\succeq(1-\tfrac\pi4)I$. Since $|x-\sin x|\le|x|^3/6$,
+bounding the operator norm by the largest absolute row sum gives $\|R\|\le\max_i\sum_j|R_{ij}|\le(\pi^3/48)\gamma_3$.
+By Lemma~\ref{lem:G}(iii) this is at most $0.646\times0.2434<0.158$, while $1-\pi/4>0.214$. Hence
+$\Gamma\succeq0.05\,I$, and $\Gamma$ has unit diagonal.
+
+\emph{Step 2: $Y:=I+E\in\mathrm{CUT}_n$.} Let $\xi\sim N(0,\Gamma)$ and $x=\sgn\xi$. By Sheppard's formula,
+$\E x_ix_j=\tfrac2\pi\arcsin\Gamma_{ij}=E_{ij}$, since $|\tfrac\pi2E_{ij}|\le\tfrac\pi4$. So $Y=\E xx^\top\in\mathrm{CUT}_n$.
+
+\emph{Step 3: the value.} $Y=G+\Lambda$ with $\Lambda\succeq0$ by Lemma~\ref{lem:G}(ii). For a symmetric matrix $U$ with $\|U\|\le1$, put
+$S=A/\sqrt d+\Lambda^{1/2}U\Lambda^{1/2}$. Then $Y\pm S=(G\pm A/\sqrt d)+\Lambda^{1/2}(I\pm U)\Lambda^{1/2}\succeq0$ by Lemma~\ref{lem:G}(i). So
+$P=(Y+S)/2$ and $N=(Y-S)/2$ are feasible, and
+$\tfrac12\tr AS=\tfrac12\tr(A^2)/\sqrt d+\tfrac12\tr(\Lambda^{1/2}A\Lambda^{1/2}U)$. Here $\tr A^2=nd$. Maximising over symmetric $U$ gives $\|\Lambda^{1/2}A\Lambda^{1/2}\|_*$, attained at $U=\sgn(\Lambda^{1/2}A\Lambda^{1/2})$, which is the bound.
+
+\emph{Step 4: equality.} Since $g(\mu)=(1+\mu^2)/2$ only for $\mu\in\{0,1\}$, $\Lambda=0$ holds if and only if every $\nu_i$
+is carried by $\{0,1\}$, that is, $\operatorname{spec}A\subseteq\{0,\pm\sqrt d\}$. Then $\sum\lambda^2=\tr A^2=nd$
+leaves no room for a zero eigenvalue, so $A^2=dI$.
+
+Now suppose $\Lambda\ne0$. Then $\Lambda$ has at least two nonzero entries. Indeed, if $\Lambda_{jj}=0$ for all $j\ne i$, the spectral
+subspace $V$ of $\{0,\pm\sqrt d\}$ contains $e_i^\perp$. Since $\Lambda_{ii}\ne0$, $V=e_i^\perp$, and then $e_i$ would be an
+eigenvector of $A$, which is impossible because $Ae_i$ has zero $i$-th entry and nonzero other entries. For $i\ne j$
+with $\Lambda_{ii},\Lambda_{jj}>0$, compressing to $\{i,j\}$ does not increase the nuclear norm, so
+$\|\Lambda^{1/2}A\Lambda^{1/2}\|_*\ge2\sqrt{\Lambda_{ii}\Lambda_{jj}}>0$. The conference case is Proposition~\ref{prop:sandwich}.
+\end{proof}
+
+\begin{remark}
+\textup{(a)} The level $\tfrac12$ in $g$ is essential. With $g=|\lambda|/\sqrt d$, the analogous $Y$ falls outside
+$\mathrm{CUT}_n$ already for the pentagon (the two-graph of Paley(5)) and the $3\times3$ rook's graph (numerical).
+\textup{(b)} The proof uses $\mathrm{CUT}_n$ only through Gaussian sign rounding. So the stronger statement holds that
+$\pm A/\sqrt d\preceq\tfrac2\pi\arcsin\circ\Gamma$ for some correlation matrix $\Gamma$.
+\textup{(c)} The bound $\tfrac12\|A\|_*$, which comes from $Y=I$, can be far smaller: it is $0.23\cdot\tfrac12n\sqrt d$ for
+Seidel matrices of strongly regular graphs with large outlier eigenvalues. The off-diagonal correlations of $Y$ are
+what carry the theorem.
+\end{remark}
+
+\begin{corollary}[no linear-lift certificate below $\tfrac12$]\label{cor:nolift}
+Fix $A\in\cA_n$, put $\ell=\limsup_Nc_N$, and apply Theorem~\ref{thm:ceiling} with Paley gadgets $\tilde P=C_m+I$ along
+the orders $m=q+1$, $q\equiv1\pmod4$ prime, and with $G_i$ minimisers of order $m$. Then
+$c_{nm}\le(1+o(1))R_{\rm cut}(A)/n^{3/2}+c_m/\sqrt n$, which yields
+\[
+  \ell\;\le\;\frac{R_{\rm cut}(A)}{n^{3/2}-n}.
+\]
+By Theorem~\ref{thm:rcut} the right-hand side exceeds $\tfrac12$ for every $A$ and every $n\ge2$. More generally, any bound
+on $\ell$ obtained by combining Theorem~\ref{thm:ceiling} with monotonicity is at least $R_{\rm cut}(A)/(n^{3/2}-n)$,
+since $\lambda/\sqrt m\ge1$ and $c(G_i)\ge c_m$ for every gadget.
+\end{corollary}
+\begin{proof}
+The orders $nm$ have consecutive ratios tending to $1$ (prime number theorem in progressions). Since $M_N$ is
+nondecreasing, $c_N\le c_{N'}(N'/N)^{3/2}$ for $N\le N'$, so the $\limsup$ of $c_N$ is attained along any such
+sequence. This gives $\ell\le R_{\rm cut}(A)/n^{3/2}+\ell/\sqrt n$, which
+rearranges to the display. The right-hand side exceeds $\tfrac12$ because $R_{\rm cut}(A)\ge\tfrac12n\sqrt{n-1}>\tfrac12n(\sqrt n-1)$.
+\end{proof}
+Corollary~\ref{cor:nolift} is a statement about ceilings. It does not show that the lifts themselves have value
+$\ge\tfrac12$, and it says nothing about nonlinear lifts or gluings.
+
+Table~\ref{tab:rcut} gives values for small explicit matrices, certified by rational primal and dual certificates (an exact
+PSD check, and exact enumeration of $\max_xx^\top Zx$ in \eqref{eq:rcutdual}). An exhaustive scan over all two-graph
+classes with $n\le8$ gives $\min R_{\rm cut}/(\tfrac12n\sqrt d)=\sqrt{5/3}\approx1.291,\ 1.073,\ 1,\ 1.190,\ \ge1.134$ for $n=4,\dots,8$
+(numerical, with certificates at the minimisers).
+\begin{table}[ht]\centering\small
+\caption{Certified $R_{\rm cut}$ on explicit matrices, with $T=\tfrac12n\sqrt d$. ``$+1$ flip'' changes the sign of one
+symmetric pair of entries.}\label{tab:rcut}
+\begin{tabular}{lrrrr}\toprule
+matrix & $n$ & $M$ & $R_{\rm cut}$ (certified) & $R_{\rm cut}/T$\\\midrule
+Paley & 6 & 5 & $[6.7075,\,6.7083]$ & $1.000$\\
+Paley-square (Petersen) & 10 & 15 & $[14.9985,\,15.0001]$ & $1.000$\\
+Paley & 14 & 21 & $[25.2363,\,25.2389]$ & $1.000$\\
+pentagon, a minimiser ($M_5=4$) & 5 & 4 & $[5.3660,\,5.3666]$ & $1.073$\\
+$3\times3$ rook's graph, a minimiser ($M_9=12$) & 9 & 12 & $[13.3320,\,13.3334]$ & $1.048$\\
+Paley $+1$ flip & 6 & 7 & $[8.2352,\,8.2361]$ & $1.228$\\
+Paley $+1$ flip & 14 & 23 & $[27.1899,\,27.1927]$ & $1.077$\\
+pair blow-up of Paley(6) & 12 & 26 & $[31.3018,\,31.3050]$ & $1.573$\\
+random & 12 & 28 & $[30.0290,\,30.0320]$ & $1.509$\\\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Summary and outlook.} The two directions therefore stall at or before $\tfrac12$. Rounding lower bounds stop below
+$\Vstar=0.4797$, and below $\sqrt{15}/8=0.4841$ for every argument that is also valid for the random orthogonal model
+(Proposition~\ref{prop:ex-haar}); linear lift ceilings stop at $\tfrac12$ exactly, and the matrices at which they stop are the
+conference matrices (Theorem~\ref{thm:rcut}). Entrywise lifts and gluings do no better (Section~\ref{sec:ex-lifts}). The
+meeting point $\tfrac12$ is thus the spectral value of the two-eigenvalue matrices, and the next section asks how close those
+matrices really get to it.
+

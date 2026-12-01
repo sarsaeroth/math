@@ -1,0 +1,45 @@
+k = 8; params = {"k": 8, "mu1": "-0.9659731825082241", "s1": "0.54491031215917", "d1": "0.17184752965873018", "d2": "0.1764811190335554", "d3": "0.27524449141309154", "b": {"1": "0.30236776093966256", "2": "0.34957964690486876", "3": "0.3861765357281614", "4": "0.4180524412752277", "5": "0.44819232669760145", "6": "0.47895971576896446", "7": "0.5149265386234843"}, "h": {"2": "0.10055507321996876", "3": "0.09926531428084737", "4": "0.09408989104269988", "5": "0.08534721691196813", "6": "0.0727644917989403", "7": "0.054932888166524085"}, "a": {"2": "0.29398963510349846", "3": "0.29546161803484255", "4": "0.2848656206208293", "5": "0.26336627391788314", "6": "0.2295100210892032", "7": "0.17724723835206269"}, "tau": "0.01", "prev_lower": "0.3906904230305"}
+v1 = [0.2395099327658573510153 +/- 6.38e-23]
+v2 = [0.155452365932361050529 +/- 4.07e-22]   (0s)
+  level 1: chains ['V3'], c-range +-2.212, 18 pieces, max quad err/node 3.3e-22, max coef-radius sum 1.1e-21, interp err <= 1.5e-29, 2s
+v3 = [0.112597925506382547986 +/- 9.20e-22]   (2s)
+  level 2: chains ['V4'], c-range +-4.236, 34 pieces, max quad err/node 3.0e-22, max coef-radius sum 3.4e-21, interp err <= 8.6e-29, 3s
+  level 1: chains ['V4'], c-range +-2.212, 18 pieces, max quad err/node 1.8e-23, max coef-radius sum 9.9e-21, interp err <= 1.5e-29, 6s
+v4 = [0.0852252206067511171 +/- 4.34e-20]   (11s)
+  level 3: chains ['V5'], c-range +-6.159, 50 pieces, max quad err/node 2.9e-22, max coef-radius sum 5.6e-20, interp err <= 4.7e-28, 3s
+  level 2: chains ['V5'], c-range +-4.236, 34 pieces, max quad err/node 1.5e-23, max coef-radius sum 1.6e-19, interp err <= 8.6e-29, 10s
+  level 1: chains ['V5'], c-range +-2.212, 18 pieces, max quad err/node 1.8e-23, max coef-radius sum 5.1e-19, interp err <= 1.5e-29, 5s
+v5 = [0.065225612978463271 +/- 6.37e-19]   (30s)
+  level 4: chains ['V6'], c-range +-7.990, 64 pieces, max quad err/node 2.8e-22, max coef-radius sum 3.6e-18, interp err <= 3.0e-27, 4s
+  level 3: chains ['V6'], c-range +-6.159, 50 pieces, max quad err/node 1.6e-23, max coef-radius sum 1.0e-17, interp err <= 4.7e-28, 15s
+  level 2: chains ['V6'], c-range +-4.236, 34 pieces, max quad err/node 1.5e-23, max coef-radius sum 3.1e-17, interp err <= 8.6e-29, 11s
+  level 1: chains ['V6'], c-range +-2.212, 18 pieces, max quad err/node 1.8e-23, max coef-radius sum 1.0e-16, interp err <= 1.5e-29, 6s
+v6 = [0.048966588175533 +/- 4.70e-16]   (65s)
+  level 5: chains ['V7'], c-range +-9.724, 78 pieces, max quad err/node 3.6e-22, max coef-radius sum 8.8e-16, interp err <= 2.4e-26, 4s
+  level 4: chains ['V7'], c-range +-7.990, 64 pieces, max quad err/node 2.0e-23, max coef-radius sum 2.5e-15, interp err <= 3.0e-27, 19s
+  level 3: chains ['V7'], c-range +-6.159, 50 pieces, max quad err/node 1.6e-23, max coef-radius sum 7.6e-15, interp err <= 4.7e-28, 15s
+  level 2: chains ['V7'], c-range +-4.236, 34 pieces, max quad err/node 1.5e-23, max coef-radius sum 2.4e-14, interp err <= 8.6e-29, 11s
+  level 1: chains ['V7'], c-range +-2.212, 18 pieces, max quad err/node 1.8e-23, max coef-radius sum 7.8e-14, interp err <= 1.5e-29, 6s
+v7 = [0.033895791519 +/- 2.98e-13]   (120s)
+sig = {1: [0.1479780323885741769699 +/- 4.19e-23], 2: [0.1378303336585329415303 +/- 6.31e-23], 3: [0.129583909076989160360 +/- 3.84e-22], 4: [0.12204354972944671609 +/- 7.94e-21], 5: [0.114465207925631333 +/- 7.21e-19], 6: [0.105986099579671 +/- 2.39e-16]}  S = [0.095328100558 +/- 3.45e-13]
+  level 6: chains ['X', 'DX', 'W', 'O7'], c-range +-11.348, 91 pieces, max quad err/node 5.1e-22, max coef-radius sum 4.1e-11, interp err <= 7.4e-24, 92s
+  level 5: chains ['X', 'DX', 'W', 'O7', 'O6', 'P6'], c-range +-9.724, 78 pieces, max quad err/node 1.3e-22, max coef-radius sum 1.6e-10, interp err <= 1.8e-24, 111s
+  level 4: chains ['X', 'DX', 'W', 'O7', 'O5', 'P5', 'O6', 'P6'], c-range +-7.990, 64 pieces, max quad err/node 1.6e-22, max coef-radius sum 6.6e-10, interp err <= 6.3e-25, 125s
+  level 3: chains ['X', 'DX', 'W', 'O7', 'O4', 'P4', 'O5', 'P5', 'O6', 'P6'], c-range +-6.159, 50 pieces, max quad err/node 4.8e-23, max coef-radius sum 2.7e-09, interp err <= 2.8e-25, 134s
+  level 2: chains ['X', 'DX', 'W', 'O7', 'O3', 'P3', 'O4', 'P4', 'O5', 'P5', 'O6', 'P6'], c-range +-4.236, 34 pieces, max quad err/node 1.0e-22, max coef-radius sum 1.1e-08, interp err <= 1.4e-25, 120s
+  level 1: chains ['X', 'DX', 'W', 'O7', 'O2', 'P2', 'O3', 'P3', 'O4', 'P4', 'O5', 'P5', 'O6', 'P6'], c-range +-2.212, 18 pieces, max quad err/node 1.8e-22, max coef-radius sum 4.2e-08, interp err <= 7.1e-26, 74s
+E[eps F], E dF/dz                = [0.341187193 +/- 6.51e-10]   [0.331913593 +/- 3.28e-10]
+E[eta1 om1 F], E dF/dw1          = [0.139600494 +/- 1.30e-10]   [0.5318265 +/- 1.46e-8]
+E[eta2 om2 F], E dF/dw2          = [0.104634454 +/- 5.23e-10]   [0.5682459 +/- 3.67e-8]
+E[eta3 om3 F], E dF/dw3          = [0.083655290 +/- 2.90e-10]   [0.5713304 +/- 3.56e-8]
+E[eta4 om4 F], E dF/dw4          = [0.068521775 +/- 2.90e-10]   [0.5511203 +/- 3.14e-8]
+E[eta5 om5 F], E dF/dw5          = [0.056256357 +/- 5.40e-10]   [0.5097821 +/- 1.06e-8]
+E[eta6 om6 F], E dF/dw6          = [0.045260003 +/- 5.93e-10]   [0.44424411 +/- 8.64e-9]
+E[eta7 om7 F], E dF/dw7          = [0.033965838 +/- 3.49e-10]   [0.34189174 +/- 5.78e-9]
+V8 = [0.39290217 +/- 8.73e-9]   width = 1.069e-08
+V8 lower endpoint: [0.39290216803494399801837092381336 +/- 3.15e-33]   upper endpoint: [0.39290217872363669284523327432342 +/- 1.89e-33]
+V8 > 0.3906904230305 : True
+runtime 778s
+wall-clock runtime: 778 s (10 processes)
+V8 = [0.39290217 +/- 8.73e-9]   width = 1.069e-08
+V8 > 0.3906904230305 : True

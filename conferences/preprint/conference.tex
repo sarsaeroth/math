@@ -1,0 +1,589 @@
+%============================================================================
+\section{The extremal matrices at second order}\label{sec:conf}
+%============================================================================
+Sections~\ref{sec:rounding} and~\ref{sec:lifts} approach $\tfrac12$ from the two sides. The upper side is supplied by
+matrices with two eigenvalues $\pm\sqrt d$: conference matrices and trace-zero symmetric Hadamard matrices. To first order
+they attain the spectral bound; the next term is a \emph{deficit} $D$, an integer programme over $\{\pm1\}^n$, and whether
+$c_n$ can stay below $\tfrac12$ along such a family is decided by $D$ alone. This section studies $D$. It is a regularity
+defect of the switching class, constrained by integrality, parity and quotients
+(Sections~\ref{sec:conf-spec}--\ref{sec:conf-quot}). For Paley matrices it is governed by Jacobi sums
+(Section~\ref{sec:conf-paley}), and the exact values below $n=82$ are known (Section~\ref{sec:conf-exact}). Two arithmetic
+mechanisms then show that both classical families reach $\tfrac12$ along every order: additive Korobov vectors for Paley
+matrices (Section~\ref{sec:korobov}) and Gauss-sum phase alignment for odd Sylvester matrices (Section~\ref{sec:sbox-sylv}).
+The section ends with what remains open, the Conference Conjecture (Section~\ref{sec:conf-cc}).
+
+\subsection{The spectral bound and when it is attained}\label{sec:conf-spec}
+For every symmetric $A$ and $x\in\{\pm1\}^n$, $|Q_A(x)|\le\tfrac12\|A\|\,\|x\|^2=\tfrac12n\|A\|$, with equality if and only
+if $x$ is an eigenvector for an eigenvalue of modulus $\|A\|$. For $A\in\cA_n$, $\tr A^2=nd$ gives $\|A\|\ge\sqrt d$, so the
+\emph{spectral bound} $\tfrac12n\|A\|$ is at least $\tfrac12n\sqrt d$, with equality exactly when $A^2=dI$. The bound is
+attained exactly whenever the eigenvectors can be taken Boolean.
+
+\begin{proposition}[Boolean eigenbases]\label{prop:fr-hadamard}
+If $A\in\cA_n$ has an orthogonal eigenbasis of $\pm1$ vectors, then $M(A)=\tfrac12n\max_a|\lambda_a|\ge\tfrac12n\sqrt{n-1}$.
+This applies to every Cayley matrix $A_{uv}=f(u-v)$ ($f$ even, $f(0)=0$, $f=\pm1$ elsewhere) on $G=\mathbb Z_2^a\times\mathbb Z_4^b$.
+\end{proposition}
+\begin{proof}
+If $Ah=\lambda h$ with $h\in\{\pm1\}^n$, then $\tfrac12h^\top Ah=\tfrac12n\lambda$; conversely
+$|x^\top Ax|\le\|x\|^2\max|\lambda_a|$, and $\sum_a\lambda_a^2=\tr A^2=n(n-1)$. On $G$ every character $\chi$ takes values in
+$\{\pm1,\pm i\}$ and is an eigenvector with real eigenvalue $\hat f(\chi)=\hat f(\bar\chi)$. If $\chi$ is real it is already
+Boolean. Otherwise $\operatorname{Re}\chi\pm\operatorname{Im}\chi$ are $\pm1$-valued (the map $z\mapsto\operatorname{Re}z+\operatorname{Im}z$ sends
+$1,i\mapsto1$ and $-1,-i\mapsto-1$), lie in $\operatorname{span}\{\chi,\bar\chi\}$, and are orthogonal because
+$\sum_u\chi(u)^2=0$ when $\chi^2\ne1$.
+\end{proof}
+Boolean eigenbases force $4\mid n$ (three pairwise orthogonal $\pm1$ vectors already do), so they never occur at the orders
+$n\equiv2\pmod4$ of conference matrices. There at most two mutually orthogonal $\pm1$ vectors fit in a half-eigenspace, and
+the question becomes how close a single $\pm1$ vector can get to one.
+
+\paragraph{The two extremal families.} A \emph{symmetric conference matrix} is a $C\in\cA_n$ with $C^2=dI$; then
+$d=n-1\equiv1\pmod4$. Let $P_\pm=\tfrac12(I\pm C/\sqrt d)$ be its spectral projections and $E_\pm$ their ranges, each of
+dimension $n/2$. Since $\tfrac12x^\top Cx=\tfrac{\sqrt d}2(n-2\|P_-x\|^2)=-\tfrac{\sqrt d}2(n-2\|P_+x\|^2)$,
+\begin{equation}\label{eq:Ddef}
+  M(C)=\tfrac12n\sqrt d-\sqrt d\,D(C),\qquad D(C):=\min\bigl(D_+(C),D_-(C)\bigr),\qquad D_\pm(C):=\min_{x\in\{\pm1\}^n}\|P_\pm x\|^2,
+\end{equation}
+and therefore
+\[
+  \frac{M(C)}{n^{3/2}}=\frac12-\frac{\tfrac14+D(C)}{n}+O\Bigl(\frac{1+D(C)}{n^2}\Bigr).
+\]
+We call $D(C)$ the \emph{deficit} of $C$, and for a single vector we write $D(x)=\|P_-x\|^2$. Thus $D_-(C)$ measures the
+positive side ($\max\tfrac12x^\top Cx=\tfrac12n\sqrt d-\sqrt d\,D_-(C)$), and $D_+(C)=D_-(-C)$ the negative side. For Paley
+matrices the two sides are equivalent (multiply $\mathbb F_q$ by a non-square), so $D=D_+=D_-$. So the second-order behaviour
+of $c(C)$ is the integer-programming quantity $D(C)$.
+
+The same holds at orders $N\equiv0\pmod4$ for a \emph{trace-zero symmetric Hadamard matrix} $H$ ($H=H^\top$, $H^2=NI$,
+$\tr H=0$). Then $A=H-\diag(H)\in\cA_N$ and $\tfrac12x^\top Ax=\tfrac12x^\top Hx=\tfrac12\sqrt N(N-2\|P_-x\|^2)$ with
+$P_\pm=\tfrac12(I\pm H/\sqrt N)$, so $M(A)\le\tfrac12N^{3/2}$, with equality if and only if $H$ has a $\pm1$ eigenvector; the
+deficit is $D_H=\min_x\|P_-x\|^2$. Sylvester matrices are the main example (Section~\ref{sec:sbox-sylv}).
+
+\subsection{Switching, regularity, integrality and parity}\label{sec:conf-switch}
+For $x\in\{\pm1\}^n$ let $C_x=\diag(x)\,C\diag(x)$ (switching) and $s=C_x\mathbf 1$, so $s_v=x_v(Cx)_v$. The $s_v$ are odd
+integers with $\sum_vs_v^2=\mathbf1^\top C_x^2\mathbf1=nd$.
+
+\begin{proposition}[deficit as a regularity defect]\label{prop:regdef}
+$\|P_-x\|^2=\frac1{4d}\sum_v(s_v-\sqrt d)^2$. Hence $D_-(C)$ is the minimum over the switching class of $C$ of the squared
+distance of the row-sum vector from $\sqrt d\,\mathbf1$, divided by $4d$. In particular $D_-(C)=0$ if and only if $d=r^2$ and
+the switching class of $C$ contains a matrix with all row sums $r$. Equivalently, the two-graph of $C$ contains a strongly
+regular graph with parameters $\bigl(r^2+1,\ \tfrac{r(r-1)}2,\ \tfrac{(r-3)(r+1)}4,\ \tfrac{(r-1)^2}4\bigr)$. Applied to $-C$,
+the same statements describe $D_+(C)$.
+\end{proposition}
+\begin{proof}
+$\sum_v(s_v-\sqrt d)^2=2nd-2\sqrt d\,x^\top Cx=4d\|P_-x\|^2$. If all $s_v=r$, then the graph $\Gamma$ with adjacency
+$\mathcal A=\tfrac12(J-I-C_x)$ is $r(r-1)/2$-regular. Using $C_xJ=rJ$ and $C_x^2=r^2I$ one finds
+$\mathcal A^2+\mathcal A=\tfrac{(r-1)^2}4J+\tfrac{(r^2-1)}4I$, which gives the stated parameters. The converse is the same
+computation read backwards.
+\end{proof}
+For $r=3,5,7$ these are the Petersen graph, $\mathrm{SRG}(26,10,3,4)$ and $\mathrm{SRG}(50,21,8,9)$. The characterisation
+is known. Conference matrices with constant row sums are Craigen's regular conference matrices, which are necessarily
+symmetric \cite{Craigen1994}. Each is the Seidel matrix of a strongly regular graph with parameters
+$(4\theta^2+4\theta+2,\,2\theta^2+\theta,\,\theta^2-1,\,\theta^2)$, $r=2\theta+1$ \cite[Remark~2.4(3)]{Chan2011}. On regular
+graphs in the switching class of a regular two-graph in general, see \cite{Seidel1976}. What
+Proposition~\ref{prop:regdef} adds is the quantitative form: $D_-(C)$ measures the distance from this situation.
+
+Maximising $\sum_vs_v$ subject to $s_v$ odd and $\sum s_v^2=nd$ gives the following bound. Momihara and Suda
+\cite{MomiharaSuda2017} state it for the excess $\sum_{ij}C_{ij}$ of a conference matrix $C$, maximised over
+\emph{independent} row and column signings. Their excess is therefore $\operatorname{GB}(C)$, and since $M\le\tfrac12\operatorname{GB}$
+(Proposition~\ref{prop:sandwich}) the bound applies to $M$.
+
+\begin{proposition}[integrality bound \cite{MomiharaSuda2017}]\label{prop:MS}
+Let $m$ be the even integer nearest to $\sqrt d$ and $u=\sqrt d-m\in[-1,1]$. Then
+\[
+  M(C)\le\tfrac12\operatorname{GB}(C)\le\frac{n(d+m^2-1)}{4m},\qquad\text{equivalently}\qquad D(C)\ge\frac{n(1-u^2)}{4m\sqrt d}\approx\frac{1-u^2}4 .
+\]
+\end{proposition}
+\begin{proof}
+For odd integers $t$ and $a=m-1$, $(t-a)(t-a-2)\ge0$, i.e.\ $t^2\ge2mt-(m^2-1)$. Summing over $v$,
+$nd\ge2m\sum_vs_v-n(m^2-1)$. The same argument applies to the row sums of $D_1CD_2$ for independent signings.
+\end{proof}
+
+\begin{remark}
+The same argument, applied to any symmetric zero-diagonal weighing matrix $B$ with $B^2=wI$, gives Wang's bound
+\cite[(1.1)]{Wang2026} for the fully frustrated signed hypercube, where $A_n^2=nI$ on $2^n$ vertices. In Lean the two
+are one theorem (Appendix~\ref{app:lean}). For the hypercube, Wang proves that the analogue of $D$ is $O(1)$ in natural
+units, with an optimal error order, and the exact value $F_9=772$ by an integral-eigenvector argument
+(Section~\ref{sec:fr-wang}). For conference matrices $D=o(n)$ is known for Paley matrices (Theorem~\ref{thm:korobov}) but
+open in general (Conjecture~\ref{conj:CC}), and $D=O(1)$ is open even for Paley.
+\end{remark}
+
+The bound is attained by the asymmetric excess for $q=4m^2+1$ \cite[Thm.~1.2]{MomiharaSuda2017}. For the symmetric problem,
+equality needs more.
+
+\begin{lemma}[parity]\label{lem:parity}
+For every symmetric conference matrix $C$ and every $x\in\{\pm1\}^n$, $\tfrac12x^\top Cx\equiv\binom n2\pmod 2$. Since
+$n\equiv2\pmod4$, $\binom n2$ is odd, so $\tfrac12x^\top Cx$ is odd. In particular $M(C)$ is odd.
+\end{lemma}
+\begin{proof}
+$\tfrac12x^\top Cx=\sum_{i<j}C_{ij}x_ix_j$ is a sum of $\binom n2$ terms $\pm1$.
+\end{proof}
+
+\begin{proposition}[symmetric equality]\label{prop:symeq}
+Suppose $d$ is not a square. Then $M(C)=n(d+m^2-1)/(4m)$ if and only if some switching $C_x$ has all row sums in
+$\{m-1,m+1\}$. Let $V_\pm$ be the corresponding cells. Then $(V_-,V_+)$ is an equitable partition of $C_x$ with quotient
+$\bigl(\begin{smallmatrix}b&(d-a^2)/2\\((a+2)^2-d)/2&-b\end{smallmatrix}\bigr)$, where $a=m-1$ and $b=(a(a+2)-d)/2$. Hence
+$|V_+|=n(d-a^2)/(4m)\in\mathbb Z$ and $|V_+|\equiv(d-a^2)/2\pmod2$. In particular, for $d=4k^2+1$ no symmetric conference
+matrix of order $d+1$ attains the bound. So there $M(C)<\tfrac12\operatorname{GB}(C)$ whenever $\tfrac12\operatorname{GB}(C)$ attains it.
+\end{proposition}
+\begin{proof}
+Equality forces every $s_v\in\{a,a+2\}$. Writing $s=a\mathbf1+2\mathbf1_{V_+}$ and using $C_xs=d\mathbf1$ gives
+$C_x\mathbf1_{V_+}=\tfrac12(d\mathbf1-as)$. So the partition is equitable, with the stated row sums into $V_+$. The quotient
+has eigenvalues $\pm\sqrt d$; both cannot equal $\sqrt d$ because $\sqrt d\notin\mathbb Q$. So it has trace $0$, which
+determines $b$. Counting edges between the cells gives $|V_+|$. A signed sum of $|V_+|-[v\in V_+]$ terms $\pm1$ has the
+parity of that number, which gives the congruence. For $d=4k^2+1$ the bound is simpler: $m=2k$, so
+$n(d+m^2-1)/(4m)=nk$ is even, while $M(C)$ is odd by Lemma~\ref{lem:parity}. Hence $M(C)\le nk-1$. (The congruence
+gives the same conclusion: $|V_+|=2k^2+1$ is odd while $(d-a^2)/2=2k$ is even.)
+\end{proof}
+Below $2000$, only $21$ of the $478$ non-square $d\equiv1\pmod4$ pass the two necessary conditions, and only $15$ of
+those are sums of two squares (Belevitch's condition \cite{Belevitch1950}). Paley$(42)$ passes them but does not attain the
+bound (Table~\ref{tab:paley}). At square orders parity gives a gap instead.
+
+\begin{proposition}[square orders]\label{prop:fr-square}
+If $d=r^2$, then $D_-(C)=\delta/r$ with $\delta$ an even nonnegative integer. So either the switching class contains the SRG of
+Proposition~\ref{prop:regdef}, or $D_-(C)\ge2/r$. The same holds for $D_+(C)$.
+\end{proposition}
+\begin{proof}
+$\delta=\tfrac12nr-\max_x\tfrac12x^\top Cx$ is an integer. Since $n/2=(r^2+1)/2$ and $r$ are odd, $\tfrac12nr$ is odd, and
+$\max\tfrac12x^\top Cx$ is odd by Lemma~\ref{lem:parity}.
+\end{proof}
+How far this kind of integrality can be pushed is the subject of Sections~\ref{sec:fr-wang} and~\ref{sec:sbox-ri}: it stops
+at the pointwise bounds above.
+
+\subsection{Quotients}\label{sec:conf-quot}
+\begin{theorem}[quotients of conference matrices]\label{thm:quot}
+Let $u_1,\dots,u_r\in\{0,\pm1\}^n$ have disjoint supports of sizes $k_1,\dots,k_r$ covering $[n]$, with $\pm1$ entries on
+their supports, and suppose $CU=U\Pi$ for $U=[u_1\cdots u_r]$ (a \emph{signed equitable partition}). Then:
+\begin{itemize}
+\item $\Pi$ has integer entries $\Pi_{ij}=u_i(v)(Cu_j)_v$ for any $v$ in cell $i$;
+\item $\Pi^2=dI$, and $K\Pi=U^\top CU$ is symmetric, where $K=\diag(k_i)$;
+\item for every $\sigma\in\{\pm1\}^r$, $\tfrac12(U\sigma)^\top C(U\sigma)=\tfrac12\sigma^\top K\Pi\sigma$ and
+  $\|P_-U\sigma\|^2=\frac1{4d}\sum_ik_i(\tilde s_i-\sqrt d)^2$, where $\tilde s=\sigma\odot\Pi\sigma\in\mathbb Z^r$.
+\end{itemize}
+\end{theorem}
+\begin{proof}
+$Cu_j=\sum_iu_i\Pi_{ij}$, and reading this at $v\in\operatorname{supp}u_i$ gives the entry formula. $C^2U=U\Pi^2$ together
+with the independence of the $u_i$ gives $\Pi^2=dI$. The rest is Proposition~\ref{prop:regdef} applied to the cell-constant
+vector $U\sigma$.
+\end{proof}
+This is the signed version of the standard fact that the quotient of an equitable partition carries part of the
+spectrum \cite[\S9.3]{GodsilRoyle2001}. Orbits of a group of signed automorphisms of $C$ give signed equitable partitions, provided each point stabiliser acts
+on its point with sign $+1$.
+
+\begin{corollary}[two orbits]\label{cor:twoorb}
+Suppose $C$ has a signed automorphism $S$ of odd order $k=n/2$ whose underlying permutation has two orbits. Then
+$d=\alpha^2+\beta^2$ with $\alpha,\beta\in\mathbb Z$, $\alpha$ even and $\beta\neq0$, and $M(C)\ge\tfrac n2|\beta|$, i.e.\
+$D(C)\le\tfrac n2\bigl(1-|\beta|/\sqrt d\bigr)$.
+\end{corollary}
+\begin{proof}
+$S^k$ is a diagonal sign matrix commuting with $C$. Since $C$ has nonzero off-diagonal entries, $S^k=\pm I$; replacing $S$ by
+$-S$ we may take $S^k=I$, so the orbit vectors $u_1,u_2$ exist. By Theorem~\ref{thm:quot}, $\Pi=\bigl(\begin{smallmatrix}\alpha&\beta\\\beta&\delta\end{smallmatrix}\bigr)$
+with $\Pi^2=dI$. Then $\beta\ne0$ (otherwise $d=\alpha^2$ with $\alpha=u_1^\top Cu_1/k$ even, while $d$ is odd), so
+$\delta=-\alpha$ and $\alpha^2+\beta^2=d$. Also $k\alpha=u_1^\top Cu_1$ is even and $k$ is odd. Finally
+$\tfrac12(u_1\pm u_2)^\top C(u_1\pm u_2)=\pm k\beta$.
+\end{proof}
+So a semiregular automorphism of order $n/2$ produces an explicit representation of $n-1$ as a sum of two squares: a
+constructive shadow of Belevitch's condition. We have not found Corollary~\ref{cor:twoorb} or
+Proposition~\ref{prop:symeq} stated in the literature, but both follow by standard arguments.
+
+\subsection{Paley matrices: class vectors and Jacobi sums}\label{sec:conf-paley}
+Let $C$ be the Paley conference matrix of order $n=q+1$, $q\equiv1\pmod4$, with quadratic character $\chi$ of $\mathbb F_q$.
+Its signed automorphism group contains $\mathrm{PSL}(2,q)$, and the split and nonsplit tori give signed equitable
+partitions.
+
+\begin{theorem}\label{thm:paley2}
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item \emph{(squares)} If $q=r^2$, then $D(C)=0$ and $M(C)=\tfrac12n\sqrt q$.
+\item \emph{(nonsplit torus)} If $q=a^2+b^2$ is prime with $a$ odd, then $M(C)\ge\tfrac12a(q+1)$.
+\item \emph{(quartic classes)} If $q=a^2+b^2$ is prime with $b$ even, then $M(C)\ge1+\tfrac12b(q-1)$.
+\item \emph{(Jacobi-sum reduction)} Let $e\mid q-1$ be even, $\lambda$ a character of order $e$, and $J_k=J(\lambda^k,\chi)$.
+  For the vectors $x$ with $x_\infty=w$, $x_0=u$, constant on the cosets of the index-$e$ subgroup of $\mathbb F_q^*$ with
+  values $z\in\{\pm1\}^e$ and $c_k=\tfrac1e\sum_jz_je^{-2\pi ijk/e}$,
+  \[
+    \tfrac12x^\top Cx=uw+(q-1)\bigl[wc_0+uc_{e/2}-c_0c_{e/2}\bigr]+(q-1)\operatorname{Re}\sum_{k=1}^{e/2-1}c_{k+e/2}\,\overline{c_k}\,\overline{J_k},
+  \]
+  with $|J_k|=\sqrt q$ for $k\ne0,e/2$. The nonsplit torus gives the same form with relative Gauss sums over $\mathbb F_{q^2}$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}[Proof sketch]
+(i) Let $y(t)=h(\operatorname{Tr}_{\mathbb F_q/\mathbb F_r}t)$ with $h:\mathbb F_r\to\{\pm1\}$ and $\sum h=\pm1$. Its Fourier
+transform is supported on $\mathbb F_r$, and $\mathbb F_r^*\subset(\mathbb F_q^*)^2$, so $y$ minus its mean lies in one
+eigenspace of the core. Choosing $x_\infty$ appropriately makes $x$ an exact $\sqrt q$-eigenvector.
+(ii) Corollary~\ref{cor:twoorb} for a generator of the nonsplit torus, of order $(q+1)/2$. For prime $q$ the representation
+$q=\alpha^2+\beta^2$ is unique, so $|\beta|=a$.
+(iii) Take $e=4$ in (iv) with $z=(+,+,-,-)$ and $u=w=1$. This gives $1+\tfrac{q-1}2\operatorname{Im}J(\lambda,\chi)$, and
+$|\operatorname{Im}J(\lambda,\chi)|=b$ because $-\lambda(-1)J(\lambda,\lambda)$ is primary.
+(iv) Expand $y=\sum_kc_k\lambda^k$ on $\mathbb F_q^*$. Then $\sum_{s,t}\lambda^j(s)\overline{\lambda^k}(t)\chi(t-s)$ factors as
+$\sum_s(\lambda^{j-k}\chi)(s)\cdot\overline{J_k}$, which vanishes unless $\lambda^{j-k}=\chi$, i.e.\ $j\equiv k+e/2$. The points
+$0,\infty$ give the linear terms.
+\end{proof}
+Identity (iv) was checked exactly against the explicit matrix for all primes up to $241$ and all even $e\le24$. Its maximum
+over $z$ has closed forms in classical representations of $q$; for example, for $e=6$ and $q=A^2+3B^2$,
+\[
+  \max\tfrac12x^\top Cx=\max\Bigl\{1+\tfrac{(q-1)(1+2|B|)}3,\ -1+\tfrac{(q-1)(11+2A)}9,\ 1+\tfrac{(q-1)(7-2A)}9\Bigr\}.
+\]
+Hence six-class vectors always have $\|P_-x\|^2\ge(\tfrac12-\tfrac2{3\sqrt3})n-O(\sqrt q)\approx0.115\,n$ (closed forms for
+$e=4,6,8,12$ were checked against exhaustive search for all primes below $6000$). The symmetries of the Jacobi-sum data, the
+nonsplit analogue and the four- and eight-class closed forms are in Section~\ref{sec:nt}.
+
+\begin{corollary}\label{cor:paleyangles}
+Write a prime $q\equiv1\pmod4$ as $q=a^2+b^2$, $a$ odd, and let $\theta_q=\arctan(b/a)$. Then
+\[
+  D(C)\le\tfrac n2\bigl(1-\max(|\cos\theta_q|,|\sin\theta_q|)\bigr)+O(1).
+\]
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item By Hecke's equidistribution of primary Gaussian primes in angle \cite{Hecke1920}, $\liminf D(C_q)/n=0$ along
+  primes $q$.
+\item By Harman and Lewis \cite[Thm.~1]{HarmanLewis2001}, infinitely many primes are $m^2+k^2$ with $k<q^{0.119}$. For these,
+  $D(C_q)=O(q^{0.238})$, so $M(C_q)/n^{3/2}=\tfrac12-O(n^{-0.762})$.
+\item If $q=a^2+4$, or $q=b^2+1$, then $D(C_q)\le\tfrac54+o(1)$. Infinitely many such primes would follow from the
+  Hardy--Littlewood conjecture.
+\end{enumerate}
+\end{corollary}
+
+\subsection{Exact values}\label{sec:conf-exact}
+Table~\ref{tab:paley} lists the exact $D$ for Paley matrices up to $n=82$. These were computed by an exact branch-and-bound
+over $x$ and validated against brute force at small $n$; the optimal sets were analysed under $\mathrm{PSL}(2,q)$.
+\begin{table}[ht]\centering\small
+\caption{Exact second-order data for Paley matrices. ``Class'' names the smallest family of
+Theorem~\ref{thm:paley2}\,(iv) (split $e$, or nonsplit torus) containing an optimum.}\label{tab:paley}
+\begin{tabular}{rrrrrll}\toprule
+$n$ & $q$ & $M$ & $D$ & $M/n^{3/2}$ & stabiliser of an optimum & class\\\midrule
+6 & 5 & 5 & 0.764 & 0.340 & & 4-class\\
+14 & 13 & 21 & 1.176 & 0.401 & & nonsplit, (ii)\\
+18 & 17 & 33 & 0.996 & 0.432 & & 4-class, (iii)\\
+30 & 29 & 75 & 1.073 & 0.456 & $D_{15}$ & nonsplit, (ii)\\
+38 & 37 & 109 & 1.081 & 0.465 & $D_9$ & 4-class, (iii)\\
+42 & 41 & 129 & 0.854 & 0.474 & $A_5$ & 8-class\\
+54 & 53 & 189 & 1.039 & 0.476 & $D_{27}$ & nonsplit, (ii)\\
+62 & 61 & 229 & 1.680 & 0.469 & $S_3$ & 20-class\\
+74 & 73 & 297 & 2.239 & 0.467 & $C_2$ & 36-class only\\
+10, 26, 50, 82 & $r^2$ & $\tfrac12n\sqrt q$ & 0 & $\tfrac12\sqrt{1-1/n}$ & & (i)\\\bottomrule
+\end{tabular}
+\end{table}
+
+The data raise two questions. \emph{What do the structured families give?} By Theorem~\ref{thm:paley2}(iv), any fixed family of
+class vectors has $\|P_-x\|^2/n$ governed by the angles of Jacobi sums, which are equidistributed. So such a family gives
+$o(n)$ only on thin sets of primes. Numerically, the best class vector over $e\le24$ has median $D/n\approx0.02$ for $q$ up
+to $10^6$, flat in $q$ (numerical; Table~\ref{tab:ntclass}). The optimum at $n=74$, however, has stabiliser of order $2$
+and is not a class vector for any $e<36$, so this says nothing about $D$ itself. \emph{Is $D(C_q)=o(n)$ along all Paley
+orders?} Yes. The witnesses are additive, not multiplicative, and the next subsection constructs them.
+
+\subsection{Paley matrices along all orders: Korobov vectors}\label{sec:korobov}
+Throughout this subsection and Section~\ref{sec:nt}, $q\equiv1\pmod4$ is a prime power, $\chi$ is the quadratic character of $\mathbb F_q$, $R$ and $N$ are the
+sets of nonzero squares and non-squares, $\psi(t)=e^{2\pi i\operatorname{Tr}(t)/p}$ is the canonical additive
+character, and for $f:\Gamma\to\{\pm1\}$ on a finite abelian group $\Gamma$ we write
+$\hat f(\xi)=\sum_tf(t)\overline{\xi(t)}$ and
+\[
+  \rho_f(\xi)=|\hat f(\xi)|^2/|\Gamma|^2 ,
+\]
+the \emph{spectral measure} of $f$. By Parseval, $\rho_f$ is a probability measure on $\hat\Gamma$. For a Paley matrix,
+$D_-(C)$ becomes a question about how much spectral mass a $\pm1$ function on $\mathbb F_q$ can put on a prescribed half of
+the characters.
+
+Every symmetric conference matrix can be switched so that the row of one vertex $\infty$ is all $+1$:
+$C=\bigl(\begin{smallmatrix}0&\mathbf 1^\top\\\mathbf 1&S\end{smallmatrix}\bigr)$ with $S\mathbf1=0$ and $S^2=qI-J$,
+where $q=n-1$. Switching does not change $D_\pm$ (Proposition~\ref{prop:regdef}). Let $\Pi_\pm$ be the orthogonal
+projections onto the $\pm\sqrt q$-eigenspaces of $S$.
+
+\begin{lemma}[border identity]\label{lem:ntborder}
+For $x=(x_\infty,f)$ with $f\in\{\pm1\}^q$ and $\sigma=\sum_tf(t)$,
+\[
+  \|P_-x\|^2\ \ge\ \|\Pi_-f\|^2+\frac{(|\sigma|-\sqrt q)^2}{2q},
+\]
+with equality when $x_\infty=\sgn\sigma$ (any sign if $\sigma=0$). Hence $D_-(C)=\min_f\bigl[\|\Pi_-f\|^2+(|\sigma|-\sqrt q)^2/(2q)\bigr]$,
+and in particular $D_-(C)\le\|\Pi_-f\|^2+\tfrac12\max(\sigma^2/q,1)$ for every $f$.
+\end{lemma}
+\begin{proof}
+$x^\top Cx=2x_\infty\sigma+f^\top Sf$ and $f^\top Sf=\sqrt q(\|\Pi_+f\|^2-\|\Pi_-f\|^2)$, while
+$q=\|f\|^2=\sigma^2/q+\|\Pi_+f\|^2+\|\Pi_-f\|^2$. Substituting into $\|P_-x\|^2=\tfrac n2-x^\top Cx/(2\sqrt q)$
+gives $\|P_-x\|^2=\|\Pi_-f\|^2+\tfrac12-x_\infty\sigma/\sqrt q+\sigma^2/(2q)$, which is minimised by $x_\infty=\sgn\sigma$.
+\end{proof}
+
+For the Paley matrix, $S_{st}=\chi(t-s)$ on $\mathbb F_q$. The additive characters $t\mapsto\psi(\xi t)$ are
+eigenvectors with eigenvalues $\chi(\xi)g$, where $g=\sum_t\chi(t)\psi(t)$ is the Gauss sum, $g^2=q$. Since $D_+(C)=D_-(C)$
+for Paley matrices (scale $\mathbb F_q$ by a non-square and switch $\infty$), we may take $g=\sqrt q$. Then
+$\|\Pi_-f\|^2=q\,\rho_f(N)$ and $\sigma^2=q^2\rho_f(0)$, so Lemma~\ref{lem:ntborder} reads
+\begin{equation}\label{eq:ntfourier}
+  D(x)=q\,\rho_f(N)+\frac{(|\sigma|-\sqrt q)^2}{2q},\qquad
+  D(C)\le q\,\rho_f\bigl(N\cup\{0\}\bigr)+\tfrac12\quad\text{for every }f:\mathbb F_q\to\{\pm1\}.
+\end{equation}
+So $D(C)\ge\eps n$ if and only if every $\pm1$ function on $\mathbb F_q$ puts Fourier mass at least about $\eps$
+on the non-squares and $0$. We now show that this fails for large $q$.
+
+\paragraph{Tools.} Three lemmas supply the construction.
+
+\begin{lemma}[convolution]\label{lem:ntconv}
+Let $f,g:\Gamma\to\{\pm1\}$ and $\tau_cg(t)=g(t+c)$. Then $\E_{c\in\Gamma}\rho_{f\cdot\tau_cg}=\rho_f*\rho_g$.
+\end{lemma}
+\begin{proof}
+With $m=|\Gamma|$, $\widehat{f\cdot\tau_cg}(\xi)=m^{-1}\sum_\eta\hat g(\eta)\eta(c)\hat f(\xi\bar\eta)$. Averaging
+$|\cdot|^2$ over $c$ kills the cross terms by orthogonality of characters, leaving
+$m^{-2}\sum_\eta|\hat g(\eta)|^2|\hat f(\xi\bar\eta)|^2$; divide by $m^2$.
+\end{proof}
+
+Let $p\equiv1\pmod4$ be prime and let $h:\mathbb F_p\to\{\pm1\}$ be the \emph{profile} $h(s)=+1$ if the least residue of $s$
+has $|s|\le(p-1)/4$, and $h(s)=-1$ otherwise; so $\sum_sh(s)=1$. Put $\mu_1=\rho_h$, a probability measure on
+$\mathbb F_p$, and identify each $x\in\mathbb F_p$ with its least residue in $[-\tfrac{p-1}2,\tfrac{p-1}2]$.
+
+\begin{lemma}[the profile]\label{lem:ntprofile}
+$\mu_1(0)=p^{-2}$. For $x\ne0$, $|\hat h(x)|=1/\sin(\pi|x|/2p)$ if $x$ is odd and $|\hat h(x)|=1/\cos(\pi|x|/2p)$ if $x$ is
+even. Consequently: \textup{(a)} $\mu_1(x)\le x^{-2}$ for $x\ne0$; \textup{(b)} $\mu_1(x)\le2/p^2$ for even $x$;
+\textup{(c)} $\mu_1(x)<\mu_1(1)=\mu_1(-1)$ for all $x\notin\{\pm1\}$.
+\end{lemma}
+\begin{proof}
+For $x\ne0$, $\hat h(x)=2\sum_{|s|\le(p-1)/4}e^{-2\pi ixs/p}$, a Dirichlet kernel of length $(p+1)/2$, so
+$|\hat h(x)|=2|\sin(\pi x(p+1)/2p)|/|\sin(\pi x/p)|$. Since $\sin(\pi x/2+\pi x/2p)=\pm\cos(\pi x/2p)$ for odd $x$ and
+$\pm\sin(\pi x/2p)$ for even $x$, the double-angle formula gives the two expressions. (a) follows from
+$\sin y\ge2y/\pi$ on $[0,\pi/2]$, and (b) from $\cos(\pi|x|/2p)\ge\cos(\pi/4)$. For (c), the odd branch decreases in $|x|$,
+and the even branch is at most $\sqrt2<1/\sin(\pi/2p)$.
+\end{proof}
+
+For $a\in\mathbb F_q^r$ let $\pi_a$ be the law of $u\cdot a=\sum_iu_ia_i\in\mathbb F_q$, where $u_1,\dots,u_r\in\mathbb F_p$ are
+independent with law $\mu_1$.
+
+\begin{lemma}[Korobov vectors]\label{lem:ntkorobov}
+For every $a\in\mathbb F_q^r$ and every $B\subseteq\mathbb F_q$ there are $c\in\mathbb F_q^r$ such that
+$f(t)=\prod_{i=1}^dh\bigl(\operatorname{Tr}(a_i(t+c_i))\bigr)$ satisfies $\rho_f(B)\le\pi_a(B)$.
+\end{lemma}
+\begin{proof}
+Write $h(s)=p^{-1}\sum_{u\in\mathbb F_p}\hat h(u)e^{2\pi ius/p}$. Then $h(\operatorname{Tr}(at))=p^{-1}\sum_u\hat h(u)\psi(uat)$, so
+for $a\ne0$ the spectral measure of $t\mapsto h(\operatorname{Tr}(at))$ is the image of $\mu_1$ under $u\mapsto ua$ (for $a=0$
+it is $\delta_0$, also the image). Iterating Lemma~\ref{lem:ntconv}, the average over $c$ of $\rho_f$ is $\pi_a$, so
+some $c$ has $\rho_f(B)\le\pi_a(B)$.
+\end{proof}
+
+\begin{lemma}[residue patterns]\label{lem:ntweil}
+Let $\ell_1,\dots,\ell_L\in\mathbb F_p^r$ be nonzero and pairwise non-proportional, and suppose $\sqrt q\ge2^{L+2}L^2$.
+Then at least $2^{-L-1}q^r$ vectors $a\in\mathbb F_q^r$ satisfy $\chi(\ell_j\cdot a)=1$ for all $j$.
+\end{lemma}
+\begin{proof}
+The forms remain pairwise non-proportional over $\mathbb F_q$, since their coefficients lie in $\mathbb F_p$. The number of
+good $a$ is at least $\sum_a\prod_j\tfrac12(1+\chi(\ell_j\cdot a))-Lq^{r-1}$, the last term covering the $a$ with some
+$\ell_j\cdot a=0$. Expanding, the empty product gives $2^{-L}q^r$ and singletons give $0$. For $T\subseteq[L]$ with
+$|T|\ge2$, choose $w$ with $\ell_j\cdot w\ne0$ for all $j$ (possible as $q>L$) and a complement $H$ of $\mathbb F_qw$. On
+the line $b+\mathbb F_qw$, $b\in H$, the product $\prod_{j\in T}\ell_j\cdot(b+tw)$ is a constant times
+$\prod_{j\in T}(t-r_j(b))$. If the roots are distinct, Weil's bound \cite[Thm.~5.41]{nt:LidlNiederreiter} gives
+$|\sum_t\chi(\cdot)|\le(|T|-1)\sqrt q$. Two roots coincide only if $b$ lies on the hyperplane of $H$ cut out by
+$(\ell_j\cdot w)\,\ell_i-(\ell_i\cdot w)\,\ell_j$, which is a nonzero form on $H$ because $\ell_i,\ell_j$ are not proportional;
+so at most $\binom{|T|}2q^{r-2}$ lines are bad, each contributing at most $q$. Summing over $T$, the number of good $a$
+is at least $2^{-L}q^r-\tfrac L2q^{r-1/2}-(\tfrac{L^2}8+L)q^{r-1}\ge\tfrac34\,2^{-L}q^r$ under the hypothesis.
+\end{proof}
+
+\begin{theorem}[Paley matrices approach $\tfrac12$ along all orders]\label{thm:korobov}
+For every $\eps>0$ there is $q_0(\eps)$ such that the Paley matrix $C_q$ satisfies $D(C_q)\le\eps q$ for every prime power
+$q\equiv1\pmod4$ with $q\ge q_0$. Equivalently, $M(C_q)=(\tfrac12-o(1))n^{3/2}$ along all Paley orders $n=q+1$.
+\end{theorem}
+\begin{proof}
+Write $q=p^k$. If $k$ is even, $q$ is a square and $D=0$ by Theorem~\ref{thm:paley2}(i). If $k$ is odd, then
+$p\equiv q\equiv1\pmod4$, and $\chi|_{\mathbb F_p^*}=\chi_p$ because $(q-1)/(p-1)=1+p+\dots+p^{k-1}$ is odd. By
+\eqref{eq:ntfourier} and Lemma~\ref{lem:ntkorobov}, for every $r$ and $a\in\mathbb F_q^r$,
+\begin{equation}\label{eq:ntpia}
+  D(C_q)/q\le\pi_a\bigl(N\cup\{0\}\bigr)+\tfrac1{2q}.
+\end{equation}
+
+\emph{Case II: large $p$.} Fix $r,K\ge1$. Let $U$ be a set of representatives, up to sign, of the primitive integer
+vectors in $[-K,K]^r$, so $L=|U|<(2K+1)^r$. Suppose $p>2K^2$ and $\sqrt p\ge2^{L+2}L^2$. Distinct elements of $U$ are
+non-proportional mod $p$, because their $2\times2$ minors have absolute value at most $2K^2<p$ and so vanish mod $p$ only if
+they vanish over $\mathbb Z$. By Lemma~\ref{lem:ntweil} there is $a$ with $\chi(v\cdot a)=1$ for all $v\in U$, hence
+also for $-v$. Now $u\cdot a\in N\cup\{0\}$ forces one of: some $|u_i|>K$; or $u$ lies in the box and all $u_i$ are even
+(this includes $u=0$); or $u$ lies in the box and an odd prime $\ell\le K$ divides all $u_i$. By
+Lemma~\ref{lem:ntprofile}(a), $\mu_1(|x|>K)\le2/K$. By (b), $\mu_1(x\text{ even})\le\tfrac{p+1}2\cdot\tfrac2{p^2}\le\tfrac2p$.
+For odd $\ell\le K$, $\mu_1(\ell\mid x)\le p^{-2}+2\sum_{j\ge1}(\ell j)^{-2}\le3.32\,\ell^{-2}$, using $p^{-2}<\ell^{-4}/4$.
+By independence of the coordinates,
+\[
+  \pi_a(N\cup\{0\})\le\frac{2r}K+\Bigl(\frac2p\Bigr)^r+\sum_{\ell\ \text{odd prime}}\Bigl(\frac{3.32}{\ell^2}\Bigr)^r
+  \le\frac{2r}K+\Bigl(\frac2p\Bigr)^r+2\Bigl(\frac25\Bigr)^r .
+\]
+(The prime sum is at most $0.369^r+0.31\cdot0.133^{r-1}\le2\cdot0.4^r$.) The bound is uniform in $k$.
+
+\emph{Case I: fixed $p$.} Fix $r$. For each line $\lambda$ of $\mathbb F_p^r$ (one-dimensional subspace) the punctured line
+splits into the two classes $R_p v$ and $N_pv$, where $v$ spans $\lambda$ and $R_p,N_p$ are the squares and non-squares of
+$\mathbb F_p^*$. Choose the spanning vector $v_\lambda$ so that $\mu(R_pv_\lambda)\ge\mu(N_pv_\lambda)$, where
+$\mu=\mu_1^{\otimes r}$. The $L=(p^r-1)/(p-1)$ vectors $v_\lambda$ are pairwise non-proportional, so for $\sqrt q\ge2^{L+2}L^2$
+Lemma~\ref{lem:ntweil} gives $a$ with $\chi(v_\lambda\cdot a)=1$ for all $\lambda$. Then for $s\in\mathbb F_p^*$,
+$\chi(sv_\lambda\cdot a)=\chi_p(s)$, so $u\cdot a\in N\cup\{0\}$ exactly when $u=0$ or $u\in N_pv_\lambda$ for some
+$\lambda$. Hence $\pi_a(N\cup\{0\})=p^{-2r}+\Omega_r$ with $\Omega_r=\sum_\lambda\min\bigl(\mu(R_pv_\lambda),\mu(N_pv_\lambda)\bigr)$.
+Using $\min(\alpha,\beta)\le\sqrt{\alpha\beta}$ and writing $\mu(N_pv)=\mu(\nu R_pv)$,
+\[
+  \min(\alpha,\beta)\le\Bigl(\sum_{\nu\in N_p}\ \sum_{y\in R_pv}\mu(y)\mu(\nu y)\Bigr)^{1/2}
+  \le\sum_{\nu\in N_p}\sum_{y\in R_pv}\sqrt{\mu(y)\mu(\nu y)} .
+\]
+Since $\nu\mapsto\nu^{-1}$ permutes $N_p$ and the substitution $y=\nu z$ maps the $\nu^{-1}$-term over $R_pv$ to the
+$\nu$-term over $N_pv$, the double sum equals half the same sum taken over the whole punctured line. Summing over $\lambda$,
+\[
+  \Omega_r\le\tfrac12\sum_{\nu\in N_p}\sum_{y\in\mathbb F_p^r}\sqrt{\mu(y)\mu(\nu y)}\le\frac{p-1}4\,\beta_p^r,\qquad
+  \beta_p=\max_{\nu\in N_p}\sum_{x\in\mathbb F_p}\sqrt{\mu_1(x)\mu_1(\nu x)} .
+\]
+By Cauchy--Schwarz $\beta_p\le1$, with equality only if $\mu_1\circ\nu=\mu_1$. That fails for every $\nu\notin\{\pm1\}$ by
+Lemma~\ref{lem:ntprofile}(c), so $\beta_p<1$.
+
+\emph{Order of choices.} Given $\eps$, choose $r$ and $K$ with $2r/K+2(2/5)^r<\eps/2$, and put $P=\max(5,2K^2+1)$, enlarged
+so that $\sqrt p\ge2^{L+2}L^2$ and $(2/p)^r<\eps/4$ for $p>P$. Case II covers all $p>P$ and all odd $k$. For each of the
+finitely many primes $p\le P$ with $p\equiv1\pmod4$, choose $r_p$ with $\tfrac{p-1}4\beta_p^{r_p}+p^{-2r_p}<\eps/2$; Case I
+then covers all $q=p^k$ with $\sqrt q\ge2^{L_p+2}L_p^2$. Together with \eqref{eq:ntpia} this proves the claim, and
+$M=\tfrac12n\sqrt q-\sqrt q\,D$ gives the equivalent form.
+\end{proof}
+
+\begin{remark}[rate]\label{rem:ntrate}
+In Case II the constraint $\sqrt p\ge2^{L+2}L^2$ allows $(2K+1)^r\asymp\log q$. Taking $K=e^{\alpha r}$ gives $r\asymp\sqrt{\log\log q}$, so
+the proof yields $D(C_q)/n\ll\exp(-c\sqrt{\log\log q})$ for primes $q$, and more generally whenever $p\ge\exp(C\sqrt{\log\log q})$
+(proof sketch; constants not written out). For fixed $p$, Case I gives $D/n\le(\log q)^{-c(p)}$. No rate uniform over all
+prime powers is claimed. The rate is very slow and says nothing about whether $D=O(\log q)$ or $O(1)$.
+\end{remark}
+
+\begin{remark}
+\begin{enumerate}[label=(\alph*)]
+\item \emph{Additive versus multiplicative witnesses.} For $r=1$ at a prime, Lemma~\ref{lem:ntkorobov} is the square wave
+  of Proposition~\ref{prop:ntsquare} (Section~\ref{sec:nt}), whose value depends on $\chi_p$ at small integers. For $r\ge2$, the Korobov
+  lattice $\{u\cdot a\}$ makes the values $\chi(u\cdot a)$ for primitive $u$ free parameters, which Weil's bound lets
+  us prescribe; only $\chi_p(j)$ for the common divisor $j$ of $u$ remains, with weight $O(j^{-2r})$. The class vectors of
+  Theorem~\ref{thm:paley2}(iv), by contrast, see only boundedly many Jacobi-sum angles, and these are equidistributed.
+\item \emph{Numerics} (numerical). The mechanism already works at moderate size but is not competitive there. At
+  $p=100049$ with $r=2$ and the full primitive set for $K=1,2,3$ ($4$, $8$, $16$ conditions), the best of a few shifts gives
+  $D/n=0.072$, $0.064$, $0.066$, against $0.122$ for the one-dimensional square wave and a median $0.02$ for the best class
+  vector with $e\le24$ (Table~\ref{tab:ntclass} in Section~\ref{sec:nt}).
+\item \emph{Littlewood polynomials.} For $f:\mathbb Z_p\to\{\pm1\}$ and $F(z)=\sum_tf(t)z^t$, \eqref{eq:ntfourier} says
+  $D(x)\approx p^{-1}\sum_{\nu\in N}|F(e^{2\pi i\nu/p})|^2$. Theorem~\ref{thm:korobov} therefore gives, for every large prime
+  $p\equiv1\pmod4$, a Littlewood polynomial of degree $p-1$ with $\sum_{\nu\in N}|F(\zeta_p^\nu)|^2=o(p^2)$. Fekete
+  polynomials ($f=\chi_p$) are the opposite extreme.
+\end{enumerate}
+\end{remark}
+
+\subsection{Odd Sylvester matrices: Gauss-sum phase alignment}\label{sec:sbox-sylv}
+Trace-zero symmetric Hadamard matrices are the other extremal family of Section~\ref{sec:conf-spec}: for them
+$M(H-\diag H)\le\tfrac12N^{3/2}$, with deficit $D_H=\min_x\|P_-x\|^2$ and equality if and only if $H$ has a $\pm1$
+eigenvector. For the Sylvester matrix
+$H_N=(-1)^{a\cdot b}$ on $\mathbb F_2^m$, $N=2^m$, put $r_Q(m)=\max_xx^\top H_Nx/N^{3/2}$.
+\begin{itemize}
+\item For even $m$, $r_Q(m)=1$: the self-dual bent functions, such as $(1,1,1,-1)^{\otimes m/2}$, are exact eigenvectors.
+\item For odd $m$, $r_Q(m)<1$: $H_Nx=\sqrt Nx$ is impossible for an integer vector.
+\item $r_Q(m+2)\ge r_Q(m)$: tensor with $(1,1,1,-1)$, an eigenvector of $H_4$ for the eigenvalue $2$.
+\end{itemize}
+At $m=3$ exhaustive search gives $r_Q(3)=20/8^{3/2}=0.8839$, and the bilinear analogue $r(m)=\operatorname{GB}(H_N)/N^{3/2}$
+satisfies $r(3)=r(5)=0.884$ (numerical). The odd Sylvester family was therefore the most natural explicit
+Hadamard-type candidate for $c<\tfrac12$. It is not one.
+
+\begin{theorem}\label{thm:sbox-sylv}
+$\lim_{m\text{ odd}}r_Q(m)=1$. More precisely, for every odd prime $\ell$ with $\operatorname{ord}_\ell(2)$ odd,
+$\sup_{m\text{ odd}}r_Q(m)\ge1-1/\ell^2$. Consequently $c(H_N-\diag H_N)\to\tfrac12$ and $\operatorname{GB}(H_N)/N^{3/2}\to1$
+along all $m$.
+\end{theorem}
+
+\emph{Field model.} On $\mathbb F_q$, $q=2^m$, the form $\operatorname{Tr}(ab)$ is nondegenerate, symmetric and not alternating,
+so in a self-dual basis it is the dot product. Hence $H'_{ab}=(-1)^{\operatorname{Tr}(ab)}$ is $H_N$ after a simultaneous
+permutation of rows and columns.
+
+\begin{lemma}[class functions]\label{lem:sbox-sylvclass}
+Let $e\mid q-1$, $n_e=(q-1)/e$, and let $\psi_k$ ($k\in\mathbb Z_e$) be the characters of order dividing $e$, with Gauss
+sums $G_k=\sum_{x\ne0}\psi_k(x)(-1)^{\operatorname{Tr}x}$, so that $G_0=-1$, $|G_k|=\sqrt q$ and $G_{-k}=\overline{G_k}$. For
+$c\in\{\pm1\}^{\mathbb Z_e}$ and $f_0=\pm1$, let $f(0)=f_0$ and let $f$ equal $c_i$ on the $i$-th coset of the index-$e$ subgroup.
+With $\sigma=\sum c_s$ and $\hat c(k)=\sum_sc_s\omega^{-ks}$,
+\[
+  \sum_{a,b}f(a)f(b)(-1)^{\operatorname{Tr}(ab)}=1+2f_0n_e\sigma+\frac{n_e}e\Bigl[-\sigma^2+\sum_{k\ne0}G_k\,\hat c(k)^2\Bigr].
+\]
+\end{lemma}
+\begin{proof}
+Multiplication by an element of the $t$-th coset maps the $s$-th coset onto the $(s+t)$-th. Expand the Gaussian periods
+$\eta_i=\sum_{x\in C_i}(-1)^{\operatorname{Tr}x}=e^{-1}\sum_k\omega^{-ki}G_k$.
+\end{proof}
+
+For odd $e$, take $c$ even ($c_t=c_{-t}$) with $\sigma=\pm1$, and $f_0=\sigma$. Then $\hat c$ is real and
+$\sum_{k\ne0}\hat c(k)^2=e^2-\sigma^2$. If $\operatorname{Re}(G_k/\sqrt q)\ge1-\delta$ for all $k\ne0$, the lemma gives
+\[
+  x^\top H'x/q^{3/2}\ge(1-1/q)(1-\delta)(1-1/e^2).
+\]
+So the problem is to make all Gauss sums of a fixed order nearly positive real in a field of odd degree.
+
+\begin{lemma}[phase alignment along odd lifts]\label{lem:sbox-align}
+Let $\ell$ be an odd prime with $m_0=\operatorname{ord}_\ell(2)$ odd, and for $\psi$ of order $\ell$ on $\mathbb F_{2^{m_0}}^*$ put
+$u_\psi=G(\psi)/2^{m_0/2}$. For every $\delta>0$ there are infinitely many odd $j$ with $|u_\psi^j-1|<\delta$ for all $\psi$ of
+order $\ell$. For odd $j$ the characters of order $\ell$ of $\mathbb F_{2^{m_0j}}^*$ are the lifts $\psi\circ\mathrm N$, with
+normalised Gauss sums $u_\psi^j$.
+\end{lemma}
+\begin{proof}
+By Hasse--Davenport, $-G(\psi\circ\mathrm N)=(-G(\psi))^j$, so $G(\psi\circ\mathrm N)=G(\psi)^j$ for odd $j$, and lifting is a
+bijection on characters of order $\ell$. Let $u=(u_\psi)$ in the torus $(S^1)^{\ell-1}$ and let $K$ be the closed subgroup
+generated by $u^2$. The closure of the odd powers of $u$ is $uK$, which contains $1$ if and only if $u\in K$. Suppose not. By
+Pontryagin duality there is $n\in\mathbb Z^{\ell-1}$ with $\prod u_\psi^{2n_\psi}=1$ and $\prod u_\psi^{n_\psi}=-1$, that is,
+$\prod G(\psi)^{n_\psi}=-2^{m_0\nu/2}$ with $\nu=\sum n_\psi$.
+\begin{itemize}
+\item If $\nu$ is odd, the left side lies in $\mathbb Q(\zeta_\ell)$ and the right side is a rational multiple of $\sqrt2$. But
+  $\sqrt2\notin\mathbb Q(\zeta_\ell)$, since that field is unramified at $2$.
+\item If $\nu$ is even, reduce modulo $\mathfrak l=(1-\zeta_\ell)$. There $\psi\equiv1$, so $G(\psi)\equiv\sum_{x\ne0}(-1)^{\operatorname{Tr}x}=-1$.
+  This gives $1=(-1)^\nu\equiv-(2^{m_0})^{\nu/2}\equiv-1\pmod{\ell}$, a contradiction.
+\end{itemize}
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:sbox-sylv}]
+Given $\ell$ and $\delta$, take $j$ from Lemma~\ref{lem:sbox-align}, $m=m_0j$ (odd) and $e=\ell$. Then
+$r_Q(m)\ge(1-2^{-m})(1-\delta)(1-1/\ell^2)$. Primes $\ell$ with $\operatorname{ord}_\ell(2)$ odd are unbounded: every prime factor of
+$2^p-1$, $p$ an odd prime, has order $p$. Monotonicity in steps of $2$ turns the supremum into a limit.
+\end{proof}
+
+The argument is not effective in $m$. One explicit value is exact: for $\ell=23$, $m=33$, direct enumeration of the Gaussian
+periods over all $2^{33}-1$ field elements and Lemma~\ref{lem:sbox-sylvclass} give $x^\top Hx=790152602861476$, i.e.\
+$r_Q(33)\ge0.9924901$ (computer-assisted, exact integer arithmetic). Hence, by monotonicity, $c(H_N-\diag H_N)\ge0.49624$ for every
+odd $m\ge33$. Further values are in Table~\ref{tab:sbox-sylv}.
+\begin{table}[ht]\centering\small
+\caption{Odd Sylvester matrices: best class-function ratios $x^\top Hx/N^{3/2}$. For $\ell=7$ the limit of the lifted
+values is $0.97959$.}\label{tab:sbox-sylv}
+\begin{tabular}{rrrll}\toprule
+$\ell$ & $m_0$ & $m$ & ratio & method\\\midrule
+$7$ & $3$ & $3$ & $0.88388$ & exhaustive optimum, attained by a class function\\
+$7$ & $3$ & $9,15,21$ & $0.87594,\ 0.86728,\ 0.76501$ & direct periods\\
+$23$ & $11$ & $33$ & $0.9924901$ & direct enumeration, exact\\
+$7$ & $3$ & $39$ & $0.97949$ & lifted Gauss sums (numerical)\\
+$31$ & $5$ & $3505$ & $0.98919$ & lifted Gauss sums (numerical)\\\bottomrule
+\end{tabular}
+\end{table}
+
+The mechanism differs from the Korobov vectors of Theorem~\ref{thm:korobov}. On the multiplicative side the transform is a
+reflection twisted by Gauss-sum phases, and near-eigenvectors come from Diophantine recurrence of those phases.
+It produces no entropy: each family has at most $2^{(\ell+1)/2}$ members, so by itself it says nothing about the landscape
+questions of Section~\ref{sec:ex-land}; for even $m$ these become a count of self-dual bent functions
+(Proposition~\ref{prop:sbox-sdbent}).
+
+\subsection{Lower bounds on the deficit, and the Conference Conjecture}\label{sec:conf-cc}
+Both explicit families therefore reach $\tfrac12$. In the other direction, no rigorous lower bound on $D$ beyond
+Proposition~\ref{prop:MS} is known, and the following explains why low-degree certificates cannot provide one.
+
+\begin{proposition}[relaxations cannot certify $c<\tfrac12$]\label{prop:sosbarrier}
+\textup{(i)} For every $A\in\cA_n$, the basic SDP relaxation $\max\{\pm\tfrac12\langle A,Y\rangle:Y\succeq0,\ \diag Y=\mathbf1\}$
+of $M(A)$ has value at least $\tfrac12(n-1)\sqrt{n-2}$.
+\textup{(ii)} For every symmetric conference matrix $C$ of order $n\ge10$, the degree-$4$ sum-of-squares relaxation of
+$M(C)$ equals the spectral bound $\tfrac12n\sqrt{n-1}$.
+\end{proposition}
+\begin{proof}[Proof sketch]
+(i) Let $u,w$ be dual optima for the two signs, with $P=\diag(u)-A\succeq0$ and $Q=\diag(w)+A\succeq0$. For every
+$t\ge0$, $\tr(P\,\diag(t)\,Q\,\diag(t))\ge0$, which reads $(\sum t_i)^2\le\sum t_i^2(1+g_i^2)$ with $g_i^2=u_iw_i$.
+Optimising $t$ gives $\sum_i(1+g_i^2)^{-1}\le1$, so at most one $g_i<1$. Jensen's inequality for $t\mapsto(1+t^2)^{-1}$
+on $t\ge1/\sqrt3$ then gives $\sum g_i\ge(n-1)\sqrt{n-2}$, and the sum of the two dual values is at least $\sum g_i$.
+(ii) $X=I+C/\sqrt{n-1}=2P_+$ is the Gram matrix of an equiangular tight frame of $n$ vectors in $\R^{n/2}$. Since
+$n<\tfrac n2(\tfrac n2+1)/2$ for $n>6$, it extends to a degree-$4$ pseudomoment matrix by
+\cite[Thm.~2.19]{BandeiraKunisky2018}. Its value is $\tfrac12\langle C,X\rangle=\tfrac12n\sqrt{n-1}$; the matching upper
+bound is the degree-$2$ certificate $\tfrac12n\sqrt d-\tfrac12x^\top Cx=\sqrt d\,\|P_-x\|^2$.
+\end{proof}
+So no degree-$2$ certificate, for any matrix, and no degree-$4$ certificate, for any conference matrix, can show
+$c<\tfrac12$; any such proof must use higher degree or a counting argument. For example, at Paley$(14)$ the degree-$4$
+value is $25.24$ while $M=21$. Part (ii) relies on the cited theorem; the extension was re-derived and its pseudomoment matrix checked numerically
+on Paley matrices of orders $14$--$42$. The degree-$4$ barrier extends to regular two-graphs (Corollary~\ref{cor:fr-sos4}),
+and fractional cycle-packing certificates stop at the same value (Section~\ref{sec:sbox-crypto}).
+
+Corollary~\ref{cor:paleyangles}(a) shows that any bound $D\ge\varepsilon n$ must exclude arithmetically degenerate primes.
+Bounds derived at a single $q$ from the spectrum, the symmetry group or Weil-type character-sum estimates cannot give one,
+since all of these hold equally at square orders, where $D=0$. (The proof of Theorem~\ref{thm:korobov} uses only such inputs,
+but to give an \emph{upper} bound.) What is left is the following.
+
+\begin{conjecture}[Conference Conjecture (CC)]\label{conj:CC}
+Every family of symmetric conference matrices $C_n$ of orders $n\to\infty$ satisfies $D(C_n)=o(n)$, that is,
+$M(C_n)=(\tfrac12-o(1))n^{3/2}$.
+\end{conjecture}
+By \eqref{eq:Ddef}, $\liminf c_n=\tfrac12$ implies CC, and a single conference family with $D(C_n)\ge\eps n$ infinitely often
+gives $\liminf c_n\le\tfrac12-\eps$. CC holds for Paley matrices (Theorem~\ref{thm:korobov}), for Paley-type partial difference
+sets with a growing multiplier field (Section~\ref{sec:sbox-pds}) and for bordered Cayley conference matrices with a growing
+prime (Theorem~\ref{thm:ntcayley}). Its equivalent forms (balancing of real equiangular tight frames, near-regular graphs in the
+switching class, $\ell^1$-flat vectors in $E_+$) are collected in Table~\ref{tab:ex-equiv}; note that a growing but sublinear
+deficit still gives $c\to\tfrac12$, so a counterexample needs $D\ge\eps n$ on both sides.
+
+\paragraph{Summary and outlook.} To first order the extremal matrices sit at $\tfrac12$; to second order their deficit is an
+integer programme whose arithmetic is controlled for the Paley and Sylvester families, by additive and by multiplicative
+mechanisms, but not in general. Since both explicit families reach $\tfrac12$, a proof of $\liminf c_n<\tfrac12$ must use
+conference matrices without this arithmetic, or matrices that are not extremal at all; a proof of $\liminf c_n=\tfrac12$
+must explain why near-minimisers resemble the extremal matrices. Section~\ref{sec:existence} takes up these questions for the
+sequence as a whole.
