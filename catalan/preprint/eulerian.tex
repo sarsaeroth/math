@@ -1,0 +1,33 @@
+%============================================================================
+\section{The Eulerian values}\label{sec:eulerian}
+%============================================================================
+
+This section proves the easy half of Proposition~\ref{prop:euler}. The converse will follow from
+Theorem~\ref{thm:main}. The mechanism is a character sum over the units $\Fq^\times$, the analogue of
+pairing $m$ with $-m$ in $\sum_{m\ne0}\chi_{-4}(m)m^{-n}$.
+
+\begin{lemma}[Parity bracket]\label{lem:bracket}
+Let $\iota:\Fq\to R$ be a field embedding and $\chi:\Fq^\times\to R^\times$ a homomorphism. Then
+$\sum_{c\in\Fq^\times}\chi(c)\,\iota(c)^{-n}$ equals $q-1$ if $\chi(c)=\iota(c)^n$ for all $c$, and $0$ otherwise.
+\end{lemma}
+
+\begin{proof}
+This is orthogonality for the character $c\mapsto\chi(c)\iota(c)^{-n}$.
+\end{proof}
+
+\begin{proof}[Proof of the first half of Proposition~\ref{prop:euler}]
+Let $G_n\in k[X]$ be the $n$-th Goss polynomial of the lattice $\pit A$, so that
+$\sum_{c\in A}(z+c)^{-n}=\pit^{\,n}G_n\bigl(1/e_C(\pit z)\bigr)$~\cite[\S3]{Gek88},~\cite{Gos96}. Writing $a=cf+b$,
+\[
+\sum_{0\ne a\in A}\frac{\chi(a)}{a^n}
+=\sum_{b\in(A/f)^\times}\chi(b)\,f^{-n}\sum_{c\in A}\Bigl(c+\frac bf\Bigr)^{-n}
+=\pit^{\,n}f^{-n}\sum_{b}\chi(b)\,G_n(1/\lambda_b),
+\]
+with $\lambda_b=e_C(\pit b/f)\in\kb$. Grouping instead $a=c\,a_+$ with $c\in\Fq^\times$ and $a_+$ monic, the left side is
+$\bigl(\sum_{c\in\Fq^\times}\chi(c)c^{-n}\bigr)L(n,\chi)$. By Lemma~\ref{lem:bracket} the bracket is $q-1=-1\ne0$ in the
+Eulerian case, so $L(n,\chi)\in\kb\,\pit^{\,n}$. In the non-Eulerian case the bracket vanishes and the identity says nothing
+about $L(n,\chi)$, which is the first sign that those values are different.
+\end{proof}
+
+For $q=3$, $f=\theta$ and $n=1$, the formula gives $L(1,\chi)=\pit/(\theta\sqrt{-\theta})$, in agreement
+with~\cite[\S4]{LP13}.

@@ -1,0 +1,96 @@
+%============================================================================
+\section{All weights}\label{sec:allweights}
+%============================================================================
+
+Theorem~\ref{thm:main} works one weight at a time. To compare different weights we need the logarithms of
+all the relevant tensor powers to be jointly independent, and the Frobenius relation~\eqref{eq:frob} shows
+that this can only hold when no two weights differ by a power of $p$. This section shows that this is
+the only obstruction.
+
+\begin{theorem}\label{thm:multiweight}
+Let $N$ be a finite set of positive integers such that $n/n'$ is not an integral power of $p$ for
+$n\neq n'$ in $N$. For each $n\in N$ let $w_{n,1},\dots,w_{n,m_n}\in\C^n$ satisfy $\Exp_{C^{\otimes n}}(w_{n,j})\in C^{\otimes n}(\kb)$,
+with $\Pi_n,w_{n,1},\dots,w_{n,m_n}$ linearly independent over $k$. Then $\pit$ and the $\last(w_{n,j})$
+($n\in N$, $1\le j\le m_n$) are algebraically independent over $\kb$.
+\end{theorem}
+
+For values of Carlitz polylogarithms this is due to Chang and Yu~\cite{CY07} and
+Mishiba~\cite[Thm.~4.2]{Mis17}. Their argument separates the weights inside the motivic Galois group by
+induction on the number of coordinates. The following lemma replaces that induction with a direct
+computation, and makes the role of $p$ explicit.
+
+\begin{lemma}[Weight separation]\label{lem:weights}
+Let $K$ be an algebraically closed field of characteristic $p$, and $V=\bigoplus_{n\in N}V_n$ with $V_n=\mathbb{G}_a^{m_n}$. Let
+$\mathbb{G}_m$ act on $V_n$ through $a\mapsto a^{d_n}$, where the $d_n$ are positive integers with $d_n/d_{n'}\notin p^{\mathbb{Z}}$ for
+$n\ne n'$. Let $H\subseteq V$ be a closed subgroup that is stable under $\mathbb{G}_m(K)$ and projects onto each $V_n$.
+Then $H=V$.
+\end{lemma}
+
+\begin{proof}
+If $H\neq V$, the nontrivial unipotent group $V/H$ has a nonzero homomorphism to
+$\mathbb{G}_a$~\cite[IV, \S2, 2.5]{DG70}. So some nonzero additive polynomial $F=\sum c_{n,j,e}\,x_{n,j}^{p^e}$ vanishes on $H$. We
+show that such an $F$ must be zero.
+
+For $h\in H$, the polynomial $a\mapsto F(a\cdot h)=\sum c_{n,j,e}\,a^{d_np^e}h_{n,j}^{p^e}$ vanishes on $K^\times$, so all its
+coefficients vanish. Since $(n,e)\mapsto d_np^e$ is injective, the coefficient of $a^{d_np^e}$ is $\sum_jc_{n,j,e}h_{n,j}^{p^e}$, which
+involves only the block $n$. Evaluating at an $h\in H$ whose $n$-th block is a unit vector gives $c_{n,j,e}=0$.
+\end{proof}
+
+The hypothesis is sharp. If $d_{n'}=p^ed_n$, the graph of $x\mapsto x^{p^e}$ is a proper stable subgroup of
+$\mathbb{G}_a\times\mathbb{G}_a$ that surjects onto both factors. This is the group-theoretic form of~\eqref{eq:frob}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:multiweight}]
+For $n\ge2$ in $N$, let $X_n$ be the $t$-motive of~\cite[\S6]{GN24} attached to $w_{n,1},\dots,w_{n,m_n}$, with $r=1$. In a
+suitable basis it is given by
+\[
+\Phi_n=\begin{bmatrix}(t-\theta)^nI_{m_n}&0\\ \mathbf h_n&1\end{bmatrix},\qquad
+\Psi_n=\begin{bmatrix}\Omega^nI_{m_n}&0\\ \mathbf g_n\Omega^n&1\end{bmatrix},
+\]
+with $\mathbf h_n\in\mathrm{Mat}_{1\times m_n}(\kb[t])$, $\mathbf g_n\in\mathrm{Mat}_{1\times m_n}(\mathbb T)$, and
+$\mathbf g_n(\theta)_j\equiv\last(w_{n,j})$ modulo $\kb$. If $1\in N$, let $X_1$ be the $t$-motive of~\cite[\S6.1]{Pap08} attached
+to Carlitz logarithms $\log_C(\alpha_j)$ which, together with $\pit$, span the same $k$-space as
+$\pit,w_{1,1},\dots,w_{1,m_1}$~\cite[Lem.~6.4.1]{Pap08}.
+
+Let $C$ be the Carlitz motive, $M_n=C\oplus X_n$, and $M=C\oplus\bigoplus_{n\in N}X_n$, with rigid analytic trivialization
+$\Psi_M=[\Omega]\oplus\bigoplus_n\Psi_n$. Adding $C$ is what makes all blocks see the same torus.
+
+Computing $\widetilde\Psi_M=\Psi_{M,1}^{-1}\Psi_{M,2}$ shows that $\Gamma_M\subseteq G:=\mathbb{G}_m\ltimes V$, where
+$V=\bigoplus_n\mathbb{G}_a^{m_n}$, $a\in\mathbb{G}_m$ is the coordinate of the block $C$, and conjugation by $(a,u)$ multiplies the
+$n$-th block of $V$ by $a^{-n}$. Likewise $\Gamma_{M_n}\subseteq G_n:=\mathbb{G}_m\ltimes\mathbb{G}_a^{m_n}$.
+By~\cite[Thm.~1.1.7]{Pap08} and Theorem~\ref{thm:gn} (respectively~\cite[Thm.~6.4.2]{Pap08} for $n=1$),
+\[
+\dim\Gamma_{M_n}=\trdeg_{\kb}\kb(\pit,\last(w_{n,j}))=1+m_n=\dim G_n,
+\]
+hence $\Gamma_{M_n}=G_n$.
+
+By Tannakian duality, the restrictions $\pi:\Gamma_M\to\Gamma_C=\mathbb{G}_m$ and $\psi_n:\Gamma_M\to\Gamma_{M_n}=G_n$ are faithfully
+flat, hence surjective on $\overline{\Fq(t)}$-points. Let $W=\ker\pi=\Gamma_M\cap V$, and let $H$ be the Zariski closure of
+$W(\overline{\Fq(t)})$.
+\begin{itemize}
+\item Lifting $a\in\mathbb{G}_m$ through $\pi$ and conjugating shows that $H$ is stable under the action with weights
+$n$.
+\item Lifting $(1,v)\in G_n$ through $\psi_n$ gives an element of $W$, so $H$ projects onto each block.
+\end{itemize}
+Lemma~\ref{lem:weights} gives $H=V$, so $\dim\Gamma_M=1+\sum_nm_n$. By~\cite[Thm.~1.1.7]{Pap08} this is the transcendence
+degree of $\kb(\Psi_M(\theta))=\kb(\pit,\last(w_{n,j}):n,j)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:allweights}]
+Part~(2) follows from part~(1), from~\eqref{eq:frob} and from Proposition~\ref{prop:euler}. The field is generated by $\pit$ and
+one value for each non-Eulerian class meeting $S$. Modulo the listed relations, every polynomial reduces to one
+in $\pit$ and these values, and part~(1) shows that such a polynomial vanishes only if it is zero.
+
+In part~(1) we may replace each pair by the representative $(n_0,\chi_0)$ of its class with $p\nmid n_0$. Indeed,
+$L(n,\chi)=L(n_0,\chi_0)^{p^e}$, and $X\mapsto X^{p^e}$ is injective on polynomial rings. So assume $p\nmid n$ for all
+$(n,\chi)\in S$. Then no two distinct weights in $S$ have ratio a power of $p$.
+
+Fix a weight $n$ occurring in $S$. Section~\ref{sec:proofA-forms} provides logarithms $w_{n,1},\dots,w_{n,m_n}$ as in
+Theorem~\ref{thm:multiweight}, and the identities
+$\beta_\chi L(n,\chi)=a_\chi\pit^{\,n}+\sum_j\gamma_{\chi,j}\last(w_{n,j})$. By Section~\ref{sec:proofA-rep}, Lemma~\ref{lem:isotypic} and
+base change, the rows $(\gamma_{\chi,j})_j$ are linearly independent over $\kb$; as noted at the end of
+Section~\ref{sec:proofA}, this part is valid for $n=1$ too.
+
+Theorem~\ref{thm:multiweight} makes $\pit$ and all the $\last(w_{n,j})$ algebraically independent.
+Proposition~\ref{prop:abstractB}, with $\varpi=\pit$, $\mathrm{wt}(n)=n$ and blocks indexed by the weights, completes the
+proof. Taking $S=\{n\}\times X$ with $n=1$ gives the case $n=1$ of Theorem~\ref{thm:main}.
+\end{proof}

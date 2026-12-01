@@ -1,0 +1,90 @@
+%============================================================================
+\section{The abstract algebra}\label{sec:algebra}
+%============================================================================
+
+The arithmetic of $t$-motives supplies linear forms and an action of $\Delta$. Everything that is then done
+with them is linear algebra over fields, together with one elementary fact about polynomials. We collect
+those arguments here, stated in the generality in which they are formalized; the Lean names are given in
+Appendix~\ref{app:lean}. The first two lemmas turn linear independence of coefficient vectors into
+algebraic independence. The third is the eigenvalue clash described in Section~\ref{sec:intro-strategy}.
+
+\begin{lemma}[Linear forms]\label{lem:linforms}
+Let $K$ be a field, $B$ a commutative $K$-algebra, and $x:S\to B$ an algebraically independent finite family. If
+$M:T\to K^S$ is a finite $K$-linearly independent family, then the forms $y_t=\sum_sM_{ts}x_s$ are algebraically
+independent over $K$.
+\end{lemma}
+
+\begin{proof}
+Let $\phi:K[Y_t]\to K[X_s]$ be the substitution $Y_t\mapsto\sum_sM_{ts}X_s$. The map $c\mapsto\sum_tc_tM_t$ is injective, so it
+has a linear left inverse $\rho$. The substitution $X_s\mapsto\sum_t\rho(e_s)_tY_t$ is then a left inverse of $\phi$, so $\phi$
+is injective. Finally, evaluation at $y$ equals evaluation at $x$ composed with $\phi$.
+\end{proof}
+
+When several weights occur, $\pit$ enters through different powers $\pit^{\,n}$ and can no longer be treated as one
+of the linear variables. The following variant absorbs it.
+
+\begin{lemma}[Shifted linear forms]\label{lem:shifted}
+In the setting of Lemma~\ref{lem:linforms}, let $x:\{0\}\sqcup S\to B$ be algebraically independent and let
+$P_t\in K[Y]$, $t\in T$, be polynomials. Then $x_0$ and the elements $P_t(x_0)+\sum_sM_{ts}x_s$ are algebraically
+independent.
+\end{lemma}
+
+\begin{proof}
+Use the substitution $Y_t\mapsto P_t(X_0)+\sum_sM_{ts}X_s$, $Y_0\mapsto X_0$. With $\rho$ as before, a left inverse is
+$X_s\mapsto\sum_t\rho(e_s)_t\,(Y_t-P_t(Y_0))$, $X_0\mapsto Y_0$.
+\end{proof}
+
+\begin{lemma}[Isotypic separation]\label{lem:isotypic}
+Let $E$ be a field and $W$ an $E$-vector space with an $E$-linear action $\rho$ of a finite abelian group $\Delta$,
+where $|\Delta|\in E^\times$. Let:
+\begin{itemize}
+\item $P\le W$ be a $\Delta$-stable subspace;
+\item $D\subseteq\Delta$ be a subset and $\psi:D\to E$ a function with $\rho(d)p=\psi(d)p$ for $d\in D$ and $p\in P$;
+\item $(\chi_x)_{x\in X}$ be distinct characters $\Delta\to E^\times$, each with $\chi_x(d)\ne\psi(d)$ for some $d\in D$;
+\item $Z_x\in W$ be nonzero with $\rho(\delta)Z_x=\chi_x(\delta)Z_x$;
+\item $c:W\to V$ be a linear map with $\ker c\subseteq P$.
+\end{itemize}
+Then $(c(Z_x))_{x\in X}$ is linearly independent.
+\end{lemma}
+
+\begin{proof}
+Let $e_\chi$ be the isotypic idempotent. By orthogonality, $e_\chi Z_x$ is $Z_x$ if $\chi=\chi_x$ and $0$ otherwise, and
+$\rho(d)e_\chi=\chi(d)e_\chi$.
+
+The eigenvalue clash: if $p\in P$, then $e_\chi p\in P$, so $\chi(d)e_\chi p=\rho(d)e_\chi p=\psi(d)e_\chi p$. Choosing $d$ with
+$\chi(d)\neq\psi(d)$ gives $e_\chi p=0$.
+
+Now suppose $\sum g_xc(Z_x)=0$. Then $w=\sum g_xZ_x\in P$, and $0=e_{\chi_y}w=g_yZ_y$, so $g_y=0$ for every $y$.
+\end{proof}
+
+The two deductions below are the formal skeletons of Theorems~\ref{thm:main} and~\ref{thm:allweights}.
+
+\begin{proposition}\label{prop:abstractA}
+Keep the data of Lemma~\ref{lem:isotypic} with $V=E^m$ and $X$ finite. Let $\kb\subseteq\mathcal C$ be fields with an injective
+homomorphism $\epsilon:E\to\kb$. Let $\varpi,\ell_1,\dots,\ell_m\in\mathcal C$ be algebraically independent over $\kb$. Let $L_x\in\mathcal C$,
+$a_x\in\kb$ and $\beta_x\in\kb^\times$ satisfy
+\begin{equation}\label{eq:rep}
+\beta_xL_x=a_x\varpi+\sum_{j=1}^m\epsilon\bigl(c(Z_x)_j\bigr)\,\ell_j\qquad(x\in X).
+\end{equation}
+Then $\varpi$ and $(L_x)_{x\in X}$ are algebraically independent over $\kb$.
+\end{proposition}
+
+\begin{proof}
+By Lemma~\ref{lem:isotypic} the vectors $c(Z_x)$ are $E$-linearly independent, and they stay linearly independent
+over $\kb$ after applying $\epsilon$, since rank does not change under field extension. Adjoin the unit row for $\varpi$ and divide by
+$\beta_x$. The coefficient rows of $(\varpi,L_x)$ in the variables $(\varpi,\ell_j)$ are then independent, and
+Lemma~\ref{lem:linforms} applies.
+\end{proof}
+
+\begin{proposition}\label{prop:abstractB}
+Let $\kb\subseteq\mathcal C$ be fields, and let $S$, $T$ be finite sets with maps $b_S:S\to N$ and $b_T:T\to N$ to a set of
+weights, $\mathrm{wt}:N\to\mathbb{N}$. Let $\varpi\in\mathcal C$ and $(\ell_s)_{s\in S}$ be algebraically independent over $\kb$. Let
+$\gamma:T\to\kb^S$ satisfy $\gamma_{ts}\ne0\Rightarrow b_S(s)=b_T(t)$, and suppose that for each $n$ the rows $\gamma_t$ with $b_T(t)=n$ are
+linearly independent. Let $L_t\in\mathcal C$, $a_t\in\kb$ and $\beta_t\in\kb^\times$ satisfy
+$\beta_tL_t=a_t\varpi^{\mathrm{wt}(b_T(t))}+\sum_s\gamma_{ts}\ell_s$. Then $\varpi$ and the $L_t$ are algebraically independent over $\kb$.
+\end{proposition}
+
+\begin{proof}
+Rows supported on blocks and independent within each block are independent, and dividing by $\beta_t$
+keeps them independent. Apply Lemma~\ref{lem:shifted} with $P_t=(a_t/\beta_t)Y^{\mathrm{wt}(b_T(t))}$.
+\end{proof}

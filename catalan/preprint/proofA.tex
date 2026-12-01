@@ -1,0 +1,69 @@
+%============================================================================
+\section{Proof of Theorem~\ref{thm:main} for \texorpdfstring{$n\ge2$}{n >= 2}}\label{sec:proofA}
+%============================================================================
+
+We verify the hypotheses of Proposition~\ref{prop:abstractA}. Assume $f=a$ is squarefree
+(Section~\ref{sec:bg-cyclo}). Fix the embedding $\iota_0:F\hookrightarrow\C$ and the place $w_0$ it induces. Let
+$\Psi:F_\infty\otimes_{\Fq}\F\to\C$ be ``take the $w_0$-component, then multiply''. It is a ring homomorphism, it restricts to the
+standard embedding on $k_\infty\otimes\F=\F((1/\theta))$, and it is injective on the field $F\otimes_{\Fq}\F$, because $F$ has
+constant field $\Fq$.
+
+\subsection{The linear forms}\label{sec:proofA-forms}
+For $\chi\in X$ write $Z_\chi:=Z_n(\chi)=\sum_iu_i\otimes\varphi_i$ with $u_i\in U$ and $\varphi_i\in\F$, as in
+Theorem~\ref{thm:andtr}. Let $W_0\subseteq\Lie(C^{\otimes n})(F_\infty)$ be the $k$-span, through $\partial$, of all $\Delta$-conjugates of all such $u_i$,
+for $\chi\in X$. It is $\Delta$-stable, and $W_0\subseteq k\cdot U$. Let $V_0\subseteq\C^n$ be the $k$-span of $\iota_{w_0}(W_0)$ and $\Pi_n$.
+Choose a $k$-basis $\Pi_n,w_1,\dots,w_m$ of $V_0$ with the $w_j$ taken among the $\iota_{w_0}(\sigma u_i)$. Then
+$\Exp(w_j)=\iota_0(\Exp\sigma u_i)\in C^{\otimes n}(\kb)$. Let $c_0:W_0\to k^m$ send $u$ to the $(w_1,\dots,w_m)$-coordinates of
+$\iota_{w_0}(u)$ modulo $k\Pi_n$.
+
+Now write $\iota_{w_0}(Z_\chi)=\alpha_0\Pi_n+\sum_j\alpha_jw_j$ in $V_0\otimes\F$ with $\alpha_j\in E:=k\otimes_{\Fq}\F=\F(\theta)$. Apply $\last$
+and then the evaluation $\F\subset\C$, using~\eqref{eq:tractable} and Theorem~\ref{thm:andtr}. This gives
+\[
+\Psi\bigl(b(\chi)g(\chi)\bigr)\,L(n,\chi)=\alpha_0\,\pit^{\,n}+\sum_j\alpha_j\,\last(w_j),
+\]
+which is~\eqref{eq:rep} with $\beta_\chi=\Psi(b(\chi)g(\chi))\in\kb^\times$, $\varpi=\pit^{\,n}$, $\ell_j=\last(w_j)$ and $\epsilon$ the inclusion
+$E\subset\kb$. By Theorem~\ref{thm:gn}, $\varpi$ and the $\ell_j$ are algebraically independent.
+
+\subsection{The representation}\label{sec:proofA-rep}
+Put $W=W_0\otimes_{\Fq}\F$, with $\Delta$ acting on the first factor. The action is $E$-linear, because Galois commutes
+with $\partial$. Let $c=c_0\otimes\mathrm{id}$, let $P_E$ be the $E$-span of $(P\cap kW_0)\otimes\F$, and let $D$ and
+$\psi(\sigma_c)=c^n$ be as in the strategy. We check the hypotheses of Lemma~\ref{lem:isotypic}.
+\begin{itemize}
+\item $|\Delta|=|(A/a)^\times|$ is prime to $p$.
+\item $P_E$ is $\Delta$-stable, because $\Exp$ has coefficients in $k$.
+\item The characters are distinct, and $Z_\chi\in e_\chi(W)$ gives $\rho(\delta)Z_\chi=\chi(\delta)Z_\chi$.
+\item $Z_\chi\ne0$, because $\Psi(\last Z_\chi)=L(n,\chi)\Psi(b(\chi)g(\chi))\ne0$; here $L(n,\chi)\in1+\theta^{-1}\F[[\theta^{-1}]]$ is a unit,
+since the term $a=1$ dominates.
+\item The non-Eulerian hypothesis is exactly the statement that $\chi(\sigma_c)\ne\psi(\sigma_c)$ for some $c$.
+\end{itemize}
+Two hypotheses need an argument.
+
+\emph{The decomposition group acts on periods by $\psi$.} Let $w\mid\infty$; its decomposition group is $D$.
+\begin{itemize}
+\item Since $\sigma_c(\lambda_a)=c\lambda_a$ and $\lambda_a=e_C(\pit/a)$ is $\Fq$-linear in $\pit$, the continuous extension of $\sigma_c$ to
+$F_w$ sends $\pit\mapsto c\pit$.
+\item As $\Exp$ has coefficients in $k$, $\sigma_c$ maps $\Lambda_n\cap F_w^n$ to itself. It is a finite-order
+automorphism of an $A$-module of rank at most one, hence equal to $\partial_\varepsilon$ for some $\varepsilon\in\Fq^\times$.
+\item Comparing last coordinates gives $\varepsilon=c^n$.
+\end{itemize}
+Thus $\sigma_c$ acts on $P=\bigoplus_wP_w$, and hence on $P_E$, as multiplication by $c^n$. This is where the weight $n$ meets
+the character: on $Z_\chi$ the same element acts by $\chi(c)$.
+
+\emph{The kernel of $c$ consists of periods.} Let $u\in kW_0$ with $c_0(u)=0$, so that $\iota_{w_0}(u)\in k\Pi_n$.
+\begin{itemize}
+\item Choose $b\in A$ with $bu\in U$ and $\partial_b\iota_{w_0}(u)\in\partial(A)\Pi_n$.
+\item Then $\Exp(bu)\in C^{\otimes n}(O_F)$ has $w_0$-component $\Exp(\partial_b\iota_{w_0}u)=0$.
+\item Since $\iota_0$ is injective, $\Exp(bu)=0$, that is, $bu\in P$.
+\end{itemize}
+Tensoring with $\F$ preserves this.
+
+\subsection{Conclusion}
+Proposition~\ref{prop:abstractA} now shows that $\pit^{\,n}$ and the values $L(n,\chi)$, $\chi\in X$, are algebraically independent.
+Since $\pit$ is algebraic over $\kb(\pit^{\,n})$, the same holds with $\pit$ in place of $\pit^{\,n}$. This proves
+Theorem~\ref{thm:main} for $n\ge2$. The converse half of Proposition~\ref{prop:euler} follows, by taking $X=\{\chi\}$.
+\qed
+
+The argument in Section~\ref{sec:proofA-rep} does not use Theorem~\ref{thm:gn}. It holds verbatim for $n=1$:
+Theorem~\ref{thm:andtr} is stated for $n\ge1$, and $\sigma_c$ acts on $\Lambda_1=A\pit$ by $c$. Only the algebraic independence
+of the logarithms in Section~\ref{sec:proofA-forms} needs a replacement at $n=1$, and we supply it, for all
+weights together, in the next section.
