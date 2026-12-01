@@ -1,0 +1,155 @@
+%============================================================================
+\section{Introduction}\label{sec:intro}
+%============================================================================
+
+Littlewood's conjecture asserts that $\inf_{q\ge1}q\nn{q\alpha}\nn{q\beta}=0$ for every pair of
+real numbers. It has a family of relatives:
+\begin{itemize}
+\item the $p$-adic conjecture of de Mathan and Teuli\'e, $\inf_{q\ge1}q|q|_p\nn{q\alpha}=0$
+\cite{dMT};
+\item its function-field analogue, the $P(t)$-adic conjecture
+\[
+  \inf_{0\neq Q\in K[t]}|Q|\,|Q|_P\,|\fr{Q\Theta}|=0\qquad(\Theta\in K((t^{-1}))).
+\]
+\end{itemize}
+In all of them the exceptional set is known to be tiny. Einsiedler, Katok and Lindenstrauss proved
+that the classical exceptional set has Hausdorff dimension zero \cite{EKL}, and Einsiedler and
+Kleinbock proved the same for the $p$-adic set \cite{EK}. Yet none of the conjectures is known to
+hold.
+
+Over function fields the picture changed recently. The $P(t)$-adic conjecture fails over infinite
+fields \cite{dMT,BdM}. Over finite fields it fails:
+\begin{itemize}
+\item in characteristic $3$ (Adiceam, Nesharim and Lunnon \cite{ANL});
+\item in characteristics $5,7,11$, computationally (Garrett and Robertson \cite{GR});
+\item when $p\equiv3\pmod4$ (Adiceam and Badziahin \cite{AB});
+\item in every odd characteristic (Lai and Sprang \cite{LS}), with an explicit series and a short
+descent.
+\end{itemize}
+Characteristic $2$ is open. In the opposite direction, Badziahin, Pavlenkov and Zorin \cite{BPZ}
+proved that the $p$-adic exceptional set, if non-empty, is large: it has positive Hausdorff measure
+for the gauge $1/\log(1/r)$. They asked whether the classical exceptional set behaves the same way.
+
+This paper follows the Lai--Sprang construction in three directions: whether the construction is
+correct, how far it extends, and what it says about the size of exceptional sets.
+
+\subsection*{The counterexample is correct}
+
+\begin{theoremA}[Lai--Sprang {\cite[Thm.~1.2]{LS}}, formally verified]
+Let $p$ be an odd prime, $r=v_2(p-1)$, $\mu_{2^r}^{*}\subset\F_p$ the primitive $2^r$-th roots of
+unity, and
+\[
+  \Lambda(t)=\sum_{k\ge0}\sum_{\zeta\in\mu^*_{2^r}}\frac{t^{2^k}}{t^{2^{k+1}}-\zeta}\in\F_p((t^{-1})).
+\]
+For every field $K\supseteq\F_p$, every $P\in K[t]$ of degree $d\ge1$, every $0\neq N\in K[t]$ and
+every $k\ge0$,
+\[
+  |NP^k|\cdot|NP^k|_P\cdot\bigl|\fr{NP^k\,\Lambda(P(t))}\bigr|\ \ge\ 2^{-2^{r+1}d}.
+\]
+\end{theoremA}
+
+The proof in Lean (Section~\ref{sec:verification}) is complete: it includes the descent to $\F_p$
+and Robertson's reduction from $t$ to $P(t)$, which the original cites. It is stated for Laurent
+series in Mathlib's \texttt{LaurentSeries}, and it proves that the coefficient sequence used is that
+of the series above.
+
+\subsection*{The mechanism is special to base $2$}
+
+The heart of \cite{LS} is a descent. Split $Q$ by parity, eliminate $\Lambda$ between the two
+halves, and use that the roots of unity $\zeta$ are non-squares to force a smaller solution. Two
+natural attempts to transport this descent to characteristic $2$ both fail.
+
+The first replaces square roots by cube roots. Non-cubes exist in characteristic $2$ (in $\F_4$, for
+instance), and the non-square step generalises perfectly. But the elimination step does not.
+
+\begin{theoremB}
+Let $F$ be a field of characteristic $\neq3$ with a primitive $3^r$-th root of unity, let $S$ be the
+set of such roots, $c\in F$, and $a(0)=0$, $a(3u)=a(u)$, $a(3u+i)=c\sum_{\zeta\in S}\zeta^u$
+($i=1,2$). Put $H=3^{r-1}$. Then $a(n+3^r)=a(n)$ for $2H<n\le5H$. Hence $Q=t^{3^r}-1$ and $m=2H$
+satisfy the hypotheses of the base-$3$ analogue of \cite[Prop.~2.3]{LS}, which is therefore false.
+\end{theoremB}
+
+The second stays in base $2$. In characteristic $2$ there are no non-squares, and more is true.
+
+\begin{theoremC}
+In characteristic $2$, the elimination of \cite{LS} produces $t^mR_o\,Q^\sigma$, where $\sigma$
+squares coefficients. The odd-characteristic analogue is $R_o(Q_e^2-tQ_o^2)$. So the anisotropic
+form that drives the descent becomes the square of a linear form, and the only condition left is
+exactly the input of a lossless lift $N\mapsto N(t^2)$. No descent of Lai--Sprang type exists in base
+$2$ in characteristic $2$.
+\end{theoremC}
+
+Over $\F_4$, the relevant series are sums $u+\omega v$ of two Artin--Schreier quadratics. We explain
+why the $t$-adic conjecture for them is as hard as the $p$-adic conjecture for quartic irrationals
+(Section~\ref{sec:descent}).
+
+\subsection*{Exceptional sets: what is large, and where}
+
+The question of \cite{BPZ} is whether $E=\{(\alpha,\beta):c(\alpha,\beta)>0\}$, with
+$c(\alpha,\beta)=\inf_{q\ge1}q\nn{q\alpha}\nn{q\beta}$, must be large once non-empty. Their proof uses
+two ingredients:
+\begin{itemize}
+\item the map $x\mapsto px$ preserves the Diophantine constant exactly;
+\item its periodic points (the rationals) violate the condition maximally, which forces returns
+to be slow.
+\end{itemize}
+On the set of Littlewood pairs neither holds. The periodic orbits of the classical action are cubic
+lattices, which satisfy the Diophantine condition (Proposition~\ref{prop:nogo}), and the natural
+maps of $\T^2$ lose constants. What survives is a sharp statement at the hyperbolic scale. Write
+$E_\delta=\{c\ge\delta\}$.
+
+\begin{theoremD}
+If $x=(\alpha,\beta)\in E$ and $c=c(x)$, then
+$\bigl(\tfrac{\alpha+a}{d_2},\tfrac{\beta+b}{d_3}\bigr)\in E_{c/(d_2d_3)}$ for all integers
+$d_2,d_3\ge1$ and $a,b$. Hence, for $0<\delta\le c$:
+\begin{itemize}
+\item $E_\delta$ meets every axis-parallel rectangle with sides at most $1$ and area at least
+$4\delta/c$;
+\item $E_\delta$ misses a rectangle of area $4\delta$.
+\end{itemize}
+The Littlewood conjecture fails if and only if, for some $K$ and all small $\delta$, $E_\delta$ meets
+every rectangle of area $K\delta$.
+\end{theoremD}
+
+So a non-empty $E$ makes every level set full at the hyperbolic scale, although each has dimension
+zero. Any effective form of \cite{EKL} that reaches this scale would prove the conjecture.
+
+The mechanism of \cite{BPZ} does exist in the classical world, just off the Littlewood slice.
+
+\begin{theoremE}
+\begin{enumerate}
+\item (Wall limits.) If $(\alpha,\beta)\in E$, then the limits of its Littlewood lattice along the wall
+$\mathrm{diag}(e^{-s},e^s,1)$ of the Weyl cone form a compact flow-invariant set $\fE(c)$, with the
+same constant. A return-time lemma holds on $\fE(c)$, and it has positive Hausdorff measure for the
+gauge $r/\log(1/r)$.
+\item (Quadratic fibre.) For a real quadratic field $K$ with order $\cO$, the set
+$E_\cO\subset\T^2$ of characters $\ell$ with $\inf_{\eta\neq0}|N(\eta)|\nn{\ell(\eta)}>0$ is invariant
+under a hyperbolic toral automorphism with the same constant. It is either empty or of positive
+$1/\log(1/r)$-measure. A counterexample $(\alpha,\beta)$ with $\beta\in K$ makes it non-empty.
+Consequently, if $E_\cO=\emptyset$, then the Littlewood conjecture holds for every pair with
+$\beta\in K$.
+\end{enumerate}
+\end{theoremE}
+
+Both settings are instances of Shapira's generalised Littlewood problem \cite{Sha}, for which only
+upper bounds of box-dimension type were known. Theorem~E supplies the matching lower bounds of BPZ
+type. It does not answer the question for $E$ itself. The obstruction is precisely that the
+Littlewood slice is not preserved (Lemma~\ref{lem:slice}).
+
+\subsection*{Formalisation}
+
+Theorems A, B, D, the arithmetic core of Theorem~E(2), and the non-existence of the Lai--Sprang
+hypotheses in characteristic $2$ are proved in Lean~4 with Mathlib. Every statement depends only on
+the standard axioms (Appendix~\ref{app:lean}). The measure-theoretic parts of Theorem~E and the
+remaining statements of Theorem~C are proved here on paper.
+
+\subsection*{Organisation}
+\begin{itemize}
+\item Section~\ref{sec:background}: notation and Badziahin's dichotomy for Mahler-type series,
+whose threshold turns out to be exactly the Lai--Sprang constant.
+\item Section~\ref{sec:verification}: Theorem~A and how it was formalised.
+\item Section~\ref{sec:descent}: Theorems B and C.
+\item Section~\ref{sec:classical}: the classical question and Theorem~D.
+\item Section~\ref{sec:bpz}: Theorem~E.
+\item Section~\ref{sec:discussion}: open problems.
+\end{itemize}

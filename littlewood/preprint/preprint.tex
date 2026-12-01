@@ -1,0 +1,98 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.6cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=green!35!black,urlcolor=blue!50!black]{hyperref}
+
+\setlist{itemsep=1pt,topsep=3pt}
+\setlength{\emergencystretch}{3em}
+\newcommand{\file}[1]{\path{#1}}
+\newcommand{\lean}[1]{\path{#1}}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\cO}{\mathcal{O}}
+\newcommand{\fE}{\mathfrak{E}}
+\newcommand{\nn}[1]{\lVert #1\rVert}
+\newcommand{\fr}[1]{\langle #1\rangle}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem*{theoremA}{Theorem A}
+\newtheorem*{theoremB}{Theorem B}
+\newtheorem*{theoremC}{Theorem C}
+\newtheorem*{theoremD}{Theorem D}
+\newtheorem*{theoremE}{Theorem E}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{The Lai--Sprang counterexamples to the $P(t)$-adic Littlewood conjecture:\\
+a formal verification, the limits of the descent,\\
+and lower bounds for Littlewood exceptional sets}
+\author{}
+\date{1 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Lai and Sprang recently disproved the $P(t)$-adic Littlewood conjecture over every field of odd
+characteristic, with an explicit Laurent series and a two-page descent. We give a complete
+machine-checked proof of their theorem in Lean~4 with Mathlib. The proof covers every field
+$K\supseteq\F_p$ and every non-constant $P(t)$, is stated for Laurent series, and includes the two
+reductions that the original cites.
+
+We then ask how far the mechanism reaches. The descent is tied to base $2$: in base $3$, with cube
+roots in place of square roots, it fails already at the base of its induction, in every
+characteristic other than $3$. In characteristic $2$ the base-$2$ elimination collapses to a perfect
+square, so no descent of this kind can produce a counterexample there.
+
+Finally we take up a question of Badziahin, Pavlenkov and Zorin: must the exceptional set of the
+classical Littlewood conjecture be large once it is non-empty? Their orbit-closure mechanism has no
+analogue on the set of Littlewood pairs, because the classical periodic orbits come from cubic
+fields and satisfy the Diophantine condition. On that set we prove a sharp statement at the
+hyperbolic scale: a counterexample with constant $c$ forces every level set $E_\delta$ to meet
+every rectangle of area $4\delta/c$. Next to it we find two classical settings where the mechanism
+does work and into which a counterexample feeds:
+\begin{itemize}
+\item limits along a wall of the Weyl cone;
+\item for each real quadratic field $K$, a set of characters of an order of $K$ that is either
+empty or of positive $1/\log$-Hausdorff measure, and whose emptiness would prove the Littlewood
+conjecture for all pairs $(\alpha,\beta)$ with $\beta\in K$.
+\end{itemize}
+The finite and arithmetic statements are formalised in Lean.
+\end{abstract}
+
+\tableofcontents
+
+\input{intro}
+\input{background}
+\input{verification}
+\input{descent}
+\input{classical}
+\input{bpz}
+\input{discussion}
+
+\appendix
+\input{lean}
+
+\bibliographystyle{plain}
+\bibliography{refs}
+
+\end{document}

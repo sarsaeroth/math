@@ -1,0 +1,69 @@
+%============================================================================
+\section{The Lai--Sprang counterexample, verified}\label{sec:verification}
+%============================================================================
+
+\subsection{How the descent works}
+Write $\lambda$ for the coefficient sequence of $\Lambda$, and $h=2^{r-1}$, so that
+$\mu^*_{2^r}$ is the set of roots of $X^h+1$. By \eqref{eq:mahler},
+\[
+  \lambda(2u)=\lambda(u),\qquad \lambda(2u+1)=\sum_{\zeta\in\mu^*_{2^r}}\zeta^u .
+\]
+The key proposition \cite[Prop.~2.3]{LS} says that no $Q\neq0$ with $(t^{2h}-1)\mid Q$ satisfies
+$|\fr{Qt^m\Lambda}|<|Q|^{-1}$. Theorem~A follows from it, after multiplying a good approximation by
+$t^{2h}-1$, which costs the factor $2^{2^{r+1}}$.
+
+The proof takes a solution of minimal degree, writes $Q=(t^{2h}-1)\widetilde Q$, and splits
+$\widetilde Q=\widetilde Q_0(t^2)+t\widetilde Q_1(t^2)$ by parity. Each parity class gives a
+half-size approximation equation, with a rational tail whose residues at $\zeta\in\mu^*_{2^r}$
+involve $\widetilde Q_0(\zeta)$ and $\widetilde Q_1(\zeta)$. Multiplying the two equations crosswise
+eliminates $\Lambda$ and leaves a pure rational function with poles at the $h$ roots $\zeta$, known to
+precision $h$. A Vandermonde argument then gives
+\[
+  \widetilde Q_0(\zeta)^2=\zeta\,\widetilde Q_1(\zeta)^2\qquad(\zeta\in\mu^*_{2^r}).
+\]
+Since each $\zeta$ is a non-square in $\F_p$, both values vanish. This produces a smaller solution.
+
+Two counts must match for this to work:
+\begin{itemize}
+\item the precision gained in the elimination, namely $h=\deg(t^h-1)$;
+\item the number of poles, namely $|\mu^*_{2^r}|=\varphi(2^r)=2^{r-1}=h$.
+\end{itemize}
+Section~\ref{sec:descent} shows that this coincidence is special to base $2$.
+
+\subsection{The formalisation}
+The formal proof has four layers.
+\begin{enumerate}
+\item \emph{The descent}, for abstract data: a field $F$ with $2\ne0$, and a finite set $S$ of
+non-squares with $X^h+1=\prod_{\zeta\in S}(X-\zeta)$. Everything is phrased through windows. One
+point is implicit in the paper: when \cite[(3.5)]{LS} is multiplied by $t^\delta\widetilde Q_\delta$,
+the degree bookkeeping uses the convention $\deg0=-\infty$, so the case $\widetilde Q_\delta=0$ must
+be treated separately. The formal multiplication lemma carries the hypothesis
+$R\ne0\Rightarrow k+\deg R<M$. The abstract data are then instantiated with
+$S=\mu^*_{2^r}\subset\Z/p\Z$.
+\item \emph{The descent from $K$ to $\F_p$} \cite[Lemma~2.2]{LS}. Suppose a nonzero $Q\in K[t]$
+annihilates windows of an $\F_p$-valued sequence. Choose an $\F_p$-linear coordinate functional
+$\ell:K\to\F_p$, from a basis of $K$ over $\F_p$, that is nonzero on the leading coefficient of $Q$.
+The polynomial with coefficients $\ell(Q_j)$ is nonzero, has degree at most $\deg Q$, and annihilates
+the same windows.
+\item \emph{Laurent series.} We identify $K((t^{-1}))$ with \texttt{LaurentSeries K} in $X=t^{-1}$. We
+prove that the coefficient of $t^{-k}$ in $Q\,t^m\Lambda$ is the window $T(Q,m+k)$. The coefficient
+sequence is pinned down by proving that $\sum\lambda(n)X^n$ satisfies \eqref{eq:mahler} in the form
+$\Lambda(X)=\Lambda(X^2)+\sum_\zeta X/(1-\zeta X^2)$, and that this equation together with
+$\Lambda(0)=0$ has a unique solution.
+\item \emph{Robertson's lemma} \cite[Lemma~2.0.1]{Rob}, the passage from $t$ to $P(t)$. Let $d=\deg P$
+and $x=X^d(\mathrm{rev}\,P)(X)^{-1}$, so that $x\cdot P(t)=1$ and $x$ has positive order. Then
+$\Lambda(P(t))$ is the evaluation of the power series $\Lambda$ at $x$ (Mathlib's
+\texttt{PowerSeries.heval}). The proof has three steps.
+\begin{itemize}
+\item For $M$ of degree $D$, $x^DM(P)=(\mathrm{rev}\,M)(x)$. So $M(P)\Lambda(P)$ is a polynomial in
+$t$ plus the evaluation at $x$ of $\sum_{s\ge1}T(M,s)X^s$.
+\item A power series of order $o$, evaluated at $x$, vanishes below $X^{do}$ and is nonzero at
+$X^{do}$.
+\item Every $N$ decomposes as $N=\sum_{j<d}t^j\widetilde N_j(P)$ with $d\deg\widetilde N_j+j\le\deg N$.
+The orders $d\,o_j-j$ of the pieces are distinct modulo $d$, so the smallest survives in the sum.
+\end{itemize}
+\end{enumerate}
+The final statement quantifies over all pairs $(N,k)$. For $P\nmid N$ we have
+$|NP^k||NP^k|_P=2^{\deg N}$, so the existence of a nonzero coefficient of $t^{-i}$ in
+$NP^k\Lambda(P)$, with $i\le\deg N+d\,2^{r+1}$, is literally the inequality of Theorem~A. No
+irreducibility of $P$ is needed.

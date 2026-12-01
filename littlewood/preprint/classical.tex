@@ -1,0 +1,115 @@
+%============================================================================
+\section{The classical exceptional set}\label{sec:classical}
+%============================================================================
+
+We now turn from constructing counterexamples to measuring them. Let
+\[
+  c(\alpha,\beta)=\inf_{q\ge1}q\nn{q\alpha}\nn{q\beta},\qquad E=\{c>0\},\qquad E_\delta=\{c\ge\delta\}.
+\]
+Each $E_\delta\subseteq\T^2$ is closed, and $E$ has Hausdorff dimension zero \cite{EKL}.
+
+\subsection{Why the mechanism of BPZ does not transfer}
+The proof of \cite{BPZ} for $E_p$ has three ingredients:
+\begin{enumerate}
+\item the map $x\mapsto px$ preserves the constant $\inf q|q|_p\nn{qx}$ exactly;
+\item a return-time lemma: if $y$ and $p^dy$ lie in the same cylinder of order $n$, then $q=p^d-1$
+shows that $n<d+O(1)$;
+\item a mass-distribution argument, which turns the linear separation of returns into positive
+$1/\log$-measure.
+\end{enumerate}
+The return-time lemma works because the periodic points of $x\mapsto px$ are the rationals, which
+violate the Diophantine condition as badly as possible.
+
+Classically, the dynamics is that of the cone
+\[
+  A^+=\{\mathrm{diag}(e^{-s-t},e^s,e^t):s,t\ge0\}
+\]
+on $X_3=SL_3(\R)/SL_3(\Z)$. A pair $x$ lies in $E$ if and only if the orbit $A^+\Lambda_x$ of the
+Littlewood lattice $\Lambda_x=h(\alpha,\beta)\Z^3=\{(q,q\alpha-p,q\beta-r)\}$ is bounded.
+
+\begin{proposition}\label{prop:nogo}
+There are lattices $z\in X_3$ with compact $A$-orbit, with $\inf_{v\in z\setminus0}|v_1v_2v_3|>0$, and
+whose orbit closure is that single orbit. So the periodic orbits of the classical action satisfy the
+Diophantine condition, and no analogue of the return-time lemma holds in $X_3$.
+\end{proposition}
+
+\begin{proof}
+Take the lattice of an order in a totally real cubic field. Its $A$-orbit is compact by Dirichlet's
+unit theorem, and $|v_1v_2v_3|$ is the absolute value of a nonzero norm.
+\end{proof}
+
+The Littlewood lattices form a special slice of $X_3$, and any classical result has to use that
+slice.
+
+\begin{lemma}[the Littlewood slice]\label{lem:slice}
+Let $P$ be the upper-triangular subgroup of $SL_3(\R)$ with $g_{23}=0$; this is the largest
+subgroup of the upper-triangular group that $A^+$ conjugates boundedly. Let $H=\{h(\alpha,\beta)\}$.
+Then
+\[
+  PH=\{g\in SL_3(\R):g_{23}=g_{32}=0,\ g_{22}g_{33}\ne0\}.
+\]
+So $PH\Z^3$ consists of the lattices with a basis $(v_1,v_2,v_3)$ such that $v_2\in\{x_3=0\}$ and
+$v_3\in\{x_2=0\}$. It has codimension $2$ and contains no lattice from a cubic field.
+\end{lemma}
+
+\begin{proof}
+For $p=\begin{psmallmatrix}a&b&c\\0&d&0\\0&0&e\end{psmallmatrix}$ one computes
+$p\,h(x,y)=\begin{psmallmatrix}a+bx+cy&b&c\\dx&d&0\\ey&0&e\end{psmallmatrix}$. Conversely, solve for
+$d,e,x,y,b,c,a$ in turn. A cubic lattice has no nonzero vector on a coordinate plane.
+\end{proof}
+
+The two coordinate-plane vectors $(0,1,0)$ and $(0,0,1)$ of $\Lambda_x$ are expanded by $A^+$, so
+limit points of $A^+\Lambda_x$ generically leave the slice. By contrast, the circle on which \cite{BPZ}
+work is mapped into itself by $x\mapsto px$. And on the slice the natural maps of $\T^2$ lose
+constants: $x\mapsto nx$ only gives $c(nx)\ge c(x)/n$.
+
+\subsection{What survives on the slice: the hyperbolic scale}
+
+\begin{theorem}[rational branches]\label{thm:branch}
+Let $x=(\alpha,\beta)\in E$ and $c=c(x)$.
+\begin{enumerate}
+\item For integers $d_2,d_3\ge1$ and $a,b\in\Z$,
+$c\bigl(\tfrac{\alpha+a}{d_2},\tfrac{\beta+b}{d_3}\bigr)\ge c/(d_2d_3)$. Also $c(nx)\ge c/n$ and
+$c(\alpha,m\beta)\ge c/m^2$.
+\item Let $0<\delta\le c$. Every closed axis-parallel rectangle with sides $a,b\in(0,1]$ and
+$ab\ge4\delta/c$ meets $E_\delta$. Conversely, $(-a/2,a/2)\times(-b/2,b/2)$ misses $E_\delta$ when
+$ab\le4\delta$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Put $x'=((\alpha+a)/d_2,(\beta+b)/d_3)$. Since $d_2x'_1\equiv\alpha\pmod1$, we have
+$\nn{q\alpha}\le d_2\nn{qx'_1}$, and likewise $\nn{q\beta}\le d_3\nn{qx'_2}$. Hence
+$q\nn{qx'_1}\nn{qx'_2}\ge c/(d_2d_3)$. The other two bounds follow by applying the hypothesis to
+$qn$, and by $\nn{q\alpha}\ge\nn{qm\alpha}/m$.
+
+(2) With $d_2=\lceil1/a\rceil$ and $d_3=\lceil1/b\rceil$ we have $d_2d_3\le4/(ab)\le c/\delta$. So the
+coset $x'+(\frac1{d_2}\Z\times\frac1{d_3}\Z)$ lies in $E_\delta$, and it meets every rectangle with
+sides $a\ge1/d_2$ and $b\ge1/d_3$. For the converse, $q=1$ gives $c(y)\le\nn{y_1}\nn{y_2}<\delta$.
+\end{proof}
+
+\begin{corollary}\label{cor:reform}
+The Littlewood conjecture fails if and only if there are $K,\delta_0>0$ such that, for every
+$\delta\in(0,\delta_0)$, the set $E_\delta$ meets every closed axis-parallel rectangle with sides in
+$(0,1]$ and area at least $K\delta$.
+\end{corollary}
+
+\begin{proof}
+If $x\in E$, take $K=4/c(x)$ and $\delta_0=c(x)$. Conversely, a point of any $E_\delta$ is a
+counterexample.
+\end{proof}
+
+This is the classical form of the ``matching bounds'' strategy proposed in \cite{BPZ}. A non-empty
+$E$ makes each level set full at the hyperbolic scale, sharply up to the factor $1/c$, although each
+has dimension zero. Einsiedler, Katok and Lindenstrauss show that $E$ is a countable union of compact
+sets of box dimension zero, but their argument does not control the scale at which the covering
+numbers become small. Corollary~\ref{cor:reform} says that any effective version which, for each $K$
+and all small $\delta$, produces a rectangle of area $K\delta$ missing $E_\delta$ would prove the
+conjecture. The quantitative refinement of Usuki \cite{Usu} counts small values of
+$n\nn{n\alpha}\nn{n\beta}$ outside a small exceptional set, and gives no bound on $E_\delta$.
+
+The branches in Theorem~\ref{thm:branch}(1) are the classical counterpart of the inverse branches of
+$x\mapsto px$, but each costs a factor $d_2d_3$. That cost cannot be removed: a tree of branches with
+a uniform constant and exponential branching would have positive Hausdorff dimension, contradicting
+\cite{EKL}. Whether $E$ has positive measure for some gauge, or is even uncountable, therefore remains
+open on the slice.

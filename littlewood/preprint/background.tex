@@ -1,0 +1,43 @@
+%============================================================================
+\section{Background}\label{sec:background}
+%============================================================================
+
+\subsection{Laurent series and windows}
+Let $K$ be a field. On $K((t^{-1}))$ put $|\Theta|=2^{\deg\Theta}$, and write $\fr{\Theta}$ for the
+fractional part (the terms of negative degree). For a non-constant $P\in K[t]$ and $Q\neq0$, let
+$v_P(Q)$ be the largest $k$ with $P^k\mid Q$, and $|Q|_P=2^{-v_P(Q)\deg P}$.
+
+All arguments are about coefficient sequences. If $\Gamma=\sum_{n\ge1}a(n)t^{-n}$ and
+$Q=\sum_jQ_jt^j$, the coefficient of $t^{-k}$ ($k\ge1$) in $Q\,t^m\Gamma$ is the \emph{window}
+\[
+  T(Q,m+k)=\sum_j Q_j\,a(m+k+j).
+\]
+Hence $|\fr{Qt^m\Gamma}|<2^{-M}$ means that $T(Q,m+k)=0$ for $1\le k\le M$. In particular,
+$|Q|\,|\fr{Qt^m\Gamma}|\ge2^{-B}$ means that some window $T(Q,m+k)$ with $1\le k\le\deg Q+B$ is
+nonzero.
+
+Writing any $Q\neq0$ as $t^mQ'$ with $t\nmid Q'$, the $t$-adic conjecture fails for $\Gamma$ with
+constant $2^{-B}$ precisely when every nonzero $Q$ has a nonzero window in this range, for every
+shift $m$. Equivalently, every partial quotient of every shift $\{t^m\Gamma\}$ has degree at most $B$.
+
+\subsection{Mahler-type series and Badziahin's dichotomy}
+The Lai--Sprang series satisfies a functional equation of Mahler type,
+\begin{equation}\label{eq:mahler}
+  \Lambda(t)=\Lambda(t^2)+\sum_{\zeta\in\mu^*_{2^r}}\frac{t}{t^2-\zeta}
+\end{equation}
+(\cite[(1.2)]{LS}). For any series with $\Theta(t)=\Theta(t^b)+A/B$, put
+$c(Q)=|Q||Q|_t\nn{Q\Theta}$. Badziahin's argument \cite[Prop.~2]{Bad} for $g(t)=P(t)g(t^d)$ adapts
+verbatim. The lift $Q\mapsto Q'=B\,Q(t^b)$ satisfies
+\[
+  c(Q')\le|B|^2|B|_t\,c(Q)^b .
+\]
+Iterating, either some $c(Q)$ lies below the fixed point $(|B|^2|B|_t)^{-1/(b-1)}$, and then
+$c\to0$ doubly exponentially; or every partial quotient of every shift has degree at most
+\[
+  D_0=\frac{2\deg B-v_t(B)}{b-1}.
+\]
+For \eqref{eq:mahler} we have $b=2$ and $B=\prod_\zeta(t^2-\zeta)=t^{2^r}+1$, so $D_0=2^{r+1}$. This
+is exactly the constant in Theorem~A: the Lai--Sprang series sits at the extreme edge of its
+class. The dichotomy also turns any single sufficiently large partial quotient into a proof that a
+Mahler-type series \emph{satisfies} the $t$-adic conjecture. We use this in
+Remark~\ref{rem:certificates}.
