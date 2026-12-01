@@ -1,0 +1,526 @@
+%============================================================================
+\section{Connections with frame theory}\label{sec:frames}
+%============================================================================
+A symmetric conference matrix is the same object as a real equiangular tight frame (ETF) of redundancy $2$, and its deficit
+$D(C)$ is a vector-balancing quantity for that frame: how small a signed sum of the frame vectors can be. Frame theory
+therefore sees the central question from a different side, and it explains which properties of the extremal matrices
+matter.
+\begin{itemize}
+\item \emph{Equiangularity matters, tightness does not.} A generic tight frame with the same parameters does not balance
+  (Section~\ref{sec:fr-haar}); this is the frame form of the Haar cap $\sqrt{15}/8$ of Proposition~\ref{prop:ex-haar}.
+\item \emph{Translation invariance balances.} Harmonic frames balance because Boolean square waves concentrate their spectra on
+  a few dilates (Section~\ref{sec:fr-harmonic}).
+\item \emph{Group frames need flat spectra.} On Cayley matrices, $c<\tfrac12$ forces a flat spectrum, and random symbols are
+  never flat: random Cayley sign matrices have $c\ge2/\pi-o(1)$ on every group (Theorems~\ref{thm:fr-edge}
+  and~\ref{thm:fr-random}).
+\item \emph{Regular two-graphs beyond conference matrices do not help.} Every doubly transitive real two-graph other than
+  Paley has $c>\tfrac12$ (Theorem~\ref{thm:fr-orth} and Corollary~\ref{cor:fr-dt}).
+\item \emph{An exact dictionary with Wang's fully frustrated hypercube}, where the analogue of CC is a theorem
+  (Section~\ref{sec:fr-wang}).
+\end{itemize}
+Throughout, $C$ is a symmetric conference matrix of order $n$, $d=n-1$, $W=C/\sqrt d$, and $P_\pm$, $E_\pm$, $D_\pm(C)$ and
+$D(C)=\min(D_+,D_-)$ are as in \eqref{eq:Ddef}.
+
+\subsection{Conference matrices as equiangular tight frames}\label{sec:fr-etf}
+A finite family $\{\varphi_i\}_{i=1}^n\subset\R^r$ is an \emph{equal-norm tight frame} if $\|\varphi_i\|$ is constant and
+$\sum_i\varphi_i\varphi_i^\top$ is a multiple of $I_r$. It is \emph{equiangular} if moreover $|\langle\varphi_i,\varphi_j\rangle|$
+is constant for $i\ne j$. Real ETFs of $n$ vectors in $\R^{n/2}$ correspond to symmetric conference matrices of order $n$
+\cite[\S5]{frames_FickusMixonTables}. In the normalisation used here:
+
+\begin{proposition}[conference matrices as ETFs]\label{prop:fr-etf}
+Let $\varphi_i=P_-e_i\in E_-:=\operatorname{range}P_-$. Then $\dim E_-=n/2$, $\|\varphi_i\|^2=\tfrac12$,
+$\langle\varphi_i,\varphi_j\rangle=-C_{ij}/(2\sqrt d)$ for $i\neq j$, and $\sum_i\varphi_i\varphi_i^\top=\mathrm{id}_{E_-}$. For
+$x\in\{\pm1\}^n$,
+\begin{equation}\label{eq:fr-balance}
+  \Bigl\|\sum_ix_i\varphi_i\Bigr\|^2=\|P_-x\|^2,\qquad
+  \tfrac12x^\top Cx=\sqrt d\Bigl(\Bigl\|\sum_ix_i\psi_i\Bigr\|^2-\frac n2\Bigr),\quad \psi_i=P_+e_i .
+\end{equation}
+So $D_-(C)$ is the best $\ell^2$ balancing of the ETF $\{\varphi_i\}$, and $M(C)$ is the largest signed sum of its Naimark
+complement $\{\psi_i\}$. Moreover, for every $\delta\in(0,1)$ the following are equivalent up to constants in $\delta$:
+\textup{(a)} $D_-(C)\le\delta n$; \textup{(b)} $E_+$ contains a nonzero $y$ with $\|y\|_1\ge(1-\delta')\sqrt n\,\|y\|_2$.
+Precisely, \textup{(a)} implies \textup{(b)} with $\delta'=\delta$, and \textup{(b)} implies \textup{(a)} with $\delta=2\delta'$.
+\end{proposition}
+\begin{proof}
+$P_-$ is an orthogonal projection of trace $n/2$ with diagonal $\tfrac12$ and off-diagonal entries $-C_{ij}/(2\sqrt d)$; these
+are the Gram entries of the $\varphi_i$, and $\sum_i\varphi_i\varphi_i^\top=P_-P_-^\top=P_-$. The first identity in
+\eqref{eq:fr-balance} is $\|P_-x\|^2$, and the second follows from $x^\top P_+x=\tfrac12(n+x^\top Cx/\sqrt d)$. If
+$\|P_-x\|^2\le\delta n$, then $y=P_+x$ satisfies $\|y\|_1\ge\langle x,y\rangle=\|y\|_2^2\ge\sqrt{(1-\delta)n}\,\|y\|_2\ge(1-\delta)\sqrt n\|y\|_2$.
+Conversely, if $y\in E_+$ is flat as in (b), put $x=\sgn y$; then
+$\|P_+x\|\ge\langle x,y\rangle/\|y\|_2=\|y\|_1/\|y\|_2\ge(1-\delta')\sqrt n$, so $\|P_-x\|^2\le(1-(1-\delta')^2)n\le2\delta'n$.
+\end{proof}
+Together with Proposition~\ref{prop:regdef} (degrees in the switching class) and its equality case (strongly regular
+graphs), this gives four equivalent forms of the Conference Conjecture (Conjecture~\ref{conj:CC}). In frame language, CC asks
+that the signed sums of every real ETF of redundancy $2$ can be made $o(\sqrt n)$ in $\ell^2$. For Paley matrices this is the
+Korobov-lattice construction of Theorem~\ref{thm:korobov}; in general it is open.
+
+\subsection{Generic tight frames do not balance}\label{sec:fr-haar}
+In frame language, the Haar cap (Proposition~\ref{prop:fr-haar}, proved in Section~\ref{sec:ex-stab}) is a statement about
+generic tight frames: if $P$ is the projection onto a uniformly random $n/2$-dimensional subspace of $\R^n$, then with high
+probability every signed sum of the tight frame $\{Pe_i\}$ has squared norm at least $(t^*-o(1))n$, where
+$t^*=\tfrac12(1-\sqrt{15}/4)=0.0158770\ldots$. So the Haar model satisfies every spectral condition that conference matrices satisfy, and also every averaged flatness
+condition (diagonal of $P$ close to $\tfrac12$, entries of size $O(\sqrt{\log n/n})$). Yet its signed sums cannot be
+balanced below $0.0158\,n$, and Banaszczyk- or Spencer-type balancing theorems, valid for all frames, give at best $D=O(n)$.
+This has two consequences.
+\begin{enumerate}[label=(\roman*)]
+\item CC, if true, depends on exact equiangularity $|C_{ij}|=1$, used at the level of Boolean vectors.
+\item A rounding scheme whose asymptotic value is the same on admissible matrices and on the Haar model can never certify more
+  than $\sqrt{15}/8=0.48412\ldots$ for $\liminf c_n$, because on the Haar model its output is bounded by the maximum. The
+  fresh-seed cap $\Vstar=0.4797$ (Theorem~\ref{thm:cap}) lies below this barrier. The same holds for approximate message
+  passing whenever a universality theorem places its value on both models.
+\end{enumerate}
+Among orthogonally invariant models the conference spectrum is the hardest (Proposition~\ref{prop:fr-jensen}). The Haar cap $\sqrt{15}/8$ is essentially the true ground state of this model: in physics units ($H=-\tfrac12\sum J_{ij}\sigma_i\sigma_j$ with $J$ orthogonal), Parisi and
+Potters \cite{frames_ParisiPotters1995} computed the one-step replica-symmetry-breaking ground-state energy of the random
+orthogonal model as $-0.484119428$ and the edge of the TAP complexity as $-0.484119415$. In our units this predicts
+$c\approx0.484119$ and $D/n\approx0.01588$ for the Haar model (a physics computation, not rigorous). If Paley matrices at
+generic primes behaved like this model, $\liminf c_n$ would be about $0.4841$.
+
+\subsection{Harmonic frames: translation invariance balances}\label{sec:fr-harmonic}
+Translation invariance changes the picture. On groups of exponent dividing $4$ it is decisive: the characters give a Boolean
+eigenbasis, the spectral bound is attained exactly (Proposition~\ref{prop:fr-hadamard}), and every proper harmonic frame on
+such a group has a vanishing signed sum (take for $x$ a character outside the frame's spectral set).
+
+In a cyclic group $\mathbb Z_m$, a $\pm1$ function with Fourier support in $\{\pm1\}$ exists only for $m\mid4$ (Parseval forces
+it to be $\sqrt2\cos(2\pi u/m+\phi)$). So Proposition~\ref{prop:fr-hadamard} is exactly the exponent-$4$ case. For other abelian
+groups the relevant Boolean probes are square waves, whose spectra are concentrated on a few dilates. Let $p$ be a prime,
+$p\equiv1\pmod4$, let $B\subset\mathbb Z_p^*$ be symmetric ($B=-B$), and let
+$D_B(x)=\|P_Bx\|^2=\frac1p\sum_{\xi\in B}|\hat x(\xi)|^2$ be the balancing functional of the harmonic tight frame $\{P_Be_t\}$.
+Let $h(s)=1$ if the least absolute residue satisfies $|s|\le(p-1)/4$ and $h(s)=-1$ otherwise, and let $h_a(t)=h(at)$.
+
+\begin{proposition}[dilated square waves]\label{prop:fr-dilation}
+If $a\in\mathbb Z_p^*$ satisfies $ua\notin B$ for every odd $1\le u\le K$, then $D_B(h_a)\le p/K+2$.
+If $B$ is a uniformly random symmetric subset of $\mathbb Z_p^*$, then with probability tending to $1$,
+$\min_xD_B(x)=O(p/\log p)$.
+\end{proposition}
+\begin{proof}
+For $u\ne0$ (least absolute residue), $\hat h(u)=2\sum_{|s|\le(p-1)/4}e(us/p)=2\sin(\pi u(p+1)/2p)/\sin(\pi u/p)$. For odd $u$
+this gives $|\hat h(u)|\le p/|u|$, using $\sin\pi t\ge2t$ on $[0,\tfrac12]$. For even $u$ the numerator equals
+$\pm\sin(\pi u/2p)$, so $|\hat h(u)|=1/\cos(\pi u/2p)\le\sqrt2$. Since $\hat h_a(\xi)=\hat h(a^{-1}\xi)$, the mass on $B$ comes
+from $u\in a^{-1}B$, which by hypothesis are even or odd with $|u|>K$. Hence
+$pD_B(h_a)\le2|B|+2p^2\sum_{u\text{ odd}>K}u^{-2}\le2p+p^2/K$, using $\sum_{u\text{ odd}\ge u_0}u^{-2}\le\frac1{2(u_0-1)}$.
+
+For random $B$, each of the $(p-1)/2$ pairs $\{\pm\xi\}$ lies in $B$ independently with probability $\tfrac12$. With
+$k=\lceil K/2\rceil$, the pairs $\{\pm ua\}$, $u$ odd $\le K<p/2$, are distinct, so $a$ is good with probability $2^{-k}$. The
+events for $a$ and $a'$ are independent unless $a'\in\{\pm(u/u')a\}$, which excludes at most $2k^2$ values. Chebyshev's
+inequality then gives $\Prob(\text{no good }a)\le2k^2\,2^k/(p-1)$, which tends to $0$ for $K=2(1-\eps)\log_2p$.
+\end{proof}
+At $p=4001$, a random $B$ and $K=7,11,15$ have $238,60,10$ good dilations (predicted $250,62,16$) and $D_B/p=0.031,0.010,0.010$
+(numerical). Proposition~\ref{prop:fr-dilation} contrasts sharply with Proposition~\ref{prop:fr-haar}. What makes harmonic frames
+balance is translation invariance: the frame range is spanned by characters, and Boolean functions such as square waves
+concentrate their spectra on a few dilates. Neither equiangularity nor tightness enters. The Paley frame is the hardest
+harmonic case. Its spectral set $B=N$ (the non-residues) is invariant under multiplication by the residues, and the hypothesis
+of Proposition~\ref{prop:fr-dilation} then forces $\chi_p(u)=1$ for all odd $u\le K$. So one-dimensional probes help only at primes
+where all small odd primes are residues. The Korobov vectors of Theorem~\ref{thm:korobov} escape this restriction by embedding
+$\mathbb F_p$ into $\mathbb F_p^r$, $r\ge2$, which is not a symmetry of the frame.
+
+\paragraph{Stationary sequences.} The Paley frame is also a finite stationary sequence, and Kaczmarz theory for such
+sequences \cite{frames_BernerHerrJorgensen2026} applies to it. Let $C$ be the Paley matrix of order $p+1$, bordered so that
+$C_{\infty t}=1$ and $C_{st}=\chi(t-s)$ on $\mathbb F_p$, and put $e_t=\sqrt2\varphi_t$. Then
+$\langle e_s,e_t\rangle=\delta_{st}-\chi(t-s)/\sqrt p$ depends only on $t-s$.
+
+\begin{proposition}[spectral measure of the Paley frame]\label{prop:fr-mu}
+Let $\mu_p=\frac1p\delta_0+\frac2p\sum_{\nu\in N}\delta_{\nu/p}$, a probability measure on $\R/\mathbb Z$ with $(p+1)/2=\dim E_-$
+atoms. The map $e_t\mapsto e(t\theta)$ extends to a unitary $U:E_-\to L^2(\mu_p)$ with $U(\sqrt2\varphi_\infty)=-\sqrt p\,\mathbf
+1_{\{0\}}$. Hence, with $P_x(\theta)=\sum_{t\in\mathbb F_p}x_te(t\theta)$ and $\sigma=\sum_tx_t$,
+\[
+  \|P_-x\|^2=\tfrac12\bigl\|P_x-x_\infty\sqrt p\,\mathbf1_{\{0\}}\bigr\|^2_{L^2(\mu_p)}
+  =\frac{(\sigma-x_\infty\sqrt p)^2}{2p}+\frac1p\sum_{\nu\in N}|\hat x(\nu)|^2 .
+\]
+\end{proposition}
+\begin{proof}
+By the Gauss sum, $\frac1p\sum_\xi(1-\chi(\xi))e(\xi k/p)=\delta_{k0}-\chi(k)/\sqrt p$, so the Gram matrices of $\{e_t\}$ and
+$\{e(t\theta)\}$ agree. Also $\langle\sqrt2\varphi_\infty,e_t\rangle=-1/\sqrt p=\langle-\sqrt p\mathbf1_{\{0\}},e(t\theta)\rangle_{\mu_p}$, and
+both vectors have norm $1$. The functions $e(t\theta)$ span $L^2(\mu_p)$ (Vandermonde).
+\end{proof}
+So $D(\mathrm{Paley}_p)$ is the least $L^2(\mu_p)$ mass of a Littlewood polynomial of degree $<p$, corrected at the half-weight
+atom. No fixed-measure limit captures it: $\hat\mu_p(k)=\delta_{k0}-\chi(k)/\sqrt p$ for $|k|<p$, so $\mu_p\to$ Lebesgue
+weak-$*$, for which $\int|P_c|^2=N$ for every coefficient vector $c$; exactly, $\int|P_c|^2d\mu_p=N-p^{-1/2}c^\top S_Nc$ for
+$c\in\R^N$, $N\le p$, where $S_N$ is the corresponding block of the Paley core. The problem lives entirely in the Fourier
+coefficients of $\mu_p$ at $|k|\asymp p$.
+
+Linear reconstruction does not see $D$ either. Every coefficient vector $c$ with $\sum_ic_i\varphi_i=f$ lies in the same coset
+$c_0+E_+$ of the kernel of the synthesis map, and $\|P_-x\|^2=\operatorname{dist}(x,E_+)^2$. So dual frames, canonical or
+not, only choose which point of the coset is rounded. For the cyclic Kaczmarz dual the choice is explicit. Let $g_n$ be the
+auxiliary sequence of the periodic sequence $(e_{n\bmod p})_{n\ge0}$, and let $c_t=\sum_{k\ge0}\langle f,g_{t+kp}\rangle$, so that
+$f=\sum_tc_te_t$. The sum converges absolutely, since $\mu_p$ is finitely atomic \cite[Thm.~4.1]{frames_BernerHerrJorgensen2026}.
+
+\begin{proposition}[cyclic Kaczmarz coefficients]\label{prop:fr-kaczmarz}
+For $f\in L^2(\mu_p)$ and $\omega=e(1/p)$, $\hat c(j):=\sum_tc_t\omega^{jt}$ satisfies $\hat c(j)=f(j/p)$ for $j\in N\cup\{0\}$.
+For each residue $\xi$,
+\[
+  \hat c(\xi)=\frac2{1+iy(\xi)}\sum_{x\in\operatorname{supp}\mu_p}\frac{\mu_p(\{x\})f(x)}{1-e(\xi/p-x)},\qquad
+  y(\xi)=-\frac1p\sum_{\nu\ne\xi}\chi(\nu)\cot\frac{\pi(\xi-\nu)}p .
+\]
+\end{proposition}
+\begin{proof}
+Let $b$ be the inner function with $\frac{1+b}{1-b}=F(z):=\int\frac{e(x)+z}{e(x)-z}d\mu_p$, and $V f(z)=(1-b(z))\int\frac{f(x)\,d\mu_p}{1-ze(-x)}=\sum_n\langle f,g_n\rangle z^n$, the normalised Cauchy
+transform \cite[Def.~2.2, Def.~2.6]{frames_BernerHerrJorgensen2026}. Here $b$ is a finite Blaschke product and $Vf$ is rational with
+poles outside the closed disc, so $\hat c(j)=Vf(\omega^j)$. On the circle away from atoms, $F(e(\theta))=i\sum_x\mu_p(\{x\})\cot\pi(\theta-x)=:iy$,
+so $1-b=2/(1+iy)$. Near an atom $x_0$, $1-b(z)\sim(1-z\,e(-x_0))/\mu_p(\{x_0\})$, which cancels the pole and gives $Vf(e(x_0))=f(x_0)$.
+The Hilbert-transform form of $y$ follows from $2\cdot\mathbf1_N=1-\chi$ on $\mathbb F_p^*$ and $\sum_{u\ne0}\cot(\pi u/p)=0$.
+\end{proof}
+The formula agrees with the explicit Kaczmarz iteration to $1.4\cdot10^{-14}$ at $p=13,29,101$. Rounding the kernel part of the
+Kaczmarz coefficients of $U(\sqrt2\varphi_\infty)$ gives a one-dimensional low-frequency vector of the square-wave type. Its value
+of $D/n$ is $0.130$ and $0.131$ at the primes $p=1013$ and $10037$, where $\chi(2)=\chi(3)=\chi(5)=\chi(7)=-1$ (numerical). The
+model-space interpolation is causal, so it sees $\chi$ only near $0$, and it does not escape the dilation obstruction above.
+
+\subsection{Group frames}\label{sec:fr-groups}
+For a finite group $G$ of order $n$ and a symmetric $\phi:G\setminus\{e\}\to\{\pm1\}$ ($\phi(g^{-1})=\phi(g)$), the Cayley matrix
+$A_{g,h}=\phi(g^{-1}h)$ lies in $\cA_n$ and commutes with the left regular representation. Its spectral projections are
+group-frame Gramians. The first result says that, in the transitive case, $c<\tfrac12$ forces a flat spectrum.
+
+\begin{lemma}[spectral rounding]\label{lem:fr-round}
+Let $A\in\cA_n$ and let $P$ be an orthogonal projection with constant diagonal $\rho$. Then
+$\max_xx^\top Ax\ge\frac2\pi\frac{\tr(AP)}\rho-\frac2\pi(\frac\pi2-1)\,n(\frac1\rho-1)$.
+\end{lemma}
+\begin{proof}
+$Y=P/\rho$ is a correlation matrix. For $g\sim N(0,Y)$ and $x=\sgn g$, $\E x^\top Ax=\frac2\pi\sum_{i\ne j}a_{ij}\arcsin Y_{ij}$. The
+Taylor coefficients of $\arcsin$ are positive, so $|\arcsin u-u|\le(\frac\pi2-1)|u|^3\le(\frac\pi2-1)u^2$ on $[-1,1]$. Finally,
+$\sum_{i\neq j}a_{ij}Y_{ij}=\tr(AP)/\rho$ and $\sum_{i\ne j}Y_{ij}^2=\tr P/\rho^2-n=n/\rho-n$.
+\end{proof}
+
+\begin{theorem}[flatness is necessary for transitive matrices]\label{thm:fr-edge}
+Let $A\in\cA_n$ admit a vertex-transitive group of signed automorphisms (for instance a Cayley matrix), and let $\nu_A$ be the
+spectral law of $A/\sqrt n$. For every $\tau>0$, with $\rho_\tau=\nu_A([\tau,\infty))$,
+\[
+  c(A)\ge\frac\tau\pi-\frac{(\pi/2-1)/\pi}{\rho_\tau\sqrt n},
+\]
+and likewise with $(-\infty,-\tau]$. Hence if $c(A)\le\tfrac12-\eps$, then for every $\delta>0$ at most $0.364\sqrt n/\delta$
+eigenvalues of $A$ satisfy $|\lambda|\ge\pi(\tfrac12-\eps+\delta)\sqrt n$. Moreover the basic SDP value
+$\max\{\tfrac12\langle A,Y\rangle:Y\succeq0,\diag Y=\mathbf1\}$ equals $\tfrac12n\lambda_{\max}(A)$.
+\end{theorem}
+\begin{proof}
+Spectral projections commute with the signed automorphisms. Conjugation by a signed permutation preserves the diagonal up to
+the permutation, so transitivity makes the diagonal constant. Apply Lemma~\ref{lem:fr-round} to the projection onto
+eigenvalues $\ge\tau\sqrt n$, for which $\tr(AP)\ge\tau\sqrt n\,\rho_\tau n$, and divide by $2n^{3/2}$. The count follows with
+$\tau=\pi(\tfrac12-\eps+\delta)$ and $(\pi/2-1)/\pi<0.182$. For the SDP, $\langle A,Y\rangle\le\lambda_{\max}\tr Y$, and
+$Y=P_{\rm top}/\rho$ attains it.
+\end{proof}
+So for flat transitive matrices the degree-$2$ relaxation sits exactly at the spectral value, in line with
+Proposition~\ref{prop:sosbarrier}(i). Random symbols are far from flat on every group.
+
+\begin{theorem}[random Cayley sign matrices]\label{thm:fr-random}
+Let $G$ be any finite group of order $n$, and let $\phi$ be uniformly random among symmetric $\pm1$ functions on
+$G\setminus\{e\}$ (one independent sign per class $\{h,h^{-1}\}$). Then for every $\eta>0$,
+$\Prob\bigl(c(A_\phi)\ge2/\pi-\eta\bigr)\to1$ as $n\to\infty$.
+\end{theorem}
+\begin{proof}
+Let $m_{2k}=n^{-1}\tr(A/\sqrt n)^{2k}=n^{-k}(A^{2k})_{ee}$.
+
+\emph{Moments.} $n^k\E m_{2k}=\sum_{g_1\cdots g_{2k}=e}\E\prod\phi(g_i)$, and each expectation is $1$ if every class occurs an
+even number of times and $0$ otherwise. For a non-crossing pairing of $[2k]$, assign to its pairs distinct classes with
+representatives $h$, and put $g_i=h$, $g_j=h^{-1}$ on each pair $(i,j)$. The product is $e$, and the tuple determines both the
+pairing and the representatives. Hence $\E m_{2k}\ge C_k(n-2k-1)^k/n^k$, with $C_k$ the Catalan number.
+
+\emph{Norm.} $A=\sum_c\eps_cB_c$, with $B_c$ the Cayley matrix of the class $c$ and $\|\sum_cB_c^2\|\le\sum_c|c|^2\le2n$. The
+matrix Rademacher bound \cite{frames_Tropp2012} gives $\Prob(\|A\|\ge L\sqrt n)\le2ne^{-L^2/4}$. Take $L^2=4(k+2)\log n$. Since
+$m_{2k}\le n^k$ always, $\E[m_{2k};\|A\|>L\sqrt n]\le2/n$.
+
+\emph{Tail mass.} Put $F_\tau=n^{-1}\sum_i(|\lambda_i|/\sqrt n-\tau)_+$. For $|\lambda|\le L$ we have
+$\lambda^{2k}\le\tau^{2k-2}\lambda^2+(2k-2)L^{2k-1}(|\lambda|-\tau)_+$, so on $\{\|A\|\le L\sqrt n\}$,
+$m_{2k}\le\tau^{2k-2}+2kL^{2k-1}F_\tau$ (using $m_2\le1$). For $\tau<2$, choose $k$ with $C_k>\tau^{2k-2}$, which is possible
+since $C_k^{1/(2k-2)}\to2$. Then $\E F_\tau\ge\omega_n:=(C_k-\tau^{2k-2}-o(1))/(2kL^{2k-1})\asymp(\log n)^{-k+1/2}$.
+
+\emph{Concentration.} $F_\tau$ is a convex function of the sign vector $(\eps_c)$, being the trace of a convex function of a
+matrix linear in $\eps$. By the Hoffman--Wielandt inequality and $\|A-A'\|_F^2\le2n\|\eps-\eps'\|^2$, it is $\sqrt{2/n}$-Lipschitz.
+Talagrand's convex-distance inequality \cite{BoucheronLugosiMassart2013} gives $F_\tau\ge\omega_n/2$ with probability
+$1-e^{-cn\omega_n^2}\to1$.
+
+\emph{Rounding.} One sign side carries $F^\pm\ge\omega_n/4$, and its spectral mass is $\rho\ge F^\pm/L\gg n^{-1/2}$.
+Theorem~\ref{thm:fr-edge} gives $c\ge\tau/\pi-o(1)$. Let $\tau\uparrow2$.
+\end{proof}
+The proof also shows $\|A_\phi\|\ge(2-o(1))\sqrt n$ on every group. At $G=\mathrm{PSL}(2,13)$ ($n=1092$, six random symbols), the
+exact Gaussian-rounding expectation of Lemma~\ref{lem:fr-round} with the top spectral projection already certifies
+$c\ge0.533$--$0.659$ for each instance (numerical).
+
+For central symbols, quasirandomness is not used at all. Let $q\equiv1\pmod4$ be a prime power and $G=\mathrm{PSL}(2,q)$, so
+$n=q(q^2-1)/2$, with split and nonsplit tori of orders $m=(q-1)/2$ and $m'=(q+1)/2$ generated by $a$ and $b$. For a class
+function $\phi$ write $\Phi_s(k)=\phi(a^k)$, $\Phi_n(k)=\phi(b^k)$ (even $\pm1$ functions on $\mathbb Z_m\setminus0$ and
+$\mathbb Z_{m'}\setminus0$), $\hat\Phi(j)=\sum_{k\ne0}\Phi(k)\cos(2\pi jk/m)$, and let $u=\phi(c)+\phi(d)$ be the sum over the two
+unipotent classes.
+
+\begin{proposition}[central symbols reduce to the tori]\label{prop:fr-central}
+The eigenvalues of $A_\phi$ are $q\hat\Phi_s(i)+\frac{q-1}2u$ with multiplicity $(q+1)^2$ ($1\le i<m/2$), and
+$-q\hat\Phi_n(j)-\frac{q+1}2u$ with multiplicity $(q-1)^2$ ($1\le j<m'/2$), together with the eigenvalues on the four
+representations of degree $1$, $q$ and $(q+1)/2$. Consequently, if $c(A_\phi)\le\tfrac12-\eps$ and $q$ is large, then
+$\max_{0<i<m/2}|\hat\Phi_s(i)|\le\pi(\tfrac12-\eps+o(1))\sqrt m$, and likewise for $\Phi_n$ with $m'$.
+\end{proposition}
+\begin{proof}[Proof sketch]
+For a class function, $A_\phi$ acts on the $\pi$-isotypic component by the scalar $d_\pi^{-1}\sum_g\phi(g)\chi_\pi(g)$. The
+principal series characters of degree $q+1$ are $2\cos(2\pi ik/m)$ at $a^{\pm k}$, $0$ on the nonsplit torus and $1$ on unipotent
+elements. Split classes have $q(q+1)$ elements, except the involution class, which has half as many. Summing gives
+$q\hat\Phi_s(i)+\frac{q-1}2u$. The discrete series (degree $q-1$, values $-2\cos(2\pi js/m')$ at $b^{\pm s}$, $-1$ on unipotents)
+is analogous. For the consequence, $\sqrt n=q\sqrt m(1+o(1))$, and each torus frequency has multiplicity at least $(q-1)^2$, which
+exceeds the $O(q^{3/2}/\delta)$ exceptional eigenvalues allowed by Theorem~\ref{thm:fr-edge}. The eigenvalue formulas were
+checked exactly against the explicit matrices at $q=5,13$.
+\end{proof}
+So a central symbol with $c<\tfrac12$ needs two flat even $\pm1$ sequences on cyclic groups, one of them of even order: a
+periodic Littlewood-flatness problem, with no quasirandomness left. On class vectors, a further computation (proof sketch only)
+shows that the quadratic form is the direct sum of the two circulant forms up to $O(n^{3/2}q^{-1/2})$. Hence, conditional on
+flatness at the four exceptional representations, $c(A_\phi)\ge\tfrac12(c^+(C_s)+c^-(C_n))-o(1)$, and this is $\tfrac12-o(1)$ when
+both torus symbols are Legendre-like.
+
+Conference matrices themselves never come from quasirandom groups.
+
+\begin{proposition}[conference matrices are not quasirandom orbits]\label{prop:fr-noquasi}
+\textup{(a)} If a group of signed permutation matrices commuting with $C$ acts regularly on all $n$ points, then $d=r^2$ is a
+square and $D(C)=0$. \textup{(b)} If a group $G$ of signed permutation matrices commuting with $C$ fixes one
+point and acts regularly on the other $n-1$, then $|G|=n-1$ is odd. So $G$ is solvable \cite{frames_FeitThompson1963}, and in
+particular it has a nontrivial one-dimensional representation.
+\end{proposition}
+\begin{proof}
+First we untwist. Write $S_ge_h=\eps(g,h)e_{gh}$. The homomorphism property gives $\eps(g,k)\eps(k,e)=\eps(gk,e)$, so with
+$\sigma(h)=\eps(h,e)$ and $\Delta=\diag(\sigma)$, every $\Delta S_g\Delta$ is a permutation matrix and $\Delta C\Delta$ is a
+switching of $C$. Hence $C$ is, up to switching, a Cayley matrix $C_{g,h}=\phi(g^{-1}h)$. (a) Then $C\mathbf1=(\sum\phi)\mathbf1$,
+so $\sum\phi=\pm\sqrt d\in\mathbb Z$. Since $|G|=n\equiv2\pmod4$, an involution acts as a product of $n/2$ transpositions, an odd
+permutation, so $G$ has a subgroup of index $2$. Its sign character $\chi$ is a $\pm1$ vector with
+$C\chi=(\sum_k\phi(k)\chi(k))\chi$. So $\mathbf1$ and $\chi$ are Boolean eigenvectors, and one of $C,-C$ has a Boolean vector in its
+$+\sqrt d$ eigenspace. (b) The sign at the fixed point is a homomorphism $G\to\{\pm1\}$, trivial since $|G|=n-1$ is odd. Then
+untwist on the remaining points as above.
+\end{proof}
+So Cayley sign matrices on quasirandom groups, for instance $\mathrm{PSL}(2,q)$, are never conference matrices. They can aim at
+$\liminf c_n<\tfrac12$ only through near-conference spectra, and by Theorem~\ref{thm:fr-random} and
+Proposition~\ref{prop:fr-central} neither random nor central symbols provide these.
+
+\begin{remark}[Conjecture Q and its limits]\label{rem:fr-Q}
+For quasirandom $G$ (minimal nontrivial degree $\to\infty$), suppose that the projections $Q_\pi$ onto the half-spaces of each
+isotypic block are independent Haar-random. Then $D(x)=\sum_\pi(d_\pi/n)\tr(\hat x(\pi)^*\hat x(\pi)Q_\pi)$, and Grassmannian
+concentration makes it plausible that $\min_xD(x)\ge cn$ w.h.p., which would put random group frames on the Haar side of
+Proposition~\ref{prop:fr-haar} (\emph{Conjecture Q}, heuristic). Two caveats apply. First, this model is not admissible:
+Theorem~\ref{thm:fr-random} shows that $\pm1$ symbols give semicircular, not two-point, spectra. Second, even granting a flat
+symbol with Haar-like blocks, the expected value is $c\approx0.4841$, so the gain over $\tfrac12$ is at most about $0.016$.
+Degree-$4$ certificates cannot detect it either. Conditional on the lifting lemma of Mohanty, Raghavendra and Xu
+\cite[Lemma~2.5]{frames_MohantyRaghavendraXu2019}, applied to $X=A_+/a$ with $A_+$ the positive spectral part, a vertex-transitive
+$A$ with $\|A\|\le K\sqrt n$ and $\max_{i\ne j}|(A_+)_{ij}|=\theta\sqrt d$ has degree-$4$ sum-of-squares value at least
+$(\tfrac12-O_K(\theta))n\sqrt d$.
+\end{remark}
+
+\subsection{Regular two-graphs beyond conference matrices}\label{sec:fr-twographs}
+Let $S\in\cA_n$ have exactly two eigenvalues (a \emph{regular two-graph}). Let $\rho_b$ be the eigenvalue of larger modulus,
+$\rho_s$ the other, $\theta=|\rho_s/\rho_b|\le1$, $m_b$ and $\mu_b=m_b/n$ the multiplicity and multiplicity fraction of
+$\rho_b$, $P_b,P_s$ the spectral projections, $D_b=\min_x\|P_sx\|^2$, and $R_b=\max_x\sgn(\rho_b)x^\top Sx/(n|\rho_b|)$. Since
+$\tr S=0$ and $\tr S^2=n(n-1)$, we have $\rho_b\rho_s=-(n-1)$ and $\mu_b\le\tfrac12$. The conference case is $\theta=1$.
+
+\begin{proposition}[attainment criterion]\label{prop:fr-attain}
+\textup{(i)} $R_b=1-(1+\theta)D_b/n$, $M(S)\ge\tfrac12R_bn|\rho_b|$, and $c_{\rm spec}:=\tfrac12|\rho_b|/\sqrt n=\tfrac12\sqrt{(1-\frac1n)(1-\mu_b)/\mu_b}$.
+\textup{(ii)} $R_b\ge2/\pi$. Hence $c(S)\ge\tfrac12$ for $n$ large whenever $\mu_b\le\mu^*$ for a fixed $\mu^*<4/(\pi^2+4)=0.2884\ldots$.
+\textup{(iii)} $R_b=1$ if and only if the switching class of $S$ contains a regular graph of degree $(n-1-\rho_b)/2$. Such a graph is
+strongly regular, with eigenvalues $(n-1-\rho_b)/2$, $(-1-\rho_b)/2$ and $(-1-\rho_s)/2$.
+\end{proposition}
+\begin{proof}
+(i) $\sgn(\rho_b)x^\top Sx=|\rho_b|(n-\|P_sx\|^2)-|\rho_s|\|P_sx\|^2$, and the trace gives $|\rho_s|=\mu_b|\rho_b|/(1-\mu_b)$,
+hence $\rho_b^2\mu_b/(1-\mu_b)=n-1$. (ii) $P_b=(S-\rho_sI)/(\rho_b-\rho_s)$ has constant diagonal $\mu_b$, and $Y=P_b/\mu_b$ has
+$\sgn(\rho_b)S_{ij}Y_{ij}=\alpha>0$ constant off the diagonal, with $n(n-1)\alpha=\langle\sgn(\rho_b)S,Y\rangle=n|\rho_b|$.
+Sign rounding of $N(0,Y)$ gives $\E\,\sgn(\rho_b)x^\top Sx=\frac2\pi n(n-1)\arcsin\alpha\ge\frac2\pi n|\rho_b|$. The threshold is the
+solution of $\frac2\pi=\sqrt{\mu_b/(1-\mu_b)}$. (iii) $R_b=1$ iff some $x\in\{\pm1\}^n$ satisfies $Sx=\rho_bx$, iff the switching
+$S_x$ has constant row sums $\rho_b$. The graph with adjacency $\tfrac12(J-I-S_x)$ is then regular, and on $\mathbf1^\perp$ it has
+the two eigenvalues $(-1-\rho_{b,s})/2$.
+\end{proof}
+The case $\theta=1$ of (iii) is Proposition~\ref{prop:regdef}. For $\theta<1$ the symmetric and the Gale--Berlekamp problems are
+locked together, since for $x,y\in\{\pm1\}^n$ we have $x^\top Sy\le\sqrt n\|Sy\|=\sqrt n\bigl(\rho_b^2(n-\|P_sy\|^2)+\rho_s^2\|P_sy\|^2\bigr)^{1/2}$.
+
+\begin{proposition}[Gale--Berlekamp coupling]\label{prop:fr-gb}
+$1-(1+\theta)\frac{D_b}n\le R_b\le\frac{\operatorname{GB}(S)}{n|\rho_b|}\le1-\tfrac12(1-\theta^2)\frac{D_b}n$. Hence, for
+$\theta<1$, $\operatorname{GB}(S)=n|\rho_b|$ iff $R_b=1$, and along families with $\theta\le\theta_0<1$ the two ratios tend to $1$
+together.
+\end{proposition}
+So the strict separation between $\operatorname{GB}$ and $M$ at $d=4k^2+1$ (Proposition~\ref{prop:symeq}) is a conference
+phenomenon. The degree-$4$ barrier of Proposition~\ref{prop:sosbarrier}(ii) also extends to all regular two-graphs except the
+Gerzon-extremal ones.
+
+\begin{corollary}[degree-$4$ barrier for regular two-graphs]\label{cor:fr-sos4}
+If $n<m_b(m_b+1)/2$, the degree-$4$ sum-of-squares relaxation of $M(S)$ equals $\tfrac12n|\rho_b|\ge\tfrac12n\sqrt{n-1}$.
+\end{corollary}
+\begin{proof}
+$X=(n/m_b)P_b$ is the Gram matrix of an ETF of $n$ vectors in $\R^{m_b}$, so it extends to a degree-$4$ pseudomoment matrix
+\cite[Thm.~2.19]{BandeiraKunisky2018}, with value $\tfrac12\langle\sgn(\rho_b)S,X\rangle=\tfrac12n|\rho_b|$. The matching degree-$2$
+certificate is $|\rho_b|n-\sgn(\rho_b)x^\top Sx=|\rho_b|(n-\|x\|^2)+(|\rho_b|+|\rho_s|)\,x^\top P_sx$.
+\end{proof}
+Gerzon equality $n=m(m+1)/2$ is known only for $n\in\{3,6,28,276\}$ \cite{BandeiraKunisky2018}.
+
+\paragraph{Orthogonal two-graphs.} Let $V=\mathbb F_2^{2m}$ carry a nondegenerate quadratic form $Q$ with polar form $B$ and
+$\sum_{a}(-1)^{Q(a)}=\eps_0 2^m$. For $s\in\mathbb F_2$ let $X_s=\{Q=s\}$, of size $n=2^{2m-1}+\eps2^{m-1}$ with
+$\eps=\eps_0(-1)^s$, and $S_{ab}=(-1)^{Q(a+b)}=(-1)^{B(a,b)}$ for $a\ne b\in X_s$. For $x\in\{\pm1\}^{X_s}$ let $f$ be its extension
+by $0$, $\hat f(w)=\sum_af(a)(-1)^{B(w,a)}$, and $N(x)=2^{-2m}\sum_{w\notin X_s}|\hat f(w)|^2$. Call a level \emph{good} if
+$N(x)=0$ for some $x$.
+
+\begin{theorem}[orthogonal two-graphs]\label{thm:fr-orth}
+\textup{(i)} $S$ has the two eigenvalues $\eps2^m-1$ and $-\eps2^{m-1}-1$; so $\rho_b=\eps2^m-1$, $\mu_b\to\frac13$ and $\theta\to\frac12$.
+\textup{(ii)} $\sgn(\rho_b)\,x^\top Sx=|\rho_b|n-2^{m+1}N(x)$. So $R_b=1$ iff some $\pm1$ function on the quadric $X_s$ has its
+symplectic Fourier transform supported in $X_s$.
+\textup{(iii)} If $Q=Q_1\perp Q_2$ and $g^i_t$ is a $\pm1$ function on the level $X^i_t$ of $Q_i$, then $g=\sum_tg^1_t\otimes g^2_{s-t}$ is
+a $\pm1$ function on $X_s$. If all $g^2_t$ are good, then $N(g)=\sum_tN_1(g^1_t)\,|X^2_{s-t}|$.
+\textup{(iv)} For even $m\ge2$, both orthogonal two-graphs attain the spectral bound: $M(S)=\tfrac12(2^m-\eps)n$, and their
+switching classes contain strongly regular graphs of degree $(n-1-\rho_b)/2$.
+\textup{(v)} For odd $m\ge5$, $M(S)\ge\tfrac12(2^m-\eps)n-\tfrac94\,2^m(2^{2m-7}-\eps2^{m-4})$. So $R_b\ge1-\frac9{128}(1+o(1))$ and
+$c\ge0.6574-o(1)$.
+\textup{(vi)} Every orthogonal two-graph with $n\ge28$ has $c(S)\ge0.583$.
+\end{theorem}
+\begin{proof}
+(i) Let $K_{ab}=(-1)^{Q(a+b)}$ on $X_s$, so $S=K-I$. Write $\mathbf1_{X_s}(b)=\tfrac12(1+(-1)^{s+Q(b)})$. Then
+$\sum_{b\in V}(-1)^{Q(a+b)+Q(b+c)}=2^{2m}\delta_{ac}$, and, since $Q(a+b)+Q(b+c)+Q(b)=Q(a)+Q(c)+Q(b)+B(a+c,b)$,
+$\sum_b(-1)^{s+Q(b)+Q(a+b)+Q(b+c)}=\eps2^m(-1)^{Q(a+c)}$ for $a,c\in X_s$. Hence $K^2=2^{2m-1}I+\eps2^{m-1}K$, with roots
+$\eps2^m$ and $-\eps2^{m-1}$. The multiplicities follow from $\tr S=0$.
+(ii) The matrix $(-1)^{Q(a+b)}$ on all of $V$ has eigenvalue $\eps_0(-1)^{Q(w)}2^m$ on the character $(-1)^{B(w,\cdot)}$. Expand
+$f^\top Kf$ in characters, and use Parseval $\sum_w|\hat f(w)|^2=2^{2m}n$ and $(-1)^{Q(w)}=(-1)^s$ on $X_s$.
+(iii) $X_s=\bigsqcup_tX^1_t\times X^2_{s-t}$ and $\hat g(w_1,w_2)=\sum_t\hat g^1_t(w_1)\hat g^2_{s-t}(w_2)$. If $w_2\in X^2_u$, only
+$t=s-u$ contributes, and $w\notin X_s$ iff $w_1\notin X^1_{s-u}$. Parseval in the second factor gives the formula.
+(iv) A nondegenerate form of dimension $4k$ is an orthogonal sum of $4$-dimensional ones. For $m=2$ all four levels are good,
+by direct enumeration; the $10$-point levels are the Petersen two-graph and the $6$-point levels are trivial. Apply (iii)
+inductively and then Proposition~\ref{prop:fr-attain}(iii).
+(v) Write $Q=Q_6\perp R$ with $\dim R=2m-6\equiv0\pmod4$, so all levels of $R$ are good by (iv). On $Q_6$ take a good vector on its
+$36$-point level (one exists; computer enumeration finds $120$ up to sign) and an optimal vector on its $28$-point level, where
+$M=108$ by exhaustive search, i.e.\ $N=\frac94$ by (ii). By (iii), $N(g)=\frac94|X^R_u|$, where the level $u$ paired with the
+$28$-point level has $\eps^R_u=-\eps$, so $|X^R_u|=2^{2m-7}-\eps2^{m-4}$. Then apply (ii).
+(vi) For $m=3$: $c=108/28^{3/2}=0.729$ and $c=126/216=0.583$. For even $m\ge4$, $c=\tfrac12(2^m-\eps)/\sqrt n\ge0.643$. For odd $m\ge5$
+the bound in (v) is at least $0.6389$, the minimum being attained at $m=5$, $n=528$ (checked for $m\le39$; the bound increases
+to its limit $0.6574$).
+\end{proof}
+Parts (iv)--(vi) are computer-assisted only through the base cases $m=2,3$. The identity (ii) and the bound (v) were also checked
+exactly at $m=5$. Whether $D_b=o(n)$ for odd $m$ is open. We have not checked whether the strongly regular graphs in (iv) are
+recorded in the literature.
+
+\begin{corollary}[doubly transitive two-graphs]\label{cor:fr-dt}
+Every doubly transitive real two-graph that is not a Paley two-graph has $c(S)>\tfrac12$.
+\end{corollary}
+\begin{proof}
+By Taylor's classification, as stated in \cite[Prop.~2.7]{frames_IversonMixon2022}, a nontrivial doubly transitive two-graph is
+one of the following (up to complement, which does not change $M$): affine symplectic ($n=2^{2m}$); Paley ($n=q+1$); unitary or
+Ree ($n=q^3+1$); orthogonal Sp$(2m,2)$ ($n=2^{2m-1}\pm2^{m-1}$, $m\ge3$); Higman--Sims ($n=176$); Co$_3$ ($n=276$). The trivial
+two-graphs $S=\pm(J-I)$ have $c\asymp\sqrt n$. The affine symplectic two-graph is the switching class of the Cayley matrix
+$(-1)^{Q(a+b)}$ on $\mathbb F_2^{2m}$: this class is invariant under $\mathbb F_2^{2m}\rtimes\mathrm{Sp}(2m,2)$, since
+$Q\circ g-Q$ is linear for $g\in\mathrm{Sp}(2m,2)$, and the uniqueness in \cite[Prop.~2.7]{frames_IversonMixon2022} identifies it.
+By Proposition~\ref{prop:fr-hadamard} it has $M=\tfrac12n(2^m+1)$, so $c=\tfrac12(1+2^{-m})$. The orthogonal family is covered by
+Theorem~\ref{thm:fr-orth}(vi). Its identification with the level sets $X_s$ uses the $\mathrm{Sp}(2m,2)$-equivariant bijection
+$a\mapsto Q+B(a,\cdot)$ between $X_s$ and the quadratic forms of one type, together with the same uniqueness. The remaining
+families have $\mu_b=1/(q+1)$, $1/8$ and $1/12$ respectively, so Proposition~\ref{prop:fr-attain}(ii) gives
+$c\ge\frac2\pi c_{\rm spec}$, which is $\ge q^2/(\pi\sqrt{q^3+1})\ge0.54$, $0.84$ and $1.05$.
+\end{proof}
+
+\begin{table}[ht]\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{Regular two-graph families and the symmetric discrepancy. $R_b$ is the attained fraction of the spectral bound
+(Proposition~\ref{prop:fr-attain}); the window for $c<\tfrac12$ is $R_b<\sqrt{\mu_b/(1-\mu_b)}$, up to $O(1/n)$.}\label{tab:fr-twographs}
+\begin{tabular}{lllll}\toprule
+family & $n$ & $\mu_b$ & $R_b$ & $c$\\\midrule
+Paley & $q+1$ & $\tfrac12$ & $1$ iff $q=r^2$; $\to1$ (\S\ref{sec:korobov}) & $<\tfrac12$, $\to\tfrac12$\\
+affine symplectic & $2^{2m}$ & $\to\tfrac12$ & $1$ & $\tfrac12(1+2^{-m})$\\
+orthogonal, $m$ even & $2^{2m-1}\pm2^{m-1}$ & $\to\tfrac13$ & $1$ & $\to2^{-1/2}$\\
+orthogonal, $m$ odd $\ge5$ & $2^{2m-1}\pm2^{m-1}$ & $\to\tfrac13$ & $\ge1-\tfrac9{128}(1+o(1))$ & $\ge0.6389$\\
+$28$-point (U$(3,3)$, orth.\ $m=3$) & $28$ & $\tfrac14$ & $6/7$ (exhaustive) & $0.729$\\
+unitary $U(3,5)$ & $126$ & $\tfrac16$ & $1$ (exact computation) & $1.114$\\
+unitary, Ree, $q\ge7$ & $q^3+1$ & $\tfrac1{q+1}$ & $\ge2/\pi$ & $\ge0.54$\\
+Higman--Sims, Co$_3$ & $176$, $276$ & $\tfrac18$, $\tfrac1{12}$ & $\ge2/\pi$ & $\ge0.84$, $\ge1.05$\\
+Davis products of Paley cores & $p^2+1$ & $\tfrac12$ & $1$ (Theorem~\ref{thm:fr-product}) & $\tfrac12\sqrt{1-1/n}$\\
+Steiner ETF, $k=2$ & $v^2$ & $\frac{v-1}{2v}$ & open & $\tfrac12+\tfrac1{2v}-D_b/v^2$\\\bottomrule
+\end{tabular}
+\end{table}
+Table~\ref{tab:fr-twographs} summarises the families. Doubly transitive two-graphs therefore offer no route to $\liminf c_n<\tfrac12$.
+Among two-eigenvalue families, the candidates must have $\mu_b>0.2884$ and $R_b<1$. Besides conference matrices, a natural
+family is the $k=2$ Steiner ETFs \cite[Thm.~1]{frames_FickusMixonTremain}, built from $K_v$ and any real Hadamard matrix of order
+$v$. These are real ETFs of $v^2$ vectors in $\R^{v(v-1)/2}$, with Seidel eigenvalues $v+1$ and $-(v-1)$. Here $c\ge\tfrac12$ iff
+$D_b\le v/2$. Sylvester matrices ($v=4,8$) and the Paley matrix at $v=12$ attain $D_b=0$. For the Paley Hadamard matrix at $v=20$,
+tabu search found only $M=3928<4000=\tfrac12v^3$ (numerical; this is not evidence for $c<\tfrac12$, see
+Remark~\ref{rem:fr-mpr}).
+
+\subsection{The fully frustrated hypercube}\label{sec:fr-wang}
+Both problems are instances of a symmetric zero-diagonal weighing matrix $B\in\{0,\pm1\}^{N\times N}$ with $B^2=wI$. For such $B$,
+put $D(B)=\min_x\|\frac12(I-B/\sqrt w)x\|^2$; then $\max_x\tfrac12x^\top Bx=\tfrac12N\sqrt w-\sqrt wD(B)$. For conference matrices
+$N=n$ and $w=d$. For Huang's signed $n$-cube $A_n$, in which every square is negative, $N=2^n$ and $w=n$. Wang
+\cite{Wang2026} writes $\mu_n=\max_f2^{-n}f^\top A_nf$ for its ground state, and the relative deficit $Dw/N$ is the right
+invariant. The dictionary is in Table~\ref{tab:fr-wang}.
+\begin{table}[ht]\centering\small
+\caption{The fully frustrated hypercube \cite{Wang2026} and conference matrices, in units of $D$.}\label{tab:fr-wang}
+\begin{tabular}{p{0.45\textwidth}p{0.45\textwidth}}\toprule
+hypercube $A_n$ ($N=2^n$, $w=n$) & conference $C$ ($N=n$, $w=d$)\\\midrule
+parity bound \cite[(1.1)]{Wang2026}, equality iff two signed degrees & Proposition~\ref{prop:MS}; equality case Proposition~\ref{prop:symeq}\\
+$D=0$ iff $n$ is a power of $4$ \cite[Prop.~5.4]{Wang2026} & $D=0$ iff an SRG is in the switching class (Proposition~\ref{prop:regdef})\\
+equality in (1.1) at every $n=r^2+1$ \cite[Thm.~1.1]{Wang2026} & at $d=m^2+1$: $D\ge\frac14-o(1)$ (Proposition~\ref{prop:MS}), never attained (Lemma~\ref{lem:parity}); Paley at $q=b^2+1$ has $D\le\frac54+o(1)$ (Corollary~\ref{cor:paleyangles})\\
+$Dw/N=O(1)$ for all $n$ \cite[Thm.~1.2]{Wang2026} & analogue $D=O(1)$: open (even $D=o(n)$ is CC)\\
+$F_9=772$, i.e.\ $D(A_9)=8/3$, by integral eigenvectors & square $d=r^2$: $D\in\frac2r\mathbb Z$ (Proposition~\ref{prop:fr-square})\\
+lifting by Boolean intertwiners \cite[Thm.~2.2]{Wang2026} & signed equitable partitions (Theorem~\ref{thm:quot}; Lemma~\ref{lem:fr-intertwine})\\\bottomrule
+\end{tabular}
+\end{table}
+
+Wang's Theorem~1.2 thus proves the exact analogue of CC, with the optimal error order, for a deterministic $\pm$-sign
+orthogonal family. This proves the limit part of a conjecture of Parisi and Potters \cite[\S1.3]{frames_ParisiPotters1995}; $F_9=772$ refutes its other part (energy exactly $-\tfrac12$ at every square $n$). His lifting
+mechanism is the quotient theorem read from small to large.
+
+\begin{lemma}[Boolean intertwiners]\label{lem:fr-intertwine}
+Let $T:\R^r\to\R^n$ be linear with $T(\{\pm1\}^r)\subseteq\{\pm1\}^n$. Then each row of $T$ has exactly one nonzero entry, equal to
+$\pm1$. If, in addition, every column is nonzero and $CT=T\Pi$, then $T$ is a signed equitable partition with quotient $\Pi$ in the
+sense of Theorem~\ref{thm:quot}, and $D_-(C)\le\min_\sigma\|P_-T\sigma\|^2$.
+\end{lemma}
+\begin{proof}
+For a row $\rho$, flipping input $i$ changes $\rho\cdot f$ by $2\rho_if_i\in\{0,\pm2\}$, so $\rho_i\in\{0,\pm1\}$, and $f=\sgn\rho$ gives
+$\sum|\rho_i|=1$.
+\end{proof}
+What does not transfer is Wang's existence engine. His refinements use weighted Clifford sums $\sum_iw_i\Gamma_i$ of anticommuting
+involutions, and these do not exist in the relevant dimensions.
+
+\begin{proposition}\label{prop:fr-clifford}
+There are no three pairwise anticommuting real involutions on $\R^n$ with $n\equiv2\pmod4$. Hence no conference matrix is a
+weighted Clifford sum with at least three terms.
+\end{proposition}
+\begin{proof}
+$\Gamma_1$ swaps the $\pm1$ eigenspaces of $\Gamma_3$, so each has dimension $n/2$. The operator $J=\Gamma_1\Gamma_2$ satisfies
+$J^2=-I$ and commutes with $\Gamma_3$, so it is a complex structure on a real space of dimension $n/2$, which must be even.
+\end{proof}
+Exact lifts from a free source with an exact eigenvector do exist, but only at square $d$.
+
+\begin{theorem}[Davis products]\label{thm:fr-product}
+Let $S$ be the core of a normalised symmetric conference matrix of order $v+1$ that is a Cayley matrix on an abelian group $G$
+($S_{st}=\phi(t-s)$). Put $S''=-S\otimes S-(J-I)\otimes I+I\otimes(J-I)$ and let $C''$ be $S''$ bordered by a row and a column of
+ones. Then $C''$ is a symmetric conference matrix of order $v^2+1$, and $D(C'')=0$.
+\end{theorem}
+\begin{proof}
+On the character $(\xi,\xi')$ of $G\times G$, $S$ has eigenvalue $\eps(\xi)\sqrt v$ ($\eps=\pm1$) for $\xi\ne0$ and $0$ at $\xi=0$.
+So $S''$ acts as $-\eps(\xi)\eps(\xi')v$, $-v$, $v$ or $0$, according as both, only $\xi'$, only $\xi$, or neither of
+$\xi,\xi'$ is nonzero. Hence $S''^2=v^2I-J$ and $S''\mathbf1=0$, while a check of entries shows $S''\in\cA_{v^2}$; so $C''^2=v^2I$.
+Take $h:G\to\{\pm1\}$ with $\sum h=\eps_0=\pm1$ ($v$ is odd), and let $f(t,t')=h(t+t')$. Its Fourier transform is supported on
+the diagonal characters $(\xi,\xi)$, where $S''=-v$ for $\xi\ne0$, so $S''f=-vf+\eps_0\mathbf1$. Then $x=(-\eps_0,f)$ satisfies
+$C''x=-vx$.
+\end{proof}
+The construction is that of Davis, Polhill, Smith and Swartz \cite[Thm.~5.1]{frames_DavisPolhillSmithSwartz2023}, whose
+nonabelian Paley-type partial difference sets come from products of this kind. It was checked at $p=5,13$ ($n=26,170$). Every such
+order has square $d$, so these are analogues of Wang's powers of $4$, not of his orders $r^2+1$. Wang's integral-eigenvector
+method also transfers only at square orders, where it gives the parity gap $D_-(C)\in\frac2r\mathbb Z$ of
+Proposition~\ref{prop:fr-square}.
+
+Wang excludes short residuals one by one. Here the residual is $q=-rP_-x$, an integral vector in $E_-$ with $\|q\|^2\in2r\mathbb Z$, and
+this information alone is capped. For $z\ne w$ and $\eps=C_{zw}$, the vector $(C-rI)(e_z+\eps e_w)/2$ is integral, lies in $E_-$,
+and has squared norm $r(r-1)\in2r\mathbb Z$. So no argument using only these properties of the residual proves more than
+$D\ge(r-1)/r$. At non-square $d$ there is no integral eigenvector at all.
+
+\begin{remark}[local search on structured instances]\label{rem:fr-mpr}
+Marinari, Parisi and Ritort \cite{frames_MarinariParisiRitort1994} found the fully frustrated hypercube glassy and well described by
+the random orthogonal model under local dynamics, although its ground states are near-spectral by Wang's theorem. Similarly, for
+the deterministic orthogonal ``sine model'' a Legendre-sequence ground state of energy density $-\tfrac12$ exists when $2N+1$ is
+prime and $N$ is odd, whereas Monte Carlo dynamics behave like the random model \cite[\S1.2]{frames_ParisiPotters1995}. Local-search
+values $D\approx0.02$--$0.03\,n$ on Paley matrices at generic primes therefore do not count as evidence against CC.
+\end{remark}
+
+\subsection{What does not transfer}\label{sec:fr-no}
+\begin{itemize}
+\item \emph{Kadison--Singer.} Marcus--Spielman--Srivastava \cite{frames_MarcusSpielmanSrivastava2015} partition a Parseval frame
+  with $\|v_j\|^2\le\delta$ into $r$ parts with $\|\sum_{S_k}v_jv_j^\top\|\le(1/\sqrt r+\sqrt\delta)^2$. For our frame $\delta=\tfrac12$,
+  and the bound with $r=2$ is $2$, which is vacuous. The theorem also balances the matrix $\sum_S\varphi_j\varphi_j^\top$, not the
+  vector $\sum_jx_j\varphi_j$.
+\item \emph{Paulsen problem.} A nearly equal-norm Parseval frame in $\R^k$ is within squared distance $O(k^2\eps)$ of an exact one
+  \cite{frames_KwokLauLeeRamachandran2017,frames_HamiltonMoitra2019}, where $k$ is the dimension. With $k=n/2$ this is useless unless $\eps=o(1/n)$, the nearby frame
+  need not be equiangular, and by Proposition~\ref{prop:fr-haar} equiangularity is what matters.
+\item \emph{Equiangular lines with a fixed angle} \cite{frames_JiangTidorYaoZhangZhao2023,frames_BallaDraxlerKeevashSudakov2018}
+  concern a bounded smallest Seidel eigenvalue. Our regime is the Welch regime of angle $\asymp n^{-1/2}$.
+\item \emph{Phase retrieval.} Injectivity conditions (the complement property) are second-moment conditions on partitions, whereas
+  $D$ is a first-moment (signed-sum) quantity. The only link is the reformulation in Proposition~\ref{prop:fr-etf}(b): a $\pm1$
+  vector that is almost a vector of flat analysis coefficients.
+\item \emph{Dual frames and Kaczmarz methods} reconstruct linearly and cannot see $D$ (Section~\ref{sec:fr-harmonic}).
+\end{itemize}
+
+\paragraph{Summary and outlook.} Frame theory explains which properties of the extremal matrices carry the problem. Tightness
+and every averaged flatness condition are compatible with $c\approx0.4841$ (the Haar model), so CC, if true, rests on exact
+equiangularity used at the level of Boolean vectors; translation invariance is what lets harmonic frames balance; and
+symmetric group frames need a flat spectrum, which random symbols never have and doubly transitive two-graphs other than
+Paley never attain below $\tfrac12$. The fully frustrated hypercube shows that the analogue of CC can be proved, with the optimal
+error order, for a deterministic orthogonal family. Frame theory leaves open CC itself in its ETF form, the odd orthogonal
+two-graphs and the $k=2$ Steiner ETFs (Table~\ref{tab:fr-twographs}), and Conjecture~Q (Remark~\ref{rem:fr-Q}) for quasirandom
+groups. The arithmetic behind the harmonic case is the subject of the next section.
+

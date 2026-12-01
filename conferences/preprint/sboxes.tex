@@ -1,0 +1,634 @@
+%============================================================================
+\section{Connections with perfect nonlinear functions and S-boxes}\label{sec:sbox}
+%============================================================================
+The theory of perfect nonlinear functions and S-boxes studies the same objects as Section~\ref{sec:conf} under other names:
+flat spectra are bent functions, conference matrices on abelian groups are Paley-type partial difference sets, and families
+of test vectors closed under products are vectorial Boolean functions. This section uses the dictionary in both directions.
+It explains three things about the central question.
+\begin{itemize}
+\item \emph{Dyadic Cayley matrices never go below $\tfrac12$} (Section~\ref{sec:sbox-bent}). Walsh characters are Boolean
+  eigenvectors, so the spectral bound is attained exactly, and bent functions are the flattest symbols. On the Sylvester
+  matrices of Section~\ref{sec:sbox-sylv}, the rigidity route to $\liminf c_n<\tfrac12$ becomes a count of self-dual bent
+  functions.
+\item \emph{CC holds for Paley-type partial difference sets with many multipliers} (Section~\ref{sec:sbox-pds}). Galois and
+  multiplier arguments of the kind used for planar functions transport the Korobov vectors to subfields
+  (Theorems~\ref{thm:sbox-lift} and~\ref{thm:sbox-index}).
+\item \emph{Structured near-optima are rare, and integrality does not amplify} (Sections~\ref{sec:sbox-vec}
+  and~\ref{sec:sbox-ri}). The S-box identities (Walsh transforms of difference tables, Nyberg-type integrality, fourth
+  moments) transfer exactly; they give a counting cap on structured near-optima (Theorem~\ref{thm:sbox-cap}), but the
+  Beierle--K\"olsch amplification has no conference analogue.
+\end{itemize}
+A last subsection reads the problem as dense $2$-XOR decoding, which makes the certificate barriers explicit
+(Section~\ref{sec:sbox-crypto}). Notation is that of Section~\ref{sec:conf}: $C$ is a symmetric conference matrix of order $n$,
+$P_\pm$ its spectral projections, $D_\pm(C)$ and $D(C)$ as in \eqref{eq:Ddef}, and $s=x\circ Cx$ for $x\in\{\pm1\}^n$.
+
+\subsection{Bent functions, regular Hadamard matrices and dyadic Cayley matrices}\label{sec:sbox-bent}
+For $h:\mathbb F_2^m\to\mathbb F_2$ and $n=2^m$, let $A_h\in\cA_n$ be the \emph{dyadic Cayley matrix}
+$(A_h)_{uv}=(-1)^{h(u+v)}$ for $u\ne v$, and let $W_h(b)=\sum_s(-1)^{h(s)+b\cdot s}$ be the Walsh transform.
+
+\begin{proposition}[dyadic Cayley matrices attain the spectral bound]\label{prop:sbox-dyadic}
+$M(A_h)=\tfrac12n\max_b|W_h(b)-(-1)^{h(0)}|=\tfrac12n\|A_h\|$.
+\end{proposition}
+\begin{proof}
+The characters $\chi_b(u)=(-1)^{b\cdot u}$ are $\pm1$ vectors, and $A_h\chi_b=\lambda_b\chi_b$ with
+$\lambda_b=W_h(b)-(-1)^{h(0)}$. This is the case $G=\mathbb Z_2^m$ of Proposition~\ref{prop:fr-hadamard}, with the eigenvalues
+made explicit.
+\end{proof}
+
+\begin{corollary}\label{cor:sbox-dyadic}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item Let $\varrho_m$ be the covering radius of the Reed--Muller code $\mathrm{RM}(1,m)$. Then
+  $\min_hM(A_h)=\tfrac12n(n-2\varrho_m+\theta)$ with $|\theta|\le1$. Since $\max_b|W_h(b)|\ge2^{m/2}$ (Parseval), every
+  dyadic Cayley matrix has $M(A_h)/n^{3/2}\ge\tfrac12-\tfrac12n^{-1/2}$.
+\item If $m=2k$, then $\min_hM(A_h)=\tfrac12n(2^k+1)$, attained by every bent $h$. So $c(A_h)=\tfrac12(1+2^{-k})>\tfrac12$
+  at the minimum.
+\item If $m$ is odd and $h$ is a component $b\cdot F$ ($b\ne0$) of an almost bent (AB) function $F$, then
+  $W_h\in\{0,\pm2^{(m+1)/2}\}$ and $M(A_h)/n^{3/2}=2^{-1/2}+O(n^{-1/2})$. More generally, the largest $M$ over the
+  nonzero components of any $F:\mathbb F_2^m\to\mathbb F_2^m$ is $\tfrac12n(L(F)\pm1)$, where $L(F)$ is the linearity.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+(a) $\max_b|W_h(b)|=n-2\operatorname{dist}(h,\mathrm{RM}(1,m))$, and the shift by $(-1)^{h(0)}$ changes the maximum by
+at most $1$. (b) Write $\varepsilon=(-1)^{h(0)}$. Walsh values are even, so a non-bent $h$ has some $|W_h(b)|\ge2^k+2$
+and hence $|\lambda_b|\ge2^k+1$. A bent $h$ has $W_h=\pm2^k$, and the value $-\varepsilon2^k$ occurs: otherwise
+$\sum_bW_h(b)=\varepsilon n2^k$, whereas Fourier inversion gives $\sum_bW_h(b)=\varepsilon n$. So
+$\max_b|\lambda_b|=2^k+1$. (c) is the definition of AB and of $L(F)$ \cite[\S1]{BeierleKolsch2026}, inserted into
+Proposition~\ref{prop:sbox-dyadic}.
+\end{proof}
+So no dyadic Cayley matrix comes close to $c<\tfrac12$. Gold, Kasami, Welch and Niho exponents (all AB) give
+$c\to2^{-1/2}$; their spectra $\{-1,-1\pm2^{(m+1)/2}\}$ are as far from $C^2=dI$ as a random matrix
+($\|A^2-dI\|_F^2\asymp n^3$). The class contains no conference matrices, since $4\mid n$ (Section~\ref{sec:conf-spec}); the
+exact optima at square conference orders (Proposition~\ref{prop:regdef}, Theorem~\ref{thm:paley2}(i)) come from a single
+$\pm1$ eigenvector, never from a Boolean eigenbasis.
+
+\begin{proposition}[regular Hadamard matrices and maximal excess]\label{prop:sbox-had}
+Let $H$ be a symmetric Hadamard matrix of order $n$ with constant diagonal $\varepsilon$, and $C=H-\varepsilon I\in\cA_n$.
+Then $C$ has spectrum $\{\pm\sqrt n-\varepsilon\}$, so $M(C)\le\tfrac12n(\sqrt n+1)$. The excess satisfies
+$\mathbf1^\top H\mathbf1\le n^{3/2}$, with equality if and only if $H\mathbf1=\sqrt n\mathbf1$. If $H$ is regular
+($H\mathbf 1=\pm\sqrt n\mathbf1$), then $M(C)\ge\tfrac12n(\sqrt n-1)$ and $c(C)=\tfrac12+O(n^{-1/2})$.
+\end{proposition}
+\begin{proof}
+$H^2=nI$, so $H$ has eigenvalues $\pm\sqrt n$. Then $\mathbf1^\top H\mathbf1\le\sqrt n\|\mathbf 1\|^2$, with equality iff
+$\mathbf1$ is a $\sqrt n$-eigenvector. If $H\mathbf1=\pm\sqrt n\mathbf1$, then $\tfrac12|\mathbf1^\top C\mathbf1|=\tfrac12n|\pm\sqrt n-\varepsilon|\ge\tfrac12n(\sqrt n-1)$.
+\end{proof}
+So ``maximal excess'' and ``bent'' are, in our language, the statement that a trivial or linear $\pm1$ vector is an exact
+top eigenvector. Group-developed regular Hadamard matrices are Menon difference sets, and $\mathbb F_2^{2k}$-developed
+ones are bent functions. Table~\ref{tab:sbox-dict} collects the correspondences.
+
+\begin{table}[ht]\centering\small
+\caption{Bent and difference-set objects against the attainment criteria of this paper.}\label{tab:sbox-dict}
+\begin{tabular}{p{0.42\textwidth}p{0.5\textwidth}}\toprule
+our statement & bent / difference-set statement\\\midrule
+$M=\tfrac12n\|A\|$ for dyadic Cayley $A$ (Prop.~\ref{prop:sbox-dyadic}) & Walsh characters are $\pm1$; bent $=$ flattest symbol\\
+$\min M$ over dyadic Cayley matrices (Cor.~\ref{cor:sbox-dyadic}(a)) & covering radius of $\mathrm{RM}(1,m)$\\
+symplectic/orthogonal two-graphs attain the spectral bound & quadratic bent functions\\
+regular symmetric Hadamard: $\mathbf1$ attains (Prop.~\ref{prop:sbox-had}) & maximal excess; Menon difference sets\\
+$D=0$ at square conference orders (Prop.~\ref{prop:regdef}) & not bent ($n\equiv2\bmod4$): Paley-type PDS and subfield lifts (\S\ref{sec:sbox-pds})\\
+Cayley conference matrices of non-square order & Paley-type PDS $\leftrightarrow$ even planar functions (\S\ref{sec:sbox-pds})\\
+witness families closed under products & components of a vectorial Boolean function (\S\ref{sec:sbox-vec})\\\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{remark}[exact optima from quotient lifts]\label{rem:sbox-softbent}
+Let $h$ be bent on $\mathbb F_2^{2k}$ with $\varepsilon=(-1)^{h(0)}$, and let $V$ be a subspace with $W_h(b)=-\varepsilon2^k$
+for all $b\in V\setminus0$. For every balanced $g:\mathbb F_2^{2k}/V^\perp\to\{\pm1\}$, the lift $x=g\circ\pi$ has
+Fourier support in $V\setminus0$, so it attains $M(A_h)$. If $h$ is quadratic with $h(0)=0$ and $W_h(0)=-2^k$, then
+$b\mapsto[W_h(b)=-2^k]$ is the dual bent function, which is quadratic and equals $1$ at $0$. So it is $1+Q'$ for a
+nondegenerate quadratic form $Q'$. Totally singular subspaces of $Q'$ of dimension
+$k-1$ then give $\binom{2^{k-1}}{2^{k-2}}=2^{\Omega(\sqrt n)}$ exact optima, pairwise at Hamming distance at least
+$n2^{1-k}$. The same quotient-lift mechanism gives $D=0$ for square Paley orders (Theorem~\ref{thm:paley2}(i)) and
+Theorem~\ref{thm:sbox-lift} below.
+\end{remark}
+
+\begin{remark}[Boolean-function analysis]\label{rem:sbox-boolean}
+Writing $\chi_x(\{i,j\})=x_ix_j$ on the $N=\binom n2$ pairs, $M(A)=\max_x|\langle A,\chi_x\rangle|$ is the covering radius
+of $\mathrm{RM}(1,n)$ punctured to the weight-$2$ slice. It is not an $\mathrm{RM}(2,m)$ quantity, which would use
+products over $\mathbb F_2$. The family $\{\chi_x\}$ is a tight frame on the slice ($\E_x\chi_x(e)\chi_x(e')=\delta_{ee'}$),
+but it is $2^n/N$-redundant. Parseval therefore gives only $M\ge\sqrt N$, while the truth is of order $n^{3/2}$. This is
+why bent stability is trivial (Walsh characters are an orthonormal basis) while every spectral form of stability for
+$M$ is as hard as $\liminf c_n=\tfrac12$. FKN and Kindler--Safra theorems start from concentrated Fourier mass, and our
+hypotheses are small correlations. Hypercontractivity and invariance principles \cite{ODonnell2014} describe the bulk
+law of $x^\top Ax$, whereas $M$ sits in the $2^{-\Theta(n)}$ tail. None of these tools applies.
+\end{remark}
+
+\paragraph{Self-dual bent functions and Sylvester rigidity.} For even $m$ the exact optima of the trace-zero Sylvester matrix
+(Section~\ref{sec:sbox-sylv}) are the self-dual bent functions, so the landscape questions of Section~\ref{sec:ex-land}
+become counting questions about bent functions.
+
+\begin{proposition}[Sylvester rigidity and self-dual bent functions]\label{prop:sbox-sdbent}
+Let $N=4^k$, and let $\mathrm{sd}(2k)$ be the number of self-dual bent functions in $2k$ variables, i.e.\ the exact optima of
+$H_N-\diag H_N$ on the positive side.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item If $H_N-\diag H_N$ admits a weak isolated cover with $e^{o(N)}$ centres (Definition~\ref{def:ex-cover}), then
+  $\mathrm{sd}(2k)=2^{o(N)}$.
+\item If $\mathrm{sd}(2k)\ge2^{hN}$ for a fixed $h>0$ and infinitely many $k$, then $\eps$-flips of these matrices have
+  $c\ge\tfrac12-\eps+c_1(h)\sqrt\eps-o(1)$ with $c_1(h)>0$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(i) Exact optima lie within $o(N)$ of a centre, and balls of radius $o(N)$ contain $2^{o(N)}$ points. (ii) A maximal
+subfamily with pairwise distances in $[sN,(1-s)N]$, where $H_2(s)\le h/2$, has at least $2^{hN/2-1}$ members, and
+Theorem~\ref{thm:ex-J} applies with entropy $(h/2)\log2$.
+\end{proof}
+So in the Sylvester model the rigidity route to $\liminf c_n<\tfrac12$ requires $\mathrm{sd}(2k)=2^{o(4^k)}$. Exhaustive search gives
+$\mathrm{sd}(4)=20$ among the $896$ bent functions in $4$ variables (numerical). The asymptotic count of bent functions, and of
+self-dual ones, is a well-known open problem; known constructions give only $2^{O(\sqrt N\log^2N)}$, against the trivial
+bound $2^{N/2}$.
+
+%----------------------------------------------------------------------------
+
+\subsection{Planar functions, Paley-type partial difference sets and the abelian Conference Conjecture}\label{sec:sbox-pds}
+Let $G$ be an abelian group of order $Q\equiv1\pmod4$. A \emph{Paley-type PDS} is a set $D\subset G\setminus0$ with
+$D=-D$ such that $\mathrm{Cay}(G,D)$ is a conference graph. Put $\varphi=\mathbf1_D-\mathbf1_{G\setminus(D\cup0)}$, let
+$S_{st}=\varphi(t-s)$ be the Seidel matrix of $\mathrm{Cay}(G,D)$, and let $C=\bigl(\begin{smallmatrix}0&\mathbf1^\top\\\mathbf1&S\end{smallmatrix}\bigr)$
+be the bordered conference matrix of order $Q+1$. For a character $\xi\ne1$, $\hat\varphi(\xi)=\sum_x\varphi(x)\xi(x)$ is
+the eigenvalue of $S$ at $\xi$, and $\hat\varphi(\xi)=s(\xi)\sqrt Q$ with $s(\xi)\in\{\pm1\}$, the \emph{dual sign}.
+Replacing $D$ by its complement replaces $s$ by $-s$ and $C$ by a switching of $-C$, so it exchanges $D_-$ and $D_+$.
+For $f:G\to\{\pm1\}$ write $\hat f(\xi)=\sum_tf(t)\overline{\xi(t)}$.
+
+If $Q$ is not a square, then $G$ is a $p$-group of order $p^k$, $k$ odd, $p\equiv1\pmod4$. This is Ma's theorem, as quoted
+in \cite[Thm.~1.1]{WangZ2019}; the Paley-type parameters give $\Delta=Q$ there. Wang \cite[Thm.~1.2]{WangZ2019} shows that
+abelian Paley-type PDS exist exactly when $Q$ is a prime power or $Q\in\{m^4,9m^4\}$. Planar functions supply them. If
+$\Pi:\mathbb F_Q\to\mathbb F_Q$ is planar ($x\mapsto\Pi(x+a)-\Pi(x)$ bijective for $a\ne0$) and even with
+$\Pi^{-1}(0)=\{0\}$, then $\Pi(\mathbb F_Q^*)$ is a Paley-type PDS for $Q\equiv1\pmod4$, and a skew Hadamard difference set for
+$Q\equiv3\pmod4$ \cite[Cor.~2.4]{WengQiuWangXiang2007}. Planar Dembowski--Ostrom (DO) polynomials, and the squaring maps
+$x\mapsto x*x$ of commutative presemifields, are of this kind \cite[Thm.~2.6, Cor.~2.7]{WengQiuWangXiang2007}.
+
+Since the characters are orthogonal eigenvectors of $S$ of squared norm $Q$, Lemma~\ref{lem:ntborder} reads, for
+$x=(\sgn\sigma,f)$ with $\sigma=\sum_tf(t)$,
+\begin{equation}\label{eq:sbox-cayley}
+  \|P_-x\|^2=\frac1Q\sum_{\xi\ne1:\ s(\xi)=-1}|\hat f(\xi)|^2+\frac{(|\sigma|-\sqrt Q)^2}{2Q}.
+\end{equation}
+
+\begin{proposition}[Galois twist and multipliers]\label{prop:sbox-galois}
+Let $D$ be a Paley-type PDS in an abelian group $G$ of non-square order $Q=p^k$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item For every integer $u$ prime to $p$: $s(\xi^u)=\chi_p(u)s(\xi)$ \textup{(Lemma~\ref{lem:ntgalois})} and
+  $\varphi(ux)=\chi_p(u)\varphi(x)$, where $\chi_p$ is the Legendre symbol.
+\item If $\alpha\in\operatorname{Aut}(G)$ and $\alpha(D)=D$, then $s(\xi\circ\alpha)=s(\xi)$ for every $\xi$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(a) The statement on $s$ is Lemma~\ref{lem:ntgalois}; here the squarefree part of $Q$ is $p$, so $\vartheta=\chi_p$. It comes
+from the Galois automorphism $\gamma_u:\zeta\mapsto\zeta^u$ of $\mathbb Q(\zeta_{p^e})$, which maps $\overline{\xi(x)}$ to
+$\overline{\xi(ux)}$ and $\sqrt Q$ to $\chi_p(u)\sqrt Q$. For $\varphi$, apply $\gamma_u$ to $\varphi(x)=Q^{-1/2}\sum_{\xi\ne1}s(\xi)\overline{\xi(x)}$ (Fourier inversion, using
+$\hat\varphi(1)=0$); the left side is rational. (b) $\hat\varphi(\xi\circ\alpha)=\sum_y\varphi(\alpha^{-1}y)\xi(y)=\hat\varphi(\xi)$.
+\end{proof}
+For $G=(\mathbb F_Q,+)$ we identify characters with $\mathbb F_Q$ via $b\mapsto\psi(\operatorname{Tr}(b\,\cdot))$. Multiplication
+by $\lambda$ is self-adjoint for this pairing, so (b) reads: $\lambda D=D$ implies $s(\lambda b)=s(b)$.
+
+\begin{proposition}[half-point sets carry Paley patterns on lines]\label{prop:sbox-half}
+Let $Q=q^l$ be a non-square, $K=\mathbb F_q\subseteq\mathbb F_Q$, $\eta_K$ the quadratic character of $K$, and $D$ a Paley-type
+PDS in $\mathbb F_Q$. The following are equivalent:
+\textup{(i)} $K^{*2}D=D$;
+\textup{(ii)} $D$ is a projective half-point set over $K$ \cite[Def.~3.1]{ChenFeng2012}: for every $c\in\mathbb F_Q^*$,
+$D\cap cK^*$ is $cK^{*2}$ or $c\nu K^{*2}$, where $\nu$ is a non-square of $K$.
+If they hold, then $s(\lambda b)=\eta_K(\lambda)s(b)$ for all $\lambda\in K^*$ and $b\ne0$. So on every $K$-line of the dual
+the sign is $\pm$ the Paley pattern of $K$.
+\end{proposition}
+\begin{proof}
+(ii)$\Rightarrow$(i) is clear. Since $Q$ is a non-square, $q=p^m$ with $m,l$ odd. A non-residue $u\in\mathbb F_p^*$ is a
+non-square of $K$, because $u^{(q-1)/2}=\chi_p(u)^{1+p+\dots+p^{m-1}}=\chi_p(u)$. By
+Proposition~\ref{prop:sbox-galois}(a), $\varphi(ux)=-\varphi(x)$, i.e.\ $x\in D\iff ux\notin D$. With (i) and
+$K^*=K^{*2}\cup uK^{*2}$ this gives (ii). For the dual: if $\lambda\in K^{*2}$ then $s(\lambda b)=s(b)$ by
+Proposition~\ref{prop:sbox-galois}(b). If $\lambda$ is a non-square of $K$, then (ii) gives $\lambda D=\mathbb F_Q^*\setminus D$, so
+$\varphi(\lambda^{-1}y)=-\varphi(y)$ for $y\ne0$ and $\hat\varphi(\lambda b)=-\hat\varphi(b)$.
+\end{proof}
+
+\begin{theorem}[subfield lift]\label{thm:sbox-lift}
+In the setting of Proposition~\ref{prop:sbox-half}, assume $K^{*2}D=D$ and let $C$ be the bordered conference matrix of
+$D$, of order $Q+1$. Fix $b_0$ with $s(b_0)=+1$. For $g:K\to\{\pm1\}$ put $f(t)=g(\operatorname{Tr}_{Q/K}(b_0t))$ and
+$x=(\sgn\sum f,f)$. Then:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $\|P_-x\|^2=Q\,\rho_g(N_K)+(|\sigma|-\sqrt Q)^2/(2Q)$, where $\sigma=(Q/q)\sum g$, $N_K$ is the set of non-squares
+  of $K$, and $\rho_g(B)=q^{-2}\sum_{c\in B}|\hat g(c)|^2$;
+\item $\dfrac{D_\pm(C)}{Q}\le\dfrac{2D(C_q)}q+\dfrac1q+\dfrac1{2Q}$, where $C_q$ is the Paley matrix of order $q+1$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(i) Expand $g(y)=q^{-1}\sum_{c\in K}\hat g(c)\psi(\operatorname{Tr}_{K/\mathbb F_p}(cy))$. Since
+$\operatorname{Tr}_{K/\mathbb F_p}(c\operatorname{Tr}_{Q/K}(b_0t))=\operatorname{Tr}_{Q/\mathbb F_p}(cb_0t)$, we get
+$\hat f(\xi)=(Q/q)\hat g(c)$ if $\xi=cb_0$ with $c\in K$, and $\hat f(\xi)=0$ otherwise. By
+Proposition~\ref{prop:sbox-half}, $s(cb_0)=\eta_K(c)$ for $c\ne0$. Then \eqref{eq:sbox-cayley} gives (i).
+(ii) For $l=1$, $D=K^{*2}$ and (i) is the Paley case. Since the two signs of a Paley matrix are equivalent, we may choose
+$g$ with $D(C_q)=q\rho_g(N_K)+B$, where $B=(|\sigma_g|-\sqrt q)^2/(2q)$ and $\sigma_g=\sum g$. Use the same $g$ in (i):
+\[
+  \frac{\|P_-x\|^2}Q=\rho_g(N_K)+\frac12\Bigl(\frac{|\sigma_g|}q-\frac1{\sqrt Q}\Bigr)^2\le\rho_g(N_K)+\frac{\sigma_g^2}{2q^2}+\frac1{2Q}.
+\]
+Then $\sigma_g^2\le2(|\sigma_g|-\sqrt q)^2+2q$ gives $\sigma_g^2/(2q^2)\le2B/q+1/q$, and
+$\rho_g(N_K)+2B/q=(D(C_q)+B)/q\le2D(C_q)/q$. This proves the bound for $D_-$. The complement of $D$ is again a
+$K^{*2}$-invariant Paley-type PDS, which gives the bound for $D_+$.
+\end{proof}
+The identity (i) was checked against the explicit quadratic form for $Q=125$, $K=\mathbb F_5$; $Q=13^3$, $K=\mathbb F_{13}$;
+and $Q=5^9$, $K=\mathbb F_{125}$ (numerical, exact to six decimals). The proof uses only the $K$-vector-space structure, so
+it holds for any elementary abelian $G$ with a field $K\subseteq\operatorname{End}(G)$ whose squares stabilise $D$ (replace
+$\operatorname{Tr}_{Q/K}(b_0\,\cdot)$ by a $K$-linear functional).
+
+\begin{corollary}\label{cor:sbox-lift}
+CC holds along every sequence of Paley-type PDS in $\mathbb F_{q^l}$ \textup{(}$q^l$ non-square\textup{)} that are invariant
+under $\mathbb F_q^{*2}$ with $q\to\infty$. This is uniform in $l$, and $p$ may stay fixed.
+\end{corollary}
+\begin{proof}
+Theorem~\ref{thm:sbox-lift}(ii) and Theorem~\ref{thm:korobov}.
+\end{proof}
+The case $K=\mathbb F_p$, where $\mathbb F_p^{*2}$-invariance is automatic by Proposition~\ref{prop:sbox-galois}(a), is the
+line lift of Theorem~\ref{thm:ntcayley}(i), which holds on any group. Theorem~\ref{thm:sbox-lift} is the extension from lines to
+subfields: with a growing multiplier field, the outer degree $l$ becomes irrelevant.
+
+\begin{corollary}[known families]\label{cor:sbox-families}
+CC holds along each of the following families of conference matrices of non-square order.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item The Zha--Kyureghyan--Wang planar binomials $F(x)=x^{p^s+1}-\alpha^{p^k-1}x^{p^k+p^{2k+s}}$ on $\mathbb F_{p^{3k}}$
+  \cite{ZhaKyureghyanWang2009} (see \cite[\S2]{AndreoliEtAl2024} for the conditions), with $k$ odd, $p\equiv1\pmod4$ and
+  $p^k\to\infty$.
+\item The Chen--Feng schemes $D(X)=\{x\in S:\pi(x)\in X\}\cup\{x\in N:\pi(x)\notin X\}\subseteq\mathbb F_{q^l}$, with $l$ odd,
+  $\pi:\mathbb F_{q^l}^*\to\mathbb F_{q^l}^*/\mathbb F_q^*$ and $q\to\infty$. This covers \cite[Thms.~1.2--1.4]{ChenFeng2012},
+  Paley or not.
+\item The squaring PDS $\{x*x\}$ of commutative presemifields with $(\lambda x)*(\lambda y)=\lambda^2(x*y)$ for $\lambda$ in a
+  subfield $K_0$ with $|K_0|\to\infty$.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+(a) For $\lambda\in K=\mathbb F_{p^k}$: $\lambda^{p^k}=\lambda$ and $\lambda^{p^{2k+s}}=\lambda^{p^s}$, so
+$F(\lambda x)=\lambda^{p^s+1}F(x)$. Since $k$ is odd, $\gcd(p^s+1,p^k-1)=2$, so $\lambda\mapsto\lambda^{p^s+1}$ maps
+$K^*$ onto $K^{*2}$. The PDS $F(\mathbb F_Q^*)$ is therefore $K^{*2}$-invariant. Here $Q=p^{3k}$ is a non-square.
+(b) $D(X)$ is $\mathbb F_q^{*}$-stable up to the swap $S\leftrightarrow N$. Since $l$ is odd, $\mathbb F_q^{*2}\subseteq S$, so
+$\mathbb F_q^{*2}D(X)=D(X)$. (c) $\lambda^2(x*x)=(\lambda x)*(\lambda x)$.
+\end{proof}
+Family (a) is, to our knowledge, the only known infinite family of planar functions of non-square order $\equiv1\pmod4$
+that is not Paley. The commutative presemifields listed in \cite[p.~55]{WengQiuWangXiang2007} give Paley sets, skew sets
+of order $3^{\rm odd}$, or square orders.
+
+Theorem~\ref{thm:sbox-lift} needs a growing field of multipliers of index $2$. The Korobov-vector construction behind
+Theorem~\ref{thm:korobov} tolerates a much larger index.
+
+\begin{theorem}[multiplier field of small index]\label{thm:sbox-index}
+Let $D$ be a Paley-type PDS in $\mathbb F_Q$, $Q=p^k$ a non-square, $p\le P$. Let $H\le\mathbb F_Q^*$ with $HD=D$, let
+$K=\mathbb F_p(H)$, and $n'=[K^*:H]$. If $|K|\to\infty$ with $\log n'=o(\log|K|)$, then $D(C)=o(Q)$.
+\end{theorem}
+\begin{proof}[Proof sketch]
+Fix $b_0$ with $s(b_0)=1$ and put $\tau(c)=s(cb_0)$ on $K^*$. By Proposition~\ref{prop:sbox-galois}, $\tau$ is
+$H$-invariant, satisfies $\tau(uc)=\chi_p(u)\tau(c)$ for $u\in\mathbb F_p^*$, and has mean $0$. Expand
+$\tau=\sum_\psi c_\psi\psi$ over the characters of $K^*/H$. Then $c_1=0$ and $\sum|c_\psi|\le\sqrt{n'}$ by
+Cauchy--Schwarz. Take the Korobov vectors of Case~I (fixed $p$) of the proof of Theorem~\ref{thm:korobov},
+transported to the line $Kb_0$: $f(t)=G(\operatorname{Tr}_{Q/\mathbb F_p}(a_1b_0t),\dots,\operatorname{Tr}_{Q/\mathbb F_p}(a_rb_0t))$ with
+$G=h^{\otimes r}$ and $a\in K^r$. As in Theorem~\ref{thm:sbox-lift}(i), $\hat f$ is supported on
+$\{(u\cdot a)b_0:u\in\mathbb F_p^r\}$, and the Paley proof needs one condition $\tau(u_\ell\cdot a)=+1$ per line of
+$\mathbb F_p^r$, $L=(p^r-1)/(p-1)$ conditions in all. The $\chi_p$-twist fixes the rest of each line. Expanding
+$\prod_\ell\frac12(1+\tau(u_\ell\cdot a))$ in the $c_\psi$, terms containing a trivial character vanish, and Weil's bound
+for products of non-trivial multiplicative characters of pairwise non-proportional linear forms (sliced to one
+variable) gives error at most $(1+\sqrt{n'})^L(L|K|^{r-1/2}+L^2|K|^{r-1})$ against the main term
+$2^{-L}(|K|^r-L|K|^{r-1})$. So admissible $a$ exist when $|K|^{1/2}\ge2^{L+2}(1+\sqrt{n'})^LL^2$, which allows
+$r\to\infty$ when $\log n'=o(\log|K|)$. The rest of Case~I is unchanged: the lighter-class mass is $\Omega_r\le\frac{p-1}4\beta_p^r\to0$, and the
+border and zero-frequency terms are $O(p^{-2r}+Q^{-1})$.
+\end{proof}
+For $n'=2$ this is Theorem~\ref{thm:sbox-lift} at bounded $p$. For $K=\mathbb F_Q$ it says that every Paley-type PDS that is a
+union of cyclotomic classes of order $e$ with $\log e=o(\log Q)$ satisfies CC. This includes
+\cite[Thm.~1.3]{ChenFeng2012} with $n\le Q^{o(1)}$.
+
+\begin{remark}[what remains of the abelian case]\label{rem:sbox-R1}
+By Theorem~\ref{thm:ntcayley}(i), the abelian Cayley case of CC at non-square orders reduces to $p$ fixed, $k\to\infty$.
+For elementary abelian $G$ there is an exact Galois reformulation. By Proposition~\ref{prop:sbox-half} with
+$K=\mathbb F_p$, \emph{every} Paley-type PDS in $\mathbb F_{p^k}$ ($k$ odd) is a projective half-point set over $\mathbb F_p$, hence
+of the form $D(X)$ with $X\subseteq\mathbb F_{p^k}^*/\mathbb F_p^*$. By \cite[Thm.~3.8, Cor.~3.7]{ChenFeng2012}, $D(X)$ is of Paley
+type if and only if $X^{(-1)}\Sigma$ is divisible by $p^{(k-1)/2}$ in $\mathbb Z[\mathbb F_{p^k}^*/\mathbb F_p^*]$, where $\Sigma$ is the Singer
+weighing matrix; the dual is again a $\pm1$ element of that group ring. Such $D(X)$ need not be Paley: there are
+non-Paley examples at orders $125$ and $343$ \cite[Tables~1--2]{ChenFeng2012}. After
+Theorems~\ref{thm:sbox-lift} and~\ref{thm:sbox-index}, what is open is the \emph{multiplier-poor} case: every multiplier
+field $K=\mathbb F_p(H)$ is bounded, or has index $n'$ with $\log n'\gtrsim\log|K|$. Candidates are the Arasu--Dillon--Player
+schemes of \cite[Thm.~1.2]{ChenFeng2012} over the base field $\mathbb F_p$, and \cite[Thm.~1.3]{ChenFeng2012} with $n\ge Q^c$.
+What is missing is a \emph{twisted pattern lemma}: an $r$-dimensional $\mathbb F_p$-subspace of the dual, $r\to\infty$, on which
+$s$ restricts to the oriented pattern used by the Bohr vectors. Whether abelian groups of non-square order carrying
+Paley-type PDS must be elementary abelian is open \cite[p.~1]{ChenFeng2012}.
+\end{remark}
+
+\begin{proposition}[the planar norm form]\label{prop:sbox-normform}
+Let $\Pi$ be a planar DO polynomial on $\mathbb F_Q$, $Q=p^k$, $p\equiv1\pmod 4$, and $D=\Pi(\mathbb F_Q^*)$. For $b\ne0$ the
+quadratic form $Q_b(x)=\operatorname{Tr}(b\Pi(x))$ over $\mathbb F_p$ is nondegenerate. If $M_b$ is its Gram matrix in a
+fixed basis, then $s(b)=\eta_p(\Delta(b))$ with $\Delta(b)=\det M_b$, an anisotropic form of degree $k$ in the coordinates
+of $b$. For $\Pi(x)=x^2$, $\Delta(b)$ is a constant times $N_{Q/\mathbb F_p}(b)$, which recovers Paley.
+\end{proposition}
+\begin{proof}
+$\Pi$ is $2$-to-$1$ from $\mathbb F_Q^*$ onto $D$ \cite[Lemma~2.3]{WengQiuWangXiang2007}, so
+$\hat\varphi(b)=1+2\sum_{y\in D}\psi_b(y)=\sum_{x\in\mathbb F_Q}\zeta_p^{Q_b(x)}$. The polar form of $Q_b$ is
+$\operatorname{Tr}(b(\Pi(x+a)-\Pi(x)-\Pi(a)))$, and $x\mapsto\Pi(x+a)-\Pi(x)-\Pi(a)$ is a linear bijection for $a\ne0$. So
+$Q_b$ is nondegenerate. Diagonalising, each coordinate contributes $\eta_p(a_i)\sqrt p$, so
+$\hat\varphi(b)=\eta_p(\det M_b)\sqrt Q$. Anisotropy is nondegeneracy for every $b\neq0$.
+\end{proof}
+So $\eta_p\circ\Delta$ replaces $\eta_p\circ N_{Q/\mathbb F_p}$ in the class-vector and Jacobi-sum theory of
+Theorem~\ref{thm:paley2}. Counting $a\in\mathbb F_Q^r$ with prescribed $\eta_p(\Delta(\sum u_ia_i))$ is a character sum of a
+degree-$k$ form in $rk$ variables. Deligne-type bounds lose a factor of order $(k-1)^{rk}$ against a main term $p^{rk/2}$,
+so they are useless once $k^2\gtrsim p$, which is exactly the multiplier-poor regime (heuristic). Only a factorisation of
+$\Delta$ through a norm form on a large subfield, as in Theorems~\ref{thm:sbox-lift} and~\ref{thm:sbox-index}, rescues
+the count.
+
+\begin{remark}[symmetric versus skew, and $p=2$]\label{rem:sbox-skew}
+For $Q\equiv3\pmod 4$ the planar construction gives skew Hadamard difference sets, for instance from the
+Coulter--Matthews and Ding--Yuan presemifields \cite{WengQiuWangXiang2007}. The core $S$ is then skew, and
+$x^\top Sx\equiv0$. There is no skew version of our problem. The meaningful skew quantity is the bilinear
+$\max_{x,y}x^\top Sy$, the asymmetric excess of Momihara and Suda (Proposition~\ref{prop:MS}). In characteristic $2$ there
+are no planar functions, and the APN/AB analogues are dyadic Cayley matrices, covered by
+Corollary~\ref{cor:sbox-dyadic}.
+\end{remark}
+
+%----------------------------------------------------------------------------
+\subsection{The vectorial dictionary and an entropy cap}\label{sec:sbox-vec}
+A family of $\pm1$ vectors indexed by an abelian group $B$ and closed under products ($x_bx_{b'}=x_{b+b'}$) has
+$b\mapsto x_b(v)$ a $\pm1$ character, so it factors through $B/2B$. Such families are therefore exactly the components
+of a \emph{labelling} $K:[n]\to\mathbb F_2^r$: $x_b(v)=(-1)^{b\cdot K(v)}$. Let $F_y=K^{-1}(y)$ be the fibres, and define the
+\emph{$C$-weighted difference table}
+$\Delta_K(y)=\sum_{K(v)+K(w)=y}C_{vw}$. The Korobov witnesses of Lemma~\ref{lem:ntkorobov} are of this form:
+$x=\prod_{i\in S}h(\operatorname{Tr}(a_i(t+c_i)))$ is the component $b=\mathbf1_S$ of the labelling
+$K(t)=([h(\operatorname{Tr}(a_i(t+c_i)))=-1])_i$.
+
+\begin{proposition}[witness families are S-box components]\label{prop:sbox-V}
+For every symmetric matrix $C$ and labelling $K$:
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $x_b^\top Cx_b=\sum_y(-1)^{b\cdot y}\Delta_K(y)$, and $\sum_b(x_b^\top Cx_b)^2=2^r\sum_y\Delta_K(y)^2$.
+\item If $C$ is a circulant with symbol $\varphi$ on $\mathbb Z_n$, then $\Delta_K(y)=\sum_t\varphi(t)\,\mathrm{DDT}_K(t,y)$, where
+  $\mathrm{DDT}_K(t,y)=\#\{v:K(v)+K(v+t)=y\}$. The autocorrelation of $x_b$ is the Walsh transform of the row
+  $\mathrm{DDT}_K(t,\cdot)$.
+\item $\sum_{b\ne0}\|P_-x_b\|^2=2^r\sum_y\|P_-\mathbf1_{F_y}\|^2-\|P_-\mathbf1\|^2$. For a conference matrix this is at least
+  $2^r\bigl(\tfrac n2-\sum_y|F_y|^2/(2\sqrt d)\bigr)-n$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(a) $(-1)^{b\cdot K(v)+b\cdot K(w)}=(-1)^{b\cdot(K(v)+K(w))}$; then Parseval on $\mathbb F_2^r$. (b) Substitute $w=v+t$.
+(c) $\sum_bx_bx_b^\top=2^r\sum_y\mathbf1_{F_y}\mathbf1_{F_y}^\top$; take $\tr(P_-\,\cdot\,)$, remove $b=0$, and use
+$\|P_-\mathbf1_F\|^2=\tfrac12(|F|-\mathbf1_F^\top C\mathbf1_F/\sqrt d)\ge\tfrac12|F|-|F|(|F|-1)/(2\sqrt d)$.
+\end{proof}
+Part (c) is a Nyberg-type statement. Once $2^r\gg\sqrt n$, a product-closed family cannot lie near $E_+$ on average, so
+witness arguments must select a good component rather than average. The next theorem makes this a counting bound. For
+a labelling $K$ and $\beta\in(0,1)$ let $N_\beta(K)=\#\{b\ne0:\|P_-x_b\|^2\le\beta n\}$.
+
+\begin{theorem}[entropy cap on near-optimal components]\label{thm:sbox-cap}
+Let $C$ be symmetric with $C^2=dI$ and zero trace, and let $K$ have rank $r$. Then
+\[
+  N_\beta(K)\le\frac{2^{r-1}}{1-\beta}\min\Bigl\{F_{\max},\ 1+\frac{\Delta_K(0)}{n\sqrt d}\Bigr\},\qquad F_{\max}=\max_y|F_y|.
+\]
+In particular, if $F_{\max}\le\lambda n2^{-r}$ with $\lambda\ge1$, then
+$N_\beta(K)\le\lambda\min\{2^{r-1}+n/(2\sqrt d),\,n/2\}/(1-\beta)$. This holds for every rank $r$.
+\end{theorem}
+\begin{proof}
+Let $B$ be the set counted, and $X_B=[x_b]_{b\in B}$. Each $b\in B$ has $\|P_+x_b\|^2\ge(1-\beta)n$. First,
+$X_BX_B^\top\preceq\sum_bx_bx_b^\top=2^r\sum_y\mathbf1_{F_y}\mathbf1_{F_y}^\top$, whose norm is $2^rF_{\max}$, so
+$|B|(1-\beta)n\le\tr(P_+X_BX_B^\top)\le2^rF_{\max}\tr P_+=2^{r-1}F_{\max}n$. Second,
+$\sum_{b\in B}\|P_+x_b\|^2\le\sum_{\text{all }b}\|P_+x_b\|^2=2^r\sum_y\tfrac12\bigl(|F_y|+\mathbf1_{F_y}^\top C\mathbf1_{F_y}/\sqrt d\bigr)=2^{r-1}(n+\Delta_K(0)/\sqrt d)$.
+For the last claim, $\Delta_K(0)\le\sum_y|F_y|^2\le F_{\max}n$.
+\end{proof}
+Walsh--Parseval over the components does not give this. Any cap must come from the Gram structure ($\tr P_+=\tfrac n2$),
+as the next proposition shows.
+
+\begin{proposition}[Parseval over components is vacuous]\label{prop:sbox-vacuous}
+For every labelling and every $C$ with $C^2=dI$, $\sum_y\Delta_K(y)^2\le n^2d$. Hence the Parseval bound
+$N_\beta(K)\le2^r\sum_y\Delta_K(y)^2/((1-2\beta)^2n^2d)$ never improves on the trivial bound $N_\beta(K)<2^r$.
+\end{proposition}
+\begin{proof}
+Write $\Delta(y_1,y_2)=\mathbf1_{F_{y_1}}^\top C\mathbf1_{F_{y_2}}$, so $\Delta_K(y)=\sum_{y'}\Delta(y',y'+y)$. Cauchy--Schwarz
+with weights $|F_{y'+y}|$ gives $\Delta_K(y)^2\le n\sum_{y'}\Delta(y',y'+y)^2/|F_{y'+y}|$. Summing over $y$ and then over
+$y_2$ at fixed $y_1$, $\sum_{y_2}\Delta(y_1,y_2)^2/|F_{y_2}|=\|\Pi C\mathbf1_{F_{y_1}}\|^2\le\|C\mathbf1_{F_{y_1}}\|^2=d|F_{y_1}|$,
+where $\Pi$ is the orthogonal projection onto fibre-constant vectors.
+\end{proof}
+
+\begin{proposition}[complexity of juntas]\label{prop:sbox-juntas}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item For a family $\mathcal K$ of labellings with $F_{\max}\le\lambda n2^{-r}$, the near-optimal components number at most
+  $|\mathcal K|\lambda n/(2(1-\beta))$. Bohr labellings $t\mapsto([\operatorname{Tr}(a_it)+c_i\in I_i])_{i\le k}$ on
+  $\mathbb F_q$ with intervals $I_i\subseteq\mathbb F_p$ form a family of size at most $(qp^3)^k$. Their near-optimal
+  components therefore number $e^{O(k\log q)}n$.
+\item Arbitrary $\pm1$ functions of a labelling with $m$ non-empty fibres number at most $|\mathcal K|2^m$.
+\item Let $\mathcal C_s$ be the set of vectors $(\pm1,\sgn P)$ on $\{\infty\}\cup\mathbb F_q$, where $P$ is a real function on
+  $\mathbb F_q$ with Fourier support of size at most $s$ (and $\sgn0:=1$). Then $|\mathcal C_s|\le2(s+1)(q+1)^{2s}$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(a) follows from Theorem~\ref{thm:sbox-cap}. (b) is clear. (c) There are at most $(q+1)^s$ supports $\Xi=-\Xi$. For a fixed
+$\Xi$, $P$ ranges over a real space of dimension $k\le s$, and $\sgn P$ is constant on each face of the arrangement of $q$
+hyperplanes $\{P(t)=0\}$ in $\R^k$. A $j$-dimensional face lies in one of at most $\binom q{k-j}$ flats, inside which the
+remaining hyperplanes cut at most $\sum_{i\le j}\binom qi\le(q+1)^j$ faces. Summing over $j$ gives at most
+$(k+1)(q+1)^k$ faces.
+\end{proof}
+So structured near-optima are rare in a precise sense. Linear structure (components) costs $O(\log n)$ bits per
+labelling, while nonlinear structure on $m$ cells costs $m$ bits. The latter is sharp: at square $q$ the coset labelling
+has $m=\sqrt q$ cells and $2^{\Omega(\sqrt q)}$ exact optima (as in Remark~\ref{rem:sbox-softbent}). Fourier sparsity is not
+the right notion of structure at small $q$, however. Of the $260$ vectors with $P_-x=0$ at $q=25$, $200$ have Fourier
+support $(q+1)/2=13$ (numerical, exhaustive over an information set of $E_+$).
+
+\begin{remark}[the vectorial view of Korobov witnesses]\label{rem:sbox-FK}
+For $q=p^k$ and $\mathbb F_p$-independent $a_1,\dots,a_r$, the autocorrelation of the component $x_b$ of the square-wave
+labelling is $R_{x_b}(t)=q\prod_{i\in b}r_h(\operatorname{Tr}(a_it))/p$, where $r_h$ is the autocorrelation of $h$ on
+$\mathbb F_p$, because the traces are independent and uniform. So $x_b^\top Cx_b=\sum_t\varphi(t)R_{x_b}(t)$ is a
+triangle-kernel Bohr sum of the symbol. Asking for a labelling whose difference table aligns with $\sgn\varphi$ is
+therefore the flat-sign Korobov problem for near-conference circulants (Section~\ref{sec:nt}, Theorem~\ref{thm:ntcyclo} and the discussion after it), posed again. S-box design pushes
+the other way. It makes difference tables flat (APN), whereas we need $\mathrm{DDT}_K(t,\cdot)$ to correlate with
+$\varphi(t)$ for all $t$.
+\end{remark}
+
+%----------------------------------------------------------------------------
+\subsection{Fourth moments, integrality and robust integrality}\label{sec:sbox-ri}
+In S-box theory, a fourth-moment identity and Walsh divisibility force structure: an APN function with Walsh values
+divisible by $2^{(m+1)/2}$ is AB. The exact conference analogue is a stability form of Proposition~\ref{prop:MS}.
+
+\begin{proposition}[stability of the Momihara--Suda bound]\label{prop:sbox-P3}
+Let $m$ be the even integer nearest $\sqrt d$, $a=m-1$, $B=n(d+m^2-1)/(4m)$, and $Q=\tfrac12x^\top Cx$. Then
+$\sum_v(s_v-a)(s_v-a-2)=4m(B-Q)$. Every term is $0$ if $s_v\in\{a,a+2\}$ and at least $8$ otherwise, so
+$\#\{v:s_v\notin\{a,a+2\}\}\le m(B-Q)/2$.
+\end{proposition}
+\begin{proof}
+$\sum s_v^2=nd$, $\sum s_v=2Q$ and $a(a+2)=m^2-1$ give the identity. Since $s_v-a=2j$ is even, the term is
+$4j(j-1)\ge8$ unless $j\in\{0,1\}$.
+\end{proof}
+So near-attainment of Proposition~\ref{prop:MS} forces an almost equitable two-cell partition. At Paley$(14)$ and
+Paley$(18)$ the count is attained with equality ($7$ and $6$ bad rows). The statement lives in the regime $D=O(1)$,
+not at the scale of CC.
+
+\begin{remark}[the Chabaud--Vaudenay argument does not transfer]\label{rem:sbox-SCV}
+For $F:\mathbb F_2^m\to\mathbb F_2^m$, $\sum_{b\ne0}\sum_aW_{b\cdot F}(a)^4$ counts zero-sum quadruples of the graph of $F$. The
+trivial quadruples alone give the Sidon (APN) lower bound and hence $L(F)\ge\sqrt{2N}$ \cite[\S2]{BeierleKolsch2026}. Our
+fourth moment is $\tr A^4=nd^2+\sum_{i\ne k}(A^2)_{ik}^2$. Its non-backtracking part is a sum of \emph{signed} $4$-cycles,
+which cancels exactly for conference matrices. Positivity yields only $\|A\|^2\ge d$, the spectral bound. In particular
+the vectorial $\sqrt2$ penalty (not all components can be bent) has no single-matrix analogue.
+\end{remark}
+
+Beierle and K\"olsch \cite[Lemma~3.4, Prop.~3.5]{BeierleKolsch2026} turned Nyberg's exact nonexistence of vectorial bent
+functions with too many outputs into a quantitative fourth-moment excess, and from it obtained
+$L(F)\le N-\sqrt N/4-2$ for APN $F$ in even dimension. Their key step is \emph{robust integrality}. For a fixed input
+$a$, the Fourier transform over component indices of $T_b(a)$ lies in $2v\mathbb Z$ ($v=\sqrt N$), while any $\pm v$-valued
+ideal has transform in $2v\mathbb Z+v$. So the two differ by $v$ at every point, and averaging over subspaces of component
+indices turns this into a growing gain. We show that every ingredient fails for conference matrices, and we identify
+exactly where.
+
+At square order $d=r^2$, put $q(x)=\tfrac12(Cx-rx)=-rP_-x$. It is integral: $(Cx)_v$ is a sum of $r^2$ odd terms, and
+$rx_v$ is odd.
+
+\begin{proposition}[the lattice coset contains $0$]\label{prop:sbox-coset}
+Let $d=r^2$. For all $x\in\{\pm1\}^n$, $q(x)$ lies in the coset $\Lambda=\{-rP_-w:w\in(1+2\mathbb Z)^n\}$, which does not
+depend on $x$, and $0\in\Lambda$. Moreover $\|P_-x\|^2\in\frac2r\mathbb Z$ \textup{(}Proposition~\ref{prop:fr-square}\textup{)}.
+\end{proposition}
+\begin{proof}
+$x=\mathbf1+2e$ with $e\in\mathbb Z^n$ gives $q(x)-q(\mathbf1)=-2rP_-e$. For $w=(C+rI)e_v$, all entries are odd ($r$ at $v$,
+$C_{uv}$ elsewhere), and $Cw=r^2e_v+rCe_v=rw$. So $P_-w=0$.
+\end{proof}
+So the ideal value lies in the same coset as every $q(x)$. A pure lattice argument certifies nothing beyond the parity
+step $D_->0\Rightarrow D_-\ge2/r$. The extra information must come coordinatewise from $|x_v|=1$. Families are the
+natural place to look, as in Beierle--K\"olsch. For a labelling $K$ and a vertex $v$ let
+$\Delta_v(y)=\sum_{w:K(w)=K(v)+y}C_{vw}$, and let $s^{(b)}=x_b\circ Cx_b$.
+
+\begin{theorem}[robust integrality for labelling families]\label{thm:sbox-RI}
+For every symmetric zero-diagonal $\pm1$ matrix, every labelling $K$ of rank $r_K$, every vertex $v$ and every $t\in\R$,
+\[
+  \sum_{b}(s^{(b)}_v-t)^2=2^{r_K}\sum_y\bigl(\Delta_v(y)-t[y=0]\bigr)^2,\qquad\Delta_v(y)\equiv|F_{K(v)+y}|-[y=0]\pmod2.
+\]
+Consequently, if $C$ is a conference matrix of square order $d=r^2$ and $o(K)$ is the number of odd fibres, then
+$\sum_b\|P_-x_b\|^2\ge2^{r_K}o(K)\,n/(4d)$.
+\end{theorem}
+\begin{proof}
+$\sum_bs^{(b)}_v(-1)^{b\cdot y}=2^{r_K}\Delta_v(y)$; apply Parseval. $\Delta_v(y)$ is a sum of $|F_{K(v)+y}|-[y=0]$ terms
+$\pm1$. Take $t=r$, which is odd: then $\Delta_v(y)-r[y=0]$ is odd exactly when $F_{K(v)+y}$ is odd. So each vertex
+contributes at least $2^{r_K}o(K)$, and Proposition~\ref{prop:regdef} converts this into $\|P_-x_b\|^2$.
+\end{proof}
+The separation is $1$ per Fourier point, against $v=\sqrt N$ for Beierle--K\"olsch. The guaranteed family average is
+$o(K)n/(4d)\le2^{r_K}/4$ per member, negligible against the exact average $\tfrac n2-O(n^{3/2}2^{-r_K})$ of
+Proposition~\ref{prop:sbox-V}(c). The odd-fibre term behind Theorem~\ref{thm:sbox-RI} does give a Nyberg analogue. If $|F|$ is odd, every entry of
+$(rI-C)\mathbf1_F$ is odd, so $\|P_-\mathbf1_F\|^2=\|(rI-C)\mathbf1_F\|^2/(4r^2)\ge n/(4d)$. If every nonzero component lies in
+$E_+$, Fourier inversion gives $2^{r_K}P_-\mathbf1_{F_y}=P_-\mathbf1$ for all $y$. So if some fibre is odd,
+$4^{r_K}n/(4d)\le\|P_-\mathbf1\|^2\le n$, i.e.\ $2^{r_K}\le2r$. For Paley$(49)$, the labelling $t\mapsto\iota(\operatorname{Tr}t)$
+with $\iota:\mathbb F_7\to\mathbb F_2^3\setminus0$ a bijection has all seven nonzero components in the $+7$-eigenspace of
+the core (numerical), so on the core the bound is within a factor $2$ of the truth.
+
+\begin{remark}[the obstruction is $2$-adic]\label{rem:sbox-2adic}
+In Beierle--K\"olsch the ideal value $v$ and the trivial term $N\mathbf1\{0\}$ are divisible by high powers of $2$, which
+forces $v\cdot\text{odd}$ into the nonzero class modulo $2v$. Here the ideal value $r$ is a $2$-adic unit. With fixed
+signs the ideal Fourier vector $r[y=0]$ lies in the parity class of the lattice except at odd fibres. With free signs
+$\varepsilon_br$ (allowing members near $E_-$) the ideal values $(C\mathbf1)_v+rm_y$, $m_y$ odd, run over every even residue
+modulo $2^{r_K}$. Either way no residue is excluded a priori.
+\end{remark}
+
+\begin{proposition}[non-square orders]\label{prop:sbox-nonsq}
+For every conference matrix and labelling, with $t=\sqrt d$,
+\[
+  4d\sum_b\|P_-x_b\|^2=2^{r_K}\sum_v\Bigl[\sum_{y\ne0}\Delta_v(y)^2+(\Delta_v(0)-\sqrt d)^2\Bigr].
+\]
+The irrational offset enters at the single Fourier point $y=0$. After division by $2^{r_K}$, its contribution
+$\sum_v\operatorname{dist}(\sqrt d,\,|F_{K(v)}|-1+2\mathbb Z)^2/(4d)$ is the pointwise integrality term of
+Proposition~\ref{prop:MS}, so there is no amplification.
+\end{proposition}
+\begin{proof}
+Theorem~\ref{thm:sbox-RI} with $t=\sqrt d$, summed over $v$, together with Proposition~\ref{prop:regdef}.
+\end{proof}
+With free signs, the offsets become $\|\sqrt d\,m\|$ for odd $|m|\le2^{r_K}$. Since $\sqrt d$ is a quadratic irrational these
+are of order $1/(\sqrt d|m|)$, which is not a uniform gap. The averaging step of Beierle--K\"olsch also has no analogue.
+It compares against an exact moment identity whose ideal configuration is impossible (Sidon sets for APN). Every
+identity that follows from $C^2=dI$ also holds in switching classes containing an SRG, where $D_-=0$. A Beierle--K\"olsch
+argument for non-SRG classes would therefore need the nonexistence of a $\pm1$ vector in $E_+$ as input, and its robust
+form is the gap statement ``$D_-<f(r)\Rightarrow D_-=0$''. This is the per-order barrier stated at the end of
+Section~\ref{sec:conf}, not a new route.
+
+The one family where $D_-$ is computable exactly is the class of net two-graphs. Let $\mathcal N$ be a net of order $r$
+(odd) with $k=(r+1)/2$ parallel classes on $r^2$ points ($(r-3)/2$ mutually orthogonal Latin squares; for $r=5$, one Latin
+square). Let $B_i$ be the ``same line in class $i$'' matrix, so that $B_i^2=rB_i$ and $B_iB_j=J$ for $i\ne j$. Put
+$A_{\mathcal N}=\sum_i(B_i-I)$ and $C_{\mathcal N}=\bigl(\begin{smallmatrix}0&\mathbf1^\top\\\mathbf1&J-I-2A_{\mathcal N}\end{smallmatrix}\bigr)$,
+a conference matrix of order $r^2+1$.
+
+\begin{theorem}[net two-graphs]\label{thm:sbox-nets}
+Write $x=(\varepsilon,\mathbf1-2\mathbf1_P)$ with $P$ a set of points, and $\mu=|P|/r$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $\|P_-x\|^2=\tfrac12(r-\varepsilon-2\mu)^2+\tfrac4r\sum_i\sum_{L\in\text{class }i}(|P\cap L|-\mu)^2$.
+\item $D_+(C_{\mathcal N})=0$ for every net.
+\item $D_-(C_{\mathcal N})=0$ if and only if $\mathcal N$ has a \emph{uniform half-set}: a $P$ with $|P\cap L|=(r-\varepsilon)/2$
+  for every line $L$. For a Latin square ($r=5$) this is a $2$- or $3$-plex.
+\item If $\mathcal N$ has no uniform half-set and $r\ge5$, then $D_-(C_{\mathcal N})\ge8/r$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(i) With $y=\mathbf1-2\mathbf1_P$, $(J-I-2A_{\mathcal N})y=(\sum y)\mathbf1+ry-2\sum_iB_iy$, since $2k-1=r$. So the core
+coordinates of $Cx-rx$ are $\varepsilon+\sum y-2\sum_i(B_iy)_p=4(A(p)-A_0)$, with $A(p)=\sum_i|P\cap L_i(p)|$ and
+$A_0=(r+2|P|-\varepsilon)/4$; the border coordinate is $r(r-2\mu-\varepsilon)$. Write $|P\cap L|=\mu+f_i(L)$ for $L$ in class
+$i$, so that $\sum_Lf_i(L)=0$. Lifts of zero-mean line functions from different classes are orthogonal ($B_iB_j=J$), so
+$\sum_p(A(p)-A_0)^2=\tfrac{r^2}{16}(2\mu-r+\varepsilon)^2+rV$ with $V=\sum_i\sum_Lf_i(L)^2$. Hence
+$\|Cx-rx\|^2=2r^2(r-\varepsilon-2\mu)^2+16rV$, and $\|P_-x\|^2=\|Cx-rx\|^2/(4r^2)$.
+(ii) Let $y$ be constant on the lines of class $1$, with line values summing to $\sigma_1=\pm1$, and $\varepsilon=-\sigma_1$.
+Then $B_1y=ry$ and $B_jy=\sigma_1\mathbf1$ for $j\ne1$, which gives $Cx=-rx$.
+(iii) Both terms in (i) must vanish.
+(iv) If $r\nmid|P|$, each class has $\sum_L(|P\cap L|-\mu)^2\ge\rho(r-\rho)/r$, $\rho\equiv|P|\pmod r$, so
+$\|P_-x\|^2\ge2(r^2-1)/r^2\ge8/r$. If $|P|=jr$ with $j\ne(r-\varepsilon)/2$, the first term is at least $2$. Otherwise each class
+has integer deviations summing to $0$, so its contribution to $V$ is even, and $V\ge2$.
+\end{proof}
+Every Latin square of order $5$ has $2$- and $3$-plexes, so all net two-graphs of order $26$ have $D_-=D_+=0$
+(numerical, all $56$ reduced squares). Theorem~\ref{thm:sbox-nets} has two lessons. First, one-sided bounds are useless
+for the main problem, since $D_+=0$ for every net. Second, even a growing bound $D\to\infty$ with $D=o(n)$ still gives
+$c(C)\to\tfrac12$ by \eqref{eq:Ddef}. A route to $\liminf c_n<\tfrac12$ through conference matrices needs
+$D(C)=\min(D_+,D_-)\ge\varepsilon n$. One-sided CC for nets is the $\ell_2$ line-discrepancy statement
+$\min_PV=o(r^3)$; a random $P$ has $V\approx r^3/8$.
+
+%----------------------------------------------------------------------------
+\subsection{Cryptanalytic framing: dense 2-XOR, parity checks and certificates}\label{sec:sbox-crypto}
+Read $A_{ij}=(-1)^{a_{ij}}$. Then $M(A)$ is the best bias of the complete $2$-XOR system $\{x_i+x_j=a_{ij}\}_{i<j}$:
+$\tfrac12x^\top Ax=\#\text{satisfied}-\#\text{violated}$. Equivalently, it is the decoding radius of the cut code of $K_n$ (the covering-radius
+formulation of Section~\ref{sec:intro}), whose dual is the cycle space. The weight-$3$ parity checks are triangles, with check values given by the two-graph. In
+iterative (Gallager-type) decoding, the first-round vote on the bit $ij$ from all triangles is $(A^2)_{ij}$.
+
+\begin{proposition}[triangle parity checks]\label{prop:sbox-triangle}
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $A$ is a conference matrix if and only if every first-round triangle vote vanishes. The total vote energy is
+  $\sum_{i\ne j}(A^2)_{ij}^2=\|A^2-dI\|_F^2$. For a uniformly random diagonal sign matrix $\Theta$ (a random ``round key''),
+  $\E(A\Theta A)_{ij}^2=n-2$ for $i\ne j$.
+\item For every $y\in\{\pm1\}^n$, $y^\top(A^2-dI)y\ge(y^\top Ay)^2/n-nd$. So if $M(A)=cn^{3/2}$ with $c>\tfrac12$, the votes
+  carry signal at least $(4c^2-1)n^2$ along an optimal cut.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(i) $(A^2)_{ii}=d$ always, and $(A\Theta A)_{ij}=\sum_kA_{ik}\Theta_kA_{kj}$ has $n-2$ independent terms of modulus $1$.
+(ii) $y^\top A^2y=\|Ay\|^2\ge(y^\top Ay)^2/\|y\|^2$, and $(2M)^2/n-nd\ge(4c^2-1)n^2$.
+\end{proof}
+So $c=\tfrac12$ is exactly where weight-$3$ checks start to carry information about the best cut. Stability then reads:
+``$c\le\tfrac12+\varepsilon$ forces the triangle checks to carry $o(n^3)$ total information.'' Proposition~\ref{prop:sbox-triangle}
+proves only the easy direction. The converse is decoding from adversarial noise, which iterative-decoding theory does
+not supply.
+
+\begin{proposition}[cycle-packing witnesses are useless]\label{prop:sbox-cycles}
+If $A$ has $\nu$ edge-disjoint frustrated cycles (product of entries $-1$), then $\tfrac12x^\top Ax\le N-2\nu$ for every
+$x$, where $N=\binom n2$. Since $\nu\le N/3$, such a witness never certifies $\tfrac12x^\top Ax\le N/3$, far above the
+$n^{3/2}$ scale, and it bounds only one sign.
+\end{proposition}
+\begin{proof}
+Each frustrated cycle contains an edge with $A_{ij}x_ix_j=-1$, and $\tfrac12x^\top Ax=N-2\#\{i<j:A_{ij}x_ix_j=-1\}$.
+\end{proof}
+Fractional versions are cycle inequalities, which follow from the triangle inequalities on $K_n$. The matrix
+$X=I+C/\sqrt d$ of Proposition~\ref{prop:sosbarrier}(ii) satisfies these for $n\ge10$, since $|X_{ij}|=1/\sqrt d\le\tfrac13$,
+so fractional witnesses stop at the spectral value, as do the low-degree certificates of
+Proposition~\ref{prop:sosbarrier}. The same holds in the Haar orthogonal model (Proposition~\ref{prop:ex-haar}), where
+$c\approx0.4841<\tfrac12$ is true. There the only argument known to prove
+$c<\tfrac12$ is counting (a first-moment or Gilbert--Varshamov bound). For an explicit matrix, the counting certificate
+takes the following form.
+
+\begin{proposition}[first-moment certificate]\label{prop:sbox-HS}
+Let $U$ be an $n\times\frac n2$ matrix whose orthonormal columns span $E_-$ (so $UU^\top=P_-$), with rows
+$b_1,\dots,b_n\in\R^{n/2}$. For $\lambda>0$,
+\[
+  2^{-n}\sum_{x\in\{\pm1\}^n}e^{-\lambda\|P_-x\|^2}=\E_{g\sim N(0,I_{n/2})}\prod_{i=1}^n\cos\bigl(\sqrt{2\lambda}\,\langle b_i,g\rangle\bigr).
+\]
+Hence $D_-(C)>tn$ whenever the right side is below $2^{-n}e^{-\lambda tn}$ for some $\lambda>0$.
+\end{proposition}
+\begin{proof}
+$\|P_-x\|^2=\|U^\top x\|^2$ and $e^{-\|z\|^2/2}=\E_ge^{i\langle z,g\rangle}$ with $z=\sqrt{2\lambda}U^\top x$. Averaging
+$e^{i\sqrt{2\lambda}\sum_ix_i\langle b_i,g\rangle}$ over $x$ coordinatewise gives the product. The left side is at least
+$2^{-n}e^{-\lambda D_-(C)}$.
+\end{proof}
+The right side is large when the analysis vector $(\langle b_i,g\rangle)_i$ comes close to the lattice
+$(\pi/\sqrt{2\lambda})\mathbb Z^n$ on a sizeable Gaussian set, a smoothing-type quantity. For Paley matrices it cannot be
+small, by Theorem~\ref{thm:korobov}. For a hypothetical family with $c<\tfrac12$, Proposition~\ref{prop:sbox-HS} is the statement
+to prove. Linear cryptanalysis, fast correlation attacks, LPN and the Legendre PRF supply vocabulary for these
+quantities (hulls, piling-up, which is the Fourier side of the Bohr products) but no existence theorems. Every transfer
+from this side that we found is a barrier for the direction $c<\tfrac12$.
+
+\paragraph{Summary and outlook.} The S-box dictionary explains three features of the central question. Dyadic structure is
+too rigid to go below $\tfrac12$, because Walsh characters are Boolean eigenvectors. Multipliers, the tool that classifies
+planar functions, are exactly what makes CC provable for Paley-type partial difference sets, and the abelian case of CC now
+reduces to the multiplier-poor case and a twisted pattern lemma (Remark~\ref{rem:sbox-R1}). And the counting identities of
+S-box theory cap structured near-optima at $e^{O(k\log q)}n$, while their integrality arguments stop at the pointwise bounds of
+Section~\ref{sec:conf-switch}. What the dictionary leaves open is the count of self-dual bent functions, which decides the
+Sylvester landscape (Proposition~\ref{prop:sbox-sdbent}), and any existence theorem in the direction $c<\tfrac12$: every transfer
+we found from cryptanalysis is a barrier for that direction. These questions are collected with the others in
+Section~\ref{sec:open}.
+

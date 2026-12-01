@@ -1,0 +1,680 @@
+%============================================================================
+\section{Existence of the limit, stability and the landscape}\label{sec:existence}
+%============================================================================
+Sections~\ref{sec:rounding}--\ref{sec:conf} leave the bounds $\Vbest\le\liminf c_n\le\limsup c_n\le\tfrac12$, and show that
+the explicit extremal families reach $\tfrac12$. This section asks what the sequence as a whole does, and what any proof
+about it must contain: whether $c_n$ converges; whether near-minimisers must resemble the extremal matrices (stability); and
+how the optimisation landscape of an extremal matrix decides whether a small random perturbation of it goes below $\tfrac12$.
+The answers turn the question $\liminf c_n<\tfrac12$ into a precise inverse theorem for Paley near-optima
+(Theorem~\ref{thm:ex-R}). The results are stated for $c_n$. The monotonicity and Tauberian results of
+Section~\ref{sec:ex-exist} hold verbatim for the bilinear sequence (Remark~\ref{rem:ex-sinlog}), and the stability and
+landscape results apply along the extremal families. We write $c(A)=M(A)/n^{3/2}$, $\|B\|_{\infty\to1}=\max_{x,y\in\{\pm1\}^n}x^\top
+By$, and $\nu_A$ for the spectral law of $W=A/\sqrt d$; $D_\pm$, $D$ and CC are as in \eqref{eq:Ddef} and
+Conjecture~\ref{conj:CC}.
+
+The main conclusions are these.
+\begin{enumerate}[label=(\arabic*),leftmargin=*]
+\item Existence of $\lim c_n$ is equivalent to Ces\`aro or Abel convergence, and to near-minimisers occurring along
+  ratio-dense sets of orders. It follows from $\liminf c_n=\tfrac12$ (Theorem~\ref{thm:ex-taub}). Ceilings of entrywise
+  lifts and of gluings never certify a value below $\tfrac12$ (Theorem~\ref{thm:ex-E2}, Proposition~\ref{prop:ex-glue}).
+\item Random entry flips change $M$ by $O(\sqrt\eps)\,n^{3/2}$ but move the spectrum by order $\eps$
+  (Theorem~\ref{thm:ex-P}). So every spectral stability statement for near-minimisers already implies
+  $\liminf c_n=\tfrac12$ (Corollary~\ref{cor:ex-S}); a stability step must be stated in the cut norm. Every argument that is
+  also valid for the random orthogonal model is capped at $\sqrt{15}/8$ (Proposition~\ref{prop:ex-haar}), so the Boolean
+  structure must enter.
+\item On flips of conference matrices, the effect of noise on $c$ is decided by the geometry of the near-optimal set:
+  rigid landscapes lose (Theorem~\ref{thm:ex-I}), and exponentially many separated near-optima produce a gain
+  (Theorem~\ref{thm:ex-J}). Paley landscapes are flat in a strong sense but thin (Theorem~\ref{thm:ex-F}). A linear inverse theorem for Paley near-optima
+  would give $\liminf c_n<\tfrac12$ (Theorem~\ref{thm:ex-R}).
+\end{enumerate}
+Tables~\ref{tab:ex-equiv} and \ref{tab:ex-barriers} collect the equivalent forms, the one-way reductions and the
+barriers.
+
+\subsection{Existence of the limit}\label{sec:ex-exist}
+\begin{lemma}[monotonicity]\label{lem:ex-mono}
+For every $n$, $M_n\le M_{n+1}\le M_n+n$. Consequently $c_m\ge(n/m)^{3/2}c_n$ for $m\ge n$.
+\end{lemma}
+\begin{proof}
+Let $A\in\cA_{n+1}$ and let $B\in\cA_n$ be the principal submatrix on the first $n$ indices, with last column $a$.
+For $x\in\{\pm1\}^n$ and $s=\pm1$, $Q_A(x,s)=Q_B(x)+s\,a^\top x$, so $\max_s|Q_A(x,s)|\ge|Q_B(x)|$, and $M(A)\ge M(B)\ge M_n$.
+Conversely, bordering a minimiser of order $n$ by any $\pm1$ row changes each $Q$ by at most $|a^\top x|\le n$.
+\end{proof}
+
+\begin{theorem}[Tauberian equivalences]\label{thm:ex-taub}
+The following are equivalent.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $c_n$ converges.
+\item For every $\eps>0$ there are $N_1<N_2<\cdots$ with $N_{l+1}/N_l\to1$ and $\limsup_lc_{N_l}\le\liminf_nc_n+\eps$.
+\item The Ces\`aro means $\frac1N\sum_{n\le N}c_n$ converge.
+\item The Abel means $(1-r)\sum_{n\ge1}c_nr^n$ converge as $r\uparrow1$.
+\end{enumerate}
+Moreover $\liminf c_n$ and $\limsup c_n$ are attained along every sequence $N_l$ with $N_{l+1}/N_l\to1$, the set of limit
+points of $(c_n)$ is the interval $[\liminf c_n,\limsup c_n]$, and $\liminf c_n=\tfrac12$ implies that $c_n\to\tfrac12$.
+\end{theorem}
+\begin{proof}
+(b)$\Rightarrow$(a). For $N_l\le N\le N_{l+1}$, Lemma~\ref{lem:ex-mono} gives $c_N\le c_{N_{l+1}}(N_{l+1}/N)^{3/2}$, so
+$\limsup c_N\le\liminf c_n+\eps$. The converse, and (a)$\Rightarrow$(c),(d), are standard.
+
+(c)$\Rightarrow$(a). Let the Ces\`aro means tend to $L$ and fix $\lambda>1$. The block means
+$\mu_N(\lambda)=\sum_{N<m\le\lambda N}c_m/(\lfloor\lambda N\rfloor-N)$ also tend to $L$. For $N<m\le\lambda N$,
+Lemma~\ref{lem:ex-mono} gives $c_m\ge\lambda^{-3/2}c_N$, hence $c_N\le\lambda^{3/2}\mu_N(\lambda)$. For $N/\lambda<m\le N$ it
+gives $c_N\ge\lambda^{-3/2}c_m$, hence $c_N\ge\lambda^{-3/2}\mu_{\lceil N/\lambda\rceil}(\lambda)+o(1)$. Thus
+$\lambda^{-3/2}L\le\liminf c_N\le\limsup c_N\le\lambda^{3/2}L$, and $\lambda\downarrow1$ gives the claim.
+
+(d)$\Rightarrow$(a). By Lemma~\ref{lem:ex-mono} and $1-(1-u)^{3/2}\le\tfrac32u$,
+$(n+1)(c_{n+1}-c_n)\ge-\tfrac32c_n\ge-\tfrac34-o(1)$, since $c_n\le\tfrac12+o(1)$; and $c_n$ is bounded for all $n$ (by
+$1.21$, using principal submatrices of Sylvester matrices as in Proposition~\ref{prop:ex-slow}). So $n(c_n-c_{n-1})$ is
+bounded below. By the one-sided
+Tauberian theorem of Hardy and Littlewood \cite{existence_Hardy1949,existence_Korevaar2004}, Abel convergence then
+implies convergence.
+
+For the last statements: the squeeze in (b)$\Rightarrow$(a) shows that $\limsup$ and $\liminf$ are attained along any
+ratio-dense sequence, and $c_{n+1}-c_n\to0$ (Lemma~\ref{lem:ex-mono}) makes the limit set an interval. Paley matrices of
+orders $p+1$, $p\equiv1\pmod4$ prime, have $c\le\tfrac12$ and these orders are ratio-dense by the prime number theorem in
+progressions. So (b) holds whenever $\liminf c_n=\tfrac12$.
+\end{proof}
+
+\begin{proposition}[slow variation]\label{prop:ex-slow}
+For all $n,k\ge1$,
+\[
+  c_{n+k}-c_n\le\sqrt{2k/n}+1.21\,k/n,\qquad c_n-c_{n+k}\le\tfrac32c_n\,k/n .
+\]
+Asymptotically, $c_{n+k}-c_n\le(1+o(1))(\sqrt{nk}+k/2)/(n+k)$ as $n\to\infty$, uniformly in $k$.
+\end{proposition}
+\begin{proof}
+Put $N=n+k$ and let $h\in[N,2N)$ be a power of $2$, with $H$ the symmetric Sylvester Hadamard matrix of order $h$, so
+$\|H\|=\sqrt h$. Pick disjoint $S_1,S_2\subseteq[h]$ with $|S_1|=n$, $|S_2|=k$, let $V=H[S_1,S_2]$ and
+$A'=H[S_2,S_2]-\diag H[S_2,S_2]\in\cA_k$. For a minimiser $A$ of order $n$ let
+$B=\bigl(\begin{smallmatrix}A&V\\V^\top&A'\end{smallmatrix}\bigr)\in\cA_N$. Then
+$Q_B(x,y)=Q_A(x)+x^\top Vy+Q_{A'}(y)$, with $|x^\top Vy|\le\sqrt h\sqrt{nk}$ and
+$|Q_{A'}(y)|\le\tfrac12(k\sqrt h+k)$. So $M_N\le M_n+\sqrt h(\sqrt{nk}+k/2)+k/2$. Dividing by $N^{3/2}$ and using
+$h<2N$, $\sqrt{nk}/N\le\sqrt{k/n}$ and $\tfrac1{\sqrt2}+\tfrac12<1.21$ gives the first bound. The second is
+Lemma~\ref{lem:ex-mono} with $1-(1+u)^{-3/2}\le\tfrac32u$. For the asymptotic form replace $H$ by a Paley conference matrix
+of order $p+1\ge N$ with $p\sim N$ (prime number theorem in progressions); its core has zero diagonal, so the last
+$k/2$ disappears.
+\end{proof}
+
+Lemma~\ref{lem:ex-mono} alone gives $c_m-c_n\to0$ only for $m-n=o(\sqrt n)$; Proposition~\ref{prop:ex-slow} gives it on the
+whole ratio scale $m/n\to1$. It does not give existence.
+
+\begin{remark}[what the constraints cannot do]\label{rem:ex-sinlog}
+The sequence $c_n=L+a\sin\log n$ with $L=0.453$, $a=0.047$ lies in $[\Vbest,\tfrac12]$, satisfies
+Proposition~\ref{prop:ex-slow}, and has $n^{3/2}c_n$ nondecreasing and of increments at most $n$ (the derivative of
+$t^{3/2}(L+a\sin\log t)$ is at least $t^{1/2}(\tfrac32(L-a)-a)>0$). Its logarithmic means converge to $L$, but it does not
+converge. So logarithmic summability, monotonicity and slow variation together cannot prove existence. Every route we
+know reduces to Theorem~\ref{thm:ex-taub}(b): near-minimisers must exist along ratio-dense orders. This holds for free if
+$\liminf c_n=\tfrac12$ and otherwise essentially requires identifying the extremisers. Both statements of
+Proposition~\ref{prop:ex-slow} and Theorem~\ref{thm:ex-taub} hold verbatim for the Gale--Berlekamp minimum
+$\min_A\max_{x,y}x^\top Ay$ over $\pm1$ matrices, for which existence of the limit also appears to be open
+\cite{Dumitrescu2024}.
+\end{remark}
+
+\begin{remark}[topologies]\label{rem:ex-topology}
+$|c(A)-c(A')|\le\tfrac12\|A-A'\|_{\infty\to1}/n^{3/2}$, since $|Q_A(x)-Q_{A'}(x)|=\tfrac12|x^\top(A-A')x|$. So $c$ is
+$\tfrac12$-Lipschitz in the cut norm at scale $n^{3/2}$. It is not continuous for weak convergence of the spectral law: replacing a principal block of size
+$\lceil2n^{3/4}\rceil$ of a conference matrix by all $+1$ entries is a perturbation of rank $o(n)$, so the spectral law
+still tends to $\tfrac12(\delta_{-1}+\delta_1)$, while $c\ge2-o(1)$ (put $+1$ on the block and choose the other signs so
+that the remaining terms are $O(n)$ and the cross term is nonnegative). Theorem~\ref{thm:ex-P} below gives the opposite
+phenomenon: $c$ nearly unchanged while the spectrum moves.
+\end{remark}
+
+\subsection{Lifts beyond linear, and gluing}\label{sec:ex-lifts}
+Section~\ref{sec:lifts} showed that ceilings of linear lifts never fall below $\tfrac12$. Two natural extensions are
+entrywise lifts, where each sign of $A$ selects a gadget, and gluing of two matrices along a cross block.
+
+\begin{definition}[entrywise lift]\label{def:ex-entry}
+Let $A\in\cA_n$, let $P^+,P^-$ be symmetric $m\times m$ matrices with all entries $\pm1$, and let $G_1,\dots,G_n\in\cA_m$.
+Put $L_{(i,a),(j,b)}=(P^{A_{ij}})_{ab}$ for $i\ne j$ and $L_{(i,a),(i,b)}=(G_i)_{ab}$. Let $S=\tfrac12(P^++P^-)$,
+$T=\tfrac12(P^+-P^-)$; these have entries in $\{0,\pm1\}$ and complementary supports. Let $\delta$ be the density of the
+support of $S$, $\lambda_T=\|T\|$, $\lambda_S=\|S\|$, $t=\lambda_T/\sqrt m$ and $\sigma=\lambda_S/\sqrt m$.
+\end{definition}
+Linear lifts are the case $S=0$. Since $\|T\|_F^2=(1-\delta)m^2$ and $\|S\|_F^2=\delta m^2$, we have $t\ge\sqrt{1-\delta}$
+and $\sigma\ge\sqrt\delta$. For $X\in\{\pm1\}^{n\times m}$ with rows $X_i$, the block structure gives
+\begin{equation}\label{eq:ex-entry}
+  Q_L(X)=\tfrac12\tr\bigl(A\,XTX^\top\bigr)+\tfrac12\tr\bigl((J-I)\,XSX^\top\bigr)+\sum_iQ_{G_i}(X_i).
+\end{equation}
+For symmetric $B$ and $Y\in\mathrm{CUT}_n$ let $f_B(Y)=\max\{\tfrac12\tr B(P-N):P,N\succeq0,\ P+N=Y\}$, so that
+$R_{\rm cut}(B)=\max_{Y\in\mathrm{CUT}_n}f_B(Y)$.
+
+\begin{theorem}[joint ceiling]\label{thm:ex-E1}
+For every entrywise lift,
+\[
+  M(L)\le m\,R_3+\sum_iM(G_i),\qquad R_3:=\max_{Y\in\mathrm{CUT}_n}\bigl[\lambda_Tf_A(Y)+\lambda_Sf_{J-I}(Y)\bigr],
+\]
+and $R_{\rm cut}(J-I)=\tfrac12n(n-1)$.
+\end{theorem}
+\begin{proof}
+Fix $X$ and $Y=XX^\top/m\in\mathrm{CUT}_n$. Write $T=T_+-T_-$ with $T_\pm\succeq0$, $|T|=T_++T_-\preceq\lambda_TI$, and put
+$\Delta=X(\lambda_TI-|T|)X^\top/(\lambda_Tm)\succeq0$, $P=XT_+X^\top/(\lambda_Tm)+\Delta/2$, $N=XT_-X^\top/(\lambda_Tm)+\Delta/2$.
+Then $P,N\succeq0$, $P+N=Y$ and $P-N=XTX^\top/(\lambda_Tm)$, so $\tfrac12\tr(AXTX^\top)\le\lambda_Tm\,f_A(Y)$, as in
+Theorem~\ref{thm:ceiling}. The same construction for $S$, with the same $Y$, bounds the second term of \eqref{eq:ex-entry}.
+Since $f_B=f_{-B}$, the bound holds in absolute value. For $R_{\rm cut}(J-I)$: $Y=J$ gives $f_{J-I}(J)=\tfrac12n(n-1)$, and
+$Z=I+(n-2)J/n$ satisfies $Z\pm(J-I)\succeq0$ with $\max_xx^\top Zx=n(n-1)$, so \eqref{eq:rcutdual} gives the reverse bound.
+\end{proof}
+
+$R_3$ is the best ceiling that sees the gadgets only through $(\lambda_T,\lambda_S)$, as $\lambda mR_{\rm cut}$ is for
+Theorem~\ref{thm:ceiling} (sketch: block-diagonal gadgets built from a finite net of pairs $(B_1,B_2)$ with
+$\|B_1\|\le\lambda_T$, $\|B_2\|\le\lambda_S$ realise it in the real relaxation).
+
+\begin{theorem}[no entrywise ceiling below $\tfrac12$]\label{thm:ex-E2}
+Let $u=n^{-1/2}$ and $\tau=R_3/(n^{3/2}\sqrt m)$, so that $c(L)\le\tau+\max_ic(G_i)/\sqrt n$. For every $A\in\cA_n$
+($n\ge2$), every gadget pair and every $\delta\in[0,1]$,
+\[
+  \tau\;\ge\;\max\Bigl(t\,\frac{R_{\rm cut}(A)}{n^{3/2}},\ \sigma\,\tfrac12\sqrt n(1-u^2)\Bigr)\;\ge\;
+  \max\Bigl(\sqrt{1-\delta}\,\tfrac12\sqrt{1-u^2},\ \sqrt\delta\,\frac{1-u^2}{2u}\Bigr)\;\ge\;\tfrac12(1-u^2).
+\]
+Consequently every bound on $\limsup c_N$ obtained from Theorem~\ref{thm:ex-E1} and monotonicity is at least
+$\tau/(1-u)\ge\tfrac12(1+n^{-1/2})>\tfrac12$.
+\end{theorem}
+\begin{proof}
+Both $f$'s are nonnegative, so $R_3\ge\lambda_TR_{\rm cut}(A)$ and $R_3\ge\lambda_S\cdot\tfrac12n(n-1)$. Then use
+$t\ge\sqrt{1-\delta}$, $\sigma\ge\sqrt\delta$ and $R_{\rm cut}(A)\ge\tfrac12n\sqrt d$ (Theorem~\ref{thm:rcut}). The first
+branch decreases in $\delta$ and the second increases; they meet at $\delta=u^2$, where both equal $\tfrac12(1-u^2)$. For
+the last claim argue as in Corollary~\ref{cor:nolift}: with $c(G_i)\ge c_m$ and the $\limsup$ attained along ratio-dense
+orders, $\ell\le\tau+\ell u$, i.e.\ $\ell\le\tau/(1-u)$.
+\end{proof}
+The extra freedom $S\ne0$ lowers the linear-lift floor $\tfrac12(\sqrt n+1)/\sqrt{n-1}$ of Corollary~\ref{cor:nolift}
+by the factor $\sqrt{(n-1)/n}$ and no more. The penalty comes from $Y=J$, i.e.\ $X=\mathbf 1y^\top$, where
+$Q_L=\tfrac12y^\top(aT+n(n-1)S)y+\sum_iQ_{G_i}(y)$ with $a=\mathbf 1^\top A\mathbf 1$. The same configuration bounds the lift
+values from below, $c(L)\ge(1-\tfrac1n)\sqrt n\,c(S)-t|Q_A(\mathbf 1)|/n^{3/2}-\max_ic(G_i)/\sqrt n$ with
+$c(S)=\max_y\tfrac12|y^\top Sy|/m^{3/2}$, and it shows that even the finest relaxation keeping only $XX^\top/m\in\mathrm{CUT}_n$
+(real $X$) needs $\delta<(\sqrt n+1)^{-2}$ to certify a value below $\tfrac12$, because $\|aT+n(n-1)S\|\ge n(n-1)\sqrt{\delta m}$.
+Whether such a spectrum-aware relaxation can go below $\tfrac12$ in that regime is open; for $S=0$ this is the open
+spectral form of Corollary~\ref{cor:nolift}.
+
+\begin{proposition}[gluing]\label{prop:ex-glue}
+Let $A,A'\in\cA_n$, $B\in\{\pm1\}^{n\times n}$ and $G=\bigl(\begin{smallmatrix}A&B\\B^\top&A'\end{smallmatrix}\bigr)$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $M(G)=\max_{x,y}\bigl(|Q_A(x)+Q_{A'}(y)|+|x^\top By|\bigr)$.
+\item If $A,A'$ are fixed and $B$ is uniformly random, then with probability $1-o(1)$,
+  $c(G)\ge2^{-3/2}\bigl(c(A)+\sqrt{2/\pi}\bigr)-o(1)$. This exceeds $c(A)$ whenever
+  $c(A)<\sqrt{2/\pi}/(2\sqrt2-1)=0.4364$.
+\item Let $\hat B=\bigl(\begin{smallmatrix}0&B\\B^\top&0\end{smallmatrix}\bigr)$ and
+  $R_{\rm glue}(G)=\max_{Y\in\mathrm{CUT}_{2n}}[f_{A\oplus A'}(Y)+f_{\hat B}(Y)]$. Then $M(G)\le R_{\rm glue}(G)$ and
+  $R_{\rm glue}(G)\ge R_{\rm cut}(G)\ge\tfrac12(2n)\sqrt{2n-1}$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(i) $Q_G(x,\pm y)=Q_A(x)+Q_{A'}(y)\pm x^\top By$ and $\max(|a+b|,|a-b|)=|a|+|b|$.
+(ii) Let $|Q_A(x^*)|=M(A)$ and $h=B^\top x^*$. Its coordinates are independent sums of $n$ Rademacher signs, so
+$\|h\|_1=(\sqrt{2/\pi}+o(1))n^{3/2}$ with high probability, and $y=\sgn h$ (ties broken by fair coins) is uniform on $\{\pm1\}^n$ and independent of
+$A'$. Since $\E Q_{A'}(y)^2=\binom n2$, $|Q_{A'}(y)|=o(n^{3/2})$ with high probability. Now apply (i) at $(x^*,y)$.
+(iii) By (i), $M(G)=\max_z[f_{A\oplus A'}(zz^\top)+f_{\hat B}(zz^\top)]$, because $f_B(zz^\top)=|Q_B(z)|$. Since
+$f_B(Y)=\tfrac12\|Y^{1/2}BY^{1/2}\|_*$ is subadditive in $B$ and $G=(A\oplus A')+\hat B$, $R_{\rm glue}\ge R_{\rm cut}(G)$;
+then apply Theorem~\ref{thm:rcut} to $G\in\cA_{2n}$.
+\end{proof}
+So a gluing ceiling of $R_{\rm cut}$ type can certify $c_{2n}\le c_n+o(1)$ only if $c_n\ge\tfrac12-o(1)$, and then existence
+is already known; the same holds for entrywise lifts by Theorem~\ref{thm:ex-E2}. If the halves are known only through
+$M(A),M(A')\le M_n$, the worst case (switch $A=A'$ so that its maximiser meets that of $x^\top By$) gives the recursion
+$c_{2n}\le2^{-3/2}(2c_n+\sqrt{2/\pi}+o(1))$, with fixed point $0.963$. A useful gluing must anti-align the maximisers of $A'$
+with the fields $B^\top x$; such gluings exist along a sequence if and only if some near-minimisers of order $2n$ have both
+halves near-minimisers of order $n$. We know no obstruction to this.
+
+\subsection{Stability}\label{sec:ex-stab}
+A natural plan for $\liminf c_n=\tfrac12$ is ``CC plus stability'': near-minimisers are close to conference matrices, and
+conference matrices have $c=\tfrac12-o(1)$. We show that in any spectral form the stability step already contains the
+whole problem.
+
+For $A\in\cA_n$ and $0<\eps\le\tfrac14$, the \emph{$\eps$-flip} $A'\in\cA_n$ is obtained by changing the sign of each
+symmetric pair $\{i,j\}$ independently with probability $\eps$. Put $m=1-2\eps$, $\eps'=\eps(1-\eps)$,
+$N_{ij}=\mathbf 1[\text{$\{i,j\}$ flipped}]-\eps$, and $S_4(A)=\|A^2-dI\|_F^2=d^2\sum_k(\mu_k^2-1)^2$, which vanishes exactly
+for conference matrices. Then
+\begin{equation}\label{eq:ex-flip}
+  Q_{A'}(x)=m\,Q_A(x)-X(x),\qquad X(x)=2\sum_{i<j}a_{ij}N_{ij}x_ix_j .
+\end{equation}
+
+\begin{theorem}[random flips are cut-small and spectrally large]\label{thm:ex-P}
+Let $0<\eps\le\tfrac14$, $\gamma>0$ and $n\ge7$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item Uniformly in $A\in\cA_n$, $\Prob\bigl[M(A')>(1-2\eps)M(A)+2(1+\gamma)\sqrt{\eps'\log2}\,n^{3/2}\bigr]\to0$ exponentially in $n$.
+\item $\E S_4(A')=m^4S_4(A)+n(n-1)(n-2)(1-m^4)$ exactly. If $M(A)\le n^{3/2}$, then
+  $\Var S_4(A')\le1344\,\eps\,n^{11/2}$ and
+  $\Prob\bigl[S_4(A')<(4\eps-12\eps^2)n(n-1)(n-2)\bigr]\le5376/(\eps\sqrt n)$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(i) $X(x)$ is a sum of independent centred terms bounded by $2$, with total variance $V=2\eps'n(n-1)$. By Bernstein's
+inequality \cite{BoucheronLugosiMassart2013}, $\Prob(|X(x)|\ge\tau n^{3/2})\le2\exp\bigl(-n\tau^2/(4\eps'+\tfrac43\tau
+n^{-1/2})\bigr)$. A union bound over the $2^{n-1}$ vectors $x$ modulo $\pm$ succeeds for $\tau=2(1+\gamma)\sqrt{\eps'\log2}$,
+and $M(A')\le mM(A)+\max_x|X(x)|$ by \eqref{eq:ex-flip}.
+
+(ii) For $i\ne j$, $(A'^2)_{ij}=\sum_{k\ne i,j}a_{ik}a_{kj}s_{ik}s_{kj}$ with flip signs $s=m-2N$. Different $k$ use
+disjoint pairs, so the summands are independent with mean $m^2a_{ik}a_{kj}$ and variance $1-m^4$; this gives the mean.
+Flipping one pair $\{k,l\}$ changes only the entries $(A'^2)_{kj},(A'^2)_{lj}$ ($j\ne k,l$) and their transposes, each by
+$\pm2$, so the change of $S_4$ satisfies $\Delta^2\le192\bigl(n(R_k+R_l)+4n^2\bigr)$ with
+$R_k=\sum_{j\ne k}(A'^2)_{kj}^2$. A resampled pair differs with probability $2\eps'$, so the Efron--Stein inequality
+\ref{T:es} gives $\Var S_4(A')\le192\eps\,(n^2\E S_4(A')+2n^4)$. Finally $\E S_4(A')\le S_4(A)+n^3$ and
+$S_4(A)\le\tr A^4\le4ndM(A)\le4n^{7/2}$ (Remark~\ref{rem:sharp}(ii)). For $n\ge7$ and $\eps\le\tfrac14$ the mean is at least
+$\eps n^3$, and Chebyshev's inequality at half the mean gives the last bound.
+\end{proof}
+At $n=402$ the exact mean formula agrees with the sample mean over $20$ flips of the Paley matrix to within $0.2\%$, and the
+spectrum of $W'$ is close to the free convolution of $(1-2\eps)\nu_A$ with a semicircle of radius $4\sqrt{\eps'}$
+(numerical).
+
+\begin{corollary}[spectral stability is the whole problem]\label{cor:ex-S}
+Consider the statement
+\begin{itemize}
+\item[\textup{(S$_F$)}] for every $\eta>0$ there are $\eps>0$ and $n_0$ such that $A\in\cA_n$, $n\ge n_0$ and
+  $c(A)\le\tfrac12+\eps$ imply $S_4(A)\le\eta n^3$.
+\end{itemize}
+Then \textup{(S$_F$)} implies $\liminf c_n=\tfrac12$.
+\end{corollary}
+\begin{proof}
+Suppose $c_n\le\tfrac12-\delta$ for infinitely many $n$, with minimisers $A_n$. Choose $\eps_0\le\tfrac1{20}$ and $\gamma$
+with $2(1+\gamma)\sqrt{\eps_0\log2}<\delta/2$. By Theorem~\ref{thm:ex-P}, for large such $n$ some flip $A'_n\in\cA_n$ has
+$c(A'_n)\le(1-2\eps_0)(\tfrac12-\delta)+\delta/2+o(1)<\tfrac12$ and $S_4(A'_n)\ge3\eps_0n^3$. With $\eta=2\eps_0$ this
+contradicts \textup{(S$_F$)}.
+\end{proof}
+The same conclusion holds for the weak form, with conclusion $\int\min(1,(|\mu|-1)^2)\,d\nu_A\le\eta$, and for the
+contrapositive form ``a spread spectrum forces $c\ge\tfrac12+\delta$'' (proof sketch, conditional on the norm bounds and
+concentration for random symmetric matrices with independent bounded entries
+\cite{existence_FurediKomlos1981,existence_Vu2007,existence_AlonKrivelevichVu2002}: for $\eps\le\tfrac1{64}$, flips of a
+matrix with outlier variance at most $\eps/100$ beyond $|\mu|=3$ have spectral distance at least $\eps/40$). So ``CC $+$
+spectral stability'' is not a reduction: spectral stability alone implies $\liminf c_n=\tfrac12$, hence CC. Flips are
+small in the cut norm, $\|A'-(1-2\eps)A\|_{\infty\to1}=O(\sqrt\eps)\,n^{3/2}$, but the spectrum is not continuous in that
+norm, and every exact constraint on admissible matrices (zero diagonal, $W\circ W=(J-I)/d$, $(W^2)_{ii}=1$, the parity of
+$Q$) survives flips.
+
+\begin{corollary}[quadratic rate barrier]\label{cor:ex-R}
+Let $\eta$ be any function such that, for all large $n$, $A\in\cA_n$ and $c(A)\le\tfrac12+t$ imply $S_4(A)\le\eta(t)n^3$.
+Then $\eta(t)\ge2.88\,t^2$ for all sufficiently small $t>0$.
+\end{corollary}
+\begin{proof}
+Apply Theorem~\ref{thm:ex-P} to a conference family ($c\le\tfrac12$, $S_4=0$). With high probability
+$c(A')\le\tfrac12-\eps+2(1+\gamma)\sqrt{\eps\log2}$, and by Chebyshev with the exact mean,
+$S_4(A')\ge(1-\gamma)(8\eps-24\eps^2)n^3$. With $t=2(1+\gamma)\sqrt{\eps\log 2}$ this gives
+$\eta(t)\ge(1-\gamma)8\eps(1-3\eps)\ge(1-O(\gamma+t^2))\,t^2\cdot8/(4\log2)$, and $8/(4\log2)=2.885$.
+\end{proof}
+The planted block of Remark~\ref{rem:sharp}(i) independently forces $\eta(t)\gtrsim t^2$. The symplectic two-graphs of
+order $4^m$, with $c=\tfrac12(1+2^{-m})$ and spectral distance of order $4^{-m}$ to the conference law, attain the quadratic
+rate.
+
+\begin{remark}[the viable form]\label{rem:ex-Scut}
+Since $c$ is $\tfrac12$-Lipschitz in the cut norm, a statement of the form
+\begin{itemize}
+\item[\textup{(S$_{\rm cut}$)}] for every $\delta>0$ there is $\eps>0$ such that $c(A)\le\tfrac12+\eps$ implies
+  $\|A-X\|_{\infty\to1}\le\delta n^{3/2}$ for some $X\in\mathcal X_n$,
+\end{itemize}
+together with $c\ge\tfrac12-o(1)$ on $\mathcal X$, implies $\liminf c_n=\tfrac12$. Theorem~\ref{thm:ex-P} is consistent with
+it. The class $\mathcal X$ cannot contain the scaled matrices $tC$ with $t<1$, and it must contain matrices of orders where no
+conference matrix exists, such as the symplectic two-graphs. A natural candidate is the set of matrices cut-close to an
+admissible $Y$ with $S_4(Y)=o(n^3)$. Identifying $\mathcal X$ is the precise form of the stability problem.
+\end{remark}
+
+\emph{What one-shot roundings see.} The Gaussian roundings available for every $A$ detect only the far spectral tail.
+
+\begin{theorem}[spectral tail bounds]\label{thm:ex-T}
+Let $A\in\cA_n$, $L>0$, $P=\mathbf 1[W>L]$ and $r=\operatorname{rank}P$. Then
+\[
+  2M(A)\ge\frac2\pi L^2\Bigl[\sqrt d\sum_{\mu_k>L}\mu_k-\bigl(\tfrac\pi2-1\bigr)L^2r\Bigr].
+\]
+Consequently, for $L\ge1$ with $0.571L<\sqrt d$, $F(L):=\frac1n\sum_{\mu_k>L}\mu_k\le\pi c(A)\sqrt{n/d}\,/\bigl(L^2(1-0.571L/\sqrt d)\bigr)$.
+If $c(A)\le1$, then uniformly in $L\ge1$,
+\[
+  \int_{|\mu|>L}\mu^2\,d\nu_A\le\frac{4\pi c(A)(1+O(n^{-1/4}))}{L},\qquad \#\{k:|\mu_k|>L\}\le\frac{2\pi c(A)\,n(1+o(1))}{L^3}.
+\]
+\end{theorem}
+\begin{proof}
+$P_{ii}=\sum_{\mu_k>L}v_k(i)^2\le L^{-2}(W^2)_{ii}=L^{-2}$, so $\Gamma=L^2P+(I-\diag(L^2P))$ is a correlation matrix with
+off-diagonal part $L^2P$. For $x=\sgn g$, $g\sim N(0,\Gamma)$, Sheppard's formula gives
+$\E x^\top Ax=\frac2\pi\sum_{i\ne j}a_{ij}\arcsin(L^2P_{ij})$. The linear part is $\frac2\pi L^2\tr(AP)=\frac2\pi
+L^2\sqrt d\sum_{\mu_k>L}\mu_k$. Since $|\arcsin u-u|\le(\tfrac\pi2-1)u^2$ on $[-1,1]$, the remainder is at most
+$\frac2\pi(\tfrac\pi2-1)L^4\|P\|_F^2=\frac2\pi(\tfrac\pi2-1)L^4r$. This proves the display, as $2M\ge\E x^\top Ax$. Since
+$\sum_{\mu_k>L}\mu_k\ge Lr$, the remainder is at most a fraction $(\tfrac\pi2-1)L/\sqrt d$ of the linear part, which gives the
+bound on $F$. For the integral, $\frac1n\sum_{\mu_k>L}\mu_k^2=LF(L)+\int_L^\infty F(s)\,ds$; by
+Corollary~\ref{cor:norms}, $F(s)=0$ for $s>3n^{1/4}$, and below that $F(s)\le\pi c(1+O(n^{-1/4}))/s^2$. Apply this to $A$ and
+$-A$. The count follows from $F(L)\ge L\cdot\#\{\mu_k>L\}/n$.
+\end{proof}
+So near-minimisers satisfy $\int_{|\mu|>L}\mu^2\,d\nu\le(2\pi+o(1))/L$ for every $L\ge1$, outliers included. At $L=1$ the
+bound is vacuous: as for every one-shot rounding with a spectral covariance, nothing below the edge $\pi/2$ is detected,
+whereas the spectra relevant to stability have edge $1+O(\sqrt\eps)$.
+
+\emph{The transitive class.} Call $A$ transitive if a group of signed permutation matrices commuting with $A$ acts
+transitively on the coordinates; Cayley sign matrices are the main case. Every spectral function $f(W)$ then has constant
+diagonal $\int f\,d\nu_A$. Theorem~\ref{thm:ex-P} does not apply inside this class, since flipping a symbol class changes
+$n$ entries coherently.
+
+\begin{theorem}[Boolean eigenbases]\label{thm:ex-E}
+Let $A$ be a Cayley sign matrix $A_{gh}=\phi(h-g)$ on an abelian group $G$ of exponent dividing $4$, or more generally any
+$A\in\cA_n$ with an orthogonal eigenbasis of $\pm1$ vectors. Then $M(A)=\tfrac12n\sqrt d\max_k|\mu_k|$. Hence
+$c(A)\le\tfrac12+\eps$ implies
+\[
+  \int(|\mu|-1)^2\,d\nu_A\le2\Bigl(1-\frac1{t_A}\Bigr)\le4\eps+O(1/n),\qquad t_A:=\frac{2M(A)}{n\sqrt d}\le(1+2\eps)\sqrt{n/d}.
+\]
+\end{theorem}
+\begin{proof}
+The formula for $M(A)$ is Proposition~\ref{prop:fr-hadamard}. Hence $|\mu|\ge\mu^2/t_A$ on the spectrum, so
+$\int|\mu|\,d\nu\ge1/t_A$ (as $\int\mu^2\,d\nu=1$), and $\int(|\mu|-1)^2\,d\nu=2-2\int|\mu|\,d\nu$.
+\end{proof}
+This is full spectral stability with a linear rate, matching Corollary~\ref{cor:ex-R}. Square-wave Boolean vectors on
+characters of order $3$, $6$ or $8$ of any group give only support bounds, $|\mu(\chi)|\le\tfrac54t_A$ and
+$|\mu(\chi)|\le\sqrt2\,t_A$, and nothing on groups with trivial abelianisation.
+
+The Boolean input is essential. Any argument whose hypotheses also hold for the random orthogonal model is capped below
+$\tfrac12$ at the conference law:
+\begin{proposition}[Haar cap]\label{prop:ex-haar}\label{prop:fr-haar}
+Let $n$ be even, and let $P$ be the orthogonal projection onto a uniformly random $n/2$-dimensional subspace of $\R^n$. Put
+$t^*=\tfrac12(1-\sqrt{15}/4)=0.0158770\ldots$. For every $\eps>0$,
+\[
+  \Prob\Bigl(\min_{x\in\{\pm1\}^n}\|Px\|^2\ge(t^*-\eps)n\Bigr)\to1 .
+\]
+Consequently, for the Haar orthogonal model $A=\sqrt d\,(2P-I)$ (symmetric, $A^2=dI$, spectrum $\pm\sqrt d$ with equal
+multiplicities), $\max_x\tfrac12|x^\top Ax|\le(\sqrt{15}/8+\eps)n^{3/2}$ with probability tending to $1$.
+\end{proposition}
+\begin{proof}
+For fixed $x$ with $\|x\|^2=n$, $\|Px\|^2/n$ has the $\mathrm{Beta}(a,a)$ law with $a=n/4$. For $t<\tfrac12$ the Beta density
+is increasing on $[0,t]$, so $\Prob(\|Px\|^2\le tn)\le t\,(t(1-t))^{a-1}/B(a,a)$. By the duplication formula and Gautschi's
+inequality, $B(a,a)=2^{1-2a}\Gamma(\tfrac12)\Gamma(a)/\Gamma(a+\tfrac12)\ge2^{1-2a}\sqrt{\pi/(a+\frac12)}$. Hence
+$\Prob(\|Px\|^2\le tn)\le\sqrt{a+1}\,(4t(1-t))^{a-1}$. The union bound over $2^n$ vectors tends to $0$ when
+$(4t(1-t))^{1/4}<\tfrac12$, i.e.\ $t(1-t)<\tfrac1{64}$, i.e.\ $t<t^*$. The second statement applies the first to $P$ and to
+$I-P$ (both signs), using $\tfrac12x^\top Ax=\sqrt d(\tfrac n2-\|(I-P)x\|^2)$ and $\tfrac12-t^*=\sqrt{15}/8$.
+\end{proof}
+In frame language this says that generic tight frames with the parameters of a real ETF of redundancy $2$ do not balance
+(Section~\ref{sec:fr-haar}). The same argument applies to every orthogonally invariant model, and among
+these the conference spectrum is the hardest, in the following annealed sense. For a symmetric matrix $W=O\Lambda O^\top$ with $O$ Haar and $\Lambda$ fixed, $x^\top Wx/n=\sum_i\lambda_iu_i^2$ with $u$ uniform on
+the sphere. The Chernoff bound $\Prob(\sum_i(\lambda_i-s)g_i^2\ge0)\le\prod_i(1-2\theta(\lambda_i-s))^{-1/2}$ for Gaussian $g$,
+combined with a union bound, shows that w.h.p.\ $\max_xx^\top Wx/n\le\mathrm{GS}_1(\mu)+o(1)$, where $\mu$ is the spectral law,
+\[
+  I_\mu(s)=\sup_{0\le\theta<1/(2(\lambda_{\max}-s))}\tfrac12\int\log\bigl(1-2\theta(\lambda-s)\bigr)\,d\mu(\lambda),\qquad
+  \mathrm{GS}_1(\mu)=\inf\{s:I_\mu(s)>\log2\}.
+\]
+\begin{proposition}[extremality of the conference law]\label{prop:fr-jensen}
+Let $\mu$ be a compactly supported probability measure on $\R$, symmetric under $\lambda\mapsto-\lambda$, with
+$\int\lambda^2d\mu=1$. Then $I_\mu(s)\le I_{\rm conf}(s)=-\tfrac14\log(1-s^2)$ for $0<s<1$, where
+$\mu_{\rm conf}=\tfrac12(\delta_{-1}+\delta_1)$. Hence $\mathrm{GS}_1(\mu)\ge\mathrm{GS}_1(\mu_{\rm conf})=\sqrt{15}/4$.
+\end{proposition}
+\begin{proof}
+By symmetry, $\tfrac12\int\log(1-2\theta(\lambda-s))d\mu=\tfrac14\int\log\bigl((1+2\theta s)^2-4\theta^2\lambda^2\bigr)d\mu$. The map
+$y\mapsto\log(a^2-by)$ is concave, so Jensen's inequality at $\int\lambda^2d\mu=1$ bounds this by
+$\tfrac14\log((1+2\theta s)^2-4\theta^2)$, which is the conference integrand. Since $\lambda_{\max}\ge1$, the admissible
+$\theta$-range for $\mu$ lies inside that for $\mu_{\rm conf}$. For $\mu_{\rm conf}$ the supremum is attained at
+$\theta=s/(2(1-s^2))$ and equals $-\tfrac14\log(1-s^2)$, which is increasing in $s$ and equals $\log2$ at $s=\sqrt{15}/4$.
+\end{proof}
+So $\tfrac12\mathrm{GS}_1(\nu)$ is the Haar first-moment bound for the spectral law $\nu$: it equals $\sqrt{15}/8$ at the
+conference law, and by Proposition~\ref{prop:fr-jensen} the conference law is the hardest symmetric law of variance $1$. Now
+consider rounding schemes built from bounded spectral filters $h(W)$, whose analysis requires only constant diagonals of
+filter products, delocalised filter entries and a norm bound. The Haar model satisfies these hypotheses up to
+$n^{-1/2+o(1)}$ by concentration on the sphere \cite{existence_Vershynin2018}. So such a scheme certifies at most
+$\tfrac12\mathrm{GS}_1(\nu_A)$, which is $\sqrt{15}/8$ at the conference law and stays below $\tfrac12$ on a fixed spectral
+neighbourhood of it (proof sketch; numerically, out to spectral distance $0.078$ for an atom at $0$ and $0.0047$ for split
+atoms). This covers Gaussian rounding with any spectral covariance, filtered one-step and fresh-seed schemes, and AMP with a
+universality theorem, also inside the transitive class. So the conference spectrum is the natural worst case for spectral
+methods, but this is no evidence for the threshold $\tfrac12$ itself.
+
+\subsection{The optimisation landscape}\label{sec:ex-land}
+On the family where stability is hardest, $\eps$-flips of conference matrices, \eqref{eq:ex-flip} shows that
+$c(A')-(1-2\eps)c(C)$ is the maximum of a centred noise $-X$ over the near-optimal set of $C$. The conjecture
+$\liminf c_n=\tfrac12$ requires this \emph{flip gain} to be at least $\eps$. Theorem~\ref{thm:ex-P}(i) caps it by
+$2\sqrt{\eps\log2}=1.665\sqrt\eps$. Whether it reaches $\eps$ is a property of the landscape that the spectrum of $A'$ does
+not record: that spectrum is essentially the free convolution of $(1-2\eps)\nu_C$ with a semicircle, the same for every $C$.
+
+Write $\operatorname{dist}$ for Hamming distance and $z^S$ for $z$ with the coordinates in $S$ reversed. A vector $x$ is a
+\emph{near-optimum of $A$ at depth $\beta$} if $|Q_A(x)|\ge M(A)-\beta n^{3/2}$. For a conference matrix, on the positive side,
+$M(C)-\tfrac12x^\top Cx=\sqrt d\,(\|P_-x\|^2-D_-(C))$, so depth $\beta$ means $\|P_-x\|^2\le D_-(C)+(\beta+o(1))n$.
+\begin{definition}[isolated covers]\label{def:ex-cover}
+Let $A\in\cA_n$, $b,\kappa>0$, $0\le\delta_0<r\le\tfrac12$. A set $\cC\subseteq\{\pm1\}^n$ is a \emph{weak $\kappa$-isolated
+cover of depth $b$ and radius $r$, tolerant below $\delta_0$}, if
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item every $x$ with $|Q_A(x)|\ge M(A)-bn^{3/2}$ has $\operatorname{dist}(x,\cC)\le rn$, and
+\item every $x$ with $\delta_0n\le\operatorname{dist}(x,\cC)\le rn$ has $|Q_A(x)|\le M(A)-\kappa\operatorname{dist}(x,\cC)\sqrt n$.
+\end{enumerate}
+It is a (strong) \emph{$\kappa$-isolated cover} if $\delta_0=0$ and moreover $|Q_A(z^S)|\le M(A)-\kappa|S|\sqrt n$ for every
+centre $z$ and every $|S|\le rn$.
+\end{definition}
+Condition (ii) says that moving away from the centre set costs at least $\kappa\sqrt n$ per coordinate. Centres need not be
+near-optimal, and moves between centres are free.
+
+\begin{theorem}[rigid landscapes lose under flips]\label{thm:ex-I}
+Fix $\eps\in(0,\tfrac1{20}]$, $\kappa,\gamma>0$, $b\ge2\sqrt\eps$, and sequences $\theta_n,\delta_{0}=\delta_{0,n}$. Put
+$a=4\sqrt{2\eps'}$ and
+\[
+  g_\kappa(\eps)=\sqrt{e/2}\;a\exp\bigl(-(1-2\eps)^2\kappa^2/a^2\bigr),\qquad
+  h(\delta)=a\,\delta\sqrt{\log(e/\delta)} .
+\]
+If $\theta_n\to0$, then uniformly over $A\in\cA_n$ that admit a weak $\kappa$-isolated cover of depth $b$, tolerant below
+$\delta_0$, with $|\cC|\le e^{\theta_nn}$,
+\[
+  \Prob\bigl[c(A')\le(1-2\eps)c(A)+\max\{g_\kappa(\eps),h(\delta_0)\}+\gamma\bigr]\to1 .
+\]
+\end{theorem}
+\begin{proof}
+All statements below hold with probability $1-o(1)$, uniformly in $A$; we may replace $a$ by $a(1+\gamma')^{1/2}$ for a small
+$\gamma'$ and absorb the difference into $\gamma$.
+
+\emph{Far points.} If $\operatorname{dist}(x,\cC)>rn$, then $|Q_A(x)|<M-bn^{3/2}$ by (i), so by Theorem~\ref{thm:ex-P}(i),
+$|Q_{A'}(x)|\le m(M-bn^{3/2})+2(1+\gamma)\sqrt{\eps'\log2}\,n^{3/2}$. For $\eps\le\tfrac1{20}$, $b\ge2\sqrt\eps$ and small
+$\gamma$ we have $mb\ge2(1+\gamma)\sqrt{\eps'\log2}$, so these points contribute at most $mM$.
+
+\emph{Centres.} Bernstein's inequality and a union bound over $e^{\theta_nn}$ centres give
+$\max_{z\in\cC}|X(z)|=o(n^{3/2})$.
+
+\emph{Near points.} Let $\operatorname{dist}(x,\cC)=k\le rn$, attained at $z$, and $x=z^S$ with $|S|=k$, $\delta=k/n$. Reversing
+$S$ changes the sign of the terms of $X$ with one endpoint in $S$, so $-X(z^S)=-X(z)+4Y_z(S)$ with
+$Y_z(S)=\sum_{i\in S,j\notin S}a_{ij}N_{ij}z_iz_j$, a sum of $k(n-k)$ independent centred terms bounded by $1$, of variance
+$\eps'$ each. If $k<n^{1/3}$ use $|Y_z(S)|\le kn=o(n^{3/2})$. For $k\ge n^{1/3}$ put
+$\Lambda_k=k\log(en/k)+\theta_nn+K\log n$ with $K=2$. The number of pairs $(z,S)$ with $|S|=k$ is at most
+$e^{\Lambda_k-K\log n}$, and Bernstein's inequality with $s_k=\sqrt{2(1+\gamma')k n\eps'\Lambda_k}$ gives
+$\Prob(|Y_z(S)|\ge s_k)\le2e^{-(1+\gamma'/2)\Lambda_k}$, because the linear term of Bernstein's bound is negligible
+($s_k/(kn\eps')\to0$ uniformly for $k\ge n^{1/3}$). Summing over $(z,S,k)$, some event fails with probability at most $\sum_k2n^{-K}=o(1)$. Since
+$\sqrt{u+v}\le\sqrt u+\sqrt v$,
+\[
+  4s_k\le n^{3/2}\Bigl[h(\delta)+4\sqrt{2(1+\gamma')\eps'(\theta_n+K\log n/n)}\Bigr]=n^{3/2}\bigl[h(\delta)+o(1)\bigr].
+\]
+Now $|Q_{A'}(x)|\le m|Q_A(x)|+|X(z)|+4|Y_z(S)|$. If $\delta\ge\delta_0$, (ii) gives $|Q_A(x)|\le M-\kappa k\sqrt n$, and the gain
+over $mM$ is at most $n^{3/2}[a\delta(\sqrt{\log(e/\delta)}-\beta)]_++o(n^{3/2})$ with $\beta=m\kappa/a$. Writing
+$\log(e/\delta)=\beta^2+u$, the bracket is positive only for $u>0$, and then it equals
+$ae^{1-\beta^2}e^{-u}(\sqrt{\beta^2+u}-\beta)\le ae^{1-\beta^2}e^{-u}\sqrt u\le ae^{1-\beta^2}(2e)^{-1/2}=g_\kappa(\eps)$. If
+$\delta<\delta_0$, use $|Q_A(x)|\le M$; the gain is at most $h(\delta)\le h(\delta_0)$, as $h$ increases on $(0,1]$.
+\end{proof}
+
+\begin{corollary}\label{cor:ex-I}
+Let $\kappa(\eps)=4\sqrt{\eps(\log(1/\eps)+3.8)}\,(1+O(\eps))$, the threshold above which $g_\kappa(\eps)<\eps$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item \emph{(minimisers are not rigid)} For every $\kappa>0$ and $\eps<\eps_0(\kappa)$, and all large $n$, no minimiser of
+  $c_n$ has a weak $\kappa$-isolated cover of depth $2\sqrt\eps$ with $\delta_0=o(1)$ and $e^{o(n)}$ centres.
+\item \emph{(flat CC)} If $\liminf c_n=\tfrac12$, then for every small $\eps$ and every family $C_n$ with $c(C_n)\le\tfrac12$,
+  in particular every conference family, no such cover exists for $C_n$ with $\kappa\ge\kappa(\eps)$, for all large $n$.
+\item \emph{(a route to $\liminf c_n<\tfrac12$)} Conversely, if some family with $c\le\tfrac12+o(1)$ has, for one fixed small
+  $\eps$, such a cover with $\kappa\ge\kappa(\eps)$, then $\liminf c_n\le\tfrac12-\eps+g_\kappa(\eps)<\tfrac12$.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+(a) For fixed $\kappa$, $g_\kappa(\eps)=o(\eps)$ as $\eps\to0$, so Theorem~\ref{thm:ex-I} produces some $A'\in\cA_n$ with
+$c(A')\le(1-2\eps)c_n+g_\kappa(\eps)+2\gamma<c_n$ for small $\gamma$, since $c_n\ge0.4$. (b) and (c): Theorem~\ref{thm:ex-I}
+gives an admissible $A'$ with $c(A')\le\tfrac12-\eps+g_\kappa(\eps)+2\gamma$. The threshold follows from
+$g_\kappa(\eps)<\eps\iff(1-2\eps)^2\kappa^2/(32\eps')>\log(4\sqrt{e}\sqrt{\eps'}/\eps)$.
+\end{proof}
+Part (a) is a quantitative equioscillation principle: at a minimiser of $\max_x|Q_A(x)|$ the active set cannot be a few rigid
+clusters. Part (b) is strictly stronger than CC: at every small depth, conference landscapes must contain either
+exponentially many separated near-optima or soft modes whose cost per coordinate is $o(\sqrt n)$ relative to every
+subexponential centre set. A generic move from a conference near-optimum costs about $2\sqrt n$ per coordinate.
+
+\emph{Entropy.} Exponentially many separated near-optima produce a gain.
+\begin{theorem}[flip gain needs entropy]\label{thm:ex-J}
+Let $A\in\cA_n$, $\beta\ge0$, $s\in(0,\tfrac12]$, $h>0$, and let $\cF\subseteq\{\pm1\}^n$ with $|\cF|=e^{hn}$ be such that
+$Q_A(x)\ge M(A)-\beta n^{3/2}$ for $x\in\cF$ and $sn\le\operatorname{dist}(x,y)\le(1-s)n$ for distinct $x,y\in\cF$. Then with
+probability $1-o(1)$,
+\[
+  c(A')\ge(1-2\eps)(c(A)-\beta)+4\sqrt{\eps'hs(1-s)}-o(1).
+\]
+\end{theorem}
+\begin{proof}
+By \eqref{eq:ex-flip}, $M(A')\ge m(M-\beta n^{3/2})+\max_\cF(-X)$. Let $Z(x)=2\sqrt{\eps'}\sum_{i<j}a_{ij}g_{ij}x_ix_j$ with
+independent standard Gaussians $g_{ij}$. Then $\E(Z(x)-Z(y))^2=16\eps'k(n-k)\ge16\eps's(1-s)n^2$ for $k=\operatorname{dist}(x,y)$, so
+by the Sudakov--Fernique inequality \cite{existence_Vershynin2018}, compared with $e^{hn}$ independent
+$N(0,8\eps's(1-s)n^2)$ variables, $\E\max_\cF Z\ge(1-o(1))4\sqrt{\eps'hs(1-s)}\,n^{3/2}$. To pass from $Z$ to $-X$, apply the
+Lindeberg principle \cite{Chatterjee2006} to $F_b=b^{-1}\log\sum_\cF e^{-bX}$ with $b=n^{-3/8}$: the variables $N_{ij}$ and
+$\sqrt{\eps'}g_{ij}$ share two moments, the third derivatives of $F_b$ are $O(b^2)$, so the replacement error is $O(n^2b^2)$,
+and $0\le F_b-\max_\cF(-X)\le hn/b$; both are $o(n^{3/2})$. Finally $\max_\cF(-X)$ has bounded differences $2$ in each $N_{ij}$,
+so it concentrates within $O(n\sqrt{\log n})$ of its mean \cite{BoucheronLugosiMassart2013}.
+\end{proof}
+With $h=\log2$ and $s=\tfrac12$ this is exactly the upper bound of Theorem~\ref{thm:ex-P}(i), so Theorem~\ref{thm:ex-J} is
+sharp at the top. Comparing with Gaussian sums over the sets of a fixed size $\tau n$ shows that, for landscapes in which
+all such moves from a near-optimum have the same cost rate $\kappa$, the flip gain is
+$\sup_\tau\tau(a\sqrt{\log(1/\tau)}-\kappa)_+$ to leading order from both sides. The noise maximum over a family of size $e^{o(n)}$ is $o(n^{3/2})$, however soft the family; Theorem~\ref{thm:ex-I} makes
+this precise, since moves between centres are free. Theorem~\ref{thm:ex-J} gives a flip gain of at least $\eps$ when, for
+example, $hs(1-s)\ge\eps/4$ at depth $\beta\le\eps$.
+
+\emph{Paley landscapes.} Paley matrices have soft modes at every scale, built from the Korobov vectors of
+Section~\ref{sec:korobov}.
+\begin{theorem}[soft modes; uses the Korobov construction of Section~\ref{sec:korobov}]\label{thm:ex-F}
+For every $\delta\in(0,\tfrac12)$ and $\eta>0$ there is $q_0$ such that every Paley matrix $C_q$ with $q\ge q_0$ has
+$x,x'\in\{\pm1\}^{q+1}$ with $\|P_-x\|^2,\|P_-x'\|^2\le\eta n$ and $|\operatorname{dist}(x,x')-\delta n|\le\eta n$.
+\end{theorem}
+\begin{proof}[Proof sketch]
+For square $q$ use the exact optima of Remark~\ref{rem:ex-square}. For $q=p^k$ non-square, take a Korobov vector
+$x=\prod_{i\le r}h(\operatorname{Tr}(a_it))$ as in Section~\ref{sec:korobov}, with one additional coordinate $a_{r+1}$, and let
+$x'=x\cdot H(\operatorname{Tr}(a_{r+1}t))$, where $H=-1$ on an interval of $\mathbb F_p$ of length $\lfloor\delta p\rfloor$ and $+1$
+elsewhere. Since $|\hat H(u)|\le p/|u|$ for $u\ne0$, the profile of $x'$ satisfies every input of the Fourier estimate used
+there for $x$, with the same Weil-type choice of $a$, so both have $\|P_-\cdot\|^2/n\le2(r+1)/K+2(0.37)^r+o(1)$. They differ
+exactly on $\{t:\operatorname{Tr}(a_{r+1}t)\in I\}$, of size $\lfloor\delta p\rfloor q/p$. For small $p$ the same is done with $j$
+extra coordinates and a set $R\subseteq\mathbb F_p^j$ of density $\delta$.
+\end{proof}
+
+\begin{corollary}\label{cor:ex-F}
+Fix $b,r,\kappa>0$. For $q\ge q_0(b,r,\kappa)$, the Paley matrix $C_q$ has no strong $\kappa$-isolated cover of depth $b$ and
+radius $r$, of any cardinality.
+\end{corollary}
+\begin{proof}
+In a strong cover, two near-optima $x,x'$ at depth $\beta\le b$ satisfy
+$\operatorname{dist}(x,x')\notin(2\beta n/\kappa,\ rn-\beta n/\kappa]$: write $x=z^T$; then $\kappa|T|\sqrt n\le\beta n^{3/2}$, and
+either $|T\triangle S|\le rn$, forcing $|T\triangle S|\le\beta n/\kappa$ and $|S|\le2\beta n/\kappa$, or $|S|\ge|T\triangle S|-|T|>
+rn-\beta n/\kappa$, where $S$ is the set on which $x,x'$ differ. A vector with $\|P_-x\|^2\le\eta n$ is a near-optimum at depth at most $\eta$. Theorem~\ref{thm:ex-F} with $\delta=r/2$ and $\eta<\min(b,\kappa r/8,r/4)$ gives a forbidden distance.
+\end{proof}
+So Paley satisfies the conclusion of Corollary~\ref{cor:ex-I}(b) for strong covers and every $\kappa$, and
+Corollary~\ref{cor:ex-I}(c) cannot be applied to Paley with strong covers. But these soft modes join Korobov vectors to Korobov
+vectors, and all of them can be centres of a weak cover, for which moves between centres are free. Call $S$ \emph{$\alpha$-self-soft} if some $y\in\{0,\pm1\}^n$ supported on $S$ has $\|P_-y\|^2\le\alpha|S|$. Since
+$\|P_-y\|^2=\tfrac12(|S|-y^\top Cy/\sqrt q)$ and $y^\top Cy\le|S|(|S|-1)$, such $S$ has $|S|\ge1+(1-2\alpha)\sqrt q$. So families
+obtained by independent choices on disjoint self-soft blocks have at most $e^{O(\sqrt n)}$ members, and Korobov cell families have $2^{O(\log^2q)}$ members. Every soft family we
+can construct therefore has $h=0$ in Theorem~\ref{thm:ex-J}, so no partial stability result on flipped Paley matrices follows.
+Whether Paley admits a weak $\kappa(\eps)$-isolated cover is open. A positive answer would give $\liminf c_n<\tfrac12$ by
+Corollary~\ref{cor:ex-I}(c).
+
+\begin{remark}[square orders]\label{rem:ex-square}
+Let $q=r_0^2$ and let $B_1,\dots,B_{r_0}$ be the additive cosets of $\mathbb F_{r_0}$ in $\mathbb F_q$. Every element of
+$\mathbb F_{r_0}^*$ is a square in $\mathbb F_q$, and for $c\notin\mathbb F_{r_0}$ the norm $N(w+c)$ is a quadratic in $w$ with
+non-square discriminant over $\mathbb F_{r_0}$, so each cross block of the Paley core sums to $-r_0$. For $f=\eps_j$ on $B_j$
+this gives $f^\top Sf=r_0^3-r_0(\sum_j\eps_j)^2$. Since $r_0$ is odd, take $\sum_j\eps_j=\pm1$ and $x_\infty=\sum_j\eps_j$; then
+$\tfrac12x^\top Cx=\tfrac12r_0(r_0^2+1)=\tfrac12n\sqrt q$, so $P_-x=0$. This gives $2\binom{r_0}{(r_0+1)/2}=2^{(1+o(1))\sqrt q}$
+exact optima, at mutual distances that are multiples of $\sqrt q$ (compare Theorem~\ref{thm:paley2}(i)).
+\end{remark}
+
+\emph{A linear inverse theorem would give $\liminf c_n<\tfrac12$.} For Paley write $\operatorname{ex}(x)=\|P_-x\|^2-D_-(C)$, so
+that $M-Q(x)=\sqrt q\operatorname{ex}(x)$. A weak isolated cover is then a linear inverse theorem in the excess:
+$\operatorname{dist}(x,\cC)\le\operatorname{ex}(x)\sqrt{q/n}/\kappa$ near $\cC$. (The negative side reduces to the positive one: the
+multiplier $t\mapsto\nu t$ by a non-residue $\nu$ carries $C$ to a switching of $-C$, so one uses $\cC\cup\nu\cC$.)
+
+\begin{theorem}[closeness implies $\liminf c_n<\tfrac12$; conditional]\label{thm:ex-R}
+Fix a small $\eps>0$, $b=2\sqrt\eps$ and $\kappa\ge\kappa(\eps)$. Suppose that the Paley matrices satisfy
+\begin{itemize}
+\item[\textup{(IT)}] there are $\cC_q\subseteq\{\pm1\}^{q+1}$ with $\log|\cC_q|=o(q)$ and a constant $C_0<1/\kappa$ such that
+  $\operatorname{dist}(x,\cC_q)\le C_0\|P_-x\|^2$ whenever $\|P_-x\|^2\le(b+o(1))n$.
+\end{itemize}
+Then $\liminf c_n\le\tfrac12-\eps+g_\kappa(\eps)<\tfrac12$. The proof uses the Korobov theorem $D_-(C_q)=o(q)$ (Theorem~\ref{thm:korobov}).
+\end{theorem}
+\begin{proof}
+Let $r=C_0(b+o(1))$. (i) A near-optimum at depth at most $b$ has $\|P_-x\|^2=D_-+\operatorname{ex}(x)\le(b+o(1))n$, using
+$D_-=o(n)$, so it lies within $rn$ of $\cC_q$. (ii) Let $\operatorname{dist}(x,\cC_q)\le rn$. If $\|P_-x\|^2\le(b+o(1))n$ and
+$\operatorname{ex}(x)<\kappa'\operatorname{dist}(x,\cC_q)$ with $\kappa'=\kappa\sqrt{n/q}$, then
+$\operatorname{dist}\le C_0(D_-+\operatorname{ex})<C_0D_-+C_0\kappa'\operatorname{dist}$, so $\operatorname{dist}<C_0D_-/(1-C_0\kappa')=o(n)$. If
+$\|P_-x\|^2>(b+o(1))n$, then $\operatorname{ex}(x)\ge bn-D_->\kappa' rn$ for large $q$, since $C_0\kappa<1$. Applying this on the side where $|Q(x)|$ is attained (with $\nu\cC_q$ for the negative side), $\cC_q\cup\nu\cC_q$ is a
+weak $\kappa'$-isolated cover of depth $b$, tolerant below some $\delta_0=o(1)$. Corollary~\ref{cor:ex-I}(c), with
+$h(\delta_0)\to0$ and $\kappa'\to\kappa$, completes the proof.
+\end{proof}
+Earlier versions of this reduction also required that self-soft supports be structured; a hypothesis linear at all depths up
+to $b$ controls the move costs directly. The hypothesis allows shallow centres, and it is compatible with the soft modes of
+Theorem~\ref{thm:ex-F} (their endpoints are Bohr juntas, hence centres) and with the exact optima of
+Remark~\ref{rem:ex-square} (there are $e^{O(\sqrt q\log q)}$ of them). At $\eps=6\cdot10^{-5}$ it needs $C_0<8.8$.
+
+Structured centre families are cheap. If $\Xi\subseteq\mathbb F_q$ is symmetric with $|\Xi|\le s$, the sign patterns
+$x=(\pm1,\sgn P)$ of real trigonometric polynomials with frequencies in $\Xi$ number at most $2(s+1)^2(q+1)^{2s}$ (count the
+faces of a hyperplane arrangement in dimension at most $s$), which is $e^{o(q)}$ when $s=o(q/\log q)$. Rounding
+$f\mapsto\sgn(\text{projection of }f\text{ onto }\Xi)$ moves $f$ by at most $q$ times its Fourier mass outside $\Xi$, by Parseval.
+So (IT) would follow from linear spectral concentration: every $\pm1$ function $f$ on $\mathbb F_q$ with non-residue
+Fourier mass fraction $\rho_f(N)\le\beta\le b$ has all but $C_0\beta$ of its mass on some $\Xi$ with $|\Xi|=o(q/\log q)$.
+\emph{In a fixed chart this is false.} (A \emph{chart} is a choice of affine coordinate on the projective line
+$\mathbb P^1(\mathbb F_q)$, that is, a $\mathrm{PSL}(2,q)$-image of the standard one; Fourier concentration depends on it.) The Paley matrix is invariant under $\mathrm{PSL}(2,q)$ acting by signed permutations of
+the projective line. The signed inversion $f\mapsto\chi(t)f(-1/t)$ preserves the depth exactly. By the quadratic Gauss sum it
+acts on the residue half of the spectrum by a Fourier-type transform (a ``half-Fourier formula''), which sends a single
+character to a Sali\'e function whose spectrum is spread over a whole class. Applied to Korobov vectors, it produces
+near-optima of every small depth whose spectra are spread: half their mass needs $\gg q$ frequencies, and they lie at
+Hamming distance $\ge0.012\,q$ from every Fourier-concentrated function (proof sketch; it uses Theorem~\ref{thm:korobov}
+and the Dirichlet--Fourier criterion of Section~\ref{sec:nt}). Their Gowers norms are random-like (numerical). The correct
+hypothesis is therefore chart-invariant: \emph{some} $\mathrm{PSL}(2,q)$-image of $f$ is Fourier-concentrated. Closing a centre
+family under $\mathrm{PSL}(2,q)$ costs only $3\log q$ in entropy, so this chart-invariant concentration still implies (IT),
+and hence $\liminf c_n<\tfrac12$ through Theorem~\ref{thm:ex-R}. Every affine-equivariant tool (Chang's lemma, Bohr-set
+methods, arithmetic regularity, Gowers inverse theorems) is blind to the choice of chart, so a proof must locate it. Two
+further remarks delimit the hypothesis. First, no argument using only second-order information can prove it: $\rho_f(N)\le\beta$ is a linear
+constraint on a probability measure that spectrally flat measures satisfy, so the $\pm1$ structure must enter beyond
+second order. Second, structure need not mean Fourier sparsity: at $q=25$, $200$ of the $260$ exact optima ($P_-x=0$) have
+Fourier support of size $13=(q+1)/2$ (numerical, exhaustive over an information set of $E_+$); all $260$ form a single
+orbit of $\mathrm{P\Sigma L}(2,25)$ together with the global sign, and the Fourier-dense ones are inversion images of the
+sparse ones. Compatibility of (IT) with
+square orders is exactly the statement that the exact optima form $e^{o(q)}$ orbits; if this number were $e^{hq}$, Theorem~\ref{thm:ex-J} would
+give a flip gain instead. For Korobov near-optima at $p\approx10^5$ and $10^6$, and for random flips of them, the observed
+constant is $C_0\approx2$ with $s$ independent of $p$ (numerical).
+
+\subsection{A map of equivalent forms and barriers}\label{sec:ex-map}
+Tables~\ref{tab:ex-equiv} and \ref{tab:ex-barriers} summarise how the open questions relate. ``$\Leftrightarrow$'' means the
+two statements are the same question; ``$\Rightarrow$'' is one direction only. Every entry is proved in this paper or in
+the cited result unless marked conditional.
+
+\begin{table}[ht]\centering\small
+\caption{Equivalences and one-way reductions. CC is Conjecture~\ref{conj:CC}. ${}^*$The weak
+form is conditional on standard random-matrix bounds.}\label{tab:ex-equiv}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.39\textwidth}@{\ }c@{\ }>{\raggedright\arraybackslash}p{0.41\textwidth}@{\ }>{\raggedright\arraybackslash}p{0.12\textwidth}@{}}\toprule
+statement & & related statement & where\\\midrule
+\multicolumn{4}{@{}l}{\emph{Existence and the value $\tfrac12$}}\\
+$\lim c_n$ exists & $\Leftrightarrow$ & Ces\`aro means converge $\Leftrightarrow$ Abel means converge $\Leftrightarrow$ near-minimisers along ratio-dense orders & Thm~\ref{thm:ex-taub}\\
+$\liminf c_n=\tfrac12$ & $\Rightarrow$ & $c_n\to\tfrac12$ & Thm~\ref{thm:ex-taub}\\
+$\liminf c_n=\tfrac12$ & $\Rightarrow$ & CC; flat CC (no rigid cover at any depth $2\sqrt\eps$) & Cor~\ref{cor:ex-I}(b)\\
+spectral stability (S$_F$), or its weak spectral-law form & $\Rightarrow$ & $\liminf c_n=\tfrac12$ & Cor~\ref{cor:ex-S}${}^*$\\
+(S$_{\rm cut}$) and $c\ge\tfrac12-o(1)$ on $\mathcal X$ & $\Rightarrow$ & $\liminf c_n=\tfrac12$ & Rem~\ref{rem:ex-Scut}\\
+some conference family with $\min(D_+,D_-)\ge\eps n$ infinitely often & $\Rightarrow$ & $\liminf c_n<\tfrac12$ & \eqref{eq:Ddef}\\
+some family with $c\le\tfrac12+o(1)$ weakly $\kappa(\eps)$-rigid at one $\eps$ & $\Rightarrow$ & $\liminf c_n<\tfrac12$ & Cor~\ref{cor:ex-I}(c)\\
+(IT) for Paley with $C_0<1/\kappa(\eps)$ & $\Rightarrow$ & $\liminf c_n<\tfrac12$ & Thm~\ref{thm:ex-R}\\
+\multicolumn{4}{@{}l}{\emph{Forms of CC}}\\
+$\min(D_+,D_-)=o(n)$ & $\Leftrightarrow$ & signed sums of every real ETF of $n$ vectors in $\R^{n/2}$ can be made $o(\sqrt n)$ & Sec.~\ref{sec:frames}\\
+$D_-(C)=o(n)$ & $\Leftrightarrow$ & $E_+$ contains $y$ with $\|y\|_1\ge(1-o(1))\sqrt n\|y\|_2$ & elementary\\
+$D_-(C)=o(n)$ & $\Leftrightarrow$ & the switching class has a graph with degrees $\tfrac12(d-\sqrt d)+o(\sqrt d)$ in quadratic mean & Prop~\ref{prop:regdef}\\
+$D_-(C)=0$ & $\Leftrightarrow$ & the switching class contains an SRG$(r^2{+}1,\tfrac{r(r-1)}2,\tfrac{(r-3)(r+1)}4,\tfrac{(r-1)^2}4)$ & Prop~\ref{prop:regdef}\\
+CC for Paley & & proved: the Korobov theorem & Thm~\ref{thm:korobov}\\
+\multicolumn{4}{@{}l}{\emph{Landscape and stability on flips}}\\
+spectral stability restricted to $\eps$-flips of conference matrices & $\Leftrightarrow$ & flip gain $\ge\eps+\delta$ (restatement); a landscape property not recorded by the spectrum & Sec.~\ref{sec:ex-land}\\
+flip gain $\ge\eps$ & $\Rightarrow$ & no weak $\kappa(\eps)$-isolated cover with $e^{o(n)}$ centres (rigid clusters gain $e^{-\Omega(\kappa^2/\eps)}$) & Thm~\ref{thm:ex-I}\\
+$e^{hn}$ near-optima, depth $\beta$, pairwise distances in $[sn,(1-s)n]$ & $\Rightarrow$ & flip gain $\ge4\sqrt{\eps'hs(1-s)}-\beta-o(1)$ & Thm~\ref{thm:ex-J}\\
+weak isolated cover for Paley & $\Leftrightarrow$ & linear inverse theorem in the excess near $\cC$ & Sec.~\ref{sec:ex-land}\\
+chart-invariant spectral concentration & $\Rightarrow$ & (IT) (the fixed-chart version is false) & Sec.~\ref{sec:ex-land}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]\centering\small
+\caption{Barriers: what any proof must avoid.}\label{tab:ex-barriers}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.45\textwidth}@{\ }>{\raggedright\arraybackslash}p{0.39\textwidth}@{\ }>{\raggedright\arraybackslash}p{0.13\textwidth}@{}}\toprule
+barrier & applies to & where\\\midrule
+fresh-seed cap $\Vstar=0.4797$ & lower bounds by fresh-seed rounding & Thm~\ref{thm:cap}\\
+Haar cap $\sqrt{15}/8=0.4841$ & arguments valid for the random orthogonal model: spectral filters, universal AMP & Prop~\ref{prop:ex-haar}\\
+one-shot spectral rounding sees only the edge ($\le$ edge$/\pi$) and the far tail & spectral roundings; Thm~\ref{thm:ex-T} is vacuous at $L=1$ & Thm~\ref{thm:ex-T}\\
+spectrum not continuous in cut norm (flips) & spectral forms of stability & Thm~\ref{thm:ex-P}\\
+rate $\eta(t)\ge2.88t^2$ & quantitative stability & Cor~\ref{cor:ex-R}\\
+SoS$_2\ge\tfrac12(n-1)\sqrt{n-2}$; SoS$_4=\tfrac12n\sqrt d$ on conference matrices & certificates of $c<\tfrac12$ & Prop~\ref{prop:sosbarrier}\\
+$R_{\rm cut}\ge\tfrac12n\sqrt d$ & linear lift ceilings & Cor~\ref{cor:nolift}\\
+fixed point $\ge\tfrac12(1+n^{-1/2})$ & entrywise lift ceilings & Thm~\ref{thm:ex-E2}\\
+$R_{\rm glue}\ge\tfrac12(2n)\sqrt{2n-1}$; random cross blocks fail below $0.4364$ & gluing & Prop~\ref{prop:ex-glue}\\
+$c_n=L+a\sin\log n$ satisfies all known constraints & existence from monotonicity, slow variation, log means & Rem~\ref{rem:ex-sinlog}\\
+per-$q$ spectral, Weil and symmetry inputs hold at square $q$, where $D=0$ & lower bounds $D\ge\eps n$ & Sec.~\ref{sec:conf}\\
+Hecke equidistribution of angles & uniform-in-$q$ families of class vectors & Cor~\ref{cor:paleyangles}\\
+second-order ($U^2$) information admits flat spectra & proofs of spectral concentration, (IT) & Sec.~\ref{sec:ex-land}\\
+softness without entropy gives no flip gain & proving flip gain $\ge\eps$ from soft modes & Thm~\ref{thm:ex-J}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Summary and outlook.} The asymptotic theory reduces the problem to the extremal matrices and their landscapes.
+Existence of the limit is a statement about near-minimisers along ratio-dense orders, and it is automatic if
+$\liminf c_n=\tfrac12$. Stability in any spectral form is the whole problem, and the Haar cap shows that the Boolean structure
+must be used. On random flips of an extremal matrix, the outcome is decided by rigidity against entropy: a linear inverse
+theorem for Paley near-optima would give $\liminf c_n<\tfrac12$ (Theorem~\ref{thm:ex-R}), and it must be chart-invariant,
+while exponentially many separated near-optima would give a flip gain. The next three sections look at the same objects
+from frame theory, number theory and the theory of S-boxes; each explains part of this picture and leaves part open.
