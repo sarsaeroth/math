@@ -1,0 +1,200 @@
+%============================================================================
+\section{Barriers and open problems}\label{sec:barriers}
+%============================================================================
+
+We collect what the method cannot do and why. The common theme is that information which does not
+see the actual value of $r(d)$ (residue-blind counting, the archimedean inequalities, $\lambda$ alone)
+cannot go below $x^{1/2}$. The arithmetic of $r(d)$, in turn, is accessible only through prime
+variables that are long enough to complete or difference in.
+
+\subsection{Residue-blind counting and the archimedean place}
+
+Proposition~\ref{prop:blind} shows that bounds uniform in the residue classes cannot go below the
+number of moduli. One might hope that the real-place information carried by a Giuga number, namely
+$\gi(n)\ge1$ and its consequences for divisors, makes the relevant moduli sparse. It does not, by a
+logarithmic factor at most.
+
+For $n\in\W$ and a proper divisor $d$ of $n$, the integer $d\,\gi(n)-d'=d(\varrho(n/d)-1/n)$ is positive,
+as in the proof of Lemma~\ref{lem:gap}, so it is at least $1$. With $c=n/d$ this says
+$\varrho(c)\ge(c+1)/n$, and for $c=n$ we have $\varrho(n)=\gi(n)+1/n\ge1+1/n$.
+
+\begin{definition}
+A squarefree $n$ with $\omega(n)\ge2$ is \emph{archimedean-admissible} (AA) if
+$\varrho(c)\ge(c+1)/n$ for every divisor $c>1$ of $n$.
+\end{definition}
+
+Every Giuga number is AA, and the AA inequalities are what is left of the integrality conditions
+after one forgets that the numbers $d\,\gi(n)-d'$ are integers. They are equivalent to the inequalities
+used in Lemma~\ref{lem:gap}.
+
+\begin{lemma}\label{lem:prefix}
+Let $n$ be squarefree with primes $q_1<\dots<q_r$, $r\ge2$, and put $a_i=q_1\cdots q_i$, $b_i=n/a_i$.
+Then $n$ is AA if and only if $\varrho(b_i)\ge1/a_i+1/n$ for $0\le i<r$.
+\end{lemma}
+
+\begin{proof}
+Necessity is the case $c=b_i$. Conversely let $c>1$ divide $n$, $c\ne n$, put $d=n/c$, and let $i$ be
+maximal with $a_i\mid d$. Then $q_{i+1}\mid c$ and $c\mid b_i$; we may assume $c\ne b_i$. If $i\ge1$,
+then $b_i/c>1$ has prime factors at least $q_{i+2}$, so $(c+1)/n\le1/(a_iq_{i+2})+1/n<
+1/(2q_{i+1})+1/(2q_{i+1})$, using $a_i\ge2$ and $n\ge q_1q_{i+1}$; and $\varrho(c)\ge1/q_{i+1}$. If
+$i=0$, then $q_1\mid c$ and $d>1$ has prime factors at least $q_2$, so
+$(c+1)/n\le1/q_2+1/n\le1/q_1\le\varrho(c)$.
+\end{proof}
+
+\begin{theorem}\label{thm:N}
+Fix $\delta\in[0,1/18)$ and put $X=x^{1/2+\delta}$. Let $m_0=\prod_{p\le z}p$ with $z$ maximal such that
+$m_0\le x^{1/2-\delta}/4$, and let $\mathcal D$ be the set of $d=pq$ with primes
+$X^{0.4}\le p\le X^{0.5}<q$ and $d\in[X,2X]$. Then for large $x$:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $\#\mathcal D\gg X/\log X$;
+\item for every $d\in\mathcal D$, the number $n_d=m_0d\le x$ is AA, satisfies $P(n_d)<n_d^{1/3}$, and has
+the divisor $d\in[X,2X]$ with $n_d/d=m_0$.
+\end{enumerate}
+Consequently, among AA numbers $n\le x$ with $P(n)<n^{1/3}$, the number of those lying in a
+prescribed class $a_e\pmod{e^2}$ for some $e\in[X,2X]$ is, for a suitable choice of the classes $a_e$,
+at least $\gg x^{1/2+\delta}/\log x$.
+\end{theorem}
+
+\begin{proof}
+(i) By the prime number theorem,
+\[
+  \sum_{X^{0.4}\le p\le X^{0.5}}\bigl(\pi(2X/p)-\pi(X/p)\bigr)\gg\frac X{\log X}\sum_{X^{0.4}\le p\le
+  X^{0.5}}\frac1p\gg\frac X{\log X}.
+\]
+
+(ii) We have $z\asymp\log x$ and, by Bertrand's postulate, $m_0>x^{1/2-\delta}/(8z)$. For $d=pq\in\mathcal
+D$: $z<X^{0.4}\le p<q\le2X^{0.6}$, and $2X^{0.6}\le m_0/2$ because $0.3+0.6\delta<1/2-\delta$; also
+$n_d\le2m_0X\le x/2$, and $q\le2x^{0.3+0.6\delta}<n_d^{1/3}$ because $0.3+0.6\delta<1/3$. We check the
+conditions of Lemma~\ref{lem:prefix}, the primes being those up to $z$, then $p$, then $q$. For
+$i=0,1,2$ use $\varrho(b_0)>1/2+1/3+1/5+1/7>1+1/n$, $\varrho(b_1)>1/2+1/n$ and $\varrho(b_2)>1/6+1/n$. For
+$3\le i<\pi(z)$, $b_i$ contains the $(i+1)$-st prime $p_{i+1}<2p_i$, and $a_i\ge6p_i>2p_{i+1}$, so
+$\varrho(b_i)\ge1/p_{i+1}\ge2/a_i$. For $a_i=m_0$, $\varrho(b_i)\ge1/p\ge2/m_0$, and for $a_i=m_0p$,
+$\varrho(b_i)=1/q\ge2/m_0$.
+
+The last statement follows with $a_e=m_0e$, since distinct $d$ give distinct $n_d$.
+\end{proof}
+
+So the real-place information, together with ``$n$ lies in one class modulo $e^2$'', cannot give
+anything below $x^{1/2+\delta}/\log x$. This is a statement about residue-blind arguments restricted to
+AA numbers; it does not constrain arguments that use the true residue $r(e)$, such as those of
+Sections~\ref{sec:completion}--\ref{sec:cluster}. Its message is that a power saving needs
+arithmetic information about $e\mapsto r(e)$, and the archimedean place can contribute at most
+logarithmic factors.
+
+\subsection{Why only prime variables help}
+
+\begin{remark}\label{rem:closure}
+Let $d=d_1d_2$ with $\gcd(d_1,d_2)=1$. Lemma~\ref{lem:explicit} gives
+\[
+  \frac{r(d)}{d}\equiv\frac{r(d_1)\,\inv{d_2}^{\,2}}{d_1}+\frac{r(d_2)\,\inv{d_1}^{\,2}}{d_2}\pmod1 .
+\]
+Each fraction carries the arithmetic function $r$ of its own modulus in the numerator. After
+Cauchy--Schwarz in either variable, the phase still contains a term
+$r(d_1)(\inv{d_2}^{\,2}-\inv{d_2^*}^{\,2})/d_1$, which is again of the same type with a modified
+numerator. The bilinear and trilinear estimates for Kloosterman fractions of Duke, Friedlander and
+Iwaniec \cite{DFI97}, Bettin and Chandee \cite{BC18}, Dong, Robles and Zeindler \cite{DRZ26} and
+Pascadi \cite{Pas26} require a numerator that is fixed or ranges over an independent variable. They
+therefore apply only when one of the variables is a prime $y$, where $r(y)=1$; this is how the prime
+factors enter in Sections~\ref{sec:completion}--\ref{sec:cluster}.
+\end{remark}
+
+\subsection{Below the exponent \texorpdfstring{$7/30$}{7/30}: clusters of three primes}
+
+Theorem~\ref{thm:smoothP2} uses one $q$-van der Corput step. Iterating it in the manner of Graham and
+Ringrose \cite[\S12]{IK04}, with two shifts per block of a factorisation $f=Q_1\cdots Q_k$, should give
+a saving $P^{-\gamma}$ with $\gamma\asymp\varepsilon4^{-k}$ whenever all $Q_i\le P^{1-\varepsilon}$.
+Granting this, all but $O(x^{1/2-c})$ Giuga numbers would be $x^{c'}$-smooth or have their largest
+prime factors clustered in $[P(n)^{1-\varepsilon},P(n)]$; by Theorem~\ref{thm:P2} the cluster would
+contain at least four primes. We have not written out the non-degeneracy of the iterated differences,
+and we do not claim this.
+
+\begin{problem}\label{prob:Vk}
+Prove the iterated $q$-van der Corput bound for $\sum_{z\in J}\ex{c\inv z/f^2}$ uniformly over
+factorisations of $f$ into blocks smaller than $|J|^{1-\varepsilon}$.
+\end{problem}
+
+The cluster case is a genuine obstruction. For three primes the phase is as follows.
+
+\begin{lemma}\label{lem:three}
+Let $y_1,y_2,y_3$ be distinct primes, $e_2=y_1y_2+y_1y_3+y_2y_3$, $e_3=y_1y_2y_3$ and $s=y_1+y_2$.
+Then
+\[
+  \frac{r(e_3)}{e_3}=\frac{\inv{e_2}}{e_3}\equiv-\frac{\inv{e_2}}{y_3^2s}+\frac1{y_3^2s\,e_2}+\frac1{e_2e_3}
+  \pmod1,\qquad e_2=sy_3+y_1(s-y_1).
+\]
+\end{lemma}
+
+\begin{proof}
+Here $e_3'=e_2$. By~\eqref{eq:reciprocity}, $\inv{e_2}/e_3\equiv-\inv{e_3}/e_2+1/(e_2e_3)$. Modulo $e_2$
+we have $y_1y_2\equiv-y_3s$, so $-e_3\equiv y_3^2s$. Since $\gcd(e_2,y_3^2s)=1$, a second application
+of~\eqref{eq:reciprocity} gives $\inv{y_3^2s}/e_2\equiv-\inv{e_2}/(y_3^2s)+1/(y_3^2se_2)$.
+\end{proof}
+
+With $s$ and $y_3$ fixed, the sum over $y_1\sim Y$ is an incomplete sum of length $Y$ of the
+rational phase $-h\inv{e_2(y_1)}/(y_3^2s)$ to a modulus of size $Y^3$, and its $y_3^2$-component is of
+second order. Every other way of fibring the triple sum leads to a length at most the cube root of
+the modulus, or to a first-order phase modulo $e_2$, which is the determinant of the binary form
+$[y_1+y_3,2y_3,y_2+y_3]$; in the latter case the phase is a function of the Heegner point of
+discriminant $-4e_2$ modulo $e_2$ itself, not an archimedean function of the point, and the spectral
+methods of Duke, Friedlander and Iwaniec for roots of quadratic congruences do not apply. Short sums
+to modulus $q$ of length $q^{1/3}$ are in the Burgess range, and for additive phases of inverses
+only logarithmic savings are known there, even for prime moduli \cite{BG13,Kor16}.
+
+\begin{problem}[$M_k$]\label{prob:Mk}
+For $k\ge3$ find $\gamma>0$ such that, uniformly in $r\in\Z$, for $1\le h\le Y^{\gamma/2}$ and
+squarefree $f\le Y^{A}$,
+\[
+  \sum_{\substack{y_1,\dots,y_k\in(Y,2Y]\\ \text{pairwise coprime},\ (y_i,f)=1}}
+  \ex{\frac{h\,r\,\inv{e_k(y)}^{\,2}}{f}+\frac{h\,\inv{f^2e_{k-1}(y)}}{e_k(y)}}\ll Y^{k-\gamma} .
+\]
+\end{problem}
+
+For $k=2$ this is what Lemma~\ref{lem:C2} provides. A Burgess-type bound for incomplete sums of
+rational phases to moduli $p^2s$, with exponent below $1/3$, would give $M_3$ for $f=1$; such bounds
+follow from the square-root cancellation conjecture for short sums of trace functions (compare
+\cite{Xi11}). We do not know of a route from GRH or from Selberg's eigenvalue conjecture.
+
+\subsection{Logarithmic savings}
+
+\begin{problem}\label{prob:L}
+Show that for each fixed $K\ge2$, all but $O_K(\sqrt x)$ Giuga numbers $n\in(x/2,x]$ have a divisor
+in $[t,Kt]$ with $t=\sqrt{x/K}$. This would give $W(x)\ll\sqrt x$.
+\end{problem}
+
+The proof of Theorem~\ref{thm:log} uses only the size of the modulus $d^*$ and the roughness from
+Lemma~\ref{lem:roughness}; the term with $d^*\in[t,2t)$ gets no saving at all. Problem~\ref{prob:L}
+asks that divisor gaps of bounded ratio straddling $\sqrt x$ be rare among Giuga numbers with
+$O(\log_2x)$ prime factors. By the proof of Lemma~\ref{lem:gap}, a large gap between consecutive primes,
+$q_{i+1}>Ka_i$, forces $a_i\gi(n)-a_i'<\omega(n)/K$, so the prefix $a_i$ is itself close to a Giuga
+number. Size information alone does not seem to suffice to transport such gaps to the scale $\sqrt x$:
+a chain of primes $p_{l+1}\in(A_l/4,A_l/2]$, with $A_l$ the running product, reproduces a gap of a
+bounded-size prefix at many scales without creating new large jumps. Some arithmetic of the later
+primes has to enter.
+
+\subsection{Lehmer numbers}
+
+Remark~\ref{rem:VL} describes the missing step for a $q$-van der Corput extension of Theorem B. Unlike
+the Giuga case, the phase of Lemma~\ref{lem:jvar} has no uncontrolled numerator: for each $f$ the
+problem of lowering $1/4$ is the classical problem of short Kloosterman sums modulo $f\varphi(f)$,
+which on average over $f$ may be more tractable than its Giuga counterpart. Two-prime clusters for
+Lehmer numbers have not been attempted.
+
+\subsection{Agoh--Giuga counterexamples}
+
+By Theorem~\ref{thm:core}, a power saving for $G(x)$ is equivalent to one for counterexamples $n$
+with $\lambda(n)\le x^\delta$. These are supported on the $x^{o(1)}$ primes $p$ with $p-1\mid\lambda(n)$
+(Remark~\ref{rem:core}); none of the exponential-sum methods above reaches them, because no prime
+variable is longer than $x^{o(1)}$; and by Corollary~\ref{cor:lambdabarrier}, under Hypothesis U, the
+Carmichael condition does not make them sparse through $\lambda$ alone. Within the core the problem
+can be viewed as a subset-product problem over a set of $x^{o(1)}$ primes, for which $\sqrt x$ is the
+meet-in-the-middle bound.
+
+\begin{problem}\label{prob:core}
+Prove \eqref{eq:star3}: count Giuga numbers $n\le x$ that are supported on $\{p:\ p-1\mid L\}$ for
+some $L\le x^{\delta}$ and satisfy $n\equiv1\pmod L$, with a power saving over $\sqrt x$.
+\end{problem}
+
+Section~\ref{sec:ff} suggests one place to look. In $\Z$ the primes $p$ with $p-1\mid L$ are few and
+sparse, while in $\F_q[T]$ the examples of Theorem~\ref{thm:ff} use all $q$ linear primes, which share
+$|P|-1=q-1$. Any proof of Problem~\ref{prob:core} must use a property of this kind, or the inequality
+$\gi(n)\ge1$, since the algebraic content of the conditions is satisfiable in $\F_q[T]$.

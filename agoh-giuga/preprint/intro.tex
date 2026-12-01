@@ -1,0 +1,190 @@
+%============================================================================
+\section{Introduction}\label{sec:intro}
+%============================================================================
+
+\subsection{Three families and one method}
+
+Giuga conjectured in 1950 that an integer $n>1$ is prime if and only if
+$\sum_{k=1}^{n-1}k^{n-1}\equiv-1\pmod n$ \cite{Giu50}. Agoh conjectured that $n$ is prime if and only
+if $nB_{n-1}\equiv-1\pmod n$ \cite{Ago95}, and the two statements are equivalent for each $n$
+\cite{Kel04}. Giuga showed that a composite $n$ satisfies his congruence exactly when, for every
+prime $p\mid n$,
+\begin{equation}\label{eq:giuga-carm}
+  p\mid \frac np-1\qquad\text{and}\qquad p-1\mid \frac np-1 .
+\end{equation}
+The second condition is Korselt's criterion, so a counterexample is precisely a squarefree number
+that is a Carmichael number and satisfies the first condition at every prime. We call a composite
+$n$ with $p\mid n/p-1$ for every $p\mid n$ a \emph{Giuga number}, and write $\W$ for the set of
+Giuga numbers and $\G$ for the set of counterexamples to the Agoh--Giuga conjecture. (Luca, Pomerance
+and Shparlinski \cite{LPS09} call the elements of $\G$ ``Giuga numbers'' and those of $\W$ ``weak
+Giuga numbers''; we follow OEIS~A007850 \cite{OEIS}.) A Giuga number is squarefree, and
+\[
+  n\in\W\iff n'\equiv1\pmod n\iff \gi(n):=\sum_{p\mid n}\frac1p-\frac1n\in\Z,
+  \qquad n':=\sum_{p\mid n}\frac np,
+\]
+see \cite{BBBG96,GOM12}. The known Giuga numbers are all even \cite{OEIS}; no element of $\G$ is known, and
+any such element exceeds $10^{19907}$ and has at least $4771$ prime factors \cite{BMS13}.
+
+The closest relative is Lehmer's totient problem \cite{Leh32}: is there a composite $n$ with
+$\varphi(n)\mid n-1$? Such an $n$ is called a \emph{Lehmer number}; none is known.
+
+The three families have the same counting theory. Write $W(x)$, $G(x)$ and $L(x)$ for their
+counting functions. The best bounds known are
+\[
+  L(x)\le \frac{x^{1/2}}{(\log x)^{1/2+o(1)}}\ \text{\cite{LP11}},\qquad
+  G(x)\ll\frac{x^{1/2}}{(\log x)^2}\ \text{\cite{LPS09}},
+\]
+and for $W(x)$ the bound $O(x^{2/3})$ was remarked in \cite{LPS09}. All three families are counted by
+one method, introduced by Pomerance for Lehmer's problem \cite{Pom77} and developed by Anavi,
+Pollack and Pomerance for the congruence $\sigma(n)\equiv a\pmod n$ \cite{APP13}. An
+Egyptian-fraction inequality forces consecutive prime factors of $n$ to be close, so $n$ has a divisor
+$d$ in every interval $[t,Ct]$ with $C$ of logarithmic size. A divisor $d$ pins $n$ to one residue
+class modulo a modulus of size about $d^2$ (or $d\varphi(d)$, or $d^2\lambda(d)$), and choosing
+$d\approx\sqrt x$ counts each class once. Applied to $n'\equiv1\pmod n$ it gives
+$W(x)\ll x^{1/2+o(1)}$ (Proposition~\ref{prop:sqrtx}), and hence the same for $G(x)\le W(x)$.
+(For $\G$, Luca, Pomerance and Shparlinski choose $d$ among the products of the largest primes of $n$
+and exploit the larger modulus $d^2\lambda(d)$; the bound still stops at $x^{1/2}$.)
+
+The method cannot go below $x^{1/2}$: about $\sqrt x$ moduli are needed, and the method uses
+nothing about the residue class except that it is one class. Anavi, Pollack and Pomerance wrote
+that ``a new idea will be required to replace $1/2$ with anything smaller'' \cite{APP13},
+and Luca and Pomerance made the same point for Lehmer's problem \cite{LP11}. Proposition
+\ref{prop:blind} makes the obstruction precise: every bound that is uniform in the residue classes
+is at least the number of moduli.
+
+\subsection{The new idea}
+
+Let $d$ be squarefree and $d'=\sum_{p\mid d}d/p$, which is coprime to $d$. Let $r(d)$ be the least
+positive residue of $\inv{d'}$ modulo $d$. If $n\in\W$ and $d\mid n$, then $n/d\equiv r(d)\pmod d$,
+and if moreover $d>\sqrt n$ then
+\[
+  n=d\cdot r(d)\qquad(\text{Lemma~\ref{lem:reduction}}).
+\]
+So $n$ is determined by $d$, and counting Giuga numbers below $x^{1/2-c}$ amounts to showing that,
+for $d\approx x^{1/2+\delta}$, the fraction $r(d)/d$ is rarely smaller than $x^{-2\delta}$. By the
+Chinese remainder theorem
+\[
+  \frac{r(d)}d\equiv\sum_{q\mid d}\frac{\inv{(d/q)}^{\,2}}{q}\pmod 1 ,
+\]
+a sum of Kloosterman fractions whose numerators depend on the modulus. No bilinear or trilinear
+estimate for Kloosterman fractions allows that (Remark~\ref{rem:closure}).
+
+The way out is a prime factor. Write $d=fy$ with $y$ prime. Then the Giuga cofactor
+$a=(n/y-1)/y$ satisfies
+\[
+  \frac{r(d)}{d}=\frac a{f^2}+\frac1{f^2y},\qquad a\equiv-\inv{\,y+f\,r(f)\,}\pmod{f^2}
+  \qquad(\text{Lemma~\ref{lem:param}}).
+\]
+The modulus $f^2$ no longer depends on $y$, and the uncontrolled number $r(f)$ only shifts the
+variable $y$. Counting $y$ in a dyadic interval becomes the distribution of the Kloosterman
+fraction $-\inv z/f^2$ over an interval of $z$: the complete sums are Kloosterman sums with
+vanishing zero frequency, and completion gives a power saving once $y>\sqrt d$. Refinements of the
+same idea (a $q$-analogue of van der Corput's method, and a two-prime version in which the
+twist is removed by one Weyl shift) lower the threshold, and the same mechanism, with $\varphi$ in
+place of the arithmetic derivative, works for Lehmer numbers.
+
+\subsection{Results}
+
+Let $P(n)>P_2(n)$ be the two largest prime factors of $n$ (with $P_2(n)=1$ if $\omega(n)\le1$).
+
+\begin{theoremA}
+For every $\varepsilon\in(0,1/120]$,
+\begin{align*}
+  \#\{n\le x:\ n\in\W,\ P(n)\ge x^{7/30+\varepsilon}\}&\ll x^{1/2-\varepsilon/30+o(1)},\\
+  \#\{n\le x:\ n\in\W,\ P_2(n)\ge x^{1/6+\varepsilon}\}&\ll x^{1/2-\varepsilon/5+o(1)}.
+\end{align*}
+\end{theoremA}
+
+The basic form, with exponent $1/4$ in place of $7/30$ and saving $x^{-2\varepsilon/3}$, is Theorem
+\ref{thm:basic}. Theorem A combines it with Theorem~\ref{thm:smoothP2} (a $q$-analogue of van der
+Corput's method) and Theorem~\ref{thm:P2} (two-prime clusters); the deduction is
+Corollary~\ref{cor:7/30}.
+
+\begin{theoremB}
+For every $\varepsilon\in(0,1/4)$,
+\[
+  \#\{n\le x:\ n \text{ composite},\ \varphi(n)\mid n-1,\ P(n)\ge x^{1/4+\varepsilon}\}
+  \ll_\varepsilon x^{1/2-2\varepsilon/3+o(1)}.
+\]
+\end{theoremB}
+
+As far as we know these are the first bounds below $x^{1/2}$ for any natural subset of these
+families. For all Giuga numbers we obtain a saving of a power of $\log x$.
+
+\begin{theoremC}
+$W(x)\ll\sqrt{x\log_2x/\log_3x}$.
+\end{theoremC}
+
+Pomerance's method gives $W(x)\le3\sqrt{x\,\omega^*(x)}+O(\log x)$ with
+$\omega^*(x)=\max_{n\le x}\omega(n)$, that is, $W(x)\ll\sqrt{x\log x/\log_2x}$
+(Proposition~\ref{prop:sqrtx}). The saving in Theorem C comes from splitting by $\omega(n)$ and from
+an elementary fact about consecutive divisors (Lemma~\ref{lem:roughness}).
+
+For the Agoh--Giuga counterexamples the picture is different. The Carmichael condition already
+disposes of every $n$ with a prime factor $\ge x^{\varepsilon}$ (Theorem~\ref{thm:smoothreduction}),
+so the large-prime results above add nothing for $\G$. What remains is a core of counterexamples
+whose Carmichael function is tiny. Recall that $\Lfun(t)=\exp(\log t\,\log_3t/\log_2t)$.
+
+\begin{theoremD}\leavevmode
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item Every odd Giuga number has at least $14$ prime factors. This is formalised in Lean.
+\item The following are equivalent: \textup{(a)} $G(x)\ll x^{1/2-c}$ for some $c>0$;
+\textup{(b)} there are $\delta,\delta'>0$ with
+$\#\{n\in\G\cap[1,x]:\lambda(n)\le x^{\delta}\}\ll x^{1/2-\delta'}$.
+\item If Theorem~1.1 of Pollack \cite{Pol26} holds, then $G(x)\ll x^{1/2}\Lfun(x)^{-1/2+o(1)}$.
+\item Assume Hypothesis U (Section~\ref{sec:hypU}). For each fixed $\theta>0$, the number of
+squarefree $d\le D$ with $\gcd(d,\lambda(d))=1$, $P(d)\le\exp((\log_2D)^2)$ and
+$\lambda(d)\le D^\theta$ is at least $D^{1-o(1)}$. Consequently, a bound for the core in
+\textup{(ii)} that uses the Carmichael condition only through $\lambda$ cannot save a power of $x$
+(Corollary~\ref{cor:lambdabarrier} and Remark~\ref{rem:lambdabarrier}).
+\end{enumerate}
+\end{theoremD}
+
+Part (i) extends the bound $\omega(n)\ge9$, which follows from the fact that the reciprocals of the
+first eight odd primes sum to less than $1$ \cite{BBBG96,BMS13}; the bound $14$ is often quoted but
+we could not trace a proof. For $\G$ itself the bound of Borwein, Maitland and Skerritt is much
+stronger; part (i) concerns the larger set of odd Giuga numbers. Part (ii) is
+Theorem~\ref{thm:core}: in the core every prime factor $p$ of $n$ satisfies $p-1\mid\lambda(n)$, so $n$
+is supported on at most $x^{o(1)}$ primes. Part (iii) improves the bound of Luca, Pomerance and
+Shparlinski by more than any power of $\log x$; the theorem of Pollack it relies on is a recent
+preprint \cite{Pol26}.
+
+\begin{theoremE}
+Let $p$ be a prime and $q=p^m$ with $6\mid m$. Over $\F_q$, the polynomial
+$M=T^{p^2}-T^p+T$ is a product of $p^2$ distinct monic linear polynomials, and every monic prime
+$P\mid M$ satisfies
+\[
+  P\mid \frac MP-1\qquad\text{and}\qquad P-1\mid M-1 .
+\]
+For every such $M$, $\sum_{P\mid M}1/P-1/M=0$.
+\end{theoremE}
+
+So the function-field analogue of a counterexample exists, and in the analogue the Giuga integer
+$\gi$ vanishes, while over $\Z$ positivity forces $\gi(n)\ge1$. Every argument that uses only
+properties shared by $\Z$ and $\F_q[T]$ (the Chinese remainder theorem, Korselt's criterion as an
+annihilator condition, the Egyptian-fraction identity) is therefore insufficient, and a proof of
+the conjecture must use some property of $\Z$ that $\F_q[T]$ lacks. The most evident one is the
+archimedean inequality $\sum_{p\mid n}1/p-1/n\ge1$, which drives every known structural bound
+(Section~\ref{sec:ff}).
+
+\subsection{Organisation}
+
+Section~\ref{sec:prelim} collects Pomerance's method, the reduction $n=d\,r(d)$, the explicit
+formula for $r(d)/d$ and the exponential-sum tools. Section~\ref{sec:completion} proves the basic
+large-prime theorem by completion. Sections~\ref{sec:qvdc} and~\ref{sec:cluster} contain the two
+refinements and the proof of Theorem A. Section~\ref{sec:lehmer} transfers the method to Lehmer
+numbers (Theorem B). Section~\ref{sec:log} proves Theorem C. Section~\ref{sec:AG} treats the
+Agoh--Giuga counterexamples (Theorem D), and Section~\ref{sec:ff} the function-field analogue
+(Theorem E). Section~\ref{sec:barriers} explains where the method stops and states the open
+problems. Appendix~\ref{app:lean} lists what is formalised in Lean.
+
+\subsection{Notation}
+
+$p,q,y$ denote primes unless stated otherwise. $P(n)$, $P_2(n)$ and $\Pm(n)$ are the largest, second
+largest and least prime factors of $n$ ($\Pm(1)=\infty$); $\omega(n)$ is the number of prime factors
+and $\omega^*(x)=\max_{n\le x}\omega(n)\ll\log x/\log_2x$; $\tau$ is the divisor function and
+$\log_k$ the $k$-fold iterated logarithm. We write $\ex t=e^{2\pi i t}$ and $\fr t$ for the
+fractional part. When $\inv a$ appears in a fraction with denominator $q$, it is an inverse of $a$
+modulo $q$. For squarefree $m$ we write $\varrho(m)=\sum_{p\mid m}1/p$ and $m'=m\varrho(m)$; thus
+$\gi(n)=\varrho(n)-1/n$. The Carmichael function is $\lambda(n)$. The expression $x^{o(1)}$ stands for
+a factor $\exp(O(\log x/\log_2x))$ or smaller; it absorbs divisor-function bounds and powers of $\log x$.

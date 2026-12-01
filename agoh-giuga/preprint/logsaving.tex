@@ -1,0 +1,94 @@
+%============================================================================
+\section{A logarithmic saving for all Giuga numbers}\label{sec:log}
+%============================================================================
+
+In Proposition~\ref{prop:sqrtx} the whole loss sits in the term $\sum_{t\le d\le Ct}1$: the window
+$C=\omega^*(x)$ of the dense-divisor lemma is counted in full. We reduce it in two ways. Numbers
+with many prime factors have a divisor near $\sqrt x$ with many prime factors, and such divisors are
+rare. Numbers with few prime factors have a small window, and when the window is used at full width
+the divisor found has only large prime factors. The second point is the following elementary fact.
+
+\begin{lemma}[consecutive divisors]\label{lem:roughness}
+Let $n\ge1$ and let $u<v$ be consecutive divisors of $n$. Then every prime $p\mid v$ satisfies
+$p\ge v/u$, and so does every prime $p\mid n$ with $p\nmid u$. Consequently, if $t>1$ and $d^*$ is
+the least divisor of $n$ with $d^*\ge t$, then every prime factor of $d^*$ exceeds $d^*/t$.
+\end{lemma}
+
+\begin{proof}
+If $p\mid v$, then $v/p$ is a divisor of $n$ smaller than $v$, so $v/p\le u$. If $p\mid n$ and $p\nmid
+u$, then $up\mid n$ and $up>u$, so $up\ge v$. For the last claim let $u$ be the divisor preceding
+$d^*$; then $u<t$ and every prime of $d^*$ is at least $d^*/u>d^*/t$.
+\end{proof}
+
+We use the inequality of Hardy and Ramanujan \cite[Lemma~B]{HR17}: there are absolute constants
+$c_1,c_2$ such that for $y\ge3$ and $k\ge1$
+\begin{equation}\label{eq:HR}
+  \#\{m\le y:\ \omega(m)=k\}\le c_1\frac{y}{\log y}\,\frac{(\log_2y+c_2)^{k-1}}{(k-1)!},
+\end{equation}
+and the sieve bound $\Phi(y,z):=\#\{m\le y:\Pm(m)>z\}\ll y/\log z$ for $y\ge z\ge2$
+\cite[\S III.6]{Ten15}. Throughout, $\lambda_0=\log_2x+c_2+1$ and $R=\lceil3\lambda_0\rceil$.
+
+\begin{proposition}\label{prop:manyprimes}
+$\#\{n\in\W\cap(x/2,x]:\ \omega(n)>R\}\ll\sqrt{Rx}\,(\log x)^{-1/20}$.
+\end{proposition}
+
+\begin{proof}
+For $j\ge1$ let $\mathcal N_j$ be the set of $n\in\W\cap(x/2,x]$ with $2^{j-1}R<\omega(n)\le2^jR$.
+Since $\omega(n)\le\log x$ for large $x$, only $j$ with $C_j:=2^jR\le2\log x$ occur. Put
+$t_j=\sqrt{x/C_j}$.
+
+Let $n\in\mathcal N_j$. By Lemmas~\ref{lem:gap} and~\ref{lem:dense} there is $d\mid n$ with
+$t_j\le d\le C_jt_j$, and then $n/d\in(x/(2C_jt_j),x/t_j]=(t_j/2,C_jt_j]$. Since $n$ is squarefree,
+one of $e\in\{d,n/d\}$ has $\omega(e)\ge\omega(n)/2>2^{j-2}R$. By Lemma~\ref{lem:oneclass},
+\[
+  \#\mathcal N_j\le\sum_{\substack{t_j/2<e\le C_jt_j\\ \omega(e)\ge k_j}}\Bigl(1+\frac x{e^2}\Bigr),
+  \qquad k_j=\lfloor2^{j-2}R\rfloor+1 .
+\]
+For $x^{1/3}\le y\le x$, summing \eqref{eq:HR} over $k\ge k_j$ and using $\log y\ge\frac13\log x$ and
+$\log_2y+c_2<\lambda_0$ gives $\#\{m\le y:\omega(m)\ge k_j\}\le\rho_jy$ with
+\[
+  \rho_j=3c_1e^{c_2+1}\,\mathbb P(Z\ge k_j-1),
+\]
+where $Z$ is a Poisson variable of mean $\lambda_0$. Since $t_j/2\ge x^{1/3}$, partial summation gives
+\[
+  \#\mathcal N_j\le\rho_jC_jt_j+x\Bigl(\frac{\rho_j}{C_jt_j}+2\rho_j\int_{t_j/2}^\infty\frac{du}{u^2}\Bigr)
+  \le6\rho_j\sqrt{C_jx}.
+\]
+By Chernoff's bound, $\mathbb P(Z\ge\beta\lambda_0)\le\exp(-\lambda_0Q(\beta))$ with
+$Q(\beta)=\beta\log\beta-\beta+1$. Here $k_j-1\ge3\cdot2^{j-2}\lambda_0-1$, so
+$\beta_j=(k_j-1)/\lambda_0\ge1.4\cdot2^{j-1}$ for large $x$. As $Q(\beta)/\beta$ increases on
+$(1,\infty)$ and $Q(1.4)>0.07$, we get $Q(\beta_j)\ge0.05\beta_j\ge0.07\cdot2^{j-1}$ and
+$\rho_j\ll(\log x)^{-0.07\cdot2^{j-1}}$. Summing $6\rho_j\sqrt{2^jRx}$ over $j\ge1$ gives the claim.
+\end{proof}
+
+\begin{theorem}\label{thm:log}
+$W(x)\ll\sqrt{x\log_2x/\log_3x}$.
+\end{theorem}
+
+\begin{proof}
+By Proposition~\ref{prop:manyprimes} and a dyadic summation it suffices to show that
+$\mathcal N_0=\{n\in\W\cap(x/2,x]:\ \omega(n)\le R\}$ has $O(\sqrt{xR/\log R})$ elements. Let
+$t=\sqrt{x\log R/R}$, and for $n\in\mathcal N_0$ let $d^*$ be the least divisor of $n$ with $d^*\ge
+t$. By Lemmas~\ref{lem:gap} and~\ref{lem:dense} with $C=R$, $d^*\le Rt$; by
+Lemma~\ref{lem:roughness}, $\Pm(d^*)>d^*/t$; and by Lemma~\ref{lem:oneclass}, $n$ lies in one class
+modulo $d^{*2}$ determined by $d^*$. Hence
+\[
+  \#\mathcal N_0\le\sum_{0\le k\le\log_2R}\ \sum_{\substack{2^kt\le d<2^{k+1}t\\ \Pm(d)>2^k}}
+  \Bigl(1+\frac{x}{d^2}\Bigr).
+\]
+The term $k=0$ is at most $t+1+2x/t$. For $k\ge1$ the sieve bound gives at most
+$O(2^{k+1}t/k)$ values of $d$, each with $x/d^2\le x/(4^kt^2)$, so the term is
+$O(2^kt/k+x/(2^ktk))$. Since $\sum_{1\le k\le\log_2R}2^k/k\ll R/\log R$,
+\[
+  \#\mathcal N_0\ll\frac{tR}{\log R}+\frac xt\ll\sqrt{\frac{xR}{\log R}},
+\]
+and $R\asymp\log_2x$, $\log R\asymp\log_3x$.
+\end{proof}
+
+Without the splitting by $\omega(n)$ the same argument with $R=\omega^*(x)$ gives
+$\sqrt{x\log x}/\log_2x$, and the splitting alone (with $t=\sqrt{x/R}$ and no use of
+Lemma~\ref{lem:roughness}) gives $\sqrt{x\log_2x}$. For Lehmer numbers the saving is
+$(\log x)^{1/2+o(1)}$ \cite{LP11}. A Lehmer number satisfies congruences modulo $\varphi(d)$, a
+modulus that carries extra arithmetic; for Giuga numbers the only congruence information is one
+class modulo $d^2$ for each $d\mid n$, and we do not know how to save more than
+Theorem~\ref{thm:log} (see Problem~\ref{prob:L}).

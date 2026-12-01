@@ -1,0 +1,378 @@
+%============================================================================
+\section{Counterexamples to the Agoh--Giuga conjecture}\label{sec:AG}
+%============================================================================
+
+Every counterexample is a Giuga number, so the results of the previous sections apply to $\G$. They
+add nothing new, however. The Carmichael condition gives each divisor $d$ of a counterexample the
+larger modulus $d^2\lambda(d)$, and with it every counterexample with a prime factor above $x^\varepsilon$
+is already rare (Theorem~\ref{thm:smoothreduction}). The difficulty for $\G$ is the opposite regime:
+numbers built from many small primes, where no single variable is long. This section first proves
+the structural bound $\omega(n)\ge14$ for odd Giuga numbers. It then reduces a power saving for $G(x)$
+to a core of counterexamples with tiny $\lambda(n)$, bounds $G(x)$ conditionally on Pollack's theorem,
+and shows that $\lambda$ alone cannot reach the core.
+
+By Proposition~\ref{prop:vSC}, $n\in\G$ if and only if $n$ is composite and
+\[
+  n\equiv p\pmod{p^2(p-1)}\qquad\text{for every prime }p\mid n .
+\]
+Such $n$ is odd, squarefree and a Carmichael number, and $p\nmid q-1$ for all $p,q\mid n$ (since
+$q-1\mid n-1$ and $p\mid n$). Hence $\gcd(d,\lambda(d))=1$ for every $d\mid n$, where $\lambda$ is
+Carmichael's function. We write $M(d)=d^2\lambda(d)$.
+
+\begin{lemma}\label{lem:F1}
+Let $n\in\G$ and $d\mid n$. Then $n$ lies in a single residue class modulo $M(d)$ that depends only
+on $d$. In particular, if $M(d)\ge x$ then at most one $n\in\G\cap[1,x]$ is divisible by $d$.
+\end{lemma}
+
+\begin{proof}
+The conditions $n\equiv p\pmod{p^2}$ for $p\mid d$ fix $n$ modulo $d^2$, and $n\equiv1\pmod{p-1}$ for
+$p\mid d$ fix $n\equiv1\pmod{\lambda(d)}$. The two moduli are coprime.
+\end{proof}
+
+\subsection{Odd Giuga numbers have at least fourteen prime factors}
+
+\begin{lemma}[mod $4$]\label{lem:mod4}
+Let $q_1,\dots,q_k$ be odd, pairwise coprime integers, $n=q_1\cdots q_k$, and suppose
+$\sum_in/q_i=\gi\, n+1$ with $\gi\in\Z$. Then $k\equiv\gi+1\pmod4$.
+\end{lemma}
+
+\begin{proof}
+Work modulo $4$, where $z^2\equiv1$ for odd $z$. Then $n/q_i\equiv nq_i$, so
+$n\sum_iq_i\equiv\gi n+1$, and multiplying by $n$ gives $\sum_iq_i\equiv\gi+n$. On the other hand
+$\sum_iq_i-\prod_iq_i\equiv k-1$: this holds for $k=1$, and adjoining an odd $z$ to a set with sum
+$\Sigma$ and product $\Pi$ changes $\Sigma-\Pi$ by $z-\Pi(z-1)=1+(z-1)(1-\Pi)\equiv1$, as both $z-1$
+and $1-\Pi$ are even. Hence $\gi+n\equiv n+k-1$.
+\end{proof}
+
+\begin{lemma}[the search tree]\label{lem:tree}
+Let $q_1<\dots<q_k$ $(k\ge2)$ be pairwise coprime integers greater than $1$ with
+$\sum_in/q_i=\gi\,n+1$, $n=\prod q_i$. Put $P_i=q_1\cdots q_i$ and $c_i=\gi P_i-\sum_{j\le i}P_i/q_j$.
+Then $c_0=\gi$, $c_{i+1}=q_{i+1}c_i-P_i$, $c_i\ge1$ for $i<k$, and $c_k=-1$. Moreover
+\[
+  \frac{P_i}{c_i}<q_{i+1}<(k-i)\frac{P_i}{c_i}\quad(i<k-1),\qquad q_k=\frac{P_{k-1}-1}{c_{k-1}} .
+\]
+\end{lemma}
+
+\begin{proof}
+The recursion follows from $\sum_{j\le i+1}P_{i+1}/q_j=q_{i+1}\sum_{j\le i}P_i/q_j+P_i$, and
+$c_k=\gi n-\sum n/q_j=-1$. For $i<k$, dividing the hypothesis by $n$ gives
+$\sum_{j>i}1/q_j-1/n=c_i/P_i$; the left side is positive and less than $(k-i)/q_{i+1}$, and $c_i$ is an
+integer, so $c_i\ge1$ and $q_{i+1}<(k-i)P_i/c_i$. For $i<k-1$, $c_{i+1}\ge1$ gives $q_{i+1}>P_i/c_i$,
+and $c_k=-1$ gives the formula for $q_k$.
+\end{proof}
+
+So for given $(k,\gi)$ the admissible tuples form a finite tree: each $q_{i+1}$ ranges over an
+explicit interval determined by $q_1,\dots,q_i$, and the last element is forced.
+
+\begin{theorem}[Theorem D(i)]\label{thm:omega14}
+Every odd Giuga number has at least $14$ prime factors.
+\end{theorem}
+
+\begin{proof}
+Let $n\in\W$ be odd, $k=\omega(n)$ and $\gi=\gi(n)\ge1$. By Lemma~\ref{lem:mod4},
+$k\equiv\gi+1\pmod4$. Every prime factor is at least $3$, so $\gi<\varrho(n)\le k/3$, i.e.\ $3\gi<k$. If
+$k\le13$, these conditions leave only
+\[
+  (k,\gi)\in\{(2,1),(6,1),(10,1),(7,2),(11,2),(12,3),(13,4)\}.
+\]
+For each pair, an exhaustive enumeration of the tree of Lemma~\ref{lem:tree}, restricted to odd
+pairwise coprime integers, finds no solution. The enumeration is carried out inside Lean: a
+search function implementing Lemma~\ref{lem:tree} is proved sound by induction (if it returns
+\texttt{true}, no tuple exists), and it is evaluated on the seven cases by the kernel. The largest
+case, $k=10$, takes $2444$ iterations of the main loop.
+\end{proof}
+
+The bound $\omega(n)\ge9$ follows from $\sum_{3\le p\le23}1/p<1$ and is in \cite{BBBG96,BMS13};
+it was formalised in Lean by Schlesinger \cite{Sch26}. The bound $14$ is quoted, for example, by Grau, Luca and
+Oller-Marc\'en \cite{GLOM11}, without a proof that we could trace. The full proof of
+Theorem~\ref{thm:omega14}, including the computation, is formal (Appendix~\ref{app:lean}). The
+method stops at $14$: the tree for $k=14$ is too large to enumerate.
+
+\begin{remark}[counterexamples divisible by $3$]\label{rem:three}
+Let $n\in\G$ with $3\mid n$. Since $3\nmid n-1$, Korselt's criterion gives $q\equiv2\pmod 3$ for every
+prime $q\ne3$ dividing $n$. The Giuga condition at $3$ gives $n/3\equiv2^{k-1}\equiv1\pmod3$, so
+$k=\omega(n)$ is odd, and Lemma~\ref{lem:mod4} gives $\gi(n)\equiv k-1\equiv0\pmod2$. Hence
+$\gi(n)\ge2$ and $\sum_{p\mid n}1/p>2$, with all primes other than $3$ congruent to $2$ modulo $3$. A
+segmented sieve shows that $1/3$ plus the sum of $1/q$ over the primes $q\equiv2\pmod3$ with
+$5\le q<3\cdot10^9$ is about $1.66$, so such an $n$ has more than $7\cdot10^7$ prime factors. This
+does not improve the bound of \cite{BMS13}: in a Borwein-type branch-and-bound search the branch
+$3\mid n$ is already cheap, and the work lies in the branch $3\nmid n$.
+\end{remark}
+
+\subsection{The pair lemma}
+
+\begin{lemma}\label{lem:pair}
+Let $\mathcal P(x,Y)$ be the number of pairs of primes $3\le q<p\le Y$ such that some $n\in(pq,x]$
+satisfies $n\equiv p\pmod{p^2(p-1)}$ and $n\equiv q\pmod{q^2(q-1)}$. Then for every $\varepsilon>0$,
+\[
+  \mathcal P(x,Y)\ll_\varepsilon x^{1/4+\varepsilon}Y^{3/4}+x^{\varepsilon}Y .
+\]
+\end{lemma}
+
+\begin{proof}
+Write $a(t)=t^2(t-1)$, $n=p+u\,a(p)=q+v\,a(q)$ with $1\le u\le x/a(p)$, and
+$E=p^2+pq+q^2-p-q$, so that $a(p)-a(q)=(p-q)E$. Then
+\[
+  (p-q)(uE+1)=(v-u)\,a(q).
+\]
+Since $\gcd(q,p-q)=1$, $q^2\mid uE+1$. With $g=\gcd(q-1,p-q)=\gcd(p-1,q-1)$ also $(q-1)/g\mid uE+1$,
+hence $uE+1=k\,q^2(q-1)/g$ for an integer $k\ge1$. As $E<3p^2$ and $p-1\ge q$, we have
+$uE+1\le3x/(p-1)+1\le4x/q$, so $k\le8xg/q^4$.
+
+Fix $q$ and $g\mid q-1$. For each admissible $k$ the integer $N=kq^2(q-1)/g-1=uE$ is fixed, $E$ is
+increasing in $p$, and $E\mid N$; so $k$ determines at most $\tau(N)\ll x^{\varepsilon}$ values of $p$.
+On the other hand $g\mid p-1$ leaves at most $Y/g+1$ values of $p$. Hence the number of $p$ for given
+$q$ is at most
+\[
+  \sum_{g\mid q-1}\Bigl(\min\Bigl(x^{\varepsilon}\frac{8xg}{q^4},\frac Yg\Bigr)+1\Bigr)
+  \ll x^{2\varepsilon}\Bigl(\frac{(xY)^{1/2}}{q^2}+1\Bigr).
+\]
+Summing over $q>Q$ and counting the pairs with $q\le Q$ trivially by $YQ$ gives
+$\mathcal P\ll x^{2\varepsilon}((xY)^{1/2}/Q+Y)+YQ$; take $Q=x^{1/4}Y^{-1/4}$.
+\end{proof}
+
+For Giuga numbers alone ($a(t)=t^2$, $E=p+q$) the integer $k$ is not bounded and the argument fails;
+the Carmichael condition is what makes pairs of primes rare.
+
+\subsection{Reduction to smooth counterexamples}
+
+\begin{theorem}\label{thm:smoothreduction}
+For every fixed $\varepsilon\in(0,10^{-3}]$ there is $c=c(\varepsilon)>0$ such that
+\[
+  \#(\G\cap(x/2,x])\ll x^{1/2-c}+\#\{n\in\G\cap(x/2,x]:\ P(n)<x^{\varepsilon}\}.
+\]
+\end{theorem}
+
+\begin{proof}
+Let $n\in\G\cap(x/2,x]$ have primes $p_1>p_2>\dots>p_k$ $(k\ge3)$, and put $d_i=p_1\cdots p_i$. Let
+$\delta=1/100$, $\eta=1/4$, $\varepsilon_0=\varepsilon/3$,
+\[
+  z=x^{1/(3-\eta)}=x^{4/11},\qquad Z=z\,x^{1/8+\delta/2}=x^{4/11+1/8+1/200}<x^{0.494}.
+\]
+Every bound below is $O(x^{1/2-c})$ for some $c>0$; we indicate the exponents.
+
+\emph{I: $p_1>x^{1/4+\delta}$.} Then $n\equiv p_1\pmod{p_1^2(p_1-1)}$ and $n>p_1$, so the count is at
+most $\sum_{p>x^{1/4+\delta}}x/(p^2(p-1))\ll x^{1/2-2\delta}$.
+
+\emph{II: $x^{1/4}<p_1\le x^{1/4+\delta}$.} (a) If $n$ has a prime $q$ with $x^{\delta}\le q<p_1$, then
+$(p_1,q)$ is counted by $\mathcal P(x,x^{1/4+\delta})$, and $n$ lies in the class of
+Lemma~\ref{lem:F1} for $d=p_1q$, with $M(d)\ge p_1^2(p_1-1)q^2$. The count is at most
+$\mathcal P(x,x^{1/4+\delta})+\sum_{p>x^{1/4},\,q\ge x^\delta}x/(p^2(p-1)q^2)\ll
+x^{0.446}+x^{1/2-\delta}$. (b) Otherwise $n/p_1\ge x^{3/4-\delta}/2$ is $x^{\delta}$-smooth, and
+multiplying its primes until the product first exceeds $2x^{1/8}$ gives $d\mid n/p_1$ with
+$2x^{1/8}<d\le2x^{1/8+\delta}$. Then $M(p_1d)\ge(p_1d)^2(p_1-1)>x$, so the pair $(p_1,d)$ determines
+$n$, and the count is $\ll x^{1/4+\delta}x^{1/8+\delta}=x^{3/8+2\delta}$.
+
+\emph{III.a: $p_1\le x^{1/4}$ and $p_1p_2\ge x^{1/4+\delta}$.} With $d=p_1p_2$ and
+$g=\gcd(p_1-1,p_2-1)$ we have $M(d)=d^2(p_1-1)(p_2-1)/g$. The count is at most
+$\mathcal P(x,x^{1/4})+\sum x\,g/(p^2q^2(p-1)(q-1))$ over $p>q$ with $pq\ge x^{1/4+\delta}$. For $p\sim
+P$, $q\sim Q$ with $Q\le P$, the pairs with $g\mid p-1$, $g\mid q-1$ number at most $(P/g+1)(Q/g+1)$,
+so the dyadic block contributes $\ll x\sum_{g\le2Q}g(PQ/g^2+P/g+Q/g+1)/(PQ)^3\ll x\log x/(PQ)^2$.
+Summing over blocks with $PQ\gg x^{1/4+\delta}$ gives $\ll x^{1/2-2\delta}(\log x)^2$, and
+$\mathcal P(x,x^{1/4})\ll x^{7/16+\varepsilon}$.
+
+\emph{III.b: $p_1\le x^{1/4}$ and $p_1p_2<x^{1/4+\delta}$.} Then $p_2<x^{1/8+\delta/2}$. Let $j$ be
+minimal with $d_j\ge z$; since $d_2<z$, $j\ge3$, and $d_j=d_{j-1}p_j<Z$. The number of possible
+$d_j$ is at most $\#\{(d_{j-1},p_j)\}\le Z$.
+
+(A) If $\lambda(d_j)\ge d_j^{1-\eta}$, then $M(d_j)\ge z^{3-\eta}=x$, so $d_j$ determines $n$; at most
+$Z$ such $n$.
+
+(B) Otherwise $d_j$ is \emph{bad}: $\lambda(d_j)<d_j^{1-\eta}$.
+
+(B1) $p_j\ge x^{\varepsilon_0}$. All primes of $d_j$ are at least $x^{\varepsilon_0}$, so
+$\omega(d_j)\le J:=\lfloor1/(2\varepsilon_0)\rfloor$. A squarefree $d$ with $\lambda(d)=L$ is
+determined by the set $\{p-1:p\mid d\}$ of divisors of $L$, so there are at most $(1+\tau(L))^J$ such
+$d$ with $\omega(d)\le J$. Writing $\tau_{\max}=\max_{L\le x}\tau(L)=x^{o(1)}$, the count is at most
+\[
+  \sum_{\substack{d\ \text{bad},\ z\le d\le Z\\ \omega(d)\le J}}\Bigl(1+\frac{x}{d^2\lambda(d)}\Bigr)
+  \le Z^{1-\eta}(1+\tau_{\max})^J+\frac{x}{z^2}\sum_{L\le Z}\frac{(1+\tau(L))^J}{L}
+  \ll x^{0.38}+x^{3/11+o(1)} .
+\]
+
+(B2) $p_j<x^{\varepsilon_0}$ and $p_1\ge x^{3\varepsilon_0}$. Let $T=(x/(p_1-1))^{1/2}$. If $T\le
+d_j$, then $M(d_j)\ge d_j^2(p_1-1)\ge x$ and $d_j$ determines $n$; at most $Z$ such $n$. If $T>d_j$, let
+$l$ be minimal with $d_l\ge T$. Then $l>j$, $p_l\le p_j<x^{\varepsilon_0}$, so $d_l<Tx^{\varepsilon_0}$,
+and $M(d_l)\ge T^2(p_1-1)=x$, so $d_l$ determines $n$. Given $p_1$, $d_l=p_1e$ with
+$e<Tx^{\varepsilon_0}/p_1$, so the count is at most
+$\sum_{p_1\ge x^{3\varepsilon_0}}x^{1/2+\varepsilon_0}p_1^{-3/2}\ll x^{1/2-\varepsilon_0/2}$.
+
+(B3) $p_j<x^{\varepsilon_0}$ and $p_1<x^{3\varepsilon_0}=x^{\varepsilon}$: these are the $n$ on the
+right-hand side.
+\end{proof}
+
+So the large-prime phenomena of Sections~\ref{sec:completion}--\ref{sec:cluster} are irrelevant for
+$\G$: the Carmichael condition alone removes every counterexample with a prime factor
+$\ge x^{\varepsilon}$, while Theorem A needs $P(n)\ge x^{7/30+\varepsilon}$ or
+$P_2(n)\ge x^{1/6+\varepsilon}$.
+
+\subsection{The tiny-\texorpdfstring{$\lambda$}{lambda} core}
+
+\begin{theorem}[Theorem D(ii)]\label{thm:core}
+Let $0<\varepsilon\le\delta\le10^{-3}$. Then
+\[
+  \#(\G\cap(x/2,x])\ll x^{1/2-\delta}+x^{1/2-c(\varepsilon)}
+  +\#\bigl\{n\in\G\cap(x/2,x]:\ \lambda(n)<x^{6\delta+6\varepsilon}\bigr\},
+\]
+with $c(\varepsilon)$ from Theorem~\ref{thm:smoothreduction}. Consequently $G(x)\ll x^{1/2-c}$ for
+some $c>0$ if and only if there are $\delta,\delta'>0$ with
+\begin{equation}\label{eq:star3}
+  \#\{n\in\G\cap[1,x]:\ \lambda(n)\le x^{\delta}\}\ll x^{1/2-\delta'} .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Let $n\in\G\cap(x/2,x]$. If some $d\mid n$ with $d\le x^{1/2-\delta}$ has $M(d)\ge x$, then $d$
+determines $n$ (Lemma~\ref{lem:F1}), and there are at most $x^{1/2-\delta}$ such $n$. If $P(n)\ge
+x^{\varepsilon}$, Theorem~\ref{thm:smoothreduction} applies. Otherwise all primes of $n$ are less than
+$x^{\varepsilon}$, and $\lambda(d)<x/d^2$ for every $d\mid n$ with $d\le x^{1/2-\delta}$. Multiplying
+primes of $n$ until the product first reaches $x^{1/2-\delta-\varepsilon}$ gives $b_1\mid n$ with
+$x^{1/2-\delta-\varepsilon}\le b_1<x^{1/2-\delta}$. Since $n/b_1>x^{1/2+\delta}/2$, the same procedure
+inside $n/b_1$ gives $b_2$ in the same range, and $b_3=n/(b_1b_2)\le x^{2\delta+2\varepsilon}$. Then
+$\lambda(b_i)<x/b_i^2\le x^{2\delta+2\varepsilon}$ for $i=1,2$, $\lambda(b_3)\le b_3$, and
+$\lambda(n)\le\lambda(b_1)\lambda(b_2)\lambda(b_3)<x^{6\delta+6\varepsilon}$.
+
+If \eqref{eq:star3} holds with some $\delta_0$, apply the first part with
+$\varepsilon=\delta=\delta_0/12$ and sum over dyadic ranges. The converse is trivial.
+\end{proof}
+
+\begin{remark}\label{rem:core}
+In the core every prime $p\mid n$ satisfies $p-1\mid L:=\lambda(n)\le x^{\delta}$, so $n$ is
+supported on the set $\{p:\ p-1\mid L\}$, which has at most $\tau(L)=x^{o(1)}$ elements, and
+$n\equiv1\pmod L$. The Carmichael condition has collapsed to a single congruence with a tiny modulus.
+What remains is to count Giuga numbers supported on a prescribed set of $x^{o(1)}$ primes, in a regime
+with no prime variable longer than $x^{o(1)}$. None of the methods of
+Sections~\ref{sec:completion}--\ref{sec:log} applies there.
+\end{remark}
+
+\subsection{A conditional bound}
+
+Pollack \cite{Pol26} recently proved the following, in a preprint.
+
+\begin{theorem}[{\cite[Thm.~1.1]{Pol26}}]\label{thm:pollack}
+Fix $\epsilon>0$ and let $x,y\ge100$ with $\exp((\log_2x)^{1+\epsilon})\le y\le
+x/\exp((\log_2x)^{1+\epsilon})$. If $y\ge\Lfun(x)^2$, then
+$\#\{n\le x:\lambda(n)\le y\}\le x\,\Lfun(x/y)^{-1+o(1)}$ as $x\to\infty$.
+\end{theorem}
+
+\begin{lemma}\label{lem:E1}
+Let $X\ge3$, $0<\eta'<1$ and $w\ge2$. Then
+\[
+  \#\{d\le X\ \text{squarefree}:\ \lambda(d)\le X^{1-\eta'},\ \Pm(d)\ge w\}
+  \le X^{1-\eta'}(1+\tau_{\max}(X))^{\log X/\log w},
+\]
+where $\tau_{\max}(X)=\max_{L\le X}\tau(L)$. In particular the count is at most $X^{1-\eta'/2}$ if
+$X$ is large and $\log w\ge(2/\eta')\log X/\log_2X$.
+\end{lemma}
+
+\begin{proof}
+Such $d$ has $\omega(d)\le J=\log X/\log w$, and it is determined by $L=\lambda(d)$ and the set of
+at most $J$ divisors $p-1$ of $L$; there are at most $(1+\tau(L))^J$ such sets. For the second
+statement use $\log\tau_{\max}(X)\le(\log2+o(1))\log X/\log_2X$ \cite[\S I.5]{Ten15}.
+\end{proof}
+
+\begin{theorem}[Theorem D(iii), conditional]\label{thm:conditional}
+Assume Theorem~\ref{thm:pollack}. Then $G(x)\ll x^{1/2}\Lfun(x)^{-1/2+o(1)}$.
+\end{theorem}
+
+\begin{proof}
+Fix $\eta_c\in(1/2,1)$ and choose $\varepsilon>0$ with $\varepsilon\le10^{-3}$ and
+$\varepsilon<(1-\eta_c)/(4(3-\eta_c))$; then also $\varepsilon<\eta_c/(4(3-\eta_c))$. By
+Theorem~\ref{thm:smoothreduction} it suffices to count $n\in\G\cap(x/2,x]$ with $P(n)<x^\varepsilon$.
+With primes in decreasing order and $d_i$ as before, let $T_1=x^{1/(3-\eta_c)}$, $T_2=x^{1/2}$, and
+let $j_1\le j_2$ be minimal with $d_{j_1}\ge T_1$ and $d_{j_2}\ge T_2$. Then $d_{j_1}<T_1x^\varepsilon$
+and $d_{j_2}<T_2x^{\varepsilon}$; and $d_{j_2}$ determines $n$, since $M(d_{j_2})\ge d_{j_2}^2\ge x$.
+Put $d=d_{j_1}$ and $w=\exp((4/\eta_c)\log x/\log_2x)$.
+
+\emph{Good $d$:} $\lambda(d)\ge d^{1-\eta_c}$. Then $M(d)\ge x$ and $d$ determines $n$; at most
+$T_1x^{\varepsilon}\le x^{1/2-\varepsilon}$ such $n$.
+
+\emph{Bad $d$ with $\Pm(d)\ge w$.} Here $n$ is determined by $(d,d_{j_2}/d)$ and $d_{j_2}/d<T_2x^\varepsilon/d$.
+For $D\ge T_1/2$, Lemma~\ref{lem:E1} with $X=2D$ shows that there are at most $(2D)^{1-\eta_c/2}$ bad $d\in(D,2D]$
+with $\Pm(d)\ge w$. Summing over dyadic $D$, the count is
+$\ll x^{1/2+\varepsilon}T_1^{-\eta_c/2}\log x=x^{1/2+\varepsilon-\eta_c/(2(3-\eta_c))}\log x$, a power
+saving.
+
+\emph{Bad $d$ with $\Pm(d)<w$.} Then $p_{j_1}<w$, so all $p_i$ with $i\ge j_1$ are less than $w$, and
+$d_{j_2}=d_{j_2-1}p_{j_2}<T_2w$ (if $j_2=j_1$, then $d_{j_2-1}<T_1$). So the count is at most
+$T_2w\sum_{d\ \text{bad}}1/d$ over $d\in[T_1,T_1x^\varepsilon)$. For $d\in(D,2D]$, badness means
+$\lambda(d)<(2D)^{1-\eta_c}$, and Theorem~\ref{thm:pollack} with $(x,y)=(2D,(2D)^{1-\eta_c})$ gives
+$\sum_{d\in(D,2D]\ \text{bad}}1/d\le2\Lfun(D^{\eta_c})^{-1+o(1)}$. Since $\Lfun(x^t)=\Lfun(x)^{t+o(1)}$ for
+fixed $t$, and $\log w=o(\log\Lfun(x))$, the count is $x^{1/2}\Lfun(x)^{-\eta_c/(3-\eta_c)+o(1)}$.
+
+As $\eta_c\to1$, $\eta_c/(3-\eta_c)\to1/2$; a dyadic summation completes the proof.
+\end{proof}
+
+Theorem~\ref{thm:conditional} improves $G(x)\ll x^{1/2}(\log x)^{-2}$ \cite{LPS09} by more than any
+power of $\log x$. Its only unconditional ingredient that is not elementary is
+Theorem~\ref{thm:pollack}, which we have not verified independently. The exponent $-1/2$ appears to be
+the limit of arguments that use only $\lambda$: at a level $d\approx x^t$ with $1/3<t\le1/2$, the
+saving available from Theorem~\ref{thm:pollack} is $\Lfun(x)^{3t-1}$, which is largest at $t=1/2$.
+
+\subsection{Hypothesis U and the limits of \texorpdfstring{$\lambda$}{lambda}}\label{sec:hypU}
+
+Let $P^*(m)$ be the largest prime power dividing $m$. Pollack's lower bounds are conditional on the
+following hypothesis on powersmooth shifted primes \cite{Pol26}.
+
+\begin{hypU}
+Fix $\epsilon>0$. As $x$, $y$ and $u=\log x/\log y$ tend to infinity with $y\ge(\log x)^{1+\epsilon}$,
+\[
+  \#\{p\le x:\ P^*(p-1)\le y\}=\pi(x)\exp\bigl(-(1+o(1))u\log u\bigr).
+\]
+\end{hypU}
+
+\begin{proposition}[Theorem D(iv)]\label{prop:hypU}
+Assume Hypothesis U and fix $\theta>0$. Then, as $D\to\infty$,
+\[
+  \#\bigl\{d\le D\ \text{squarefree}:\ \gcd(d,\lambda(d))=1,\ P(d)\le\exp((\log_2D)^2),\
+  \lambda(d)\le D^{\theta}\bigr\}\ge D^{1-o(1)} .
+\]
+\end{proposition}
+
+\begin{proof}
+We follow Pollack's adaptation of the Erd\H{o}s construction \cite[Prop.~4.1]{Pol26}, adding the
+coprimality condition. Let
+\begin{gather*}
+  Y=\tfrac\theta2\log D,\qquad X=\exp((\log_2D)^2),\qquad k=\lfloor\log D/\log X\rfloor,\\
+  \mathcal P'=\{p:\ Y<p\le X,\ P^*(p-1)\le Y\},
+\end{gather*}
+and let $\mathcal S$ be the set of products of $k$ distinct elements of $\mathcal P'$. For $b\in\mathcal
+S$ we have $b\le X^k\le D$, $b$ is squarefree and $P(b)\le X$. Each $p-1$ with $p\mid b$ divides
+$\lcm[1,\dots,\lfloor Y\rfloor]$, so $\lambda(b)\le e^{\psi(Y)}\le e^{2Y}=D^{\theta}$ for large $D$, and
+every prime factor of $\lambda(b)$ is at most $Y$, hence smaller than every prime factor of $b$; so
+$\gcd(b,\lambda(b))=1$.
+
+Hypothesis U applies to $(X,Y)$: $u=\log X/\log Y=(1+o(1))\log_2D\to\infty$ and
+$Y\ge(\log X)^{1+\epsilon}=(\log_2D)^{2+2\epsilon}$. It gives
+$\#\{p\le X:P^*(p-1)\le Y\}=X\exp(-(1+o(1))\log_2D\,\log_3D)/\log X=X^{1-o(1)}$, since $\log X=(\log_2D)^2$.
+Removing the $\pi(Y)$ primes up to $Y$, $\#\mathcal P'=X^{1-o(1)}$. Hence
+\[
+  \#\mathcal S=\binom{\#\mathcal P'}{k}\ge\Bigl(\frac{\#\mathcal P'}{k}\Bigr)^k
+  =X^{k(1-o(1))}k^{-k}\ge D^{1-o(1)},
+\]
+because $X^k\ge D/X$, $X=D^{o(1)}$ and $k\log k\le\log D\,\log_2D/(\log_2D)^2=o(\log D)$.
+\end{proof}
+
+\begin{corollary}\label{cor:lambdabarrier}
+Assume Hypothesis U, and fix $\delta>0$. Let $\mathcal C_D$ be the set of squarefree $d\le D$ with
+$\gcd(d,\lambda(d))=1$, $P(d)\le\exp((\log_2D)^2)$ and $\lambda(d)\le D^{\delta}$. Then
+$\#\mathcal C_D\ge D^{1-o(1)}$ and $\sum_{d\in\mathcal C_D}1/\lambda(d)\ge D^{1-o(1)}$.
+\end{corollary}
+
+\begin{proof}
+Apply Proposition~\ref{prop:hypU} with $\theta\le\delta$ arbitrarily small: the sum is at least
+$D^{-\theta}$ times a set of size $D^{1-o(1)}$.
+\end{proof}
+
+\begin{remark}\label{rem:lambdabarrier}
+The elements of $\mathcal C_D$ have all the properties of divisors of numbers in the core of
+Theorem~\ref{thm:core}: they are Carmichael-compatible, $x^{o(1)}$-smooth, and have tiny $\lambda$.
+Corollary~\ref{cor:lambdabarrier} says that the Carmichael condition, used only through $\lambda$,
+cannot make them sparse. For instance, if the Korselt congruence $d\,r(d)\equiv1\pmod{\lambda(d)}$ for
+$d\approx x^{1/2+\delta}$ held with probability $1/\lambda(d)$, independently of the size of $r(d)$, the
+expected number of survivors would be $x^{1/2+\delta-o(1)}$. Similarly, a bound of the form
+$\sum_{d}(1+x/(d^2\lambda(d)))$ over candidate divisors $d\in\mathcal C$ in a dyadic range $(D',2D']$
+containing $D'^{1-o(1)}$ of them is at least $\max(D'^{1-o(1)},x/D'^{1+\theta+o(1)})\ge
+x^{1/(2+\theta)-o(1)}$, for every $\theta>0$. A power saving for $\G$ must therefore use the Giuga
+congruences on the core, not only $\lambda$.
+\end{remark}

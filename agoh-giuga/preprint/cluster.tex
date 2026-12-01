@@ -1,0 +1,205 @@
+%============================================================================
+\section{Two-prime clusters and the proof of Theorem A}\label{sec:cluster}
+%============================================================================
+
+The method of Sections~\ref{sec:completion}--\ref{sec:qvdc} needs one prime factor of $d$ that is
+long compared with the rest of $d$. If the two largest primes of $n$ are comparable, we use both.
+
+\subsection{The two-prime phase}
+
+\begin{proposition}\label{prop:twoprime}
+Let $f\ge1$ be squarefree, let $y_1\ne y_2$ be primes not dividing $f$, and put $d=fy_1y_2$,
+$m=y_1y_2$ and $s=y_1+y_2$. Then
+\[
+  \frac{r(d)}d\equiv\frac{r(f)\,\inv m^{\,2}}{f}+\frac{\inv{f^2s}}{m}
+  \equiv\frac{r(f)\,\inv m^{\,2}}{f}-\frac{\inv m}{f^2s}+\frac1{f^2sm}\pmod1,
+\]
+where in the last expression $\inv m$ is an inverse of $m$ modulo $f^2s$, and the term with $r(f)$
+is absent when $f=1$. Moreover $m\equiv-y_2^2\pmod s$.
+\end{proposition}
+
+\begin{proof}
+By Lemma~\ref{lem:explicit}, $r(d)/d\equiv\sum_{q\mid d}\inv{(d/q)}^{\,2}/q$. The terms with $q\mid
+f$ are $\inv m^{\,2}\,\inv{(f/q)}^{\,2}/q$, and by Lemma~\ref{lem:explicit} for $f$ they add up to
+$r(f)\inv m^{\,2}/f$ modulo $1$. The terms with $q=y_1,y_2$ are
+$\inv{(fy_2)^2}/y_1+\inv{(fy_1)^2}/y_2$. Writing this as $a/m$, the Chinese remainder theorem
+requires $a\equiv\inv{f^2y_2}\pmod{y_1}$ and $a\equiv\inv{f^2y_1}\pmod{y_2}$; since $s\equiv y_2\pmod
+{y_1}$ and $s\equiv y_1\pmod{y_2}$, the choice $a=\inv{f^2s}$ works. The second form follows from
+\eqref{eq:reciprocity} with $A=f^2s$ and $B=m$, which are coprime, and $m=y_2(s-y_2)\equiv-y_2^2$.
+\end{proof}
+
+For $f=1$ the formula reads $r(d)/d=\inv{d'}/d$ with $d'=y_1+y_2$. Fix $f$, $h\ge1$, $r\in\Z$ and
+$s\ge2$, write $m(y)=y(s-y)$, and define
+\[
+  \psi_s(y)=\mathbf 1_{(m(y),fs)=1}\,
+  \ex{\frac{h\,r\,\inv{m(y)}^{\,2}}{f}-\frac{h\,\inv{m(y)}}{f^2s}} ,
+\]
+which has period $f^2s$ in $y$. Taking $y=y_2$ and $r=r(f)$, the integers $y_1=s-y$ and $y_2=y$ are
+coprime to each other and to $f$ exactly when $(m(y),fs)=1$, and then
+$\ex{h\,r(d)/d}=\psi_s(y)\,\ex{h/(f^2s\,m(y))}$ by Proposition~\ref{prop:twoprime}. The point is that
+with $s$ fixed the dependence on $s$ is of first order: modulo $s$ the phase is
+$\ex{h\,\inv{f^2y^2}/s}$, a Kloosterman fraction of length comparable to its modulus.
+
+\subsection{Two exponential-sum lemmas}
+
+For a prime power $p^k\parallel s$ call $p^k$ \emph{bad for $(h,s)$} if $p\le3$, $p\mid h$ or $k\ge2$,
+and let $\beta(h,s)$ be the product of the bad prime powers. Then $\beta(h,s)\le6\,\sq(s)\gcd(h,s)$.
+
+\begin{lemma}\label{lem:C1}
+Let $s\ge2$, $h\ge1$, and let $I$ be a set of at most $s$ consecutive integers. Then
+\[
+  \sum_{\substack{y\in I\\(y,s)=1}}\ex{\frac{h\,\inv y^{\,2}}{s}}\le 3\cdot6^{\omega(s)}\,s^{1/2}\beta(h,s)^{1/2}\log(3s).
+\]
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:completion} it suffices to bound the complete sums
+\[
+  K(u)=\sum_{\substack{y\bmod s\\(y,s)=1}}\ex{\frac{h\inv y^{\,2}+uy}{s}}
+\]
+by $6^{\omega(s)}s^{1/2}\beta^{1/2}$. They factor over the prime powers $p^k\parallel s$. If $p^k=p$ is good, the local factor is
+$\sum_{y\not\equiv0}\ex{(h_p\inv y^{\,2}+u_py)/p}$ with $p\nmid h_p$, which is at most $6\sqrt p$ by
+Lemma~\ref{lem:weil}. A bad $p^k$ contributes at most $p^k=p^{k/2}(p^k)^{1/2}$.
+\end{proof}
+
+For $p^k\parallel fs$ call $p^k$ \emph{bad for $(t,s)$} if $p\le7$, $p\mid t$, $p\mid\gcd(f,s)$ or
+$k\ge2$, and let $\beta_f(t,s)$ be the product of the bad prime powers. Since $f$ is squarefree,
+\[
+  \beta_f(t,s)\le210\,\sq(s)\gcd(f,s)^2\gcd(t,fs),\qquad
+  \beta_f(h\tau,s)\le\beta_f(h,s)\gcd(\tau,fs).
+\]
+
+\begin{lemma}\label{lem:C2}
+Let $f\ge1$ be squarefree, $s\ge2$, $h\ge1$ and $r\in\Z$, and let $I$ be a set of $N\le fs$
+consecutive integers. Then, uniformly in $r$,
+\[
+  \sum_{y\in I}\psi_s(y)\ll(Nf)^{1/2}+N^{1/2}(fs)^{1/4+o(1)}\beta_f(h,s)^{1/4}.
+\]
+\end{lemma}
+
+\begin{proof}
+If $N<f$ the bound is trivial, so let $T=\lfloor N/f\rfloor\ge1$. As in the proof of
+Lemma~\ref{lem:V}, a Weyl shift by multiples of $f$ and Cauchy--Schwarz give
+\[
+  \Bigl|\sum_{y\in I}\psi_s(y)\Bigr|^2\le\frac{2N}{T}\sum_{|\tau|<T}|U_\tau|,\qquad
+  U_\tau=\sum_{y\in I\cap(I-f\tau)}D_\tau(y),\quad D_\tau(y)=\psi_s(y+f\tau)\inv{\psi_s(y)} .
+\]
+The term $\tau=0$ contributes at most $2N^2/T\le4Nf$.
+
+\emph{The twist disappears.} Let $\tau\ne0$ and $m_1=m(y+f\tau)=m+f\delta$, where $m=m(y)$ and
+$\delta=\tau(s-2y-f\tau)$. Then $m_1\equiv m\pmod f$, so the terms containing $r$ cancel, and
+$\inv{m_1}-\inv m\equiv-f\delta\,\inv{m\,m_1}\pmod{f^2s}$. Hence
+\[
+  D_\tau(y)=\mathbf 1\cdot\ex{\frac{h\,\delta(y)\,\inv{m(y)m(y+f\tau)}}{fs}},
+\]
+where $\mathbf 1$ is the product of the two coprimality indicators. So $D_\tau$ has period $fs$ and
+does not depend on $r$.
+
+\emph{Complete sums.} The complete sums of $D_\tau$ modulo $fs$ factor over the prime powers
+$p^k\parallel fs$. Let $p^k=p$ be good for $(h\tau,s)$ and let $a$ be the unit $h\inv{fs/p}$ modulo
+$p$. If $p\mid f$ (so $p\nmid s$), then $f\tau\equiv0$ and the local phase is
+$R(y)=a\tau(s-2y)/(y^2(s-y)^2)+u_py$; if $p\mid s$ (so $p\nmid f$), it is
+$R(y)=-a\tau(2y+f\tau)/(y^2(y+f\tau)^2)+u_py$. In both cases $R$ has a pole at $y=0$, so it is
+non-constant, and its numerator and denominator have degree at most $5$; Lemma~\ref{lem:weil} bounds
+the local sum by $10\sqrt p$. A bad prime power contributes at most $p^k$. Therefore every complete
+sum is at most $10^{\omega(fs)}(fs)^{1/2}\beta_f(h\tau,s)^{1/2}$.
+
+\emph{Assembly.} Since $N\le fs$, Lemma~\ref{lem:completion} gives
+\[
+  |U_\tau|\le3\log(3fs)\,10^{\omega(fs)}(fs)^{1/2}\beta_f(h,s)^{1/2}\gcd(\tau,fs)^{1/2}.
+\]
+Using
+$\sum_{|\tau|<T}\gcd(\tau,fs)^{1/2}\le2\tau(fs)T$ we obtain
+$|\sum\psi_s|^2\ll Nf+N(fs)^{1/2+o(1)}\beta_f(h,s)^{1/2}$.
+\end{proof}
+
+The uncontrolled number $r=r(f)$ disappears exactly, because $m(y+f\tau)\equiv m(y)\pmod f$ when $s$
+is fixed. A shift by a proper divisor of $f$, as in Lemma~\ref{lem:V}, would leave part of it.
+
+\subsection{Giuga numbers with a large second prime factor}
+
+\begin{theorem}\label{thm:P2}
+Fix $\varepsilon\in(0,1/40]$. Then
+\[
+  \#\{n\in\W\cap(x/2,x]:\ P_2(n)\ge x^{1/6+\varepsilon}\}\ll x^{1/2-\varepsilon/5+o(1)} .
+\]
+\end{theorem}
+
+\begin{proof}
+Let $y_1=P(n)$ and $y_2=P_2(n)$. If $y_1\ge x^{1/4+\varepsilon}$, Theorem~\ref{thm:basic} gives the
+bound $x^{1/2-2\varepsilon/3+o(1)}$. Assume $y_1<x^{1/4+\varepsilon}$ and put
+\[
+  \delta=\varepsilon/5,\qquad X=x^{1/2+\delta},\qquad \eta=x^{-2\delta},\qquad H=\lceil1/\eta\rceil,
+  \qquad C=\max(2,\omega^*(x)).
+\]
+
+\emph{Case 1: $y_1y_2\le X$.} The primes of $n/(y_1y_2)$ form an initial segment of the primes of
+$n$, so there is $f\mid n/(y_1y_2)$ with $X/(y_1y_2)\le f\le CX/(y_1y_2)$. Then $d=fy_1y_2\in[X,CX]$,
+$n=d\,r(d)$ and $r(d)/d\le\eta$, and $n\mapsto(f,y_1,y_2)$ is injective. Let $Y_1\ge Y_2$ be powers of
+$2$ with $y_i\in(Y_i,2Y_i]$; then $Y_2\ge x^{1/6+\varepsilon}/2$ and
+$f\le F:=CX/(Y_1Y_2)$. Note that $F\le Y_1$, because $Y_1^2Y_2\ge Y_2^3\gg x^{1/2+3\varepsilon}$.
+
+Fix $f$, $Y_1$, $Y_2$. We count pairs of integers $y_i\in(Y_i,2Y_i]$, coprime to each other and to
+$f$, for which the right-hand side $\theta$ of Proposition~\ref{prop:twoprime} (with $r=r(f)$)
+satisfies $\fr\theta\le\eta$. By Lemma~\ref{lem:majorant} their number is at most
+$8\eta Y_1Y_2+4\sum_{h\le H}|S_h|/h$, where
+\[
+  S_h=\sum_{Y_1<s\le4Y_1}\ \sum_{y\in I_s}\psi_s(y)\,\ex{\frac{h}{f^2s\,m(y)}},\qquad
+  I_s=\{y\in(Y_2,2Y_2]:\ s-y\in(Y_1,2Y_1]\}.
+\]
+On each of the two halves of $I_s$ separated by $s/2$ the function $h/(f^2s\,m(y))$ is monotone and
+bounded by $H/(sY_1Y_2)\le H/Y_2^3=o(1)$, so by partial summation the inner sum is at most
+$4\max_J|\sum_{y\in J}\psi_s(y)|$ over subintervals $J\subseteq I_s$. These have at most
+$Y_2+1\le fs$ elements, and Lemma~\ref{lem:C2} applies. With
+$\beta_f(h,s)^{1/4}\ll\sq(s)^{1/4}\gcd(f,s)^{1/2}h^{1/4}$ and Lemma~\ref{lem:sqfull},
+\[
+  |S_h|\ll x^{o(1)}\bigl(Y_1(Y_2f)^{1/2}+h^{1/4}\,Y_1^{5/4}Y_2^{1/2}f^{1/4}\bigr)
+  \ll x^{o(1)}h^{1/4}\,Y_1^{5/4}Y_2^{1/2}f^{1/4},
+\]
+the second step because $f\le F\le Y_1$. Since $\sum_{h\le H}h^{-3/4}\le4H^{1/4}\ll x^{\delta/2}$,
+summing over $f\le F$ gives
+\[
+  \ll x^{o(1)}\bigl(\eta FY_1Y_2+x^{\delta/2}F^{5/4}Y_1^{5/4}Y_2^{1/2}\bigr)
+  =x^{o(1)}\bigl(\eta X+x^{\delta/2}X^{5/4}Y_2^{-3/4}\bigr).
+\]
+With $Y_2\gg x^{1/6+\varepsilon}$ the second term is $x^{1/2+7\delta/4-3\varepsilon/4+o(1)}
+=x^{1/2-2\varepsilon/5+o(1)}$, and the first is $x^{1/2-\delta}$.
+
+\emph{Case 2: $y_1y_2>X$.} Then $d=y_1y_2$ satisfies $d^2>n$, so $n=d\,r(d)$ and $n$ is determined by
+$(y_1,y_2)$. Let $y_1y_2\in(D,2D]$ with $D$ a power of $2$, so $X/2<D<x^{1/2+2\varepsilon}$, and put
+$\eta_D=x/D^2$ and $H_D=\lceil1/\eta_D\rceil\ll x^{4\varepsilon}$. Then $r(d)/d=n/d^2\le\eta_D$. By
+Proposition~\ref{prop:twoprime} with $f=1$, $r(d)/d\equiv\inv{y_2}^{\,2}/s+1/(sm)\pmod 1$. Proceeding as
+in Case~1 with dyadic $Y_1,Y_2$ and Lemma~\ref{lem:C1} in place of Lemma~\ref{lem:C2}, the number
+of pairs is
+\[
+  \ll\eta_DY_1Y_2+x^{o(1)}\sum_{h\le H_D}\frac1h\sum_{s\le4Y_1}s^{1/2}\sq(s)^{1/2}h^{1/2}
+  \ll\frac xD+x^{o(1)}Y_1^{3/2}H_D^{1/2}\ll x^{1/2-\delta}+x^{3/8+7\varepsilon/2+o(1)},
+\]
+using $Y_1Y_2<2D$, Lemma~\ref{lem:sqfull} and $Y_1<x^{1/4+\varepsilon}$. For $\varepsilon\le1/40$
+this is $O(x^{1/2-\varepsilon/5})$. Summing over the $O(\log^3x)$ dyadic parameters completes the
+proof.
+\end{proof}
+
+\subsection{Proof of Theorem A}
+
+\begin{corollary}\label{cor:7/30}
+For $\varepsilon\in(0,1/120]$,
+\[
+  \#\{n\in\W\cap(x/2,x]:\ P(n)\ge x^{7/30+\varepsilon}\}\ll x^{1/2-\varepsilon/30+o(1)} .
+\]
+\end{corollary}
+
+\begin{proof}
+If $P(n)\ge x^{1/4+\varepsilon}$, use Theorem~\ref{thm:basic}. Otherwise
+$x^{1/5+\varepsilon}<x^{7/30+\varepsilon}\le P(n)<x^{1/4+\varepsilon}$ and
+$P(n)^5x^{-1-2\varepsilon}\ge x^{1/6+3\varepsilon}$. Either $P_2(n)\le P(n)^5x^{-1-2\varepsilon}$, and
+Theorem~\ref{thm:smoothP2} applies, or $P_2(n)>x^{1/6+3\varepsilon}$, and Theorem~\ref{thm:P2} applies
+with $3\varepsilon\le1/40$ in place of $\varepsilon$.
+\end{proof}
+
+Theorem A follows from Corollary~\ref{cor:7/30} and Theorem~\ref{thm:P2} by summing over the dyadic
+ranges $(x/2^{i+1},x/2^i]$, exactly as at the start of the proof of Theorem~\ref{thm:basic}.
+
+Thus all but $O(x^{1/2-c})$ Giuga numbers $n\in(x/2,x]$ satisfy $P(n)<x^{7/30+\varepsilon}$,
+$P_2(n)<x^{1/6+\varepsilon}$, and $P_2(n)>P(n)^5x^{-1-2\varepsilon}$ whenever $P(n)\ge
+x^{1/5+\varepsilon}$. Section~\ref{sec:barriers} discusses what is needed to go further.
