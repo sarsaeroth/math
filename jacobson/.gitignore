@@ -1,0 +1,11 @@
+lean/.lake/
+preprint/*.aux
+preprint/*.bbl
+preprint/*.blg
+preprint/*.log
+preprint/*.out
+preprint/*.toc
+preprint/*.fls
+preprint/*.fdb_latexmk
+preprint/*.synctex.gz
+preprint/*.pdf

@@ -1,0 +1,236 @@
+%============================================================================
+\section{Krull dimension two}\label{sec:kdim2}
+%============================================================================
+
+Apart from Lemma~\ref{lem:noreg} and Theorem~\ref{thm:semiprime}, which concern arbitrary noetherian rings, $R$ is a minimal counterexample in this section, not necessarily semilocal, with $T=\Rb=R/H$, $\Jb=J(T)$, $P=\lann(H)$ and $Q=\rann(H)$. Lenagan's theorem (L)\inp\ excludes right Krull dimension $1$; we study right Krull dimension $2$.
+
+\subsection{The semiprime case}
+\begin{lemma}\label{lem:noreg}
+Let $R$ be noetherian with $\rK(R)=d\ge1$, and assume JC for noetherian rings of right Krull dimension $<d$. Then $\Jw$ contains no $c$ with $\rann(c)=0$. The same holds for the image of $\Jw$ in any factor ring of $R$.
+\end{lemma}
+\begin{proof}
+Put $X=\Jw$ and suppose $c\in X$ with $\rann(c)=0$. Then $c^2\in XJ$, $\rann(c^2)=0$, and $c^2R\ne R$, so $\rK(R/c^2R)<d$ by Lemma~\ref{lem:drop}. The ring $T=R/XJ$ is a quotient of $R/c^2R$, so $\rK(T)<d$ and $T$ satisfies JC. The image of $X$ lies in $\Jw(T)=0$, so $X=XJ$, and Nakayama gives $X=0$, a contradiction. For a factor ring, apply the same argument to $R/A$, using $\rK(R/A)\le d$ and that $J(R/A)$ contains the image of $J$.
+\end{proof}
+
+\begin{theorem}\label{thm:semiprime}
+Let $R$ be semiprime noetherian with $\rK(R)=d\ge1$, and assume JC for noetherian rings of right Krull dimension $<d$. Then $R$ satisfies JC. With (L), every semiprime noetherian ring of right Krull dimension $2$ satisfies JC. (For $d=0$, $R$ is semisimple and $J=0$.)
+\end{theorem}
+\begin{proof}
+Suppose $I=\Jw\neq0$ and let $A=\rann(I)$. In a semiprime ring $Ia=0$ implies $(aI)^2=0$, hence $aI=0$, so $A$ is also $\lann(I)$. $A$ is semiprime: if $B^2\subseteq A$ for an ideal $B$, then $(BI)^2\subseteq B(IB)I\subseteq B^2I=0$, so $BI=0$ because $R$ is semiprime, and $B\subseteq A$. Also $(A\cap I)^2\subseteq AI=0$, so $A\cap I=0$.
+
+In $R'=R/A$, which is semiprime noetherian, the image $I'\cong I$ has zero annihilator: if $Ir\subseteq A$ then $Ir\subseteq A\cap I=0$, so $r\in A$; the left side is the same. So $I'$ is an essential right ideal: if $L\cap I'=0$ then $LI'=0$ and $L=0$. By Goldie's theorem $I'$ contains a regular element. Since $\rK(R')\le d$ and the image of $\Jw$ contains $I'$, this contradicts Lemma~\ref{lem:noreg} applied to the factor ring $R'$ of $R$.
+\end{proof}
+We expect that this is essentially Lenagan's derivation of the semiprime corollary \cite{Len77}, which we have not seen.
+
+\begin{proposition}\label{prop:semiprimeRb}
+Let $R$ be a minimal counterexample with $\Rb$ semiprime. Then:
+\begin{enumerate}[label=(\alph*)]
+\item $H$ is torsion over $\Rb$ on both sides;
+\item $P/H$ and $Q/H$ contain elements regular in $\Rb$;
+\item $\rann_R(P)=H=\lann_R(Q)$;
+\item if $d\in P$ and $\bar d$ is regular in $\Rb$, then $H\cap dR=0$;
+\item if $\rK(R)\le2$, then $\rK(R/Q)\le1$ and $\rK(H_R)\le1$. If moreover $\lK(R)\le2$, then also $\lK(R/P)\le1$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(a) Let $M$ be a finitely generated right $\Rb$-module with torsion submodule $t(M)$. Then $M/t(M)$ is torsion-free over the semiprime Goldie ring $\Rb$, so it embeds in a free module $\Rb^k$, after clearing a common left denominator. JC for $\Rb$ gives $\bigcap_n(M/t(M))\Jb^n=0$, that is, $\bigcap_nM\Jb^n\subseteq t(M)$. For $M=J$ we have $\bigcap_nJ\Jb^n=H$, so $H\subseteq t(J_{\Rb})$. The left side is the mirror argument.
+
+(b) Write $H=\sum_{i\le s}h_iR$, so $P/H=\bigcap_i\lann_{\Rb}(h_i)$. By (a), each $h_i$ is killed on the left by a regular element. So each $\lann_{\Rb}(h_i)$ is an essential left ideal, and so is their finite intersection, which therefore contains a regular element. $Q$ is the mirror case.
+
+(c) $PH=0=HQ$. If $Px=0$, pick $d\in P$ with $\bar d$ regular; then $\bar d\bar x=0$, so $x\in H$. The case of $Q$ is the mirror argument.
+
+(d) If $dr\in H$ then $\bar d\bar r=0$, so $r\in H$ and $dr\in PH=0$.
+
+(e) Pick $c\in Q$ with $\bar c$ regular. Since $\bar c\Rb\cong\Rb$ properly, Lemma~\ref{lem:drop} gives $\rK(\Rb/\bar c\Rb)<\rK(\Rb)\le2$. Now $R/Q$ is a quotient of $\Rb/\bar c\Rb$, and $H_R$ is a finitely generated $R/Q$-module. The left statement is the mirror argument and needs $\lK(\Rb)\le2$.
+\end{proof}
+
+\begin{definition}
+\textbf{(MJC$^1_{sp}$)}: every semiprime noetherian ring $B$ with $\rK(B)\le2$ that satisfies JC has $\bigcap_nWJ(B)^n=0$ for every finitely generated right $B$-module $W$ with $\rK(W)\le1$.
+\end{definition}
+
+\begin{theorem}\label{thm:kdim2}
+Let $R$ be a minimal counterexample with $\rK(R)\le2$ and $\Rb$ semiprime. Choose $d\in P$ with $\bar d$ regular in $\Rb$, and a right submodule $\mathfrak d\subseteq J$ with $\mathfrak d\supseteq dJ$, maximal subject to $\mathfrak d\cap H=0$. Then $W:=J/\mathfrak d$ is a finitely generated right $\Rb$-module with:
+\begin{enumerate}[label=(\roman*)]
+\item $\rK(W)\le1$;
+\item $\widetilde H:=(H+\mathfrak d)/\mathfrak d\cong H_R$ is an essential submodule of $W$ with $\widetilde H\Jb=0$;
+\item $\widetilde H\subseteq W\Jb^n$ for all $n$.
+\end{enumerate}
+Hence $\Rb$ violates (MJC$^1_{sp}$). Equivalently: (MJC$^1_{sp}$) implies that no minimal counterexample of right Krull dimension $\le2$ has $\Rb$ semiprime.
+\end{theorem}
+\begin{proof}
+First, $\mathfrak d$ exists: $dJ\cap H\subseteq dR\cap H=0$ by Proposition~\ref{prop:semiprimeRb}(d), and $J$ is noetherian. $W$ is a finitely generated $\Rb$-module because $JH=0$.
+
+(iii) $W\Jb^n=(J^{n+1}+\mathfrak d)/\mathfrak d\supseteq\widetilde H$, since $H\subseteq J^{n+1}$; and $\widetilde H\neq0$ because $\mathfrak d\cap H=0$.
+
+(ii) $\widetilde H\cong H/(H\cap \mathfrak d)=H$. Suppose $X/\mathfrak d$ meets $\widetilde H$ trivially. Then $X\cap H\subseteq \mathfrak d\cap H=0$, so $X=\mathfrak d$ by maximality of $\mathfrak d$. Hence $\widetilde H$ is essential. Also $\widetilde H\Jb$ is the image of $HJ=0$.
+
+(i) $W$ is a quotient of $J/dJ$. In $J/dJ$, the submodule $(H+dJ)/dJ\cong H$ has $\rK\le1$ by Proposition~\ref{prop:semiprimeRb}(e). The quotient $J/(H+dJ)\cong\Jb/\bar d\Jb$ is zero if $\bar d\Jb=\Jb$, and otherwise has $\rK<\rK(\Jb)\le2$ by Lemma~\ref{lem:drop}, because left multiplication by $\bar d$ is an injective endomorphism of $\Jb_{\Rb}$. Either way $\rK(J/dJ)\le1$.
+\end{proof}
+
+The argument uses no Krull symmetry.
+
+\begin{lemma}\label{lem:essential}
+Let $B$ be semiprime noetherian and $I$ an ideal contained in no minimal prime of $B$. Then $\lann(I)=\rann(I)=0$, $I$ is essential as a right and as a left ideal, and $I$ contains a regular element of $B$.
+\end{lemma}
+\begin{proof}
+Let $K=\rann(I)$. For each minimal prime $\mathfrak q$, $IK=0\subseteq\mathfrak q$ and $I\not\subseteq\mathfrak q$, so $K\subseteq\mathfrak q$. Hence $K$ lies in the prime radical, which is $0$. Likewise $\lann(I)=0$. If $X$ is a right ideal with $X\cap I=0$, then $XI\subseteq X\cap I=0$, so $X\subseteq\lann(I)=0$; the left side is symmetric. An essential right ideal of a semiprime right Goldie ring contains a regular element (Goldie's theorem).
+\end{proof}
+
+\begin{theorem}\label{thm:essential}
+Let $R$ be a minimal counterexample with $\Rb$ semiprime. Let $\mathfrak p_1,\dots,\mathfrak p_r$ be the minimal primes of $\Rb$, let $\Sigma=\{i:\Jb\not\subseteq\mathfrak p_i\}$, let $A\subseteq R$ be the preimage of $\mathfrak p''=\bigcap_{i\in\Sigma}\mathfrak p_i$, and put $B=R/A$. Then:
+\begin{enumerate}[label=(\alph*)]
+\item $\Sigma\neq\emptyset$, $A\supseteq H$, $JA+AJ\subseteq H$, and hence $J^2A=0=AJ^2$;
+\item $B$ is semiprime noetherian, satisfies JC, and $\rK(B)\le\rK(R)$, $\lK(B)\le\lK(R)$;
+\item the image of $J$ lies in no minimal prime of $B$, so $J(B)$ contains a regular element of $B$;
+\item $M=J^2$ is a $B$-bimodule, finitely generated on both sides, with $H\subseteq\bigcap_nMJ(B)^n$ and $H\subseteq\bigcap_nJ(B)^nM$; so $B$ fails right and left module JC;
+\item if $\rK(R)\le2$ and $\lK(R)\le2$, then, under (L), $\rK(B)=\lK(B)=2$;
+\item $B=\Rb$ if and only if $\Jb$ is essential in $\Rb$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(a) If $\Jb\subseteq\mathfrak p_i$ for all $i$, then $\Jb=0$, so $J\subseteq H$ and $J^2\subseteq JH=0$, contradicting Proposition~\ref{prop:RvsRb}(b). Let $\mathfrak p'=\bigcap_{i\notin\Sigma}\mathfrak p_i$ (or $\Rb$ if $\Sigma$ is everything). Then $\Jb\subseteq\mathfrak p'$ and $\mathfrak p'\cap\mathfrak p''=0$, so $\Jb\cap\mathfrak p''=0$. Hence $\Jb\mathfrak p''+\mathfrak p''\Jb\subseteq\Jb\cap\mathfrak p''=0$, which lifts to $JA+AJ\subseteq H$. Then $J^2A\subseteq JH=0$ and $AJ^2\subseteq HJ=0$.
+
+(b) $B=\Rb/\mathfrak p''$ with $\mathfrak p''$ an intersection of primes, so $B$ is semiprime. $A\supseteq H\neq0$, so $B$ is a proper factor of $R$ and satisfies JC by Proposition~\ref{prop:min}(d). Krull dimension does not increase under factor rings.
+
+(c) The minimal primes of $\Rb$ are pairwise incomparable, so the primes of $\Rb$ minimal over $\mathfrak p''$ are exactly the $\mathfrak p_i$ with $i\in\Sigma$. By the definition of $\Sigma$ the image of $\Jb$ lies in none of them, and it lies in $J(B)$. Apply Lemma~\ref{lem:essential}.
+
+(d) $J^2$ is finitely generated on both sides because $R$ is noetherian, and $MA=0=AM$ by (a). $J(B)$ contains the image of $J$, so $MJ(B)^n\supseteq J^{n+2}\supseteq H$, and likewise on the left. Apply Lemma~\ref{lem:witness}.
+
+(e) If $\rK(B)\le1$, the triangular ring $\tri{B}{M}{B}$ is noetherian of right Krull dimension $\le1$ (its right Krull dimension is $\max(\rK B,\Kd M_B)=\rK B$, as in Corollary~\ref{cor:bimodclass}), so it satisfies JC under (L). By \eqref{eq:tri} this gives $\bigcap_nMJ(B)^n=0$, contradicting (d). So $\rK(B)=2$. The left side is the same argument applied to the opposite ring, which turns left Krull dimension into right Krull dimension, so (L) suffices again.
+
+(f) $B=\Rb$ if and only if $\mathfrak p''=0$, that is (since the prime radical of $\Rb$ is $0$), $\Sigma$ contains every $i$, that is, $\Jb$ lies in no minimal prime. By Lemma~\ref{lem:essential} this implies $\Jb$ is essential; conversely an essential ideal $\Jb$ cannot lie in a minimal prime $\mathfrak p_i$, since then $\Jb\cap\bigcap_{j\ne i}\mathfrak p_j\subseteq\bigcap_j\mathfrak p_j=0$ with $\bigcap_{j\ne i}\mathfrak p_j\neq0$.
+\end{proof}
+
+The argument never uses an inclusion of the form ``$H\subseteq$ some ideal''; in a minimal counterexample such inclusions carry no information, because $H$ lies in every nonzero ideal. It uses only the vanishing products $\Jb\mathfrak p''=\mathfrak p''\Jb=0$.
+
+\subsection{Bounded principal ideals and the syzygy criterion}\label{sec:bounded}
+The heart cannot be reached through a one-sided ideal on an element with zero right annihilator.
+
+\begin{proposition}\label{prop:bounded}
+Let $c\in P$ with $\rann_T(\bar c)=0$. Then $cR\cap H=0$, and every ideal $\mathfrak a$ of $T$ with $\mathfrak a\subseteq\bar cT$ satisfies $\mathfrak a\bar Q=0$; its preimage $\tilde{\mathfrak a}$ satisfies $\tilde{\mathfrak a}Q=0$. The mirror statement holds for $c\in Q$ with $\lann_T(\bar c)=0$ and ideals inside $T\bar c$.
+\end{proposition}
+\begin{proof}
+If $cr\in H$, then $\bar c\bar r=0$, so $r\in H$ and $cr\in PH=0$. Now $\tilde{\mathfrak a}\subseteq cR+H$, so $\tilde{\mathfrak a}Q\subseteq cRQ+HQ\subseteq cR$. The two-sided ideal $\tilde{\mathfrak a}Q$, if nonzero, contains $H$, which gives $H\subseteq cR\cap H=0$.
+\end{proof}
+
+\begin{corollary}\label{cor:bounded}
+\begin{enumerate}[label=(\alph*)]
+\item If $T$ is prime, then for every $c\in P$ with $\bar c$ regular, $\bar cT$ contains no nonzero ideal: $T/\bar cT$ is a faithful right $T$-module. The mirror holds for $\bar Q$ and $T/T\bar c$.
+\item If $R$ is semilocal, the ideals of $T$ inside $\bar cT$ ($c$ as in Proposition~\ref{prop:bounded}) have finite length: their preimages lie in $\lann_R(Q)\subseteq\lann_R(J)=\Soc(R_R)$.
+\item No $c\in P$ has $\bar c$ normal in $T$ and $\rann_T(\bar c)=0$; no $c\in Q$ has $\bar c$ normal and $\lann_T(\bar c)=0$. In particular $\Jb$ contains no element that is regular and normal in $T$.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+(a) $\bar Q\supseteq\Jb\neq0$ by Proposition~\ref{prop:RvsRb}(b), and $\mathfrak a\bar Q=0$ forces $\mathfrak a=0$ in a prime ring. (b) $Q\supseteq J$, and $\lann_R(J)=\Soc(R_R)$ as $R/J$ is semisimple. (c) If $\bar c$ is normal, $\mathfrak a=\bar cT=T\bar c$ is an ideal inside $\bar cT$, so $\bar c\bar Q=0$; since $\rann_T(\bar c)=0$, $\bar Q=0$, i.e.\ $Q=H$, which contradicts $Q\supseteq J\supsetneq H$ ($J=H$ would give $J^2=JH=0$). The mirror is the same, and $J\subseteq P\cap Q$.
+\end{proof}
+Part (c) uses no Krull dimension, semiprimeness or semilocal hypothesis. Normal elements of $\Jb$ that are not regular (possible when $T$ is semiprime but not prime) are not excluded. In the habitat ring $k[[x]][[y;x^2d/dx]]$ of \S\ref{sec:habitat} the element $x$ is regular and normal, so that ring is $\Rb$ for no minimal counterexample (it is also complete).
+
+\begin{theorem}[Bounded syzygy criterion]\label{thm:boundedsyz}
+Let $c_1,\dots,c_t\in P$, $I=\sum_i\bar c_iT$, and let $\bar Z\subseteq T^t$ be the syzygy module of $(\bar c_1,\dots,\bar c_t)$. Suppose $\bar Z\cap T^t\Jb^n\subseteq\bar Z\Jb$ for some $n\ge1$. Then every ideal $\mathfrak a$ of $T$ with $\mathfrak a\subseteq I$ satisfies $\mathfrak a\Jb^n=0$. In particular, if $I$ is a projective right ideal, then $\mathfrak a\Jb=0$; and if $T$ is prime, no nonzero projective right ideal inside $\bar P$ contains a nonzero ideal.
+\end{theorem}
+\begin{proof}
+Let $\tilde{\mathfrak a}$ be the preimage of $\mathfrak a$. Then $\tilde{\mathfrak a}\subseteq\sum_ic_iR+H$, so $\tilde{\mathfrak a}J^n\subseteq\sum_ic_iJ^n$, as $HJ=0$. If $\mathfrak a\Jb^n\neq0$, the ideal $\tilde{\mathfrak a}J^n$ is not contained in $H$, so it is nonzero and contains $H$. Let $h\in H$ and write $h=\sum_ic_iy_i$ with $y_i\in J^n$. Then $\bar y=(\bar y_i)\in\bar Z\cap T^t\Jb^n\subseteq\bar Z\Jb$, say $\bar y=\sum_j\bar z^{(j)}\bar a_j$ with $\bar z^{(j)}\in\bar Z$ and $a_j\in J$. Choosing lifts, $y=\sum_jz^{(j)}a_j+\eta$ with $\eta\in H^t$, and $h_j:=\sum_ic_iz^{(j)}_i\in H$. So $h=\sum_jh_ja_j+\sum_ic_i\eta_i\in HJ+PH=0$. Hence $H=0$, a contradiction. If $I$ is projective, $\bar Z$ is a direct summand of $T^t$, and $\bar Z\cap T^t\Jb=\bar Z\Jb$.
+\end{proof}
+
+\begin{corollary}[Relative syzygy criterion]\label{thm:syzygy}
+Let $c_1,\dots,c_t\in J$ and let $\bar Z$ be the syzygy module of $(\bar c_1,\dots,\bar c_t)$. It is impossible that both
+\begin{enumerate}[label=(\roman*)]
+\item $\Jb^m\subseteq\bar c_1T+\dots+\bar c_tT$ for some $m\ge1$, and
+\item $\bar Z\cap T^t\Jb^n\subseteq\bar Z\Jb$ for some $n\ge1$.
+\end{enumerate}
+The mirror statement for left ideals $\sum T\bar c_i$ and left syzygies also holds.
+\end{corollary}
+\begin{proof}
+$J\subseteq P$. Apply Theorem~\ref{thm:boundedsyz} to $\mathfrak a=\Jb^m$: then $\Jb^{m+n}=0$, contradicting Proposition~\ref{prop:RvsRb}(b). The mirror uses the mirror of Theorem~\ref{thm:boundedsyz}, with $c_i\in Q$ and $HQ=0$.
+\end{proof}
+Herstein's ring shows that two-sidedness is needed: there (i) and (ii) hold with $t=1$, $\bar c=(2,0)$, and $\bar Z=0\times\mathbb Q$, but $JH=H\neq0$ and the last step breaks. Taking $c_1,\dots,c_t$ to be generators of $J$ and $m=1$ recovers Corollary~\ref{cor:ARlift}.
+
+\begin{corollary}\label{cor:principal}
+There is no $c\in J$ and $m\ge1$ with $\Jb^m\subseteq\bar cT$ and $\rann_T(\bar c)\cap\Jb^n\subseteq\rann_T(\bar c)\Jb$ for some $n$. In particular there is no $c\in J$ with $\rann_T(\bar c)=0$ and $\Jb^m\subseteq\bar cT$, and $\Jb$ is not a principal right ideal generated by an element with zero right annihilator. The mirror statements hold for left ideals.
+\end{corollary}
+\begin{proof}
+Corollary~\ref{thm:syzygy} with $t=1$, where $\bar Z=\rann_T(\bar c)$. Directly, in the case $\rann_T(\bar c)=0$: $J^{m+1}\subseteq(cR+H)J=cJ$, so $H\subseteq J^{m+1}\subseteq cR$, and $H=H\cap cR=0$ by Lemma~\ref{lem:Hcr}.
+\end{proof}
+Unlike Corollary~\ref{cor:bounded}(c), this needs no normality. Together they exclude every candidate for $\Rb$ whose radical is generated by a regular normal element: localizations of $U(\mathfrak b)$, $A_1[[t]]$, quantum-plane localizations and the skew power series rings of \S\ref{sec:nogo}.
+
+\begin{proposition}\label{prop:gldim}
+Suppose $R$ is local, $T$ is prime and $\operatorname{l.gl.dim}T\le2$. Then for every nonzero ideal $\mathfrak i$ of $T$, $\mathfrak i^*:=\{q\in Q(T):q\mathfrak i\subseteq T\}$ equals $T$; equivalently $\operatorname{Ext}^1_T((T/\mathfrak i)_T,T)=0$. The mirror holds with the right global dimension.
+\end{proposition}
+\begin{proof}
+$\mathfrak i$ contains a regular element $d$\inp, and $\mathfrak i^*\cong\Hom_T(\mathfrak i_T,T)$ as left modules: for $f\in\Hom(\mathfrak i,T)$ put $q=f(d)d^{-1}\in Q(T)$; the right Ore condition shows $f(x)=qx$ for $x\in\mathfrak i$. From a presentation $T^b\to T^a\to\mathfrak i\to0$ we get an exact sequence $0\to\mathfrak i^*\to T^a\to T^b\to C\to0$ of left modules, and $\operatorname{pd}({}_TC)\le2$ makes $\mathfrak i^*$ projective; over the local ring $T$ it is free. $T\subseteq\mathfrak i^*$ and $\mathfrak i^*d\subseteq T$ give equal uniform dimensions for $\mathfrak i^*$ and ${}_TT$, so $\mathfrak i^*=Tu$ with $\lann(u)=0$. From $1\in Tu$ we get $1=cu$ with $c\in T$; in the simple artinian ring $Q(T)$ this gives $u=c^{-1}$ with $c$ regular, and $\mathfrak i\subseteq cT$ because $c^{-1}\mathfrak i\subseteq\mathfrak i^*\mathfrak i\subseteq T$. If $c$ is not a unit, then $c\in\Jb=\bar P$ (as $R$ is local, $J=P$), and $\bar cT$ contains the nonzero ideal $\mathfrak i$, contradicting Corollary~\ref{cor:bounded}(a). So $\mathfrak i^*=T$. The Ext statement follows from the exact sequence $0\to\Hom(T/\mathfrak i,T)\to T\to\mathfrak i^*\to\operatorname{Ext}^1(T/\mathfrak i,T)\to0$, in which the first term is $0$ as $T$ is prime.
+\end{proof}
+So a local prime $\Rb$ of global dimension $\le2$ has no divisorial two-sided ideals. In $k[[x,y]]$ the ideal $(x)$ has $(x)^*=x^{-1}T\neq T$; this is consistent, since $x$ is normal.
+
+\subsection{An explicit witness and the obstruction it carries}\label{sec:explicit}
+With one generator of zero right annihilator, any finite generating system of $\Jb$ reduces condition (ii) of Corollary~\ref{thm:syzygy} to the separation of an explicit module of Krull dimension $\le1$.
+
+\begin{theorem}[An explicit witness]\label{thm:explicitwit}
+Let $R$ be a minimal counterexample with $T=\Rb$ semilocal and $\rK(T)\le2$. Let $c_1\in J$ with $\rann_T(\bar c_1)=0$, and let $c_2,\dots,c_t\in J$ with $\Jb^m\subseteq\sum_{i\le t}\bar c_iT$ for some $m$ (for instance, $\bar c_2,\dots,\bar c_t$ generators of $\Jb$ and $m=1$). Put $F=T^{t-1}$,
+\[Z'=\Bigl\{(y_2,\dots,y_t)\in F:\ \textstyle\sum_{i\ge2}\bar c_iy_i\in\bar c_1T\Bigr\},\qquad W=F/Z'\Jb .\]
+Then $W$ is a right $T$-module generated by $t-1$ elements, $\rK(W)\le1$, and $\bigcap_nW\Jb^n\neq0$. In particular, if $\Rb$ is semiprime, $T$ violates (MJC$^1_{sp}$) through $W$.
+\end{theorem}
+\begin{proof}
+Let $\bar Z\subseteq T^t$ be the syzygy module of $(\bar c_1,\dots,\bar c_t)$ and $p:\bar Z\to Z'$ the projection forgetting the first coordinate. It is surjective by definition of $Z'$ and injective because $\bar c_1y_1=-\sum_{i\ge2}\bar c_iy_i$ determines $y_1$, as $\rann_T(\bar c_1)=0$. So $p$ is an isomorphism of right $T$-modules, and $p(\bar Z\Jb)=Z'\Jb$.
+
+$F/Z'\cong(\bar c_1T+\sum_{i\ge2}\bar c_iT)/\bar c_1T\subseteq T/\bar c_1T$, and $\rK(T/\bar c_1T)<\rK(T)\le2$ by Lemma~\ref{lem:drop} (left multiplication by $\bar c_1$ is injective and $\bar c_1T\ne T$). The module $Z'/Z'\Jb$ is finitely generated over the semisimple ring $T/\Jb$, so it has finite length, and $W$ is an extension of $F/Z'$ by it. Hence $\rK(W)\le1$.
+
+Put $X_n=(Z'\cap F\Jb^n+Z'\Jb)/Z'\Jb\subseteq(Z'/Z'\Jb)\cap W\Jb^n$. This is a descending chain in a module of finite length, so $X_n=X_N$ for $n\ge N$; then $X_N\subseteq X_n\subseteq W\Jb^n$ for every $n$, so $X_N\subseteq\bigcap_nW\Jb^n$. If $X_N=0$, then $Z'\cap F\Jb^N\subseteq Z'\Jb$, and for $z\in\bar Z\cap(\Jb^N)^t$ we get $p(z)\in Z'\cap F\Jb^N\subseteq Z'\Jb=p(\bar Z\Jb)$, so $z\in\bar Z\Jb$. Then (i) and (ii) of Corollary~\ref{thm:syzygy} both hold, a contradiction. So $0\ne X_N\subseteq\bigcap_nW\Jb^n$.
+\end{proof}
+If $\Rb$ is semiprime and $\Jb$ is essential, a regular $\bar c_1\in\Jb$ exists by Lemma~\ref{lem:essential}, so Theorem~\ref{thm:explicitwit} applies to every semilocal minimal counterexample of this kind. In substance this is Theorem~\ref{thm:kdim2} again; the difference is that the witness is written down from any generating system of $\Jb$ and that $\Rb$ need not be semiprime once some $\bar c_1\in\Jb$ has zero right annihilator. When $t=2$ the witness is cyclic. Whether two generators can always be achieved, with $\bar c_1$ regular, is a noncommutative prime-avoidance question; the reduction does not need it.
+
+\paragraph{The obstruction class.} We now analyse the module of Theorem~\ref{thm:explicitwit} without assuming semilocality. Throughout this subsection $R$ is a minimal counterexample, $T=\Rb$, $\Jb=J(T)$, $c_1\in J$ satisfies $\rann_T(\bar c_1)=0$, and $c_2,\dots,c_t\in J$ are chosen so that $\Jb=\sum_{i\le t}\bar c_iT$ (add generators of $\Jb$ to $\bar c_1$). Put $F=T^{t-1}$, let $Z'$ and $p:\bar Z\to Z'$ be as in Theorem~\ref{thm:explicitwit} (so $p$ is an isomorphism and $p(\bar Z\Jb)=Z'\Jb$), and set
+\[X=\Jb/\bar c_1T,\qquad W=F/Z'\Jb,\qquad Y=Z'/Z'\Jb\subseteq W.\]
+
+\begin{lemma}[Presentation independence]\label{lem:presind}
+Let $X$ be a finitely generated right $T$-module and $0\to K\to F_0\to X\to0$ a presentation with $F_0$ finitely generated free. For every ideal $I\subseteq\Jb$, $\Tor_1^T(X,T/I)\cong(K\cap F_0I)/KI$ naturally, and $(K\cap F_0\Jb^n+K\Jb)/K\Jb$ is the image of $\Tor_1^T(X,T/\Jb^n)\to\Tor_1^T(X,T/\Jb)$. Hence the condition
+\[\textbf{L}_1(X):\qquad K\cap F_0\Jb^n\subseteq K\Jb\ \text{ for some } n\]
+depends only on $X$.
+\end{lemma}
+\begin{proof}
+Tensoring the presentation with $T/I$ gives the exact sequence $0\to\Tor_1(X,T/I)\to K/KI\to F_0/F_0I$, whose last map has kernel $(K\cap F_0I)/KI$. For $I=\Jb^n\subseteq\Jb$ the map induced by $T/\Jb^n\to T/\Jb$ is $(K\cap F_0\Jb^n)/K\Jb^n\to(K\cap F_0\Jb)/K\Jb$, induced by inclusion, and its image is as stated.
+\end{proof}
+
+\begin{theorem}[The obstruction class]\label{thm:obstruction}
+In the setting above:
+\begin{enumerate}[label=(\alph*)]
+\item $F/Z'\cong X$, via $(y_i)\mapsto\sum_{i\ge2}\bar c_iy_i+\bar c_1T$, and $0\to Y\to W\to X\to0$ is exact, with $Y$ a finitely generated module over $T/\Jb$. If $\rK(T)\le2$, then $\rK(X)\le\rK(T/\bar c_1T)\le1$ and $\rK(W)\le1$. Also $\ann_T(W)\supseteq\ann_T(X)\Jb$.
+\item $Y\cap W\Jb^n=(Z'\cap F\Jb^n+Z'\Jb)/Z'\Jb=:V_n$, a descending chain, and $\mathrm{L}_1(X)$ holds if and only if some $V_n=0$.
+\item There is a right $T$-linear map $\psi:Y\to H$, $\psi(\bar y)=\sum_ic_iz_i$, where $z\in R^t$ lifts $p^{-1}(\bar y)\in\bar Z$; and $\psi(V_n)=H$ for every $n\ge1$.
+\item Hence every $V_n\neq0$, and $\mathrm{L}_1(\Jb/\bar c_1T)$ fails for every $c_1\in J$ with $\rann_T(\bar c_1)=0$.
+\item If $T$ is semilocal, $Y$ has finite length, the chain $V_n$ stabilizes at some $V_\infty\neq0$ with $\psi(V_\infty)=H$, and $V_\infty\subseteq\bigcap_nW\Jb^n$. This recovers Theorem~\ref{thm:explicitwit} in the case $m=1$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(a) The map $F\to T/\bar c_1T$ has kernel $Z'$ by definition and image $(\bar c_1T+\sum_{i\ge2}\bar c_iT)/\bar c_1T=X$. Exactness of $0\to Z'/Z'\Jb\to F/Z'\Jb\to F/Z'\to0$ is clear, and $Y\Jb=0$. If $\rK(T)\le2$, then $\rK(T/\bar c_1T)<\rK(T)$ by Lemma~\ref{lem:drop} (left multiplication by $\bar c_1$ is injective and $\bar c_1T\neq T$), and $T/\Jb$ is a quotient of $T/\bar c_1T$, so $\rK(Y)\le1$ as well; Krull dimension of an extension is the larger of the two ends. Finally $W\ann(X)\subseteq Y$ and $Y\Jb=0$.
+
+(b) The modular law: $Y\cap(F\Jb^n+Z'\Jb)/Z'\Jb=(Z'\cap F\Jb^n+Z'\Jb)/Z'\Jb$. By (a), $Z'$ is the kernel of a presentation of $X$, so the second statement is Lemma~\ref{lem:presind}.
+
+(c) For $\bar z\in\bar Z$ and a lift $z\in R^t$, $\sum c_iz_i$ maps to $\sum\bar c_i\bar z_i=0$, so it lies in $H$. Another lift differs by $\eta\in H^t$ and changes the sum by $\sum c_i\eta_i\in JH=0$. If $z\in\bar Z\Jb$, a lift has the form $\sum_jz^{(j)}a_j+\eta$ with $a_j\in J$, and the sum becomes $\sum_j(\sum_ic_iz^{(j)}_i)a_j\in HJ=0$. Right $T$-linearity: for $r\in R$, $zr$ lifts $\bar z\bar r$, and changing $r$ by $h\in H$ changes $\sum c_iz_ir$ by $\sum c_i(z_ih)\in JH=0$. Composing with $p^{-1}$, which carries $Z'\Jb$ onto $\bar Z\Jb$, gives $\psi$.
+
+Now let $h\in H$ and $n\ge1$. Since $J\subseteq\sum_ic_iR+H$ and $HJ=0$, we get $J^{n+1}\subseteq\sum_ic_iJ^n$, so $h=\sum_ic_iy_i$ with $y_i\in J^n$, as $H\subseteq J^{n+1}$. Then $\bar y\in\bar Z\cap T^t\Jb^n$ and $p(\bar y)\in Z'\cap F\Jb^n$; its class lies in $V_n$, and $\psi$ of that class is $\sum c_iy_i=h$.
+
+(d) follows from (b), (c) and $H\neq0$. (e) $Y$ is finitely generated over the semisimple ring $T/\Jb$, so it has finite length and the chain stabilizes; then $V_\infty\subseteq V_n\subseteq W\Jb^n$ for all $n$, and $\psi(V_\infty)=H$ by (c).
+\end{proof}
+Only $JH=HJ=0$ and $\rann_T(\bar c_1)=0$ are used, so Theorem~\ref{thm:obstruction}(c),(d) also hold when $\Rb$ is not semiprime, for any such $c_1$.
+
+\begin{remark}\label{rem:Zexample}
+Without semilocality, ``$\psi(V_n)=H$ for every $n$'' does not force $\bigcap_nV_n\neq0$. Over $\mathbb Z$, let $Y=\mathbb Z^2$, $\psi$ the second projection, $s\in\mathbb Z_2\setminus\mathbb Q$ a $2$-adic integer with truncations $s_n\in\mathbb Z$, $s_n\equiv s\bmod 2^n$, and $V_n=\{(a,b):a\equiv s_nb\bmod 2^n\}$. The chain descends, $\psi(V_n)=\mathbb Z$ (take $a=s_nb$), and $(a,b)\in\bigcap_nV_n$ forces $a=sb$ in $\mathbb Z_2$, hence $b=0=a$ because $s\notin\mathbb Q$. So in the non-semilocal case Theorem~\ref{thm:obstruction} reduces a minimal counterexample to the failure of the Levin-type vanishing $\mathrm{L}_1(\Jb/\bar c_1T)$, not literally to a failure of module JC for $W$.
+\end{remark}
+
+\begin{proposition}\label{prop:reencode}
+Let $S=T/\Jb$ and, for a left $T$-module $N$, let $\delta_N:\Tor_2^T(S,N)\to\Tor_1^T(X,N)$ be the connecting map of $0\to X\to T/\bar c_1T\to S\to0$. Then $\delta_N$ is injective and natural in $N$. In particular $\delta_S$ maps the classes $V_n^{\mathrm{Tor}}:=\operatorname{im}(\Tor_2(S,T/\Jb^n)\to\Tor_2(S,S))$ of Theorem~\ref{thm:tor} into $\operatorname{im}(\Tor_1(X,T/\Jb^n)\to\Tor_1(X,S))$.
+\end{proposition}
+\begin{proof}
+Since $\rann_T(\bar c_1)=0$, $0\to T\xrightarrow{\bar c_1\cdot}T\to T/\bar c_1T\to0$ is a projective resolution of right modules, so $\Tor_2(T/\bar c_1T,N)=0$ and $\delta_N$ is injective by the long exact sequence. Naturality is standard; apply it to $T/\Jb^n\to S$.
+\end{proof}
+
+\begin{remark}[The Krull-dimension-$1$ witness re-encodes the original obstruction]\label{rem:reencode}
+By Theorem~\ref{thm:tor}, $J^{m+1}\cap H=\varphi(V_m^{\mathrm{Tor}})\neq0$ in a minimal counterexample, so the classes $V_m^{\mathrm{Tor}}$ never vanish modulo $\ker\varphi$. Proposition~\ref{prop:reencode} shows that $\mathrm{L}_1(X)$ contains this obstruction injectively. The rest of $\mathrm{L}_1(X)$ is detected in $\Tor_1(T/\bar c_1T,S)=S$ (as $\bar c_1$ acts as $0$ on $S$), where the image of $\Tor_1(T/\bar c_1T,T/\Jb^n)$ consists of the classes modulo $\Jb$ of the $x$ with $\bar c_1x\in\Jb^n$. Passing from $\Jb$ to the module $X=\Jb/\bar c_1T$ of Krull dimension $\le1$ therefore does not remove the $\Tor_2$-obstruction of Theorem~\ref{thm:tor}; it moves it to a module of lower Krull dimension. Lemma~\ref{lem:L1lift} below makes the consequence precise: $\mathrm L_1(X)$ implies $\mathrm L_1(\Jb)$ at the same level, and $\mathrm L_1(\Jb)$ is the vanishing of the classes $V_n^{\mathrm{Tor}}$ for some $n$. So any proof of $\mathrm L_1(X)$, by Krull-dimension-$1$ tools (Lenagan, Snider, idealizers) or otherwise, would prove the Levin-type vanishing for $\Jb$ itself; the Krull-dimension-$1$ target is at least as strong as the original obstruction. This is a statement about the strength of the target, not a proof that Krull-dimension-$1$ tools fail.
+\end{remark}
+
+\begin{lemma}\label{lem:L1lift}
+In the setting of this subsection let $\bar Z\subseteq T^t$ be the syzygy module of $(\bar c_1,\dots,\bar c_t)$, the kernel of the presentation $T^t\to\Jb$. For every $n$: if $Z'\cap F\Jb^n\subseteq Z'\Jb$, then $\bar Z\cap T^t\Jb^n\subseteq\bar Z\Jb$. Hence $\mathrm L_1(\Jb/\bar c_1T)\Rightarrow\mathrm L_1(\Jb)$, and $\mathrm L_1(\Jb)$ holds if and only if $V_n^{\mathrm{Tor}}=0$ for some $n$.
+\end{lemma}
+\begin{proof}
+Let $z\in\bar Z\cap T^t\Jb^n$. Then $p(z)\in Z'\cap F\Jb^n\subseteq Z'\Jb=p(\bar Z\Jb)$, and $p$ is injective, so $z\in\bar Z\Jb$. For the last statement, Lemma~\ref{lem:presind} applied to the presentation $0\to\bar Z\to T^t\to\Jb\to0$ shows that $\mathrm L_1(\Jb)$ holds if and only if $\Tor_1(\Jb,T/\Jb^n)\to\Tor_1(\Jb,S)$ is zero for some $n$; the long exact sequence of $0\to\Jb\to T\to S\to0$ gives isomorphisms $\Tor_1(\Jb,N)\cong\Tor_2(S,N)$ natural in $N$, which carry this map to $\Tor_2(S,T/\Jb^n)\to\Tor_2(S,S)$.
+\end{proof}

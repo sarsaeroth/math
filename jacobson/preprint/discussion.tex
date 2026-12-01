@@ -1,0 +1,50 @@
+%============================================================================
+\section{Open problems}\label{sec:open}
+%============================================================================
+
+\subsection{Questions}
+We list the questions that remain open after the reductions above, the headline first.
+
+\begin{enumerate}[label=\textbf{Q\arabic*.},ref=Q\arabic*,leftmargin=3em]
+\item\label{q:main} \textbf{(Bell's problem in Krull dimension $2$.)} Is there a semilocal ring, noetherian on both sides, of Krull dimension $2$, that fails right $(\diamond)$ (Question~\ref{q:habitat})? Equivalently: whose radical fails the right AR property; whose completion is not flat; which fails the right second layer condition at a maximal ideal. By Theorem~\ref{thm:primered} one may assume the ring prime\inp. A negative answer gives JC for all semilocal noetherian rings of Krull dimension $\le2$ (Corollary~\ref{cor:noARsemilocal}), and, through localization, for minimal counterexamples of Krull dimension $\le2$ whose heart has an annihilator prime in a finite classically localizable set missing a minimal prime (Corollary~\ref{cor:locsemilocal}). Table~\ref{tab:candidates} and Theorem~\ref{thm:slcshape} describe what a positive answer must look like.
+\item\label{q:U} \textbf{(Bounded principal ideals.)} Does every prime semilocal noetherian ring of Krull dimension $2$ that fails left $(\diamond)$ at a maximal ideal $\mathfrak m'$ contain a regular $c\in\mathfrak m'$ such that $cB'$ contains a nonzero ideal? This is statement (U); a positive answer gives JC for all semilocal noetherian rings of Krull dimension $\le2$, whatever the answer to \ref{q:main} (Corollary~\ref{cor:NFcrit}).
+\item\label{q:L} \textbf{(The local case.)} Let $T$ be a local noetherian ring satisfying JC. Can a minimal relation among minimal generators of $J$ lie in the $\hat J$-span of the other minimal relations in $\hat T$? A negative answer is statement (Loc) of \S\ref{sec:bimodkdim2} and gives JC for all local noetherian rings, in every Krull dimension (Proposition~\ref{prop:localmech}). It holds when $\Tor_2^T(D,D)$ is a simple bimodule and in the two-generator case with a principal intersection (Corollary~\ref{cor:twogenlocal}).
+\item\label{q:T2} \textbf{(Bounded Tor$_2$.)} For every semilocal noetherian ring $T$ of Krull dimension $\le2$ all of whose factor rings satisfy JC, is there an ideal $\mathfrak a\subseteq J$ with $\rK(T/\mathfrak a)\le1$ such that $\Tor_2^T(T/\mathfrak a,\hat T)\to\Tor_2^T(S,S)$ is zero? A positive answer gives JC for semilocal rings of Krull dimension $\le2$; for prime $T$ it suffices that $\varprojlim_n(\mathfrak a\otimes_TJ^n)=0$ for one nonzero $\mathfrak a\subseteq J$ (Proposition~\ref{prop:Tor2bounded}).
+\item\label{q:essential} \textbf{(Krull dimension $2$ beyond semilocal rings.)} Is there a semiprime noetherian ring $B$ of Krull dimension $2$, satisfying JC, whose radical contains a regular element, with a bimodule $M$ finitely generated on both sides and $\bigcap_nMJ(B)^n\neq0$? A negative answer proves JC for minimal counterexamples of Krull dimension $\le2$ with $\Rb$ semiprime (Theorem~\ref{thm:essential}, using (L)\inp). In the semilocal case the corresponding module is explicit (Theorem~\ref{thm:explicitwit}); in general the question is the Levin-type vanishing $\mathrm L_1(J(T)/cT)$ for a regular $c\in J(T)$ (Theorem~\ref{thm:obstruction}).
+\item\label{q:avoidopen} \textbf{(Annihilator avoidance without a field.)} Question~\ref{q:avoid}: can the central field be removed from Theorem~\ref{thm:avoidfield}, for example for semilocal noetherian algebras over $\mathbb F_2$ with prime factors of large Goldie rank? A positive answer removes the field from Theorem~\ref{thm:kinduct} in every Krull dimension. By Goldie's theorem a counterexample must be non-semiprime.
+\item\label{q:modJC} \textbf{(Module JC.)} Is there a noetherian ring that fails right module JC? The $(\diamond)$-failures of Musson and Goodearl--Schofield do not obviously give one, and $U(\mathfrak b)[[t]]$ fails $(\diamond)$ with non-nilpotent radical. (Indeed $U(\mathfrak b)[[t]]/(t)\cong U(\mathfrak b)$, so Musson's finitely generated non-artinian essential extension of a simple $U(\mathfrak b)$-module, with $t$ acting as $0$, is one over $U(\mathfrak b)[[t]]$, since the submodule lattices agree; and $t$ lies in the radical, as $1+tf$ is inverted by a geometric series, but is not nilpotent.) By Corollary~\ref{cor:reduction}, if within a factor-closed class JC implies module JC, then JC holds in the class.
+\item\label{q:primitive} \textbf{(Artinian primitive factors.)} Does JC hold for noetherian rings all of whose primitive factor rings are artinian? It is known under full boundedness \cite{Jat74,Cau74}, and a localization of a minimal counterexample at a classically localizable set of primes is of this kind (Corollary~\ref{cor:infloc}).
+\item\label{q:spec} \textbf{(A test ring.)} Is there a prime semilocal noetherian ring of Krull dimension $2$ whose only primes are $0$ and the maximal ideals? Such a ring is neither commutative (Krull's principal ideal theorem) nor FBN (classical Krull dimension would be $1$), and all its nonzero ideals contain a power of $J$; Corollary~\ref{cor:Bcons} and Lemma~\ref{lem:Tor1bounded} say nothing about it, since its bounded modules have finite length. We know of no example.
+\end{enumerate}
+
+\subsection{Strategies that fail}
+Table~\ref{tab:fail} records the strategies we tried against the Krull-dimension-$2$ case and where each one stops. The common pattern is that every two-sided object attached to a minimal counterexample contains the heart (Propositions~\ref{prop:saturation}, \ref{prop:twosat}, Remark~\ref{rem:heart}), so separation must pass through a one-sided module, and every one-sided reformulation (to Krull dimension $1$, to the completion, to the associated graded ring) is equivalent to, rather than weaker than, the original problem.
+
+{\small
+\begin{xltabular}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.33\textwidth} >{\raggedright\arraybackslash}X@{}}
+\caption{Strategies for Krull dimension $2$ and where they stop.}\label{tab:fail}\\
+\toprule
+Strategy & Where it stops\\
+\midrule
+\endfirsthead
+\multicolumn{2}{@{}l}{\emph{Table~\ref{tab:fail}, continued}}\\
+\toprule
+Strategy & Where it stops\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+AR for $J$ (the commutative route) & false in general \cite{BH11}; in a minimal counterexample AR for $J(\Rb)$ is exactly what fails (Corollary~\ref{cor:ARlift})\\
+pass a witness to a prime factor or a submodule & the simple socle lies in every nonzero submodule $W\mathfrak p$; submodules need relative AR, which for the socle is module JC itself (Proposition~\ref{prop:layers})\\
+$c$-adic layers for a regular $\bar c\in\Jb$ & $H\cap Mc^k=0=H\cap c^kM$ (Lemma~\ref{lem:Hcr}), so the $c$-adic topology never sees $H$\\
+Krull-dimension-$1$ tools (Lenagan, Snider, idealizers) on the explicit witness & the Krull-dimension-$1$ target contains the original $\Tor_2$-obstruction injectively (Proposition~\ref{prop:reencode}, Lemma~\ref{lem:L1lift}); it is no weaker\\
+finite annihilation (Ginn--Moss) & witnesses are never finitely annihilated (Theorem~\ref{thm:finann}, Proposition~\ref{prop:badnotfa})\\
+the second layer condition & it must fail at a maximal ideal (Theorem~\ref{thm:semilocalAR}); semilocality gives finite cliques but not the condition\\
+flatness or noetherianity of $\hat R$; faithfully flat descent & $R$ and $\Rb$ have the same $\hat R$ and $\gr_JR$ (Proposition~\ref{prop:minflat}); flatness is equivalent to the conclusion\\
+the mechanism of Theorem~\ref{thm:thmA} for an ideal $L$ attached to a bad module & needs $LJ\subseteq JL+Lm$ (Proposition~\ref{prop:genA}); Lemma~\ref{lem:C1} gives only $LJ^s\subseteq JL$; for local rings the mechanism is empty (Proposition~\ref{prop:localdegen}); $L=L\mathfrak m$ alone is not contradictory (hereditary orders)\\
+two-sided AR in $\Rb$; separation of $J\otimes J$; corank-one ideals & every two-sided ideal of $\Rb$ is AR (\S\ref{sec:twosided}); separation of $\Xi$ is JC for $T\ltimes\Xi$ (Proposition~\ref{prop:onebimodule}); the heart lies in every $\Xi\mathfrak a^k$ (Proposition~\ref{prop:twosat})\\
+annihilator avoidance through Goldie or Small & needs semiprimeness or Small's condition; bypassed over a large central field (Theorem~\ref{thm:avoidfield})\\
+localization outside the semilocal case & needs classical localizability of a finite set containing $P$ or $Q$; $\mathcal C(Q)$ need not be Ore; the result need not have artinian $R_X/J(R_X)$ (Corollary~\ref{cor:infloc})\\
+construct a counterexample from known rings & Table~\ref{tab:candidates}; every ring with a nonzero AR ideal inside $\ann V$ satisfies $(\diamond)$ at $V$ (Corollary~\ref{cor:Bcons})\\
+\end{xltabular}
+}
