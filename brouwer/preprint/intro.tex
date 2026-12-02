@@ -1,0 +1,33 @@
+\section{Introduction}\label{sec:intro}
+
+For a graph $G$ with $m$ edges and Laplacian eigenvalues $\lambda_1\ge\lambda_2\ge\cdots$, Brouwer conjectured $\lambda_1+\dots+\lambda_k\le m+\binom{k+1}2$. Kothari and Tudose proved it in 2026 \cite{KT26}. Their proof reduces the conjecture to a single inequality for split graphs \eqref{eq:S}, which they obtain from the Grone--Merris theorem of Bai \cite{Bai11}, whose proof uses a homotopy. This paper has two parts.
+
+\emph{Part one (graphs, \S\S\ref{sec:graphs}--\ref{sec:hfree}).} We prove \eqref{eq:S} directly, in a weighted form (Theorem~\ref{thm:main}), from a nonsymmetric algebraic Riccati equation of $M$-matrix type. With the reductions of \cite{KT26} this gives self-contained proofs of Brouwer's conjecture and of the Grone--Merris theorem, for edge weights in $[0,1]$. We then study what the Kothari--Tudose method gives beyond the conjecture.
+
+\emph{Part two (simplicial complexes, \S\S\ref{sec:simp}--\ref{sec:approxB}).} For a pure $(k-1)$-dimensional complex, Abebe \cite{Abe19} conjectured a Brouwer-type bound; we prove it, propose its sharp form (Conjecture~\ref{conj:B}), and prove the sharp form in several cases.
+
+\medskip
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright}p{0.50\linewidth}>{\raggedright}p{0.25\linewidth}p{0.15\linewidth}@{}}
+\toprule
+Result & Where & Lean\\
+\midrule
+Split-graph inequality, weighted (Theorem~\ref{thm:main}) & \S\ref{sec:proof} & yes\\
+Weighted Grone--Merris and Brouwer (Corollaries~\ref{cor:gm}, \ref{cor:brouwer}) & \S\ref{sec:cons} & yes\\
+Brouwer for arbitrary nonnegative weights (Theorem~\ref{thm:anyw}) & \S\ref{sec:eq} & yes\\
+Equality: threshold graphs with $\omega=k+1$, also for weights (Corollary~\ref{cor:eq}) & \S\ref{sec:eq} & yes\\
+Lew's Conjecture 7.1 for $H$-free graphs is false (Proposition~\ref{prop:lew}) & \S\ref{sec:hfree} & yes\\
+$\sup(\varepsilon_k-\nu_k)\ge(0.148-o(1))k^{4/3}$ (Theorem~\ref{thm:paley}) & \S\ref{sec:hfree} & see \S\ref{sec:lean}\\
+\midrule
+Abebe's conjecture, all $k\ge3$ and $t$ (Theorem~\ref{thm:abebe}) & \S\ref{sec:abebe} & yes\\
+$g_k$ is the rank function of boundaries (Theorem~\ref{thm:rank}) & \S\ref{sec:rank} & see \S\ref{sec:lean}\\
+Conjecture~\ref{conj:B}: shifted, pseudomanifolds, $t\le k$, $t\ge\rk L$ (Theorem~\ref{thm:B}) & \S\ref{sec:B} & see \S\ref{sec:lean}\\
+Complement duality; Conjecture~\ref{conj:B} implies Lew's conjecture (Theorem~\ref{thm:dual}) & \S\ref{sec:dual} & yes\\
+Conjecture~\ref{conj:B} up to a factor $k^{k/(k-1)}$ (Theorem~\ref{thm:approxB}) & \S\ref{sec:approxB} & yes\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\medskip
+Two related conjectures turn out to be false. The Duval--Reiner conjecture (simplicial Grone--Merris with vertex degrees) fails in every dimension $\ge2$ \cite{ZSF26}, so no majorization by vertex degrees is available for complexes; and the graph refinement $\varepsilon_k\le k+\max_{|U|=k}e(G[U])$, which holds for $k\le2$, forests, threshold graphs and cycles, fails for the join $2K_4\vee2K_4$ (\S\ref{sec:hfree}).

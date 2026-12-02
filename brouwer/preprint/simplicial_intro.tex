@@ -1,0 +1,61 @@
+\section{Simplicial complexes: setting and results}\label{sec:simp}
+
+
+For a graph $G$ with $m$ edges and Laplacian eigenvalues $\lambda_1\ge\lambda_2\ge\cdots$, Brouwer conjectured $\lambda_1+\dots+\lambda_t\le m+\binom{t+1}{2}$; Kothari and Tudose proved it \cite{KT26}. For simplicial complexes, let $X$ be pure of dimension $k-1$ with facet set $\cF$ ($k$-subsets of $[n]$), $f=|\cF|$, boundary vectors $b_F\in\R^{\binom{[n]}{k-1}}$, and
+\[
+  L=\partial_{k-1}\partial_{k-1}^{\!\top}=\sum_{F\in\cF}b_Fb_F^{\!\top},\qquad S_t=S_t(L)=\sum_{i\le t}\lambda_i(L),
+\]
+with $S_t=\tr L=kf$ when $t$ exceeds the size of $L$. Abebe and Pfeffer \cite{AP12,Abe19} conjectured
+\begin{equation}\label{eq:abebe}
+  S_t\le(k-1)f+\binom{t+k-1}{k}\qquad(t\ge1),
+\end{equation}
+which is Brouwer's conjecture for $k=2$. It was known for $t\le2$, for shifted complexes and for trees \cite{Abe19}.
+
+\begin{theorem}\label{thm:split}
+For every pure $(k-1)$-dimensional complex and every $t\ge1$,
+\[
+  S_t\le f+\binom t2+\sqrt{k(k-1)\,t\,f}.
+\]
+Consequently, for $k\ge3$, $S_t-(k-1)f\le\binom t2+\dfrac{k(k-1)}{4(k-2)}\,t$.
+\end{theorem}
+
+\begin{theorem}\label{thm:abebe}
+Abebe's conjecture \eqref{eq:abebe} holds for every $k\ge3$ and every $t\ge1$.
+\end{theorem}
+
+With \cite{KT26} for $k=2$, \eqref{eq:abebe} therefore holds in every dimension. Its right-hand side, however, grows like $t^k$, while the excess $S_t-(k-1)f$ of the extremal complexes grows like $t^{k/(k-1)}$. The correct function comes from Kruskal--Katona. For $t\ge1$ write the $(k-1)$-cascade $t=\sum_{i=j}^{k-1}\binom{a_i}{i}$, $a_{k-1}>\dots>a_j\ge j\ge1$, and put
+\[
+  g_k(t)=\sum_{i=j}^{k-1}\binom{a_i+1}{i+1}.
+\]
+So $g_2(t)=\binom{t+1}2$, and $g_3(t)=1,2,4,5,7,10,11,13,16,20,\dots$.
+
+\begin{conjecture}\label{conj:B}
+For every pure $(k-1)$-dimensional complex and every $t\ge1$, $S_t\le(k-1)f+g_k(t)$.
+\end{conjecture}
+
+For $k=2$ this is Brouwer's conjecture. Since $g_k(t)\le\binom{t+k-1}{k}$, Conjecture~\ref{conj:B} implies \eqref{eq:abebe}; for $k=3$, $t=10$ the two right-hand sides differ by $20$ against $220$. Conjecture~\ref{conj:B} is sharp: the complete $(k-1)$-skeleton on $N$ vertices attains it at $t=\binom{N-1}{k-1}$, and colex initial segments attain it at every $t$ for $n$ large (Remark~\ref{rem:sharp}). It is different from Lew's conjecture $S_t\le f+\binom t2+(k-1)t$ \cite{Lew25}, which is tight on books rather than on skeleta. For a single complex neither bound implies the other, but Conjecture~\ref{conj:B} implies Lew's conjecture: replacing $X\subseteq\binom{[N]}k$ by its complement turns Conjecture~\ref{conj:B} at $t$ into an inequality for the complement at $u=\binom{N-1}{k-1}-t$ whose right-hand side is at most $f+\binom u2+(k-1)u$. The second-moment method of \S\ref{sec:B} also proves Lew's conjecture for every $2$-dimensional pseudomanifold (with a finite exact check for $f\le5$).
+
+\begin{theorem}\label{thm:B}
+Conjecture~\ref{conj:B} holds in each of the following cases:
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $X$ is shifted;
+\item $t\le k$ and $k\ge3$ (and further $t\le T(k)$, with $T(k)$ in Table~\ref{tab:T});
+\item $t\ge\rk L$, or $f\le g_k(t)$, or all facets contain a common vertex;
+\item $(k,t)\in\{(3,4),(4,6),(4,7),(5,7),(5,8),(6,8),(6,9),(7,10)\}$ (computer-assisted: the Gram bound with book peeling leaves finitely many $f$, settled by exact enumeration of ridge-connected families, e.g.\ $17{,}059$ isomorphism classes with $6\le f\le8$ for $(3,4)$); so Conjecture~\ref{conj:B} holds for all $t\le4,7,8,9,10$ when $k=3,4,5,6,7$;
+\item $e\le kf/2$, where $e$ is the number of pairs of facets sharing a $(k-1)$-face; in particular every pseudomanifold (every $(k-1)$-face in at most two facets), so every triangulated manifold with or without boundary, for all $t$.
+\end{enumerate}
+It is preserved under unions of complexes that share no $(k-1)$-face.
+\end{theorem}
+
+Behind (c) is a description of $g_k$ as a rank function.
+
+\begin{theorem}\label{thm:rank}
+For a family $\mathcal Y$ of $k$-sets, $|\mathcal Y|\le g_k\bigl(\rk\{b_F:F\in\mathcal Y\}\bigr)$, with equality for colex initial segments. Hence $g_k(t)=\max\{|\mathcal Y|:\rk\le t\}$.
+\end{theorem}
+
+Writing $P$ for a rank-$t$ orthogonal projection with image $W$, $\|Pb_F\|^2-(k-1)=1-\operatorname{dist}(b_F,W)^2$, so by Ky Fan's principle Conjecture~\ref{conj:B} says
+\[
+  \sum_{F\in\mathcal Y}\bigl(1-\operatorname{dist}(b_F,W)^2\bigr)\le g_k(\dim W)
+\]
+for every family $\mathcal Y$ and subspace $W$. Theorem~\ref{thm:rank} is the case in which every $b_F$ lies in $W$; Conjecture~\ref{conj:B} is the corresponding ``soft'' statement. For $k=2$ the rank statement is the elementary bound $\binom{t+1}2$ on the number of edges of a graph with $n-c=t$, while the soft statement is the theorem of Kothari--Tudose.
+

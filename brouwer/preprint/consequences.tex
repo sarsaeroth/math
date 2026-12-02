@@ -1,0 +1,31 @@
+\section{Consequences}\label{sec:cons}
+
+\begin{proof}[Proof of Corollary~\ref{cor:gm}]
+This is the argument of \cite[\S4]{KT26} (``Lemma~3.3 implies Grone--Merris--Bai''), with weights. Order the vertices so that $d_1\ge\dots\ge d_n$ and fix $0\le r\le n$. We first show
+\begin{equation}\label{eq:tail}
+  \sum_i(\lambda_i(L_G)-r)_+\le\sum_{i>r}d_i .
+\end{equation}
+For $r=0$ this is $\tr L_G=\sum_id_i$. For $r\ge1$, let $K=\{1,\dots,r\}$ and $S=\{r+1,\dots,n\}$. Let $H$ be the weighted split graph with weight $1$ on all pairs inside $K$, weight $0$ inside $S$, and the weights of $G$ between $K$ and $S$. Then
+\[
+  L_G=L_H-L_{K}^{(1-w)}+L_{S}^{(w)},
+\]
+where $L_K^{(1-w)}$ is the Laplacian of the weights $1-w_{ij}\ge0$ on pairs inside $K$, and $L_S^{(w)}$ is the Laplacian of $G[S]$. Both are positive semidefinite, so $L_G-rI\preceq(L_H-rI)+L_S^{(w)}$. The functional $X\mapsto\sum_i\lambda_i(X)_+=\max_Q\tr(QX)$, with the maximum over orthogonal projections, is monotone in the Loewner order and subadditive. By Theorem~\ref{thm:main} applied to $H$ (with $N=r$),
+\[
+  \sum_i(\lambda_i(L_G)-r)_+\le\sum_{i\in K,\,j\in S}w_{ij}+\tr L_S^{(w)}=\sum_{i\in K,j\in S}w_{ij}+2\sum_{\{j,j'\}\subset S}w_{jj'}=\sum_{j\in S}d_j .
+\]
+Now $\sum_{i\le k}\lambda_i\le rk+\sum_i(\lambda_i-r)_+$ for every $r$. Taking $r=\#\{i:d_i>k\}$ in \eqref{eq:tail} gives $S_k(L_G)\le rk+\sum_{i>r}d_i=\sum_i\min(d_i,k)$. For $0/1$ weights, $\sum_i\min(d_i,k)=\sum_{j\le k}d'_j$ by counting pairs $(i,j)$ with $j\le\min(d_i,k)$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:brouwer}]
+By Theorem~\ref{thm:main}, Lemma~3.2 of \cite{KT26} holds for every split graph with nonempty clique (the only ones KT use). The proof of \cite[Lemma~5.6]{KT26} then shows that every orthogonal projection $P$ of rank $k$ with $P\one=0$ satisfies
+\[
+  \sum_{i\ne j}(a_{ij}-1)_+\le k(k+1),\qquad a_{ij}=\|P(e_i-e_j)\|^2 .
+\]
+Its proof uses Lemma~3.2 only for unweighted split graphs, namely the level-cut graphs of a vector. Let $1\le k\le n-1$. Let $p$ be the number of positive eigenvalues of $L_G$, and let $P$ be the orthogonal projection onto the span of eigenvectors for $\lambda_1,\dots,\lambda_{\min(k,p)}$, which is automatically orthogonal to $\one$. If $k>p$, enlarge $P$ to rank $k$ by adding an orthonormal set from $\one^\perp\cap\ker L_G$, which has dimension $n-1-p\ge k-p$. Then $P\one=0$ and
+\begin{align*}
+  S_k(L_G)=\tr(PL_G)=\sum_e w_ea_e&=\sum_ew_e+\sum_ew_e(a_e-1)\\
+  &\le\sum_ew_e+\sum_{i<j}(a_{ij}-1)_+=\sum_ew_e+\tfrac12\sum_{i\ne j}(a_{ij}-1)_+\\&\le\sum_e w_e+\binom{k+1}{2},
+\end{align*}
+because $0\le w_e\le1$ gives $w(a-1)\le(a-1)_+$. For $k=n$, $S_n=2\sum_ew_e\le\sum_ew_e+\binom n2$.
+\end{proof}
+

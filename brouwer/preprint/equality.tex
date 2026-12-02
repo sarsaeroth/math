@@ -1,0 +1,63 @@
+\section{Arbitrary weights and the equality case}\label{sec:eq}
+
+Throughout, $P$ is a rank-$k$ orthogonal projection with $P\one=0$, $p_i=P_{ii}$, $a_{ij}=\|P(e_i-e_j)\|^2\in[0,2]$, $M_{ij}=a_{ij}-1$, and $\Delta_P=k(k+1)-\sum_{i\ne j}(M_{ij})_+\ge0$ (\cite[Lemma~5.6]{KT26}, which by Theorem~\ref{thm:main} rests only on elementary matrix analysis). For weights $w\ge0$ on pairs let $L_w=\sum_{i<j}w_{ij}(e_i-e_j)(e_i-e_j)^{\!\top}$, $W=\sum w_{ij}$, and let $\operatorname{top}_T(w)$ be the sum of the $T$ largest weights.
+
+\begin{theorem}\label{thm:anyw}
+For all weights $w\ge0$ and $1\le k\le n$, $S_k(L_w)\le W+\operatorname{top}_{\binom{k+1}2}(w)$, with equality for $c$ times the edge set of $K_{k+1}$.
+\end{theorem}
+
+\begin{proof}
+For $k=n$, $S_n=2W$ and there are fewer than $\binom{n+1}2$ pairs. For $k\le n-1$ choose $P$ as in the proof of Corollary~\ref{cor:brouwer}. Then $S_k=W+\sum_{i<j}w_{ij}M_{ij}\le W+\sum_{i<j}w_{ij}\tau_{ij}$ with $\tau_{ij}=(M_{ij})_+\in[0,1]$ and $\sum_{i<j}\tau_{ij}\le\binom{k+1}2$; the maximum of $\sum w\tau$ over such $\tau$ is $\operatorname{top}_{\binom{k+1}2}(w)$.
+\end{proof}
+
+For $w\in[0,1]$ this contains Corollary~\ref{cor:brouwer}; for multigraphs it gives $S_k\le m+{}$(sum of the $\binom{k+1}2$ largest multiplicities), which improves the bound $m+r+\binom{k+1}2$ of \cite{Kni25} ($r$ the number of repeated edges).
+
+\medskip
+A \emph{$k$-chain} is a sequence $(v_1,S_1),\dots,(v_k,S_k)$ with $v_t\in S_t\subseteq[n]$, $S_{t+1}\subseteq S_t\setminus\{v_t\}$ and $|S_k|\ge2$. Put $s_t=|S_t|$, $u_t=e_{v_t}-\one_{S_t}/s_t$, $P_\Gamma=\sum_tu_tu_t^{\!\top}/\|u_t\|^2$, and let $\Gamma$ be the graph with edges $v_tx$, $x\in S_t\setminus\{v_t\}$.
+
+\begin{lemma}\label{lem:chain}
+\textup{(a)} The graphs $\Gamma$ are exactly the threshold graphs on $[n]$ with clique number $k+1$. \textup{(b)} The $u_t$ are pairwise orthogonal and orthogonal to $\one$, and $L_\Gamma u_t=(s_t+t-1)u_t$. \textup{(c)} $\lambda_{k+1}(L_\Gamma)\le k<k+1\le\lambda_k(L_\Gamma)$, so $P_\Gamma$ is the spectral projection onto the eigenvalues $>k$, and $S_k(L_\Gamma)=e(\Gamma)+\binom{k+1}2$.
+\end{lemma}
+
+\begin{proof}
+(a) Add $S_k\setminus\{v_k\}$ as isolated vertices, then $v_k$ as a dominating vertex, then for $t=k-1,\dots,1$ the vertices of $S_t\setminus(S_{t+1}\cup\{v_t\})$ as isolated vertices and $v_t$ as dominating, and finally $[n]\setminus S_1$ as isolated vertices. When $v_t$ arrives the vertices present are $S_t\setminus\{v_t\}$, so this builds $\Gamma$; a threshold construction with $j$ dominating steps (none first) has clique number $j+1$, and reading any threshold construction backwards produces a chain. (b) For $t<r$, $u_r$ is supported on $S_r\subseteq S_t\setminus\{v_t\}$ with coordinate sum $0$, so $u_t^{\!\top}u_r=0$. The stars with centres $v_t$ and leaves $S_t\setminus\{v_t\}$ partition the edges, $L_\Gamma=\sum_rL_r$, and $L_ru_t$ equals $s_tu_t$ if $r=t$, $u_t$ if $r<t$ (since $u_t$ has sum $0$ on the leaves of star $r$ and is orthogonal to $u_r$), and $0$ if $r>t$ (since $u_t$ is constant on $S_r$). (c) On $\{\one,u_1,\dots,u_k\}^\perp$ the form of $L_\Gamma$ is a sum of at most $k$ projections, hence at most $k$; and $s_t+t-1\ge s_k+k-1\ge k+1$. Finally $\tr(P_\Gamma L_\Gamma)=\sum_t(s_t-1)+\sum_tt$.
+\end{proof}
+
+\begin{theorem}\label{thm:eq}
+$\Delta_P\ge\frac12\sum_{i<j}\bigl(1-|M_{ij}|-|p_i-p_j|\bigr)^2$. Moreover $\Delta_P=0$ if and only if $P=P_\Gamma$ for a $k$-chain; then $M_{ij}\ne0$ for all $i\ne j$ and $\Gamma=\{ij:M_{ij}>0\}$.
+\end{theorem}
+
+\begin{proof}
+Write $c_{ij}=1-|M_{ij}|$ and $\delta_{ij}=|p_i-p_j|$. The identity of \cite[Lemma~5.2]{KT26} with $(x-1)_+=\frac14\bigl(x^2-(1-|x-1|)^2\bigr)$ gives $\Delta_P=\frac12\sum_{i<j}(c_{ij}^2-\delta_{ij}^2)$, and the routing inequality \cite[Lemma~5.5]{KT26} applied to $v=nC(p_1,\dots,p_n)^{\!\top}$ gives $\sum_{i<j}c_{ij}\delta_{ij}\ge\sum_{i<j}\delta_{ij}^2$. Hence $\Delta_P=\frac12\sum(c-\delta)^2+\sum\delta(c-\delta)\ge\frac12\sum(c-\delta)^2$.
+
+Suppose $\Delta_P=0$, so $c=\delta$. Every $p_i<1$ (if $Pe_i=e_i$ then $1=\langle Pe_i,\one\rangle=0$), so $M_{ij}\ne0$. Let $v$ maximize $p_v$; then $P_{vj}=p_v-1$ if $M_{vj}>0$ and $P_{vj}=p_j$ otherwise. Let $N=\{j:M_{vj}>0\}$ and $\sigma,\tau$ the sums of $p_j$, $p_j^2$ over $j\notin N\cup\{v\}$. Row $v$ of $P\one=0$ gives $\sigma=|N|(1-p_v)-p_v$, and entry $(v,v)$ of $P^2=P$ gives $\tau=-(1-p_v)\sigma$; so $\sigma=\tau=0$ and $Pe_j=0$ for $j\notin N\cup\{v\}$. Thus row $v$ of $P$ is $u=e_v-\one_S/s$ with $S=N\cup\{v\}$, $s\ge2$, and $u\in\operatorname{Im}P$. The projection $P'=P-uu^{\!\top}/\|u\|^2$ has rank $k-1$, kills $\one$, $e_v$ and $e_j$ ($j\notin S$), and satisfies $c'=\delta'$ (on $S\setminus\{v\}$ the shift by $1/(s(s-1))$ changes neither $M$ nor $p_i-p_j$). Induction on $k$ gives a chain starting with $(v,S)$. Conversely, for a chain, Lemma~\ref{lem:chain} and the proof of Corollary~\ref{cor:brouwer} give $e(\Gamma)+\binom{k+1}2=\tr(P_\Gamma L_\Gamma)\le e(\Gamma)+\sum_{i<j}(M_{ij})_+\le e(\Gamma)+\binom{k+1}2$, so $\Delta_P=0$, $M\ge0$ on $\Gamma$ and $M\le0$ off $\Gamma$.
+\end{proof}
+
+\begin{corollary}\label{cor:eq}
+Let $w\in[0,1]$ and $1\le k\le n-1$. Then $S_k(L_w)=W+\binom{k+1}2$ if and only if $w$ is the adjacency of a threshold graph with clique number $k+1$. In that case $\lambda_k\ge k+1>k\ge\lambda_{k+1}$ and $\lambda_t=\deg(v_t)+1$ for $t\le k$.
+\end{corollary}
+
+\begin{proof}
+Sufficiency is Lemma~\ref{lem:chain}. For necessity, equality in the proof of Corollary~\ref{cor:brouwer} forces $\Delta_P=0$ and $w_{ij}M_{ij}=(M_{ij})_+$ for every pair. By Theorem~\ref{thm:eq}, $M_{ij}\ne0$, so $w_{ij}=1$ where $M_{ij}>0$ and $w_{ij}=0$ where $M_{ij}<0$, and $\{M>0\}$ is a threshold graph $\Gamma$ with $\omega=k+1$.
+\end{proof}
+
+For $0/1$ weights this is the theorem of Cai, Chen, Yang and Zhang \cite{CCYZ26} and Cui and Chen \cite{CC26}, conjectured by Li and Guo. The proof above uses neither the internals of Bai's homotopy nor the clique-number results those papers invoke, and fractional weights never attain equality, since $|a_{ij}-1|=1-|p_i-p_j|>0$ at equality. 
+
+\begin{proposition}\label{prop:eqmain}
+Equality holds in Theorem~\ref{thm:main} if and only if $A\in\{0,1\}^{N\times M}$ and its rows are nested, that is, the split graph $H$ with clique $[N]$, independent set $S$ and cross weights $A$ is a threshold graph.
+\end{proposition}
+
+\begin{proof}
+If $M=0$ both sides vanish; let $M\ge1$. Let $\bar H$ be the split graph with clique $S$, independent set $[N]$ and cross weights $\one-A$. Since $L_{\bar H}=nI-J-L_H$ on $\one^\perp$, its nonzero spectrum is $\{n-\lambda_i\}_{i\le n-1}$, and with $\sum_{i\le n-1}(\lambda_i-N)=2E-NM$ this gives
+\[
+  \textstyle\sum_i(\lambda_i(L_{\bar H})-M)_+=\sum_i(\lambda_i(L_H)-N)_++NM-2E,
+\]
+so $H$ attains equality (with weight $E$) iff $\bar H$ does (with weight $NM-E$). Nested $0/1$ cross weights are preserved by complementation. Let $q=\#\{i:\lambda_i>N\}\le N$ (Lemma~\ref{lem:interlace}).
+
+\emph{Necessity, $q\le N-1$.} If $N=1$ then $q=0$ and $E=0$. If $N\ge2$, let $Q$ project onto the eigenvalues $>N$ and choose an $(N-1-q)$-dimensional space of vectors supported on $[N]$, orthogonal to $\one$ and to $\operatorname{Im}Q$; on it $x^{\!\top}L_Hx\ge N\|x\|^2$. Adding its projection to $Q$ gives a rank-$(N-1)$ projection killing $\one$, so by Corollary~\ref{cor:brouwer} at $k=N-1$, $\sum(\lambda_i-N)_+\le S_{N-1}(L_H)-N(N-1)\le\binom N2+E+\binom N2-N(N-1)=E$. Equality forces equality in weighted Brouwer, and Corollary~\ref{cor:eq} shows that $H$ is a $0/1$ threshold graph.
+
+\emph{Necessity, $q=N$.} Then $\bar H$ has $\#\{i:\lambda_i(L_{\bar H})>M\}\le M-1$, and the previous case applies to $\bar H$.
+
+\emph{Sufficiency.} Let $H$ be threshold. If $\omega(H)=N\ge2$, Corollary~\ref{cor:eq} at $k=N-1$ gives $S_{N-1}=N(N-1)+E$ and $\lambda_{N-1}\ge N\ge\lambda_N$, so $\sum(\lambda_i-N)_+=E$. If $\omega(H)=N=1$ then $E=0$. If $\omega(H)=N+1$, some vertex of $S$ is complete to $[N]$, so $\omega(\bar H)=M$, and the previous cases apply to $\bar H$.
+\end{proof}
+

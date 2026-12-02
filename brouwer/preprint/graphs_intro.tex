@@ -1,0 +1,47 @@
+\section{Graphs: Theorem~\ref{thm:main} and its consequences}\label{sec:graphs}
+
+
+Let $G$ be a graph on $n$ vertices with $m$ edges, Laplacian $L_G=D-A$, and Laplacian eigenvalues $\lambda_1\ge\dots\ge\lambda_n=0$. Write $S_k(G)=\lambda_1+\dots+\lambda_k$. Brouwer conjectured \cite{BH12,HMT10} that
+\begin{equation}\label{eq:brouwer}
+  S_k(G)\le m+\binom{k+1}{2}\qquad(1\le k\le n).
+\end{equation}
+Grone and Merris conjectured \cite{GM94}, and Bai proved \cite{Bai11}, that the Laplacian spectrum is majorized by the conjugate degree sequence $d'_j=\#\{i:d_i\ge j\}$:
+\begin{equation}\label{eq:gm}
+  S_k(G)\le d'_1+\dots+d'_k\qquad(1\le k\le n).
+\end{equation}
+
+In June 2026, Kothari and Tudose \cite{KT26} proved \eqref{eq:brouwer} and showed that, in a precise sense, \eqref{eq:brouwer} and \eqref{eq:gm} are equivalent. Both directions of their argument pass through a single inequality for split graphs. Let $H$ be a split graph with clique $K$, $|K|=N$, independent set $S$, and $E=e(K,S)$ cut edges. Then
+\begin{equation}\label{eq:S}
+  \sum_{i}\bigl(\lambda_i(L_H)-N\bigr)_+\le E. \tag{S}
+\end{equation}
+This is equivalent to their Lemma~3.3, $\tr(Q(L_H-NI))\le E$ for every orthogonal projection $Q$ with $Q\one=0$, because the maximum of $\tr(QX)$ over projections is $\sum_i\lambda_i(X)_+$, and $\one$ is an eigenvector of $L_H-NI$ with negative eigenvalue $-N$, so the constraint $Q\one=0$ does not change the maximum. It is also equivalent to their Lemma~3.2, $\|L_H-NC\|_*\le NM$ with $C=I-\frac1n J$ and $M=|S|$, because $\|L_H-NC\|_*=2\sum_i(\lambda_i-N)_++NM-2E$. Kothari--Tudose derive \eqref{eq:S} from \eqref{eq:gm}. Inside Bai's proof, the split-graph case (his Lemma~6) is the hard step, and it is handled by a homotopy from the complete split graph that requires continuity of spectral subspaces.
+
+\smallskip
+\noindent\textbf{Contribution.} We prove \eqref{eq:S}, in the weighted form of Theorem~\ref{thm:main}, without homotopy. The proof rests on the observation that the split-graph Laplacian is attached to a nonsymmetric algebraic Riccati equation (NARE) of $M$-matrix type, the class studied by Guo \cite{Guo01} in connection with Wiener--Hopf factorization. A nonnegative solution of this NARE comes from a monotone iteration. It block-triangularizes a matrix $\Hc$ that is a rank-one perturbation of a signature conjugate of $L_H-NI$. One Gershgorin estimate places one diagonal block in the closed left half-plane, and the trace of the other block is visibly at most $E$.
+
+\begin{theorem}\label{thm:main}
+Let $N\ge1$, $M\ge0$, and $A\in[0,1]^{N\times M}$. Put $D_1=\diag(A\one)$, $D_2=\diag(A^{\!\top}\one)$, $E=\sum_{ij}A_{ij}$, $K_N=NI-J$, and
+\[
+  L=\begin{pmatrix}K_N+D_1&-A\\-A^{\!\top}&D_2\end{pmatrix}\in\R^{n\times n},\qquad n=N+M.
+\]
+Then $\sum_i(\lambda_i(L)-N)_+\le E$.
+\end{theorem}
+
+For a $0/1$ matrix $A$, $L$ is the Laplacian of the split graph with biadjacency matrix $A$ between clique and independent set, so Theorem~\ref{thm:main} contains \eqref{eq:S}. The weighted generality is used only in the final continuity step of the proof (the complement of a $0/1$ matrix is again $0/1$), but it yields weighted versions of both consequences.
+
+\begin{corollary}\label{cor:gm}
+Let $G$ be a weighted graph with edge weights $w_{ij}\in[0,1]$ and weighted degrees $d_1\ge\dots\ge d_n$. Then
+\[
+  S_k(L_G)\le\sum_{i=1}^n\min(d_i,k)\qquad(1\le k\le n).
+\]
+For $0/1$ weights the right side equals $d'_1+\dots+d'_k$, so this is the Grone--Merris theorem.
+\end{corollary}
+
+\begin{corollary}\label{cor:brouwer}
+Let $G$ be a weighted graph with edge weights $w_e\in[0,1]$. Then $S_k(L_G)\le\sum_e w_e+\binom{k+1}{2}$ for $1\le k\le n$. In particular Brouwer's conjecture \eqref{eq:brouwer} holds.
+\end{corollary}
+
+Corollary~\ref{cor:gm} follows from Theorem~\ref{thm:main} by the argument of \cite[\S4]{KT26}, reproduced with weights in \S\ref{sec:cons}. Corollary~\ref{cor:brouwer} follows from Theorem~\ref{thm:main} by \cite[\S5]{KT26}: their Lemma~5.6 is a statement about projections alone, and it uses \eqref{eq:S} only through Lemma~3.2. We have not found the weighted statements in the literature. Weighted Grone--Merris fails without the bound $w\le1$, by scaling.
+
+The resulting proof of \eqref{eq:gm} uses only Courant--Fischer, Gershgorin's theorem, Brauer's rank-one eigenvalue theorem, monotone convergence of a bounded matrix sequence, the formula $\max_Q\tr(QX)=\sum_i\lambda_i(X)_+$ (with its Loewner monotonicity and subadditivity), the fact that a nonzero polynomial does not vanish on an open set, and continuity of eigenvalues; \cite[\S5]{KT26} adds norm duality and Cauchy--Schwarz. Katz \cite{Katz05} studied a related quadratic matrix equation for Grone--Merris, but he solved it by continuation in a parameter. The $M$-matrix structure that makes a monotone iteration available does not appear in \cite{Katz05,Bai11}.
+

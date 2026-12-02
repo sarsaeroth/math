@@ -1,0 +1,72 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.6cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=green!35!black,urlcolor=blue!50!black]{hyperref}
+
+\setlist{itemsep=1pt,topsep=3pt}
+\setlength{\emergencystretch}{3em}
+\newcommand{\file}[1]{\path{#1}}
+\newcommand{\lean}[1]{\path{#1}}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\Abar}{\bar A}
+\newcommand{\spec}{\operatorname{spec}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Hc}{\mathcal{H}}
+\newcommand{\cF}{\mathcal{F}}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Brouwer's Laplacian conjecture via an $M$-matrix Riccati equation,\\
+its equality cases, and sums of Laplacian eigenvalues\\
+of simplicial complexes}
+\author{}
+\date{1 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Kothari and Tudose recently proved Brouwer's conjecture $\sum_{i\le k}\lambda_i(L_G)\le e(G)+\binom{k+1}2$, reducing it to one spectral inequality for split graphs, which they derive from the Grone--Merris--Bai theorem. We prove that split-graph inequality directly, in a weighted form, through a nonsymmetric algebraic Riccati equation of $M$-matrix type solved by monotone iteration. This gives a self-contained, homotopy-free proof of Brouwer's conjecture and of the Grone--Merris theorem, both for edge weights in $[0,1]$. We add a sharp form for arbitrary nonnegative weights, a short proof that equality holds exactly for threshold graphs with clique number $k+1$, and the equality case of the split-graph inequality. We show that Lew's conjecture for $H$-free graphs is false, as is the natural replacement $\varepsilon_k\le k+\max_{|U|=k}e(G[U])$; the true defect can be of order $k^{4/3}$.
+
+For a pure $(k-1)$-dimensional simplicial complex with $f$ facets we prove Abebe's conjecture $S_t\le(k-1)f+\binom{t+k-1}k$ for all $k\ge3$ and all $t$. We propose the sharp form $S_t\le(k-1)f+g_k(t)$ with a Kruskal--Katona function $g_k$, identify $g_k(t)$ as the largest number of $k$-sets whose boundaries have rank $t$, prove it up to a constant factor for every complex and exactly for shifted complexes, pseudomanifolds, $t\le k$ and $t\ge\rk L$, and show via a complement duality that it implies Lew's simplicial conjecture. The main results are formalized in Lean~4 with Mathlib.
+\end{abstract}
+
+\tableofcontents
+
+\input{intro}
+\input{graphs_intro}
+\input{riccati}
+\input{consequences}
+\input{equality}
+\input{hfree}
+\input{simplicial_intro}
+\input{simplicial}
+\input{lean}
+\input{verification}
+
+\bibliographystyle{plain}
+\bibliography{refs}
+
+\end{document}
