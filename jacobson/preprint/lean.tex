@@ -1,0 +1,50 @@
+%============================================================================
+\section{The Lean formalization}\label{app:lean}
+%============================================================================
+
+The formalization is in the directory \file{lean/} of the accompanying repository: a flat Lake project with library \file{JacobsonConjecture}, roots \file{Basic}, \file{Central}, \file{Reductions}, \file{Triangular}, \file{Witness}, \file{Symmetry}, \file{Sandwich} and \file{Heart}. It builds with Lean \texttt{v4.37.0-rc1} and the pinned Mathlib, and all declarations are in the namespace \texttt{JacobsonConjecture}. The file \file{Axioms.lean} prints the axioms of every theorem of the library (95 declarations). Each reports a subset of \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}; some, such as \lean{eq_zero_of_mem_inter_mul}, use no axiom at all. There is no \texttt{sorry} and no new axiom.
+
+\paragraph{Conventions.} In Mathlib, \texttt{Ideal R} is a left ideal, so \texttt{IsNoetherianRing R} means left noetherian and \texttt{IsNoetherianRing R\textsuperscript{mop}} means right noetherian. $J$ is \texttt{Ring.jacobson R}, the intersection of the maximal left ideals, which is two-sided, and $\Jw$ is \lean{jOmega} applied to $R$. For two-sided ideals the Mathlib product is the usual product. Several results are formalized in their left-module mirror form; by $J(R^{\mathrm{op}})=J(R)^{\mathrm{op}}$ (\lean{mem_jacobson_op_iff}) the right forms follow by passing to opposite rings.
+
+\medskip
+{\small
+\begin{xltabular}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.27\textwidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{0.19\textwidth}@{}}
+\toprule
+Paper & Lean name & File\\
+\midrule
+\endfirsthead
+\toprule
+Paper & Lean name & File\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+statement of JC & \lean{JacobsonConjecture}, \lean{jOmega} & \file{Basic.lean}\\
+Nakayama for $\Jw$: $J\Jw=\Jw\Leftrightarrow\Jw=0$ (left noetherian) & \lean{jacobson_mul_jOmega_eq_iff}, \lean{jOmega_eq_bot_of_jacobson_mul_eq} & \file{Basic.lean}\\
+Table~\ref{tab:known}, commutative case & \lean{jacobsonConjecture_comm} & \file{Basic.lean}\\
+Table~\ref{tab:known}, rings module-finite over a central noetherian subring & \lean{iInf_jacobson_pow_eq_bot_of_finite} & \file{Central.lean}\\
+Nakayama on the right: $H\subseteq HJ\Rightarrow H=0$ & \lean{eq_bot_of_le_mul_jacobson}, \lean{jOmega_eq_bot_of_mul_jacobson_eq} & \file{Reductions.lean}\\
+Proposition~\ref{prop:min}(a),(b) & \lean{exists_minimal_counterexample} & \file{Reductions.lean}\\
+Proposition~\ref{prop:min}(c), for $P$ & \lean{lann_heart_prime}, \lean{lann} & \file{Heart.lean}\\
+Proposition~\ref{prop:RvsRb}(b) & \lean{pow_jacobson_ne_succ} & \file{Symmetry.lean}\\
+$J^n\cap H\in\{0,H\}$ (\S\ref{sec:min}) & \lean{jacobson_pow_inf_dichotomy} & \file{Symmetry.lean}\\
+Lemma~\ref{lem:Hcr} & \lean{eq_zero_of_mem_inter_mul} & \file{Witness.lean}\\
+Proposition~\ref{prop:stableann}(a),(b),(d) & \lean{annChain}, \lean{exists_stable_annChain} & \file{Witness.lean}\\
+Theorem~\ref{thm:locinherit}, ring-theoretic core & \lean{heart_le_jOmega}, \lean{jOmega_ne_bot_iff_of_heart} & \file{Heart.lean}\\
+Theorem~\ref{thm:transfer}, right form & \lean{jOmega_eq_bot_of_annihilator_transfer_right} & \file{Symmetry.lean}\\
+Theorem~\ref{thm:transfer}, left mirror & \lean{jOmega_eq_bot_of_annihilator_transfer} & \file{Reductions.lean}\\
+Theorem~\ref{thm:bimod}: triangular ring and its noetherianity & \lean{Tri}, \lean{Tri.isNoetherianRing}, \lean{Tri.isNoetherianRing_op} & \file{Triangular.lean}\\
+\eqref{eq:tri} & \lean{Tri.mem_jacobson_of}, \lean{Tri.inM_mem_jacobson_pow} & \file{Triangular.lean}\\
+Theorem~\ref{thm:bimod}, (i)$\Leftrightarrow$(ii) & \lean{BimoduleJC}, \lean{bimoduleJC_of_jacobsonConjecture}, \lean{jacobsonConjecture_of_bimoduleJC}, \lean{jacobsonConjecture_iff_bimoduleJC} & \file{Triangular.lean}\\
+Theorem~\ref{thm:bimod}, the witness in (iii)$\Rightarrow$(i) & \lean{minimal_counterexample_bimodule_witness} & \file{Reductions.lean}\\
+Theorem~\ref{thm:finanncrit}, (JT$_k$) form, left mirror & \lean{jOmega_eq_bot_of_JT} & \file{Witness.lean}\\
+Corollary~\ref{cor:principal}, abstract form & \lean{not_principal_cofinal} & \file{Witness.lean}\\
+Proposition~\ref{prop:C}, ($\Leftarrow$) & \lean{jOmega_eq_bot_of_twoSided_AR}, \lean{jOmega_eq_bot_of_twoSided_AR_left} & \file{Symmetry.lean}\\
+Proposition~\ref{prop:localdegen}, first statement & \lean{eq_bot_of_le_mul_add_mul} & \file{Symmetry.lean}\\
+JC for $R$ $\Leftrightarrow$ JC for $R^{\mathrm{op}}$ & \lean{mem_jacobson_op_iff}, \lean{op_mem_jacobson_pow_iff}, \lean{op_mem_jOmega_iff}, \lean{jOmega_op_eq_bot_iff} & \file{Symmetry.lean}\\
+Theorem~\ref{thm:sandwich}, left mirror & \lean{mem_jacobson_subring}, \lean{leftAR_subring} (predicate \lean{LeftAR}) & \file{Sandwich.lean}\\
+\end{xltabular}}
+
+\paragraph{The bimodule statement.} In \lean{BimoduleJC} the module $M$ carries commuting left actions of $A$ and $C$; with $B=C^{\mathrm{op}}$ it is an $A$-$B$-bimodule, and the statement $\bigcap_nJ(C)^n\cdot M=0$ reads $\bigcap_nMJ(B)^n=0$ once $J(C)^{\mathrm{op}}$ is identified with $J(C^{\mathrm{op}})$ (formalized as \lean{mem_jacobson_op_iff}). The other half of Theorem~\ref{thm:bimod}(ii), $\bigcap_nJ(A)^nM=0$, is obtained by exchanging $A$ and $C$; the formal equivalence does not need it, because the direction \lean{BimoduleJC} $\Rightarrow$ \lean{JacobsonConjecture} takes $A=R^{\mathrm{op}}$, $C=R$, $M=R$.
+
+\paragraph{Not formalized.} Mathlib has no noncommutative (Gabriel--Rentschler) Krull dimension, Goldie theory, FBN rings, links or cliques, and no noncommutative completions or Tor in the form needed here. So the results of \S\S\ref{sec:semilocal}--\ref{sec:nogo} that use them are not formalized: the semilocal equivalences, the zero-socle theorem, Lemma~\ref{lem:B}, normal-element descent, the normal form, the Krull-dimension-$2$ reductions, the Tor formula, annihilator avoidance, and the examples ($U(\mathfrak{sl}_2)$, the habitat ring, Herstein's ring). The finite-annihilation form (FA$_k$)$\Rightarrow$(JT$_k$) of Theorem~\ref{thm:finanncrit} needs the Ginn--Moss theorem and is not formalized.

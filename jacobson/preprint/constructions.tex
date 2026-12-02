@@ -1,0 +1,368 @@
+%============================================================================
+\section{Constructions that cannot give counterexamples}\label{sec:nogo}
+%============================================================================
+
+A positive answer to Question~\ref{q:habitat}, or a counterexample to JC, needs a ring whose radical fails the AR property. This section shows that the natural ways of producing noetherian rings with interesting radicals do not supply one. Table~\ref{tab:candidates} at the end summarizes the outcome.
+
+\subsection{Complete rings and skew power series}
+Complete semilocal rings satisfy module JC (Theorem~\ref{thm:pc}); the following results add rings that are not complete.
+
+\begin{theorem}\label{thm:skew}
+Let $A$ be noetherian, $\sigma$ an automorphism of $A$, and $B=A[[t;\sigma]]$ (with $ta=\sigma(a)t$). If $A$ satisfies right module JC, so does $B$. The same holds for iterated skew power series rings.
+\end{theorem}
+\begin{proof}
+We use that $B$ is noetherian and $t$ is regular with $tB=Bt$ (standard). Since $1-tf$ is invertible, $tB\subseteq J(B)$ and $J(B)/tB=J(A)$. Put $J_1=J(A)B=BJ(A)$ and $J_2=tB$. Then $J(B)=J_1+J_2$, and $J_2J_1=J_1J_2$ because $\sigma(J(A))=J(A)$. Hence $J(B)^n\subseteq J_1^{n-k}+J_2^k$ for $k\le n$.
+
+Let $W$ be finitely generated and $x\in\bigcap_nWJ(B)^n$. Fix $k$. The module $W_k=W/Wt^kB$ is finitely generated over $A$, because $B/t^kB=\bigoplus_{i<k}t^iA$, and $W_kJ_1^m=W_kJ(A)^m$. So $\bar x\in\bigcap_mW_kJ(A)^m=0$, that is, $x\in Wt^kB$ for all $k$.
+
+The Rees ring of $tB$ is a skew polynomial ring over $B$, hence noetherian. So $N=\bigcap_kWt^kB$ satisfies $N\subseteq Nt$ by Artin--Rees, and $N=0$ by Nakayama.
+\end{proof}
+
+\begin{proposition}\label{prop:weyl}
+Let $k$ be a field of characteristic $0$, $A_1=A_1(k)$ the Weyl algebra and $R=A_1[[t]]$ with $t$ central. Then $R$ is a prime noetherian ring, not FBN, with $J(R)=tR$ not nilpotent. It satisfies right module JC, hence (JT$_k$) for every $k$, but it fails (FA$_k$) for every $k$.
+\end{proposition}
+\begin{proof}
+$R=A_1[[t;\mathrm{id}]]$ is a noetherian domain [standard], hence prime. Since $1-tr$ is invertible by a $t$-adically convergent series, $t\in J(R)$; and $R/tR\cong A_1$ has zero radical, so $J(R)=tR$, which is not nilpotent in a domain. $A_1$ satisfies module JC trivially ($J(A_1)=0$), so $R$ satisfies right module JC by Theorem~\ref{thm:skew}, and (JT$_k$) by Theorem~\ref{thm:primeJT}(a). The prime factor $R/tR=A_1$ is a simple domain that is not artinian, so it is not right bounded and $R$ is not FBN. Every simple $R$-module is killed by $t$, so it is a simple $A_1$-module, faithful over the simple ring $A_1$; so its primitive factor ring $A_1$ is not artinian, and (FA$_k$) fails by Theorem~\ref{thm:primeJT}(c).
+\end{proof}
+
+\begin{lemma}\label{lem:ARdesc}
+If $I\subseteq J(B)$ is an ideal and $J(B)$ has the right AR property, then so does $J(B/I)=J(B)/I$.
+\end{lemma}
+\begin{proof}
+For a right ideal $K\supseteq I$, $K\cap(J^n+I)=(K\cap J^n)+I$, and $K\cap J^n\subseteq KJ$ for $n\gg0$.
+\end{proof}
+
+\begin{lemma}\label{lem:qps}
+Let $\mathbb D$ be a division ring, $q\in Z(\mathbb D)^\times$ not a root of unity, and $C=\mathbb D[[u]][[v;\sigma]]$ with $\sigma(u)=qu$ and $\sigma|_\mathbb D=\mathrm{id}$. Then $C$ is a noetherian domain that is not right bounded.
+\end{lemma}
+\begin{proof}
+Lowest-degree forms define a multiplicative map $\mathrm{lf}$ from $C\setminus0$ to the quantum plane $G=\mathbb D_q[u,v]$. The right ideal $K=(u+v)C$ is essential, and $\mathrm{lf}(K\setminus0)\subseteq(u+v)G$.
+
+Suppose $0\neq I\subseteq K$ is an ideal, and take $g\in I\setminus0$ with $\mathrm{lf}(g)=\sum_{j\in\Theta}c_ju^{d-j}v^j$, all $c_j\neq0$. The operators $x\mapsto xu-q^jux$ preserve $I$ and multiply $u^av^{j'}$ by $(q^{j'}-q^j)u$. Applying the product of these operators over $j\in\Theta\setminus\{j_0\}$ yields an element of $I$ whose lowest form is a nonzero monomial $u^\alpha v^{j_0}$.
+
+But no monomial lies in $(u+v)G$. In degree $N$, the $\mathbb D$-linear functional $f(u^av^{N-a})=(-1)^aq^{a(a-1)/2}$ vanishes on $(u+v)G_{N-1}$, because $f(u^{i+1}v^j)=-q^if(u^iv^{j+1})$. Yet $f$ is nonzero on every nonzero monomial multiple. This is a contradiction.
+\end{proof}
+
+\begin{proposition}\label{prop:BHskew}
+Let $\Lambda$ be a prime noetherian ring, finite over its noetherian centre, whose radical fails AR on both sides; by (BH), the Braun--Hajarnavis ring is such a ring. Assume $\Lambda$ is an algebra over a field containing an element $q$ that is not a root of unity, for example a field of characteristic $0$. Whether the Braun--Hajarnavis ring satisfies this is unverified. Put $B=\Lambda[[u]][[v;\sigma]]$ with $\sigma(u)=qu$ and $\sigma|_\Lambda=\mathrm{id}$. Then $B$ is prime noetherian, not PI and not FBN, $J(B)$ is not nilpotent and fails AR on both sides, and yet $B$ satisfies module JC on both sides.
+\end{proposition}
+\begin{proof}
+Primeness follows from lowest coefficients. $J(B)=J(\Lambda)B+uB+vB$, and $B/(uB+vB)\cong\Lambda$, so Lemma~\ref{lem:ARdesc} shows that $J(B)$ is not AR on either side.
+
+For a maximal ideal $\mathfrak m$ of $\Lambda$, $B/\mathfrak mB\cong M_n(C)$ with $C$ as in Lemma~\ref{lem:qps}. $M_n(C)$ is not right bounded: $M_n(K)$ is essential, and an ideal $M_n(I)\subseteq M_n(K)$ forces $I=0$. So $B$ is not FBN, hence not PI.
+
+Finally, $\Lambda$ is FBN and so satisfies module JC; apply Theorem~\ref{thm:skew} twice.
+\end{proof}
+
+So a non-AR radical and the failure of full boundedness can coexist in a prime ring satisfying module JC.
+
+\subsection{A complete local habitat}\label{sec:habitat}
+By Proposition~\ref{prop:badnotfa}, a failure of module JC in Krull dimension $1$ over a semilocal ring needs a finitely generated module of Krull dimension $1$ that is not finitely annihilated. Such modules exist already over a complete local domain, so this configuration is not itself the obstruction.
+
+\begin{proposition}\label{prop:faithsmall}
+Let $S$ be a prime ring, noetherian on both sides, and $C$ a finitely generated faithful right $S$-module with $\Kd C<\Kd S_S$. Then $C$ is torsion (every element has an essential right annihilator), and $S$ is not right bounded.
+\end{proposition}
+\begin{proof}
+First, every nonzero right ideal $U$ has $\Kd U=\Kd S_S$. Indeed $\rann(U)=0$, because $Ur=0$ gives $USr=0$ and $S$ is prime. The left ideal $SU$ is finitely generated, $SU=Su_1+\dots+Su_n$ with $u_i\in U$, so $\bigcap_i\rann(u_i)=\rann(SU)=\rann(U)=0$, and $s\mapsto(u_1s,\dots,u_ns)$ embeds $S_S$ in $U^n$.
+
+$S$ is a prime right Goldie ring, so the torsion elements of $C$ form a submodule. Suppose $u\in C$ is not torsion. Then $L=\rann(u)$ is not essential, so there is a right ideal $K\ne0$ with $K\cap L=0$, and $K$ embeds in $S/L\cong uS\subseteq C$. Hence $\Kd C\ge\Kd K=\Kd S_S$, a contradiction. So $C$ is torsion.
+
+Write $C=x_1S+\dots+x_nS$. Each $\rann(x_i)$ is essential. If $S$ were right bounded, each would contain a nonzero ideal $I_i$, and then $C\,I_1\cdots I_n\subseteq\sum_ix_iI_i=0$ with $I_1\cdots I_n\ne0$ because $S$ is prime, contradicting faithfulness.
+\end{proof}
+
+For the example, let $k$ be a field of characteristic $0$, $A=k[[x]]$ and $\delta=x^2\,d/dx$, a $k$-derivation of $A$ with $\delta(x^nA)\subseteq x^{n+1}A$. Let $B=A[[y;\delta]]$ be the skew power series ring with $ya=ay+\delta(a)$ for $a\in A$. Since $\delta$ raises the $x$-adic order, every element of $B$ has a unique expansion $\sum_{i\ge0}y^ia_i$ with $a_i\in A$ (and likewise $\sum a_i'y^i$), and multiplication is continuous for the $(x,y)$-adic topology.\inp{} We use the following standard facts without proof:\inp{} $B$ is noetherian on both sides and a domain, and $\Kd B\le2$. Both follow from the filtration by total degree, whose associated graded ring $k[\bar x][\tau;\bar\delta]$, $\bar\delta=\bar x^2d/d\bar x$, is the Jordan plane, a noetherian domain of Krull dimension $2$ \cite[\S6.5]{MR01}; the filtration is complete and separated (Theorem~\ref{thm:habitat}(a)), and the passage from $\gr$ to the complete filtered ring is standard \cite{LVO96} (compare the skew power series rings of \S\ref{sec:nogo} and \cite{SV10}).
+
+\begin{theorem}\label{thm:habitat}
+Let $B=k[[x]][[y;x^2d/dx]]$ with $\operatorname{char}k=0$, and $J=xB+yB$. Granted the facts marked \inp{} above:
+\begin{enumerate}[label=(\alph*)]
+\item $B$ is local with $J(B)=J$ and $B/J=k$; $J^n$ is the set of elements all of whose monomials $y^ix^j$ have $i+j\ge n$, and $B$ is $J$-adically complete and separated.
+\item $C=B/yB\cong A$, with $x$ acting by multiplication and $y$ acting by $c\mapsto-\delta(c)$. Its submodules are exactly $0$ and the $x^nA$, so $C$ is uniserial and $1$-critical, with $\Kd C=1$ and $\Soc C=0$.
+\item $C$ is faithful.
+\item $\rK(B)=\lK(B)=2$, and $B$ is not right bounded.
+\item For the presentation $0\to yB\to B\to C\to0$, $yB\cap J^2\subseteq yJ$; so $U_1(C)=0$ in Theorem~\ref{thm:moddict}.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(a) Grade the monomial $y^ix^j$ by $i+j$. The relation $yx^j=x^jy+jx^{j+1}$, and its inverse form $x^jy=yx^j-jx^{j+1}$, never lower the degree, so rewriting a product of elements of degree $\ge d$ and $\ge e$ into normal form gives an element of degree $\ge d+e$. Hence $J^n$ consists of elements of degree $\ge n$. Conversely an element $\sum_iy^ia_i$ of degree $\ge n$ is $\sum_{i<n}y^ia_i+y^n\sum_{i\ge n}y^{i-n}a_i$ with $a_i\in x^{n-i}A$ for $i<n$, a finite sum of elements of $J^n$. So $J^n$ is exactly the set of elements of degree $\ge n$, and $B$, a ring of power series, is $J$-adically complete and separated. For $b=\sum y^ia_i$ put $\varepsilon(b)=a_0(0)\in k$; then $b-\varepsilon(b)\in J$, so $J\ne B$ and $B/J=k$. If $\varepsilon(b)\ne0$ then $b=\varepsilon(b)(1-j)$ with $j\in J$, and $\sum_mj^m$ converges, so $b$ is a unit. Thus $J$ is the unique maximal right ideal.
+
+(b) By uniqueness of the expansion $yB=\{\sum_{i\ge1}y^ia_i\}$, so $B=A\oplus yB$ as right $A$-modules and $C\cong A$. For $c\in A$, $cy=yc-\delta(c)\equiv-\delta(c)$ modulo $yB$. A submodule of $C$ is an ideal $x^nA$ of $A$ stable under $\delta$, and every $x^nA$ is $\delta$-stable. Each $C/x^nC$ has length $n$, so every proper factor of $C$ has finite length and $C$ does not: $C$ is $1$-critical, and it has no simple submodule.
+
+(c) Let $b=\sum_iy^ia_i$ kill $C$. In $C$, $c\cdot y^ia_i=(-\delta)^i(c)a_i$, and $\delta^i(x^m)=(m)_ix^{m+i}$ with $(m)_i=m(m+1)\cdots(m+i-1)$, $(m)_0=1$. So for every $m\ge0$, $0=\sum_i(-1)^i(m)_ix^{m+i}a_i$; dividing by $x^m$, $\sum_i(m)_ig_i=0$ with $g_i=(-1)^ix^ia_i\in x^iA$. The coefficient of $x^N$ gives $\sum_{i\le N}(m)_i[x^N]g_i=0$ for all $m\in\mathbb N$. The polynomials $(m)_i$, $i=0,\dots,N$, have degrees $0,\dots,N$ in $m$, so in characteristic $0$ they are linearly independent as functions on $\mathbb N$; hence $[x^N]g_i=0$ for $i\le N$. As $N$ is arbitrary, all $g_i=0$, so all $a_i=0$ and $b=0$.
+
+(d) $B$ is a domain, so $B\supsetneq yB\supsetneq y^2B\supsetneq\cdots$ has all factors isomorphic to $C$, of Krull dimension $1$; hence $\rK(B)\ge2$. On the left, $B=A\oplus By$, $B/By\cong A$ with submodules the $\delta$-stable ideals $x^nA$, and the chain $B\supsetneq By\supsetneq By^2\supsetneq\cdots$ gives $\lK(B)\ge2$. The upper bounds are the facts marked \inp. $B$ is not right bounded by Proposition~\ref{prop:faithsmall} applied to $C$.
+
+(e) Let $yb\in J^2$. If $b\notin J$, then $b$ is a unit by (a) and $y=(yb)b^{-1}\in J^2$; but $y$ is a single monomial of degree $1$, and by uniqueness of the expansion it has no expression of degree $\ge2$. So $b\in J$ and $yb\in yJ$. By Theorem~\ref{thm:moddict}(c) with $Z=yB$, $F=B$, $m=1$, $U_1(C)=0$.
+\end{proof}
+
+\begin{corollary}\label{cor:habitat}
+In the complete local domain $B$ of Theorem~\ref{thm:habitat} of Krull dimension $2$, the module $C$ is finitely generated, $1$-critical, faithful and not finitely annihilated; yet $B$ satisfies module JC, by Theorem~\ref{thm:pc}. Consequently:
+\begin{enumerate}[label=(\roman*)]
+\item a finitely generated module of Krull dimension $1$ that is not finitely annihilated, over a semilocal ring of Krull dimension $2$, does not by itself obstruct module JC for modules of Krull dimension $\le1$: the condition of Proposition~\ref{prop:badnotfa} is necessary only, and the decisive datum is $U_\infty(C)$ of Theorem~\ref{thm:moddict};
+\item a semilocal ring failing module JC for modules of Krull dimension $\le1$ must have a radical without the right AR property (Lemma~\ref{lem:ARmod}); it is not right FBN, in particular not PI (Corollary~\ref{cor:semilocalS}), and not complete (Theorem~\ref{thm:pc}).
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+If $C$ were finitely annihilated, $B=B/\ann C$ would embed in some $C^t$, and $\rK(B)\le\Kd C=1$, contradicting Theorem~\ref{thm:habitat}(d). $B$ is semilocal, right noetherian, and $J$-adically complete and separated by Theorem~\ref{thm:habitat}(a), so Theorem~\ref{thm:pc} applies.
+\end{proof}
+
+\begin{remark}
+In characteristic $p>0$ the module $C$ is not faithful. The rising factorial $(m)_p=m(m+1)\cdots(m+p-1)$ is divisible by $p$ for every $m$, so $\delta^p(x^m)=0$ for all $m$, hence $\delta^p=0$ on $A$ by continuity, and $c\cdot y^p=(-1)^p\delta^p(c)=0$ for $c\in C$. So $y^p\in\ann C$. Moreover $\delta(x^p)=px^{p+1}=0$ and $y^pa=ay^p+\delta^p(a)=ay^p$, so $x^p$ and $y^p$ are central, and $B$ is generated as a module over the central subring $k[[x^p,y^p]]$ by the $x^iy^j$ with $0\le i,j<p$; thus $B$ is PI in characteristic $p$, and Theorem~\ref{thm:habitat} is a characteristic-$0$ phenomenon. The non-complete variant $B_0=k[x]_{(x)}[y;\delta]$ has the same faithful module $B_0/yB_0\cong k[x]_{(x)}$, but $B_0$ is not semilocal, and its localization at $(x,y)$ has a radical generated by a normalizing sequence ($x$ is normal, $yx=x(y+x)$), hence one with the AR property \cite[\S4.2]{MR01}, \cite{CH80}.
+\end{remark}
+
+\begin{corollary}\label{cor:habitatslc}
+The ring $B=k[[x]][[y;x^2d/dx]]$ of Theorem~\ref{thm:habitat} satisfies the right second layer condition at its maximal ideal $J=xB+yB$. It is a semilocal prime noetherian ring of Krull dimension $2$ that is not right bounded, hence not right FBN; so a semilocal ring can satisfy the second layer condition at its maximal ideals without being FBN.
+\end{corollary}
+\begin{proof}
+$B$ satisfies right module JC (Corollary~\ref{cor:habitat}), hence right $(\diamond)$ (Theorem~\ref{thm:semilocalAR}), hence the second layer condition at $J$ (Theorem~\ref{thm:slcequiv}). It is not right bounded by Theorem~\ref{thm:habitat}(d).
+\end{proof}
+
+\subsection{Sandwiches, idealizers and pullbacks}\label{sec:sandwich}
+\begin{proposition}[Idealizers]\label{prop:idealizer}
+Let $\Sigma$ be a ring, $L$ a right ideal and $\mathcal I=\{r\in \Sigma:rL\subseteq L\}$. Then:
+\begin{enumerate}[label=(\alph*)]
+\item $J(\Sigma)\cap L$ is an ideal of $\mathcal I$ contained in $J(\mathcal I)$;
+\item $J(\mathcal I)L\subseteq J(\Sigma)$;
+\item if $J(\mathcal I/L)^k=0$, then $J(\mathcal I)^{k+1}\subseteq J(\Sigma)$.
+\end{enumerate}
+Consequently JC passes from $\Sigma$ to $\mathcal I$ when $J(\mathcal I/L)$ is nilpotent, and a nilpotent $J(\Sigma)$ forces a nilpotent $J(\mathcal I)$ in that case. By (b), if $J(\Sigma)=0$ and $L\ne0$ in a domain $\Sigma$, then $J(\mathcal I)=0$.
+\end{proposition}
+\begin{proof}
+(a) Let $x\in J(\Sigma)\cap L$. Then $(1-x)^{-1}=1+x(1-x)^{-1}$, and $x(1-x)^{-1}L\subseteq x\Sigma\subseteq L$. So $(1-x)^{-1}\in \mathcal I$, and the ideal $J(\Sigma)\cap L$ of $\mathcal I$ consists of quasi-regular elements of $\mathcal I$.
+
+(b) Let $z\in J(\mathcal I)$, $y\in L$ and $s\in \Sigma$. Then $ys\in L\subseteq \mathcal I$, so $zys\in J(\mathcal I)$, and $1-zys$ is invertible in $\mathcal I\subseteq \Sigma$. So the right ideal $J(\mathcal I)L\Sigma$ of $\Sigma$ is right quasi-regular, and lies in $J(\Sigma)$.
+
+(c) $L$ is an ideal of $\mathcal I$ and $J(\mathcal I)$ maps into $J(\mathcal I/L)$, so $J(\mathcal I)^k\subseteq L$ and $J(\mathcal I)^{k+1}\subseteq J(\mathcal I)L\subseteq J(\Sigma)$ by (b).
+\end{proof}
+In $\Sigma=M_2(k)$ with $L=e_{22}\Sigma$, $J(\mathcal I)=ke_{21}\not\subseteq J(\Sigma)$, so the exponent in (c) cannot be lowered.
+
+\begin{theorem}[Sandwich transfer]\label{thm:sandwich}
+Let $S$ be a ring and $I\subseteq S$ a subring with $J(S)\subseteq I$. Assume that $J(S)$ has the right AR property in $S$, and that $J(I)^m\subseteq J(S)$ for some $m$. Then $J(I)$ has the right AR property in $I$. More precisely, if $K$ is a right ideal of $I$ and $n$ satisfies $KS\cap J(S)^n\subseteq KS\cdot J(S)$, then $K\cap J(I)^{mn}\subseteq K\,J(I)$.
+\end{theorem}
+\begin{proof}
+First, $J(S)\subseteq J(I)$. Indeed $J(S)$ is an ideal of $I$, since $IJ(S)\subseteq SJ(S)=J(S)$ and symmetrically. For $j\in J(S)$ and $r\in I$ we have $rj\in J(S)$, and $1-rj$ is a unit of $S$ whose inverse $1+rj(1-rj)^{-1}$ lies in $1+J(S)\subseteq I$. So $J(S)$ is a quasi-regular ideal of $I$, hence lies in $J(I)$.
+
+Next, $J(I)^{mn}=(J(I)^m)^n\subseteq J(S)^n$. Let $K$ be a right ideal of $I$ and $L=KS$, a right ideal of $S$; choose $n$ with $L\cap J(S)^n\subseteq LJ(S)$. Since $SJ(S)=J(S)$, we have $LJ(S)=KJ(S)$. Therefore
+\[K\cap J(I)^{mn}\subseteq K\cap J(S)^n\subseteq L\cap J(S)^n\subseteq KJ(S)\subseteq KJ(I).\qedhere\]
+\end{proof}
+No noetherian, semilocal or completeness hypothesis is used, and $J(I)$ need not be generated by a normalizing sequence even when $J(S)$ is.
+
+\begin{corollary}\label{cor:sandwich}
+Let $S$ be a semilocal ring, noetherian on both sides, whose radical has the right AR property.
+\begin{enumerate}[label=(\alph*)]
+\item \emph{Pullbacks.} Let $D'\subseteq S/J(S)$ be a right noetherian subring such that $S/J(S)$ is a finitely generated right $D'$-module, and let $I=D'+J(S)$ be its preimage. Then $J(D')$ is nilpotent, $J(I)^m\subseteq J(S)$ for some $m$, and $J(I)$ has the right AR property. If moreover $D'$ is right artinian and $I$ is noetherian on both sides, then $I$ is semilocal and satisfies right module JC and right $(\diamond)$.
+\item \emph{Idealizers.} Let $L$ be a semimaximal right ideal of $S$ and $\mathcal I=\{r\in S:rL\subseteq L\}$. Then $J(S)\subseteq\mathcal I$, $J(\mathcal I)^2\subseteq J(S)$, and $J(\mathcal I)$ has the right AR property.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+(a) Put $\bar S=S/J(S)$, a semisimple artinian ring, and $E_n=\bar S\,J(D')^n$. These are left ideals of $\bar S$, so the chain $E_1\supseteq E_2\supseteq\cdots$ stabilizes at some $E$ with $E=EJ(D')$. $E$ is a right $D'$-submodule of the finitely generated, hence noetherian, right $D'$-module $\bar S$, so $E$ is finitely generated and $E=0$ by Nakayama. Thus $J(D')^n\subseteq E_n=0$ for large $n$. Let $\pi:S\to\bar S$ be the projection. Since $J(S)\subseteq J(I)$ (proof of Theorem~\ref{thm:sandwich}) and $I/J(S)\cong D'$, $J(I)=\pi^{-1}(J(D'))$, so $J(I)^n\subseteq\pi^{-1}(J(D')^n)=J(S)$. Theorem~\ref{thm:sandwich} gives the AR property. If $D'$ is right artinian, $I/J(I)\cong D'/J(D')$ is semisimple artinian, so $I$ is semilocal, and Theorem~\ref{thm:semilocalAR} gives right module JC and right $(\diamond)$ when $I$ is noetherian on both sides.
+
+(b) $L$ is an intersection of finitely many maximal right ideals, so $L\supseteq J(S)$, and $L\subseteq\mathcal I$ because $LL\subseteq L$. $\mathcal I/L\cong\End_S(S/L)$ is the endomorphism ring of a semisimple module of finite length, hence semisimple artinian, so $J(\mathcal I/L)=0$ and Proposition~\ref{prop:idealizer}(c) with $k=1$ gives $J(\mathcal I)^2\subseteq J(S)$. Theorem~\ref{thm:sandwich} applies.
+\end{proof}
+In particular idealizers and pullbacks inside complete semilocal rings have AR radical, since complete semilocal rings do (Theorems~\ref{thm:pc} and~\ref{thm:semilocalAR}). By Corollary~\ref{cor:sandwich}, idealizers and pullbacks inside any semilocal ring with AR radical are closed as candidates, whatever their own radicals look like; in particular this applies inside non-complete local rings whose radical is generated by a normalizing sequence, since polynormal ideals are AR \cite{McC67}, \cite[\S4.2]{MR01}\inp.
+
+\subsection{Ore localizations and Ore extensions}
+\begin{theorem}[Localization transfer]\label{thm:loctransfer}
+Let $A$ be right noetherian, $C\subseteq A$ a right denominator set, $R=AC^{-1}$ with $\varphi:A\to R$, and $I$ an ideal of $A$. Assume that $I$ has the right AR property in $A$, that $\varphi(I)R\subseteq J(R)$, and that for each $n$ there is $N$ with $J(R)^N\subseteq\varphi(I^n)R$. Then $J(R)$ has the right AR property in $R$.
+\end{theorem}
+\begin{proof}
+We use three standard facts about right Ore localization \cite[Ch.~10]{GW04}, \cite[Ch.~2]{MR01}\inp: (L1) $R$ is flat as a left $A$-module; (L2) every right ideal $K$ of $R$ equals $\varphi(K')R$ with $K'=\varphi^{-1}(K)$; (L3) for right ideals $L,M$ of $A$, $\varphi(L\cap M)R=\varphi(L)R\cap\varphi(M)R$, which follows from (L1) since $\varphi(L)R\cong L\otimes_AR$ and $-\otimes_AR$ preserves the kernel of $L\oplus M\to A$.
+
+Let $K$ be a right ideal of $R$ and $K'=\varphi^{-1}(K)$. Choose $n$ with $K'\cap I^n\subseteq K'I$ and then $N$ with $J(R)^N\subseteq\varphi(I^n)R$. Then
+\[K\cap J(R)^N\subseteq\varphi(K')R\cap\varphi(I^n)R=\varphi(K'\cap I^n)R\subseteq\varphi(K'I)R=\varphi(K')\,\varphi(I)R\subseteq K\,J(R).\qedhere\]
+\end{proof}
+So a semilocal Ore localization whose radical is controlled, in this sense, by an ideal $I$ of $A$ can fail AR only if $I$ already fails AR in $A$.
+
+\begin{proposition}[Ore extensions over a discrete valuation ring]\label{prop:dvrore}
+Let $A$ be a discrete valuation ring with uniformizer $x$ and residue field $K$, $\sigma$ an automorphism of $A$ (so $\sigma(x)=xu$ with $u\in A^\times$), $\delta$ a $\sigma$-derivation with $\delta(x)\in xA$, and $R=A[y;\sigma,\delta]$, where $ya=\sigma(a)y+\delta(a)$.
+\begin{enumerate}[label=(\alph*)]
+\item $x$ is regular and normal in $R$: $xR=Rx$.
+\item $\sigma$ and $\delta$ preserve $xA$, and $R/xR\cong K[y;\bar\sigma,\bar\delta]$.
+\item Every ideal $Q\supseteq xR$ of $R$ is generated by a polynormal sequence $(x,f)$ with $f$ normal modulo $xR$ (or $Q=xR$), so $Q$ has the AR property\inp.
+\item Consequently, every right Ore localization $R_C$ with $QR_C\subseteq J(R_C)$ and $J(R_C)^N\subseteq Q^nR_C$ (for each $n$ some $N$), for some ideal $Q\supseteq xR$, has right AR radical.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(a) Write $\delta(x)=xa$. Since $A$ is commutative, $yx=\sigma(x)y+\delta(x)=x(uy+a)$, and by induction $y^ix\in xR$ for all $i$; with $ax=xa$ for $a\in A$ this gives $Rx\subseteq xR$. Conversely $x(uy)=xuy=yx-xa$, and $u^{-1}xu=x$, so $xy=u^{-1}yx-u^{-1}ax\in Rx$; inductively $xy^i\in Rx$, so $xR\subseteq Rx$. $R$ is a domain because $A$ is a domain and $\sigma$ is injective, so $x$ is regular.
+
+(b) $\sigma(xA)=xuA=xA$ and $\delta(xa)=\sigma(x)\delta(a)+\delta(x)a\in xA$, so $\sigma,\delta$ induce $\bar\sigma,\bar\delta$ on $K$ and $R/xR\cong K[y;\bar\sigma,\bar\delta]$.
+
+(c) Every two-sided ideal of a skew polynomial ring $K[y;\bar\sigma,\bar\delta]$ over a field is generated by a single element that is normal in it\inp\ (it is a principal right ideal, and the generator of a nonzero two-sided ideal is normal; see \cite[\S1.6]{MR01}). So $Q/xR=\bar f\,K[y;\bar\sigma,\bar\delta]$ with $\bar f$ normal or zero, and $Q=xR+fR$ with $(x,f)$ polynormal. Polynormal ideals have the AR property \cite{McC67}, \cite[\S4.2]{MR01}\inp.
+
+(d) is Theorem~\ref{thm:loctransfer} applied with $I=Q$.
+\end{proof}
+This covers residue automorphisms $\bar\sigma$ of infinite order and $\bar\delta\neq0$: when $K[y;\bar\sigma,\bar\delta]$ is simple, the only ideal over $xR$ is $xR$ itself, which is generated by the normal element $x$ and is again AR. It also covers the non-complete habitat $k[x]_{(x)}[y;x^2\,d/dx]$ ($\sigma=\mathrm{id}$, $\delta=x^2\,d/dx$, $\bar\delta=0$, $Q=(x,y)$).
+
+\begin{proposition}\label{prop:twoplanes}
+In the quantum plane $k_q[x,y]$ ($xy=qyx$, $q\neq0$), the Jordan plane $k\langle x,y\rangle/(yx-xy-x^2)$ and the enveloping algebra $U(\mathfrak b)$ ($xy-yx=y$), the augmentation ideal $\mathfrak m=(x,y)$ is generated by a polynormal sequence. Hence every right Ore localization with radical controlled by $\mathfrak m$ as in Theorem~\ref{thm:loctransfer} has right AR radical\inp.
+\end{proposition}
+\begin{proof}
+In $k_q[x,y]$, $x$ and $y$ are normal. In the Jordan plane $yx=x(y+x)$ and $xy=(y-x)x$, so $x$ is normal, and modulo $x$ the ring is $k[y]$. In $U(\mathfrak b)$, $xy=y(x+1)$ and $yx=(x-1)y$, so $y$ is normal, and modulo $y$ the ring is $k[x]$. In each case the augmentation ideal is polynormal, hence AR \cite{McC67}, \cite[\S4.2]{MR01}, and Theorem~\ref{thm:loctransfer} applies.
+\end{proof}
+For $U(\mathfrak b)$ the proposition is vacuous at the augmentation ideal: the clique of $(x,y)$ is $\{(x-n,y):n\in\mathbb Z\}$ \cite{GJ88}, so no semilocal localization at it exists. For the quantum plane ($q$ not a root of unity) and the Jordan plane the clique of $(x,y)$ is a singleton. Noetherian down-up algebras are not excluded by dimension: $U(\mathfrak{sl}_2)$ is a noetherian down-up algebra \cite{BR98} of Krull dimension $2$ \cite{SPS81}. Its augmentation ideal $\omega$ satisfies $\omega^2=\omega$ (as $[\mathfrak g,\mathfrak g]=\mathfrak g$), so it is not right AR: in a domain, a nonzero proper idempotent ideal $I$ fails AR for $K=aB$, $0\ne a\in I$, because $a\in K\cap I^n$ for all $n$ while $a\in aI$ would put $1\in I$. An idempotent ideal cannot itself be the nonzero radical of a noetherian ring, since $J=J^2$ forces $J=0$ by Nakayama.
+
+\subsection{Connected graded algebras}
+Let $A=\bigoplus_{n\ge0}A_n$ be a connected graded $k$-algebra ($A_0=k$ a field) that is right noetherian, and put $A_+=\bigoplus_{n>0}A_n$ and $F_n=A_{\ge n}$. Generators of the finitely generated right ideal $A_+$ generate $A$, so $A$ is finitely generated and $\dim_kA_n<\infty$; let $d$ be the largest degree of a generator.
+
+\begin{lemma}\label{lem:gradedrees}
+$A_+^n\subseteq F_n$ and $F_{dn}\subseteq A_+^n$ (with equality $A_+^n=F_n$ if $A$ is generated in degree $1$). The Rees ring $\tilde A=\bigoplus_{n\ge0}F_nt^n\subseteq A[t]$ is right noetherian, and noetherian if $A$ is.
+\end{lemma}
+\begin{proof}
+A product of $n$ elements of $A_+$ has degree $\ge n$; conversely $A_m$, $m\ge dn$, is spanned by products of generators, each with at least $m/d\ge n$ factors. Let $T=A[p,q]$ with $p,q$ central commuting indeterminates; $T$ is right noetherian. Grade $T$ by $g(ap^iq^j)=\deg a-i-j$ for homogeneous $a$. Its degree-$0$ part $T_0$ is spanned by the $ap^nq^{m-n}$, $a\in A_m$, $0\le n\le m$, and $at^n\mapsto ap^nq^{m-n}$ ($a\in A_m$, $m\ge n$) is a ring isomorphism $\tilde A\to T_0$. For a right ideal $I$ of $T_0$, the degree-$0$ component of an element $\sum x_it_i$ of $IT$ is $\sum x_i(t_i)_0\in I$, so $IT\cap T_0=I$; hence ascending chains of right ideals of $T_0$ embed in ascending chains of right ideals of $T$, and $T_0$ is right noetherian. The left side is the same.
+\end{proof}
+
+\begin{theorem}\label{thm:gradedAR}
+For every right ideal $K$ of $A$, graded or not, there is $c\ge0$ with $K\cap F_n\subseteq K\,F_{n-c}$ for all $n\ge c$. In particular $K\cap A_+^{c+d}\subseteq KA_+$, so $A_+$ has the right AR property; if $A$ is noetherian, the left AR property as well.
+\end{theorem}
+\begin{proof}
+$\tilde K=\bigoplus_n(K\cap F_n)t^n$ is a right ideal of $\tilde A$, generated by finitely many $t$-homogeneous elements of $t$-degree $\le c$ (Lemma~\ref{lem:gradedrees}). So $K\cap F_n=\sum_{i\le c}(K\cap F_i)F_{n-i}\subseteq KF_{n-c}$ for $n\ge c$, and $K\cap A_+^{c+d}\subseteq K\cap F_{c+d}\subseteq KF_d\subseteq KA_+$ by Lemma~\ref{lem:gradedrees}.
+\end{proof}
+No normal or polynormal elements are used. Theorem~\ref{thm:gradedAR} is very likely folklore (the $A_+$-adic filtration of a noetherian connected graded algebra has a noetherian Rees ring), but we did not find it stated.
+
+\begin{corollary}\label{cor:gradeddual}
+Let $A^*=\bigoplus_n\operatorname{Hom}_k(A_n,k)$, the graded dual of ${}_AA$, a right module via $(f\cdot a)(x)=f(ax)$. Then $A^*$ is an injective hull of $k_A=A/A_+$, and every finitely generated submodule of $A^*$ is finite-dimensional. Hence every finitely generated essential extension of $k_A$ is finite-dimensional.
+\end{corollary}
+\begin{proof}
+$A^*$ lives in degrees $\le0$ with $A^*_0=k$. Put $U_m=\{f:f\cdot F_m=0\}=\bigoplus_{-m<n\le0}A^*_n$, a finite-dimensional submodule; finitely many elements of $A^*$ lie in some $U_m$, which gives the second assertion. \emph{Essential:} if $0\ne x=\sum_ix_{-i}$ and $e$ is the largest $i$ with $x_{-i}\ne0$, choose $b\in A_e$ with $x_{-e}(b)\ne0$; components $x_{-i}\cdot b$ with $i<e$ would have positive degree and vanish, so $x\cdot b=x_{-e}\cdot b\in A^*_0=k$ is nonzero. \emph{Injective (Baer):} let $\psi:K\to A^*$ for a right ideal $K$. Then $\psi(K)$ is finitely generated, so $\psi(K)\subseteq U_m$ and $\psi(KF_m)=0$ for some $m$. By Theorem~\ref{thm:gradedAR} there is $m'\ge m$ with $K\cap F_{m'}\subseteq KF_m$, so $\psi$ induces $\bar\psi:(K+F_{m'})/F_{m'}\to U_{m'}$. Now $U_{m'}\cong\operatorname{Hom}_k(\Lambda,k)$ with $\Lambda=A/F_{m'}$ finite-dimensional, the $k$-dual of the free left $\Lambda$-module, hence an injective right $\Lambda$-module; extend $\bar\psi$ to $\Lambda$ and compose with $A\to\Lambda$.
+\end{proof}
+
+\begin{corollary}\label{cor:gradedloc}
+Let $A$ be noetherian and suppose $C=\{a\in A:a_0\ne0\}$ is a right Ore set; let $R=AC^{-1}$. Granted the standard facts\inp\ that $R$ is right noetherian and local with $J(R)=A_+R$ and $R/J(R)\cong k$, and that an injective $A$-module on which every $s\in C$ acts bijectively is an injective $R$-module \cite[Chs.~10--11]{GW04}, $R$ satisfies right $(\diamond)$, $J(R)$ has the right AR property, and $R$ satisfies right module JC.
+\end{corollary}
+\begin{proof}
+For $s=s_0+s_+\in C$ and a finite-dimensional submodule $U\subseteq U_m$ of $A^*$, right multiplication by $s_+$ raises degree on $U$, which lives in degrees $(-m,0]$, so it is nilpotent and $s$ acts invertibly on $U$; hence $s$ acts bijectively on $A^*$. So $A^*$ is an injective $R$-module, essential over $k$, i.e.\ $E_R(k)=A^*$. A finitely generated $R$-submodule of $A^*$ is $UR$ for a finite-dimensional $A$-submodule $U$, and $Us^{-1}=U$, so $UR=U$ is finite-dimensional. Thus every finitely generated essential extension of the unique simple $R$-module is artinian, and Theorem~\ref{thm:semilocalAR} gives the rest. (Alternatively, combine Theorem~\ref{thm:loctransfer} with Theorem~\ref{thm:gradedAR}.) The completion $\prod_nA_n$ is pseudo-compact and is covered by Theorem~\ref{thm:pc}.
+\end{proof}
+
+\begin{proposition}\label{prop:thcr}
+Let $B=B(E,\mathcal L,\sigma)$ be a twisted homogeneous coordinate ring of an elliptic curve over an algebraically closed field, with $\mathcal L$ ample and $\sigma$ a translation of infinite order. Granted that $B$ is a noetherian domain \cite{AV90,Rog14}, that every nonzero ideal of $B$ has finite codimension \cite{RRZ04}, that the trivial module is the only finite-dimensional simple $B$-module\inp\ (a nontrivial one would give, through the Artin--Van den Bergh equivalence, a nonzero finite-length sheaf on $E$ with $\sigma$-invariant support, while $\sigma$ has no finite orbits), and Jategaonkar's localization theorem \cite[Ch.~14]{GW04}\inp, the ideal $B_+$ is classically localizable on both sides, and $B_{B_+}$ is a local noetherian domain whose radical has the AR property on both sides and which satisfies $(\diamond)$.
+\end{proposition}
+\begin{proof}
+If $P\ne0$ is prime, $B/P$ is a finite-dimensional prime ring, hence simple artinian, so $P$ annihilates a finite-dimensional simple module and $P=B_+$. So $\operatorname{Spec}B=\{0,B_+\}$. The zero ideal is linked to nothing, so the clique of $B_+$ is $\{B_+\}$. The second layer condition holds at $B_+$ because every finitely generated uniform module with assassinator $B_+$ lies in $E(k)=B^*$ and is finite-dimensional (Corollary~\ref{cor:gradeddual}), with all associated primes equal to $B_+$; and at $0$ because $E(B_B)$ is the quotient division ring, which has no second layer. The intersection condition for $\{B_+\}$ is trivial, since the only ideal not contained in $B_+$ is $B$. Jategaonkar's theorem gives classical localizability (the left side is the mirror argument), and Corollary~\ref{cor:gradedloc} applies on both sides.
+\end{proof}
+Such $B$ has no normal elements of positive degree\inp\ (the divisor of a normal section would be a finite $\sigma$-invariant set), so its augmentation ideal is not polynormal. Thus the AR property of a radical does not require polynormality, and the localized twisted homogeneous coordinate rings, which were the most concrete candidates surviving Theorems~\ref{thm:sandwich} and~\ref{thm:loctransfer}, satisfy $(\diamond)$.
+
+\subsection{The enveloping algebra of \texorpdfstring{$\mathfrak{sl}_2$}{sl2}}\label{sec:usl2}
+Example~\ref{ex:slcexamples} makes $U(\mathfrak{sl}_2)$ the natural place to look for a semilocal ring failing the second layer condition at a maximal ideal containing its radical. The following shows it cannot supply one: the module that witnesses the failure of the second layer condition is exactly what prevents a semilocal localization from keeping the maximal ideal.
+
+Throughout, $k$ is algebraically closed of characteristic $0$, $U=U(\mathfrak{sl}_2)$ with Casimir $\Omega$ and centre $Z=k[\Omega]$; $L(n)$ is the simple module of dimension $n+1$, $P_n=\ann_UL(n)$ (so $U/P_n\cong M_{n+1}(k)$), $c_n$ is the value of $\Omega$ on $L(n)$, and $Q_c=(\Omega-c)U$. We use the following standard facts.\inp
+\begin{enumerate}[label=(U\arabic*)]
+\item\label{U1} $\operatorname{Spec}U=\{0\}\cup\{Q_c:c\in k\}\cup\{P_n:n\ge0\}$; each $Q_c$ is completely prime and primitive, $P_n\supsetneq Q_{c_n}$, and $U/Q_c$ is a domain \cite{Dix77}.
+\item\label{U2} Weyl's theorem: finite-dimensional $U$-modules are semisimple.
+\item\label{U3} For $n\ge0$ the dual Verma module $M=M(n)^\vee$ is a left $U$-module with essential simple socle $L(n)$ and $M/L(n)\cong M(-n-2)$, a simple Verma module with central character $c_n$ and $\ann_UM(-n-2)=Q_{c_n}$ (Example~\ref{ex:slcexamples}).
+\item\label{U4} For a left denominator set $S$ in a noetherian ring $A$ with $T=S^{-1}A$: $T\otimes_A-$ is exact; $\ker(N\to S^{-1}N)$ is the $S$-torsion submodule; the contraction of a prime ideal of $T$ is prime; for central $z$, $Tz$ is an ideal and $T/Tz\cong\bar S^{-1}(A/Az)$ \cite[Ch.~10]{GW04}.
+\item\label{U5} An ideal generated by a central regular element of a noetherian ring has the AR property \cite[\S4.2]{MR01}.
+\end{enumerate}
+
+\begin{proposition}\label{prop:usl2clique}
+$P_n\cap P_m=P_nP_m$ for all $n,m\ge0$. In particular $P_n=P_n^2$, and the clique of $P_n$ is $\{P_n\}$ with no links.
+\end{proposition}
+\begin{proof}
+$P_n/P_nP_m$ is a finitely generated right module over the finite-dimensional algebra $U/P_m$, so $A'=U/P_nP_m$ is finite-dimensional. As a left $U$-module it is semisimple by \ref{U2}, and every left ideal of $A'$ is a $U$-submodule, hence a direct summand; so $A'$ is semisimple artinian and $J(A')=0$. The image of $P_n\cap P_m$ in $A'$ squares to zero (since $(P_n\cap P_m)^2\subseteq P_nP_m$), so it is $0$: $P_n\cap P_m\subseteq P_nP_m$, and the reverse inclusion is clear. Taking $m=n$ gives $P_n=P_n^2$. A link $P\rightsquigarrow P'$ needs an ideal $A$ with $PP'\subseteq A\subsetneq P\cap P'$, impossible when $P\cap P'=PP'$; by Lemma~\ref{lem:artclique} a prime linked to $P_n$ would have artinian factor, hence be some $P_m$. So the clique of $P_n$ is $\{P_n\}$.
+\end{proof}
+
+\begin{lemma}\label{lem:usl2S}
+Let $S$ be a left denominator set in $U$ and $T=S^{-1}U$. If $T$ has a maximal ideal $\mathfrak M$ with $\mathfrak M\cap U=P_n$, then $S\subseteq\mathcal C(P_n)$, i.e.\ every $s\in S$ is a unit modulo $P_n$.
+\end{lemma}
+\begin{proof}
+$U/P_n\cong M_{n+1}(k)$ embeds in $T/\mathfrak M$, and each $s\in S$ is a unit of $T$, so its image $\bar s$ is a unit of $T/\mathfrak M$. If $\bar sa=0$ with $0\ne a\in U/P_n$, then $a=\bar s^{-1}\bar sa=0$; so $\bar s$ is regular in the artinian ring $U/P_n$, hence a unit there.
+\end{proof}
+
+\begin{theorem}\label{thm:usl2noloc}
+No left Ore localization $T=S^{-1}U$ is semilocal and has a maximal ideal lying over some $P_n$. In particular $P_n$ is not classically localizable, although its clique is $\{P_n\}$.
+\end{theorem}
+\begin{proof}
+Suppose $T$ is semilocal and $\mathfrak M\cap U=P_n$ for a maximal ideal $\mathfrak M$ of $T$. By Lemma~\ref{lem:usl2S}, every $s\in S$ acts bijectively on $L(n)$, so $L(n)$ is $S$-torsion-free and $S^{-1}L(n)=L(n)$. Let $M=M(n)^\vee$ as in \ref{U3}. The $S$-torsion submodule of $M$ meets the essential socle $L(n)$ trivially, so it is $0$ and $M\hookrightarrow S^{-1}M$; by exactness \ref{U4} we get $0\to L(n)\to S^{-1}M\to V'\to0$ with $V'=S^{-1}M(-n-2)$.
+
+If $V'=0$, then $S^{-1}M=L(n)$ is finite-dimensional but contains the infinite-dimensional $M$, which is absurd. So $V'\ne0$; as $M(-n-2)$ is simple, it is $S$-torsion-free and embeds in $V'$. A nonzero $T$-submodule of $V'$ meets $M(-n-2)$ nontrivially (localization of a torsion-free module is an essential extension), hence contains $T\cdot M(-n-2)=V'$; so $V'$ is a simple $T$-module.
+
+Put $c=c_n$, $z=\Omega-c$ and $\bar R=U/Q_c$, a domain by \ref{U1}. Then $Tz$ is an ideal with $T/Tz\cong\bar S^{-1}\bar R$ \ref{U4}, and no $s\in S$ maps to $0$ in $\bar R$, since such an $s$ would kill the torsion-free module $M(-n-2)$. As $z$ kills $V'$, $Tz\subseteq\ann_T(V')$, and $I'=\ann_T(V')/Tz$ is an ideal of $\bar S^{-1}\bar R$ with $I'\cap\bar R=\ann_{\bar R}M(-n-2)=0$ by \ref{U3}. If $\bar s^{-1}\bar r\in I'$ then $\bar r=\bar s(\bar s^{-1}\bar r)\in I'\cap\bar R=0$; so $I'=0$ and $T/\ann_T(V')\cong\bar S^{-1}\bar R$. This is a primitive factor of the semilocal ring $T$, hence simple artinian, and it is a domain; so $D=\bar S^{-1}\bar R$ is a division ring containing $\bar R$.
+
+Now $M(-n-2)\cong\bar R/L$ with $L\ne0$, because $\bar R$ is not simple ($P_n/Q_c$ is a proper nonzero ideal) while $M(-n-2)$ is. So $M(-n-2)$ is a torsion $\bar R$-module ($\bar R$ is an Ore domain), and $V'=D\otimes_{\bar R}M(-n-2)$: for $m$ with $\bar rm=0$, $\bar r\ne0$, we get $1\otimes m=\bar r^{-1}\otimes\bar rm=0$. Hence $V'=0$, a contradiction. If $\mathcal C(P_n)$ were left Ore, $\mathcal C(P_n)^{-1}U$ would be local with maximal ideal over $P_n$, which we have just excluded.
+\end{proof}
+
+\begin{theorem}\label{thm:usl2class}
+If $T=S^{-1}U$ is semilocal, then either $T$ is the Goldie quotient division ring of $U$, or $J(T)=zT$ with $z=\prod_i(\Omega-c_i)$ for finitely many distinct $c_i$, and $T/J(T)\cong\prod_i\operatorname{Frac}(U/Q_{c_i})$. In the second case $J(T)$ is AR, and $T$ satisfies module JC and $(\diamond)$.
+\end{theorem}
+\begin{proof}
+Let $\mathfrak M$ be a maximal ideal of $T$ and $p=\mathfrak M\cap U$, a prime by \ref{U4}; by \ref{U1} and Theorem~\ref{thm:usl2noloc}, $p=0$ or $p=Q_c$. If $p=0$ and $s^{-1}u\in\mathfrak M$, then $u\in\mathfrak M\cap U=0$, so $\mathfrak M=0$, $T$ is simple artinian and a domain, hence a division ring, which is the quotient division ring of $U$. If $p=Q_c$, put $z_c=\Omega-c$; then $z_c\in\mathfrak M$, and no $s\in S$ lies in $Q_c$ (it is a unit of $T$, so $s\notin\mathfrak M$). As in the third paragraph of the proof of Theorem~\ref{thm:usl2noloc}, $\mathfrak M/Tz_c$ is an ideal of $\bar S^{-1}(U/Q_c)$ meeting $U/Q_c$ in $(\mathfrak M\cap U)/Q_c=0$, hence is $0$. So $\mathfrak M=Tz_c$ and $T/\mathfrak M\cong\bar S^{-1}(U/Q_c)$, a simple artinian domain, hence $\operatorname{Frac}(U/Q_c)$. Semilocality gives finitely many maximal ideals $Tz_{c_i}$; they are generated by central elements and pairwise comaximal ($z_c-z_{c'}=c'-c$ is a unit), so $J(T)=\bigcap_iTz_{c_i}=T\prod_iz_{c_i}$. This generator is central and regular, so $J(T)$ is AR by \ref{U5}; Lemma~\ref{lem:ARmod} gives module JC and Theorem~\ref{thm:semilocalAR} gives $(\diamond)$.
+\end{proof}
+
+Right-hand versions of Lemma~\ref{lem:usl2S} and Theorems~\ref{thm:usl2noloc}--\ref{thm:usl2class} follow by the antipode $U\cong U^{\mathrm{op}}$ ($x\mapsto-x$ on $\mathfrak{sl}_2$), which fixes every $P_n$ and $Q_c$.
+
+\begin{remark}\label{rem:A3usl2}
+Corollary~\ref{cor:A3} gives a second proof of Theorem~\ref{thm:usl2noloc} for two-sided Ore localizations at regular elements. The primes of $U=U(\mathfrak{sl}_2)$ with artinian factor are exactly the $P_n$: an artinian prime factor is primitive, and by Quillen's lemma its simple modules have endomorphism ring algebraic over $k=\bar k$, hence equal to $k$, so they are finite-dimensional \cite{Dix77}\inp. By Proposition~\ref{prop:usl2clique}, $P_n\cap P_m=P_nP_m=P_mP_n$ and $P_n=P_n^2$, so there are no links among them. Only Weyl's theorem is used, not Verma modules. Corollary~\ref{cor:A3} and Theorem~\ref{thm:block} have incomparable hypotheses: the latter blocks through a given second layer with no assumption on links, the former through the absence of links among co-artinian primes with no assumption on second layers. The incoming half of Theorem~\ref{thm:thmA} needs only left noetherianity, so Corollary~\ref{cor:A3} should extend to one-sided (left) Ore localizations, which is the setting of Theorem~\ref{thm:usl2noloc}; we have not written out the transfer of essentiality from $T$ to $A$ in that setting, so we state only the two-sided case.
+\end{remark}
+
+\begin{remark}\label{rem:usl2lesson}
+In $U(\mathfrak{sl}_2)$ the failure of the second layer condition at $P_n$ and the impossibility of a semilocal localization keeping $P_n$ come from the same module $M(n)^\vee$: its second layer $M(-n-2)$ is simple, its annihilator $Q_{c_n}$ is primitive with a factor ring of Krull dimension $1$, and it is torsion over $U/Q_{c_n}$. Theorem~\ref{thm:block} below isolates the mechanism. By Proposition~\ref{prop:torsionlayer}, every failure of the second layer condition at a maximal ideal with artinian factor has a torsion second layer, so a positive answer to Question~\ref{q:habitat} must come from a torsion second layer whose prime is not primitive (Theorem~\ref{thm:slcshape}).
+\end{remark}
+
+The mechanism generalizes.
+
+\begin{lemma}\label{lem:Sunit}
+Let $A$ be noetherian, $S$ a left denominator set, $T=S^{-1}A$, $\mathfrak M$ a maximal ideal of $T$ and $M=\mathfrak M\cap A$ with $A/M$ artinian. Then every $s\in S$ is a unit modulo $M$, and for a simple $V_0$ with $\ann V_0=M$, $V_0$ is $S$-torsion-free and $S^{-1}V_0\cong V_0$.\inp
+\end{lemma}
+\begin{proof}
+$A/M$ embeds in $T/\mathfrak M$, where $\bar s$ is a unit; so $\bar s$ is regular in the artinian ring $A/M$, hence a unit there, and $s$ acts bijectively on $V_0$. The last assertion is the standard description of localization of $S$-torsion-free modules on which $S$ acts bijectively \cite[Ch.~10]{GW04}.
+\end{proof}
+
+\begin{theorem}[Blocking]\label{thm:block}
+Let $A$, $S$, $T$, $\mathfrak M$, $M$, $V_0$ be as in Lemma~\ref{lem:Sunit}, with $T$ semilocal. There is no finitely generated module $E'\supseteq V_0$, with $V_0$ essential, such that $W=E'/V_0\neq0$, $QW=0$ for a prime $Q\subsetneq M$, and every nonzero quotient of $W$ has annihilator exactly $Q$.
+\end{theorem}
+\begin{proof}
+Suppose $E'$ exists. The $S$-torsion submodule of $E'$ meets $V_0$ trivially (Lemma~\ref{lem:Sunit}), so it is $0$ and $E'\hookrightarrow S^{-1}E'$; by exactness of localization\inp{} we get $0\to V_0\to S^{-1}E'\to S^{-1}W\to0$. If $S^{-1}W=0$ then $E'$ embeds in $S^{-1}E'\cong V_0$, so $E'=V_0$, against $W\neq0$. Otherwise the finitely generated $T$-module $S^{-1}W$ has a simple quotient $Y$, and the composite $W\to S^{-1}W\to Y$ is nonzero; its image $\bar W$ is a nonzero quotient of $W$, so $\ann_A(\bar W)=Q$. Let $\mathfrak P=\ann_T(Y)$. It is primitive, contains $J(T)$, and $T/\mathfrak P$ is simple artinian. The contraction $p=\mathfrak P\cap A$ is prime and $T/\mathfrak P$ is a localization of $A/p$ at regular elements, so $A/p\subseteq T/\mathfrak P\subseteq Q(A/p)$\inp{} \cite[Ch.~10]{GW04}. Every regular element of $A/p$ is a unit of $Q(A/p)$, hence regular, hence a unit, in the artinian ring $T/\mathfrak P$; so $Y$ is torsion-free over $A/p$. Then $\bar W\subseteq Y$ is a nonzero torsion-free $A/p$-module, so $\ann(\bar W)/p$ contains no regular element and is $0$; thus $Q=p$. But $W$ is torsion over $A/Q$ by Proposition~\ref{prop:torsionlayer}, and so is its quotient $\bar W$: a contradiction.
+\end{proof}
+
+The hypothesis that every nonzero quotient of $W$ has annihilator $Q$ forces $Q$ to be primitive (take a simple quotient of $W$). The case of a simple $W$ reads as follows.
+
+\begin{corollary}\label{cor:blocksimple}
+Let $A$, $S$, $T$, $\mathfrak M$, $M$, $V_0$ be as in Theorem~\ref{thm:block}. If $W$ is a simple module with a non-split extension $0\to V_0\to E'\to W\to0$, then $A/\ann W$ is artinian.
+\end{corollary}
+\begin{proof}
+$V_0$ is essential in $E'$, and $Q=\ann W$ is primitive. If $A/Q$ is not artinian, then $Q$ is not linked to $M$ \cite[Thm.~7.11]{GW04}, and $Q\subsetneq M$ by the Main Lemma; this is Theorem~\ref{thm:block} with $W$ simple. (Alternatively, Lemma~\ref{lem:goldietors}(b) shows directly that $W$ is torsion over $A/Q$.)
+\end{proof}
+Theorem~\ref{thm:usl2noloc} is the case $A=U(\mathfrak{sl}_2)$, $W=M(-n-2)$, $Q=Q_{c_n}$. More generally, for $\mathfrak g$ semisimple and $L(\lambda)$ finite-dimensional, $\operatorname{Ext}^1_{\mathcal O}(L(s_\alpha\cdot\lambda),L(\lambda))\neq0$ for a simple reflection $s_\alpha$, and $\operatorname{Ext}^1$ in category $\mathcal O$ injects into $\operatorname{Ext}^1$ over $U(\mathfrak g)$\inp; as $L(s_\alpha\cdot\lambda)$ is infinite-dimensional, its primitive factor ring is not artinian, and Corollary~\ref{cor:blocksimple} shows that no semilocal Ore localization of $U(\mathfrak g)$ keeps $\ann L(\lambda)$. Whether every torsion second layer blocks semilocalization is open, and it is Question~\ref{q:habitat} again: if $S\subseteq\mathcal C(M)$ is an Ore set with $A_S$ semilocal and $E'$ is uniform with socle $V_0$, then $E'$ and $E'/V_0$ are $S$-torsion-free, so the localized sequence is a second-layer failure of the same shape in $A_S$; and a semilocal ring is its own localization.
+
+
+\subsection{Summary}
+\begin{corollary}\label{cor:profile}
+Let $R$ be a semilocal noetherian ring whose radical fails the right AR property. Then:
+\begin{enumerate}[label=(\alph*)]
+\item there is no ring $S$ with right AR radical, $J(S)\subseteq R\subseteq S$ and $J(R)^m\subseteq J(S)$ for some $m$;
+\item if $R=AC^{-1}$ is a right Ore localization and $I$ is an ideal of $A$ with $\varphi(I)R\subseteq J(R)$ and $J(R)^N\subseteq\varphi(I^n)R$ (for each $n$ some $N$), then $I$ fails the right AR property in $A$.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+These are the contrapositives of Theorems~\ref{thm:sandwich} and~\ref{thm:loctransfer}.
+\end{proof}
+{\small
+\begin{xltabular}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.40\textwidth} >{\raggedright\arraybackslash}X@{}}
+\caption{Families of semilocal noetherian rings in which the radical has the AR property (equivalently, $(\diamond)$ holds), or which cannot be semilocal at the relevant ideal.}\label{tab:candidates}\\
+\toprule
+Family & Reason\\
+\midrule
+\endfirsthead
+\multicolumn{2}{@{}l}{\emph{Table~\ref{tab:candidates}, continued}}\\
+\toprule
+Family & Reason\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+semilocal right FBN rings, in particular semilocal noetherian PI rings; semilocal rings of right Krull dimension $\le1$ & Corollary~\ref{cor:semilocalS}\\
+complete (pseudo-compact) semilocal rings, e.g.\ $k[[x]][[y;x^2d/dx]]$ & Theorem~\ref{thm:pc}\\
+radical containing a regular normal element (e.g.\ central), $\rK\le2$ & Theorem~\ref{thm:normaldescent}\\
+radical generated by a normalizing sequence & \cite{McC67}, \cite[\S4.2]{MR01}\\
+prime, $\Kd=2$, a nonzero right AR ideal inside $\ann V$ & $(\diamond)$ at $V$: Corollary~\ref{cor:Bcons}(B3)\\
+subrings $I$ with $J(S)\subseteq I\subseteq S$, $J(I)^m\subseteq J(S)$, $J(S)$ AR; idealizers of semimaximal right ideals; pullbacks $D'+J(S)$ & Theorem~\ref{thm:sandwich}, Corollary~\ref{cor:sandwich}\\
+Ore localizations whose radical is controlled by an AR ideal of the global ring & Theorem~\ref{thm:loctransfer}\\
+localized Ore extensions $A[y;\sigma,\delta]$ over a DVR, e.g.\ $k[x]_{(x)}[y;x^2d/dx]$ & Proposition~\ref{prop:dvrore}\\
+localizations and completions of connected graded noetherian algebras at the augmentation ideal: quantum and Jordan planes, twisted homogeneous coordinate rings of elliptic curves, down-up algebras with $\gamma=0$ & Theorem~\ref{thm:gradedAR}, Corollary~\ref{cor:gradedloc}, Proposition~\ref{prop:thcr}\\
+$U(\mathfrak b)$ at its augmentation ideal & infinite clique: no semilocal localization\\
+semilocal Ore localizations of $U(\mathfrak{sl}_2)$ & central principal radical (Theorem~\ref{thm:usl2class}); none keeps a co-artinian prime (Theorem~\ref{thm:usl2noloc})\\
+two-sided Ore localizations of prime rings at a co-artinian maximal ideal with no co-artinian links & no semilocal such localization (Corollary~\ref{cor:A3})\\
+localizations of solvable $U(\mathfrak g)$ (Musson's examples) & the $(\diamond)$-failures are at infinite-dimensional simple modules, whose annihilator factor is not artinian; they do not survive semilocalization\\
+Goodearl--Schofield's ring \cite{GS86}, semilocalized & Krull dimension $1$, hence right FBN (Corollary~\ref{cor:semilocalS})\\
+semilocal rings with the right second layer condition at their maximal ideals & Theorem~\ref{thm:semilocalAR}(h)\\
+\end{xltabular}
+}
+A positive answer to Question~\ref{q:habitat} therefore needs a semilocal noetherian ring of Krull dimension $2$ that is not PI, not complete, not graded-local, has no regular normal element in its radical and no nonzero AR ideal inside the annihilator of the bad simple module, and fails the right second layer condition at a maximal ideal through a non-primitive minimal prime (Theorem~\ref{thm:slcshape}). Since the configuration of Proposition~\ref{prop:badnotfa} occurs in complete rings (Theorem~\ref{thm:habitat}), the obstruction must come from the failure of completeness, i.e.\ from non-flatness of $R\to\hat R$; and properties of $\hat R$ alone cannot detect it (Proposition~\ref{prop:minflat}).

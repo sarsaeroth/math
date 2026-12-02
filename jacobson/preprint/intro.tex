@@ -1,0 +1,94 @@
+%============================================================================
+\section{Introduction}\label{sec:intro}
+%============================================================================
+
+Throughout, rings have identity, ``noetherian'' means left and right noetherian unless a side is specified, $J=J(R)$ is the Jacobson radical and $\Jw=\Jw(R):=\bigcap_{n\ge1}J^n$.
+
+\begin{conjecture}[Jacobson's conjecture, JC]
+If $R$ is noetherian then $\Jw(R)=0$.
+\end{conjecture}
+
+\subsection{Background}
+For commutative noetherian rings JC is Krull's intersection theorem, a consequence of the Artin--Rees lemma and Nakayama's lemma. Jacobson asked the question for one-sided noetherian rings \cite[p.~200]{Jac56}. Herstein's ring $\tri{\mathbb Z_{(2)}}{\mathbb Q}{\mathbb Q}$ is right but not left noetherian and has $\Jw=\tri{0}{\mathbb Q}{0}\ne0$ \cite{Her65,BL82}, so the conjecture is now stated for rings noetherian on both sides. Table~\ref{tab:known} lists the classes for which it is known. The most recent additions we know of are Kosler's work on fully semiprimary rings \cite{Kos03,Kos06} and Snider's Artin--Rees theorem in Krull dimension one \cite{Sni08}.
+
+\begin{table}[h]
+\caption{Classes of noetherian rings for which JC is known.}\label{tab:known}
+\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X l >{\raggedright\arraybackslash}X@{}}
+\toprule
+Class & Reference & Mechanism\\
+\midrule
+commutative & Krull & Artin--Rees + Nakayama\\
+fully bounded noetherian (FBN), incl.\ PI & \cite{Jat74,Cau74} & f.g.\ essential extensions of simples are artinian\\
+right Krull dimension $1$; semiprime right Kdim $2$ & \cite{Len77}\inp & Krull dimension and bimodule symmetry\\
+left second layer condition & \cite{Jat81,Jat86}, \cite[Thm.~14.8]{GW04}\inp & links and cliques\\
+right fully semiprimary noetherian (FSN) $\supsetneq$ right second layer & \cite{Kos97,Kos03,Kos06}; \cite[\S8.3]{Jat86} & primary decomposition of bimodules; relative second layer condition\\
+semi-noetherian, fully right Goldie, E-restricted bi-d.c.c., semiprime or fully left Goldie & \cite[Cor.~6.3]{Whe01}\inp & anti-simple radical $A(R)\supseteq J$ with $\bigcap A(R)^n=0$\\
+Krull dimension $1$: $J$ has AR & \cite{Sni08}\inp & direct\\
+$J$ has the Artin--Rees property & folklore & Nakayama\\
+\bottomrule
+\end{tabularx}
+\par\smallskip\footnotesize \inp\ Known to us only through reviews and citing papers. For \cite{Len77}, the right-sided hypothesis and the semiprime corollary come from the zbMATH review. Lenagan's Theorem~3.1 is quoted by Sato \cite{Sat79} for rings of \emph{left} Krull dimension one, so the side varies from theorem to theorem in \cite{Len77}. For the second layer condition, the ordinary condition on one side suffices (P.~F.~Smith's review of \cite{Jat86}); the theorem number in \cite{GW04} is as cited by other authors. Under the second layer condition Jategaonkar's ``strong form'' is $\bigcap_nB(R)^n=0$ for the Brown--McCoy radical $B(R)\supseteq J$ \cite[Rem.~6.4(B)]{Whe01}, a larger-ideal intersection theorem; we know of no source giving a module form. That the second layer condition implies FSN is \cite[Thm.~8.3.9]{Jat86}, \cite[Thm.~3.4]{Jat81} (as quoted in \cite{Kos18}). Whelan's rings in the next-to-last row include rings failing the second layer condition on both sides \cite[Ex.~6.5]{Whe01}; known to us from the open text of \cite{Whe01} only. For \cite{Sni08}, the sides are not stated in the review.
+\end{table}
+
+Two general strategies are known to fail. The Artin--Rees (AR) property of $J$ fails for some prime noetherian PI rings \cite{BH11}; these rings satisfy JC because they are FBN. And property $(\diamond)$, that injective hulls of simple modules are locally artinian, fails for some enveloping algebras of solvable Lie algebras \cite{Mus82} and for some triangular rings \cite{GS86}. As far as we know, JC is open already for local rings of Krull dimension two.
+
+\subsection{Results}
+The paper has two aims: to organize the reductions of JC into one chain that ends at a precise question about semilocal rings of Krull dimension two, and to record the obstructions that any counterexample must overcome. We state the main results here. For each we say what is known, what is a reformulation, and what we did not find in the literature (``not found'' is a statement about our search, not a novelty claim). Standard textbook results (Goldie's theorem, Lenagan's theorem on artinian ideals, Nakayama's lemma and the like) are used freely. Results marked with a dagger additionally rest on inputs that we quote without proof and could check only against secondary sources; they are listed in \S\ref{sec:inputs}.
+
+\begin{mainthm}[Minimal counterexamples; \S\S\ref{sec:min}--\ref{sec:bimod}]\label{mt:min}
+Suppose some noetherian ring fails JC. Then there is a noetherian ring $R$, a factor ring of the given one, in which $H=\Jw$ lies in every nonzero ideal, $JH=HJ=0$, $P=\lann(H)$ and $Q=\rann(H)$ are primes over which $H$ is torsion-free, and $R/H$ satisfies JC. Moreover:
+\begin{enumerate}[label=(\roman*)]
+\item JC holds if and only if $\bigcap_nMJ(B)^n=0=\bigcap_nJ(A)^nM$ for all noetherian rings $A,B$ and all $A$-$B$-bimodules $M$ finitely generated on both sides;
+\item if $S\subseteq\mathcal C(Q)$ is a right Ore set with $RS^{-1}$ noetherian, then $RS^{-1}$ is subdirectly irreducible, and it fails JC if and only if $J(RS^{-1})$ is not nilpotent;
+\item in a class of semilocal noetherian rings closed under factor rings, JC is equivalent to the AR inclusion $\mathfrak a\cap J^n\subseteq\mathfrak aJ$ for two-sided ideals $\mathfrak a$; if the class is also closed under trivial extensions by bimodules finitely generated on both sides (for instance, rings of Krull dimension $\le d$), JC is equivalent to the injectivity of $\Tor_2^T(S,S)\to\Tor_2^{\hat T}(\hat S,\hat S)$, $S=T/J(T)$, for every $T$ in the class that satisfies JC.
+\end{enumerate}
+\end{mainthm}
+The minimal counterexample and the triangular-ring argument behind (i) are standard \cite{Jat81,Jat86}, \cite[Ch.~14]{GW04}. We did not find (ii) and (iii) in the literature. The reduction to a minimal counterexample and (i) are formalized in Lean (Appendix~\ref{app:lean}).
+
+\begin{mainthm}[The semilocal equivalences; Theorem~\ref{thm:semilocalAR}]\label{mt:semilocal}
+Let $R$ be semilocal and noetherian, with $J$-adic completion $\hat R$. For every finitely generated right module $M$, $\hat M\cong M\otimes_R\hat R$, without any AR hypothesis. Moreover the following are equivalent: (a) $J$ has the right AR property; (b) $\bigcap_nMJ^n=0$ for every finitely generated right module $M$ (right module JC); (c) right $(\diamond)$; (d) $\hat R$ is flat as a left $R$-module; (e) $\hat R$ is faithfully flat as a left $R$-module; (f)\inp\ every maximal ideal satisfies the right second layer condition.
+\end{mainthm}
+(a)$\Leftrightarrow$(b)$\Leftrightarrow$(c) is the classical characterization of classical semilocal rings (Jategaonkar; see \cite[p.~10 and Lemma~3.1]{Bel}), and (c)$\Leftrightarrow$(f) is Jategaonkar's theorem in the form \cite[Thm.~5.3]{Bel}; we give an elementary proof of (c)$\Rightarrow$(f), and for (f)$\Rightarrow$(c) we quote \cite[Prop.~3.3]{BCM17}. We did not find the flatness clauses or the identification $\hat M\cong M\otimes\hat R$ without AR stated, but expect them to be folklore.
+
+So for semilocal rings JC would follow from $(\diamond)$, and the central question of the semilocal case is Question~\ref{q:habitat}: \emph{is there a semilocal noetherian ring of Krull dimension $2$ that fails $(\diamond)$?} In Bell's two-sided conventions this is the Krull-dimension-$2$ case of the question whether a finite set of primes that is localizable on both sides is classically localizable; its scalar-local case is the two-sided form of a question Bell records as open \cite[p.~10]{Bel} (\S\ref{sec:bell}). We know of nothing that settles it. A counterexample to JC needs much less than a negative answer, and the next theorem says how much.
+
+\begin{mainthm}[Semilocal rings of Krull dimension two; \S\S\ref{sec:bell}, \ref{sec:NF}]\label{mt:NF}
+\begin{enumerate}[label=(\roman*)]
+\item Some semilocal noetherian ring of right and left Krull dimension $\le2$ fails JC if and only if there are prime semilocal noetherian rings $B'$ and $B$ of Krull dimension exactly $2$ and a $B'$-$B$-bimodule $M$, finitely generated on both sides, with $0\neq\bigcap_nMJ(B)^n$. In that case one may take $M$ with a simple sub-bimodule $H\subseteq\bigcap_nMJ(B)^n$ contained in every nonzero sub-bimodule and $M/H$ torsion-free on both sides; then $B$ fails right $(\diamond)$ and $B'$ fails left $(\diamond)$ at the annihilators $\mathfrak m$, $\mathfrak m'$ of $H$, and for every regular $c\in\mathfrak m'$ the right ideal $cB'$ contains no nonzero ideal (and the mirror at $\mathfrak m$).
+\item Hence JC holds for every semilocal noetherian ring of Krull dimension $\le2$ if every prime semilocal noetherian ring of Krull dimension $2$ satisfies right $(\diamond)$, equivalently right module JC for modules of Krull dimension $\le1$; it suffices that every such ring failing left $(\diamond)$ at a maximal ideal $\mathfrak m'$ contain a regular $c\in\mathfrak m'$ with $cB'$ containing a nonzero ideal.
+\item\inp\ If $R$ is a minimal counterexample of right and left Krull dimension $\le2$ and $X$ is a finite set of primes, classically localizable on both sides, containing $P$ or $Q$ and not containing every minimal prime, then $R_X$ is a semilocal noetherian ring of Krull dimension $\le2$ that fails JC.
+\end{enumerate}
+\end{mainthm}
+We did not find these statements in the literature; (iii) uses standard facts on classical localization.
+
+\begin{mainthm}[Obstructions in semilocal rings; \S\S\ref{sec:thmA}, \ref{sec:corankone}, \ref{sec:avoid}]\label{mt:obstr}
+Let $B$ be semilocal and noetherian.
+\begin{enumerate}[label=(\roman*)]
+\item If $B\neq0$ has zero socle, then $J^k\mathfrak m\neq J^k\neq\mathfrak mJ^k$ for every maximal ideal $\mathfrak m$ and every $k$. Consequently the $J$-torsion part of the injective hull of every simple module has infinite length.
+\item If $\mathfrak a$ is an ideal with $\rK(B/\mathfrak a)\le1$, then for every finitely generated right module $W$ and every $m$ there is $n$ with $W\mathfrak a\cap WJ^n\subseteq W\mathfrak aJ^m$. If $B$ is prime of Krull dimension $2$ and fails $(\diamond)$ at a simple module $V$, then $\ann V$ contains no nonzero right AR ideal, in particular no nonzero normal element.
+\item If $\rK(B)\le2$ and $J$ contains a regular normal element, then $J$ has the right AR property.
+\item Let $k$ be an infinite field. JC for all semilocal noetherian algebras with $k$ central of right Krull dimension $\le d$ follows from module JC for modules of Krull dimension $\le d-1$ over those such algebras that satisfy JC.
+\end{enumerate}
+\end{mainthm}
+The argument in (iii) is McConnell's \cite{McC67}; what is new is that one element suffices in Krull dimension $\le2$. The prime-avoidance step in (iv) is the central-eigenvalue argument of \cite[Thm.~6.8]{Bel}. We did not find (i), (ii) or the rest of (iv) in the literature; (i) may be folklore for hereditary noetherian prime rings.
+
+\begin{mainthm}[Krull dimension two in general; \S\ref{sec:kdim2}]\label{mt:kdim2}
+Let $R$ be a minimal counterexample, not necessarily semilocal, and $T=R/H$.
+\begin{enumerate}[label=(\roman*)]
+\item No $c\in P$ has image normal in $T$ with zero right annihilator. More generally, if $c_1,\dots,c_t\in P$ and the syzygies of their images satisfy one level of AR, then every ideal of $T$ inside $\sum\bar c_iT$ is killed on the right by a power of $J(T)$.
+\item If $\rK(R)\le2$ and $T$ is semiprime, then $T$ fails module JC for a finitely generated module of Krull dimension $\le1$; if also $\lK(R)\le2$, then, granted (L)\inp, the problem reduces to a semiprime ring of Krull dimension exactly $2$ whose radical contains a regular element. When $T$ is semilocal, such a module is written down explicitly from any generating system of $J(T)$ containing an element with zero right annihilator, and it contains the $\Tor_2$-obstruction of Theorem~\ref{thm:tor} injectively.
+\end{enumerate}
+\end{mainthm}
+Part (ii) is presumably close to Lenagan's argument for semiprime rings \cite{Len77}, which we have not seen; the rest we did not find.
+
+\begin{mainthm}[Closed constructions; \S\ref{sec:nogo}]\label{mt:nogo}
+\inp\ The following constructions yield semilocal noetherian rings whose radical has the AR property (equivalently, which satisfy module JC), or cannot yield a semilocal ring at the relevant maximal ideal: complete rings; skew power series rings over semilocal rings with module JC; subrings sandwiched between the radical of a ring with AR radical and that ring (idealizers, pullbacks); Ore localizations whose radical is controlled by an AR ideal; localized Ore extensions over a discrete valuation ring; localizations and completions of connected graded noetherian algebras at the augmentation ideal, including twisted homogeneous coordinate rings of elliptic curves; and semilocal Ore localizations of $U(\mathfrak{sl}_2)$. A complete local domain of Krull dimension $2$ carries a faithful, not finitely annihilated module of Krull dimension $1$, and satisfies the second layer condition without being FBN.
+\end{mainthm}
+These results are elementary, granted the standard facts marked \inp\ in \S\ref{sec:nogo} (noetherianity of the rings involved, the structure of $U(\mathfrak{sl}_2)$, facts on Ore localization); the pseudo-compact case is classical \cite{Gab62,Bru66}. We did not find the others stated.
+
+\smallskip
+We prove neither JC in Krull dimension two, even for local rings, nor its failure. Section~\ref{sec:open} lists the open questions that remain and the strategies that fail, with the point where each one stops.
+
+\subsection{Organization}
+Section~\ref{sec:prelim} fixes conventions, recalls Ginn--Moss and finite annihilation, identifies completions of semilocal rings with tensor products, and lists the cited inputs. Section~\ref{sec:min} develops the minimal counterexample: the heart, a Tor formula for $J^{m+1}\cap H$, the stable annihilator ideal, and localization. Section~\ref{sec:bimod} gives reformulations: annihilator transfer, the bimodule form, a finite-annihilation criterion, and two-sided criteria for semilocal rings. Section~\ref{sec:semilocal} treats semilocal rings: the equivalences of Theorem~\ref{mt:semilocal}, the second layer condition, Bell's problem, the zero-socle theorem, AR along corank-one ideals, normal-element descent, the normal form, and the induction over a central field. Section~\ref{sec:kdim2} treats Krull dimension two without semilocality. Section~\ref{sec:nogo} closes candidate constructions, Section~\ref{sec:open} collects open problems, and Appendix~\ref{app:lean} describes the Lean formalization.
