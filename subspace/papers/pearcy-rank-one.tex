@@ -1,0 +1,281 @@
+\documentclass[11pt]{amsart}
+\usepackage{amssymb,amsmath,amsthm,enumitem}
+\usepackage[margin=1.1in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\ran}{ran}
+\DeclareMathOperator{\spn}{span}
+\DeclareMathOperator{\supp}{supp}
+
+\title[Rank-one commutators and diagonal-plus-rank-one operators]{Rank-one commutators and rank-one perturbations of diagonal operators}
+\author{}
+\date{November 30, 2026}
+
+\begin{document}
+
+\begin{abstract}
+Kim, Pearcy and Shields showed that a nonscalar operator $T$ has a nontrivial hyperinvariant subspace whenever $\rank(TK-KT)\le 1$ for some compact $K\ne 0$. We study such witnesses $K$ for operators $T=D+u\otimes v$, with $D$ diagonal normal of simple spectrum; these are the operators of Pearcy's problem. First, finite-rank witnesses only reproduce eigenvectors of $T$ or $T^*$. Second, we describe all compact witnesses with $\rank[D,K]\le1$: they are Cauchy matrices $x_i\bar y_j/(\lambda_i-\lambda_j)$ on two disjoint infinite index sets, subject to a two-sided interpolation problem for Cauchy transforms. Third, a moment identity shows that such witnesses exist only if $u$ is not cyclic for $T$ or $v$ is not cyclic for $T^*$. In particular they never exist when the spectrum of $D$ lies on a circle. The Volterra operator shows that this rigidity belongs to the ansatz rather than to the operators. Finally, if $T$ has two vectors whose local spectra are separated by a circle, an explicit contour integral gives a compact witness, and in the cyclic case it has $\rank[D,K]=3$. Every theorem, proposition, lemma and corollary in the paper, together with the Kim--Pearcy--Shields theorem itself, is verified in Lean~4 with Mathlib.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+For a bounded operator $T$ on a complex Hilbert space $H$, Kim, Pearcy and Shields \cite{KPS75} proved the following. If there is a compact $K\neq0$ with $\rank[T,K]\le1$, where $[T,K]=TK-KT$, and $T$ is not scalar, then $T$ has a nontrivial closed hyperinvariant subspace. This extends Lomonosov's theorem \cite{Lom}, which is the case $[T,K]=0$. Write $\Delta(H)$ for the class of operators admitting such a $K$. Kim, Pearcy and Shields asked whether every nonscalar operator lies in $\Delta(H)$ \cite[Problem~11]{KPS76}; this is still open. A recent claim of a positive answer \cite{Gar} was withdrawn. Its construction used a rank-one $K$, and Lemma~\ref{lem:finite} below shows that a rank-one $K$ cannot work for operators without eigenvectors.
+
+We test the rank-one-commutator method on the class from Pearcy's problem \cite{Pea}:
+\[
+T=D+u\otimes v,\qquad D=\operatorname{diag}(\lambda_n),\qquad (u\otimes v)h=\ip{h}{v}u .
+\]
+Here $(\lambda_n)$ is a bounded sequence of distinct complex numbers, $u,v\in\ell^2$, and $u_nv_n\ne0$ for all $n$. These are the standing hypotheses; if some $u_nv_n$ vanished, $T$ would have an obvious invariant subspace. The problem is whether every such $T$ has a nontrivial (hyper)invariant subspace. It is open in general; see \cite{FJKP,GGGD24} for the strongest known results. If $T$ or $T^*$ has an eigenvalue the question is trivial, and $T\in\Delta(H)$ by \cite{KPS76}. So we assume throughout that $T$ and $T^*$ have no eigenvalues.
+
+We use the identity
+\begin{equation}\label{eq:basic}
+[T,K]=[D,K]+u\otimes K^*v-Ku\otimes v,\qquad [D,K]_{ij}=(\lambda_i-\lambda_j)K_{ij}.
+\end{equation}
+
+\subsection*{Results}
+\begin{enumerate}[leftmargin=*]
+\item \textbf{Finite rank never helps.} Lemma~\ref{lem:finite} holds for any operator on any infinite-dimensional normed space. If $K\ne0$ has finite rank and $\rank[T,K]\le1$, then $\ran K$ or $\ker K$ is a nontrivial invariant subspace of finite dimension or codimension.
+\item \textbf{Structure when $\rank[D,K]\le1$} (Proposition~\ref{prop:structure}). Such a $K$ is a Cauchy block $x_i\bar y_j/(\lambda_i-\lambda_j)$ supported on $S\times R$, where $S,R\subset\N$ are disjoint and infinite. It satisfies $Ku=\alpha x$ and $K^*v=\gamma y$ with $\alpha\gamma=0$. Conversely, every such block gives a witness.
+\item \textbf{The moment obstruction} (Theorem~\ref{thm:moment}). If such a $K$ exists, then $u$ is not cyclic for $T$ or $v$ is not cyclic for $T^*$. No such $K$ exists when $\{\lambda_n\}\subset\T$ (Corollary~\ref{cor:circle}).
+\item \textbf{A positive result} (Theorem~\ref{thm:separated}). If $u$ is not cyclic for $T$ and $v$ is not cyclic for $T^*$, with orthogonality witnesses localised in disjoint polynomially convex compact sets, then $T\in\Delta(H)$.
+\item \textbf{The ansatz is the problem, not the operators} (Example~\ref{ex:volterra}). The Volterra operator satisfies the hypotheses with $u$ and $v$ cyclic, and lies in $\Delta(H)$ via $K=V$. Here $\rank[D,V]=2$.
+\item \textbf{Witnesses from local spectra} (Theorem~\ref{thm:rosenblum}). If $f,g\ne0$ have local spectra for $T$ and $T^*$ separated by a circle $\Gamma$, then
+\[
+K=\frac1{2\pi i}\oint_\Gamma \hat f(z)\otimes\hat g(z)\,dz
+\]
+is compact and satisfies $[T,K]=f\otimes g$. In the cyclic case $\rank[D,K]=3$ (Theorem~\ref{thm:rank3}). This statement may well be implicit in \cite{KPS76}, which we were unable to consult.
+\end{enumerate}
+
+All numbered results except Example~\ref{ex:volterra} are formalized in Lean~4/Mathlib, and so is the theorem of \cite{KPS75}. See \S\ref{sec:lean}.
+
+\section{Finite-rank witnesses}
+
+\begin{lemma}\label{lem:finite}
+Let $X$ be an infinite-dimensional complex normed space, and let $T,K\in B(X)$ with $K\neq0$ of finite rank. Suppose $TK-KT=f\otimes g$ for some $f\in X$ and $g\in X^*$, meaning $(TK-KT)x=g(x)f$. Then $T$ has a nontrivial closed invariant subspace, namely $\ran K$ or $\ker K$.
+\end{lemma}
+
+\begin{proof}
+First suppose $f\in\ran K$. Then $T(Kx)=K(Tx)+g(x)f\in\ran K$, so $\ran K$ is invariant. It is closed and nonzero, and it is proper because $X$ is infinite-dimensional.
+
+Now suppose $f\notin\ran K$, and let $k\in\ker K$. Then $-K(Tk)=g(k)f$. The left side lies in $\ran K$ and $f$ does not, so $g(k)=0$ and $KTk=0$. Hence $\ker K$ is invariant. It is closed and proper since $K\ne0$, and nonzero since it has finite codimension in an infinite-dimensional space.
+\end{proof}
+
+On a Hilbert space, the second alternative says that $(\ker K)^\perp$ is a finite-dimensional $T^*$-invariant subspace. So in either case $T$ or $T^*$ has an eigenvalue.
+
+\section{Witnesses with $\rank[D,K]\le1$}
+
+\begin{proposition}\label{prop:structure}
+Let $T=D+u\otimes v$ be as above, with $T$ and $T^*$ eigenvalue-free. Let $K\neq0$ be compact with $\rank[D,K]\le1$ and $\rank[T,K]\le1$. Then:
+\begin{enumerate}[label=(\alph*)]
+\item $[D,K]=x\otimes y\neq0$, and $S=\supp x$, $R=\supp y$ are disjoint infinite sets;
+\item $K_{ij}=x_i\bar y_j/(\lambda_i-\lambda_j)$ for $(i,j)\in S\times R$, and $K_{ij}=0$ otherwise; in particular $K$ has zero diagonal;
+\item $Ku=\alpha x$ and $K^*v=\gamma y$ with $\alpha\gamma=0$. Equivalently, with $a_j=\bar y_ju_j$ and $b_i=x_i\bar v_i$,
+\begin{equation}\label{eq:interp}
+\sum_{j\in R}\frac{a_j}{\lambda_i-\lambda_j}=\alpha\ (i\in S),\qquad \sum_{i\in S}\frac{b_i}{\lambda_i-\lambda_j}=\bar\gamma\ (j\in R).
+\end{equation}
+\end{enumerate}
+Conversely, suppose $S,R$ are disjoint and infinite, $x\in\ell^2(S)$, $y\in\ell^2(R)$, \eqref{eq:interp} holds with $\alpha\gamma=0$, and the block in~(b) is compact. Then $[T,K]=(x+\bar\gamma u)\otimes y-\alpha\,x\otimes v$, which has rank one.
+\end{proposition}
+
+\begin{proof}
+\emph{Shape of $K$.} The diagonal of $[D,K]$ vanishes, so $x_i\bar y_i=0$ and $S\cap R=\emptyset$. Off the diagonal $K$ is the stated Cauchy block; on the diagonal $K=\operatorname{diag}(d)$ with $d_n\to0$. If $x=0$ or $y=0$, then \eqref{eq:basic} gives $[T,K]=u\otimes(\bar d v)-(du)\otimes v$. This has rank $\le1$ only if $du\parallel u$ or $\bar dv\parallel v$. Since $u_nv_n\neq0$, either case forces $d$ to be constant, hence $d=0$ and $K=0$.
+
+\emph{The rank condition.} Put $p=K^*v$, $q=Ku$ and $N=[T,K]=x\otimes y+u\otimes p-q\otimes v$. The pairs $\{y,v\}$ and $\{x,u\}$ are independent, since $\supp y\ne\N\ne\supp x$. Suppose $p\notin\spn\{y,v\}$. Choose $h\perp y,v$ with $\ip hp\ne0$; then $Nh\in\spn u$ is nonzero, so $\ran N=\spn u$. Testing $N$ on $h$ with $\ip hy=1$, $\ip hv=0$ then gives $x\in\spn u$, which is impossible. Hence $p=\gamma y+\delta v$, and by the adjoint argument $q=\alpha x+\beta u$. Substituting,
+\[
+N=(x+\bar\gamma u)\otimes y-(\alpha x+(\beta-\bar\delta)u)\otimes v,
+\]
+so $\rank N\le1$ if and only if $\beta-\bar\delta=\alpha\bar\gamma$.
+
+\emph{Coordinates.} For $i\notin S$ we have $(Ku)_i=d_iu_i$, so $d_i=\beta$. For $j\notin R$ we have $(K^*v)_j=\bar d_jv_j$, so $d_j=\bar\delta$.
+
+\emph{Finite supports.} If $S$ is finite, then $K$ is a finite-rank block plus a diagonal part. Infinitely many of the diagonal entries equal $\beta$, and $d_n\to0$ forces $\beta=0$; so $K$ has finite rank. Lemma~\ref{lem:finite} then contradicts eigenvalue-freeness. The case of finite $R$ is symmetric.
+
+\emph{Infinite supports.} Now $R$ is infinite with $d=\beta$ on it, so $\beta=0$; and $S$ is infinite with $d=\bar\delta$ on it, so $\delta=0$. Hence $d\equiv0$ and $\alpha\gamma=0$. Finally, $(Ku)_i=\alpha x_i$ for $i\in S$ and $(K^*v)_j=\gamma y_j$ for $j\in R$ are exactly \eqref{eq:interp}.
+
+The converse follows by computing $N$ with $\beta=\delta=0$.
+\end{proof}
+
+\section{The moment obstruction}
+
+\begin{theorem}\label{thm:moment}
+In the situation of Proposition~\ref{prop:structure}, either $u$ is not cyclic for $T$ or $v$ is not cyclic for $T^*$. More precisely, either $y\perp p(D)u$ for every polynomial $p$, or $x\perp p(D^*)v$ for every polynomial $p$.
+\end{theorem}
+
+The theorem is a consequence of the following purely algebraic statement. It is the version formalized in Lean (\S\ref{sec:lean}).
+
+\begin{proposition}\label{prop:abstract}
+Let $E$ be a complex inner product space and let $D,K$ be linear maps on $E$. Let $x,y,u,v\in E$ and $\alpha,c\in\C$ with $\alpha c=0$. Suppose $(DK-KD)w=\ip wy\,x$ and $\ip{Kw}{v}=c\,\ip wy$ for all $w$, and $Ku=\alpha x$. Then $\ip{D^mu}{y}=0$ for all $m\ge0$, or $\ip{D^kx}{v}=0$ for all $k\ge0$.
+\end{proposition}
+
+\begin{proof}
+Put $\mu_m=\ip{D^mu}{y}$ and $\nu_k=\ip{D^kx}{v}$. Telescoping gives
+\[
+D^{n+1}K-KD^{n+1}=\sum_{k=0}^nD^{n-k}(DK-KD)D^k.
+\]
+Pairing with $u$ and $v$, and evaluating the left side via $Ku=\alpha x$ and the hypothesis on $\ip{K\cdot}{v}$, we obtain
+\[
+\alpha\nu_{n+1}-c\,\mu_{n+1}=\sum_{k=0}^n\mu_k\,\nu_{n-k}\qquad(n\ge0),
+\]
+together with $\alpha\nu_0-c\mu_0=0$. In the ring of formal power series, with $M=\sum\mu_mz^m$ and $N=\sum\nu_kz^k$, this says
+\[
+\alpha N-cM=zMN.
+\]
+If $c=0$, then $N(\alpha-zM)=0$. Since $\C[[z]]$ is an integral domain, either $N=0$, or $zM=\alpha$; the latter forces $\alpha=0$ and $M=0$. If $\alpha=0$, the symmetric argument applies to $M(c+zN)=0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:moment}]
+Apply Proposition~\ref{prop:abstract} with $c=\bar\gamma$. Note that $\overline{\spn}\{p(D)u\}=\overline{\spn}\{p(T)u\}$, because $Tw=Dw+\ip wv u$; similarly for $v$, $D^*$ and $T^*$.
+\end{proof}
+
+\begin{remark}\label{rem:FG}
+Put $F(\zeta)=\sum_{j\in R}a_j/(\zeta-\lambda_j)$ and $G(\zeta)=\sum_{i\in S}b_i/(\lambda_i-\zeta)$. Since $M(1/\zeta)=\zeta F(\zeta)$ and $N(1/\zeta)=-\zeta G(\zeta)$, the identity $\alpha N-\bar\gamma M=zMN$ is equivalent to
+\[
+(F(\zeta)-\alpha)(G(\zeta)-\bar\gamma)=\alpha\bar\gamma\qquad(|\zeta|>\|D\|),
+\]
+for every Cauchy block with $Ku=\alpha x$ and $K^*v=\gamma y$. Without the constraint $\alpha\gamma=0$ finite solutions exist. For example, take $R=\{\zeta^N=1\}$ and $S=\{\zeta^N=-1\}$ with suitable weights; then $\alpha=\bar\gamma=-N/2$. The constraint $\alpha\gamma=0$ comes from compactness, through $\beta=\delta=0$ above.
+\end{remark}
+
+\begin{corollary}\label{cor:circle}
+If $\{\lambda_n\}\subset\T$, then no compact $K\ne0$ has both $\rank[D,K]\le1$ and $\rank[T,K]\le1$.
+\end{corollary}
+
+\begin{proof}
+We show that $u$ is cyclic for $D$, hence for $T$. Suppose $y\perp p(D)u$ for every polynomial $p$, and put $a_j=u_j\bar y_j$, so that $a\in\ell^1$ and $\sum_ja_j\lambda_j^m=0$ for all $m\ge0$. Expanding in powers of $1/w$, the Cauchy transform $C(w)=\sum_ja_j/(w-\lambda_j)$ vanishes for $|w|>1$. For $r>1$,
+\[
+(r-1)\lambda_k\,C(r\lambda_k)=a_k+\sum_{j\ne k}a_j\frac{(r-1)\lambda_k}{r\lambda_k-\lambda_j}.
+\]
+Each term of the sum tends to $0$ as $r\downarrow1$ and is bounded by $|a_j|$, because $|r\lambda_k-\lambda_j|\ge r-1$. By dominated convergence $a_k=0$, and since $u_k\ne0$ we get $y=0$. The same argument applies to $v$ and $D^*$, so Theorem~\ref{thm:moment} rules out $K$. This radial-limit argument replaces the Szeg\H{o}--Kolmogorov--Krein theorem.
+\end{proof}
+
+\begin{example}[The Volterra operator]\label{ex:volterra}
+Let $V$ be the Volterra operator on $L^2[0,1]$. Since $V+V^*=1\otimes1$, we can write $V=D+\tfrac12(1\otimes1)$ with $D=i\operatorname{Im}V$.
+
+In the orthonormal basis $e_k(t)=e^{i(2k+1)\pi t}$, $k\in\mathbb Z$, we have $De_k=-\frac{i}{(2k+1)\pi}e_k$, a simple spectrum. Also $\ip1{e_k}=\frac{2}{i(2k+1)\pi}\neq0$. So $V$ is of the form considered here. It has no eigenvalues, nor does $V^*$, and $1$ is cyclic for both.
+
+By Theorem~\ref{thm:moment}, $V$ has no witness with $\rank[D,K]\le1$. Yet $K=V$ is a compact witness, with $[V,K]=0$ and $\rank[D,V]=2$. The same holds for every compact, eigenvalue-free $T=D+u\otimes v$. So the rigidity in Theorem~\ref{thm:moment} reflects the ansatz $\rank[D,K]\le1$, not any resistance of these operators to membership in $\Delta(H)$.
+\end{example}
+
+\section{A positive result}
+
+\begin{theorem}\label{thm:separated}
+Let $\Omega_1,\Omega_2\subset\C$ be disjoint compact sets with connected complements. Put $R=\{j:\lambda_j\in\Omega_1\}$ and $S=\{i:\lambda_i\in\Omega_2\}$. Suppose there are nonzero vectors $y\in\ell^2(R)$ and $x\in\ell^2(S)$ such that $y\perp p(D)u$ and $x\perp p(D^*)v$ for every polynomial $p$. Then $K=[x_i\bar y_j/(\lambda_i-\lambda_j)]_{i\in S,\,j\in R}$ is compact and nonzero, and $[T,K]=x\otimes y$. Hence $T$ has a nontrivial closed hyperinvariant subspace.
+\end{theorem}
+
+\begin{proof}
+The moments of $F$ vanish, so $F\equiv0$ near $\infty$. Since $\C\setminus\Omega_1$ is connected, $F\equiv0$ on all of $\C\setminus\Omega_1$, and in particular $F(\lambda_i)=0$ for $i\in S$. In the same way $G\equiv0$ on $\C\setminus\Omega_2$. So \eqref{eq:interp} holds with $\alpha=\gamma=0$.
+
+With $d=\operatorname{dist}(\Omega_1,\Omega_2)>0$ we have $\|K\|_{HS}\le\|x\|\|y\|/d$. The converse part of Proposition~\ref{prop:structure} then gives $[T,K]=x\otimes y$, and \cite{KPS75} gives the subspace.
+\end{proof}
+
+\begin{remark}[not formalized]
+The hypotheses are not vacuous. Wolff's construction \cite{Wolff} gives series $\sum A_n/(z-z_n)$ with $\sum|A_n|<\infty$ and $|z_n|<1$ that vanish identically for $|z|>1$. Placing a rescaled such series in each of two disjoint discs, and choosing $|u_j|=|A_j|^{1/2}$ and $|v_i|=|B_i|^{1/2}$ there, produces examples.
+
+Under these hypotheses $T$ already has the evident invariant subspace $\overline{\spn}\{p(T)u\}$. What the theorem adds is hyperinvariance.
+
+Conversely, suppose $u$ is cyclic for $T$ and $v$ is cyclic for $T^*$. Then the argument of Theorem~\ref{thm:moment} shows that any accumulation point of $\{\lambda_i\}_{i\in S}$ on the outer boundary of the derived set lies in the closure of $\{\lambda_j\}_{j\in R}$, and vice versa. So $\operatorname{dist}(\Lambda_S,\Lambda_R)=0$.
+\end{remark}
+
+\section{Witnesses from disjoint local spectra}
+
+For $f\in H$ and an open set $U$, an \emph{analytic local resolvent} of $f$ on $U$ is an analytic function $\hat f:U\to H$ with $(T-z)\hat f(z)=f$; see \cite{LN}. Dually, for $g\in H$, an analytic map $\hat g$ from $U$ to the dual space $H^*$ is a local resolvent of $g$ for $T^*$ if $\hat g(z)\big((T-z)h\big)=\ip hg$ for all $h\in H$ and $z\in U$. For $a\in H$ and $\ell\in H^*$ write $(a\otimes\ell)h=\ell(h)a$.
+
+\begin{theorem}\label{thm:rosenblum}
+Let $T$ be a bounded operator on $H$, let $c\in\C$ and $0<r_1<R<r_2$, and let $f,g\in H$ be nonzero. Suppose $\hat f$ is an analytic local resolvent of $f$ on $\{|z-c|>r_1\}$, and $\hat g$ is an analytic local resolvent of $g$ for $T^*$ on $\{|z-c|<r_2\}$. Then
+\[
+K=\frac1{2\pi i}\oint_{|z-c|=R}\hat f(z)\otimes\hat g(z)\,dz
+\]
+is compact and nonzero, and $TK-KT=f\otimes g$.
+\end{theorem}
+
+\begin{proof}
+The integrand is a norm-continuous function with rank-one values, so $K$ is a norm limit of finite-rank operators. Using $T\hat f(z)=f+z\hat f(z)$ and $\hat g(z)(Th)=\ip hg+z\hat g(z)(h)$, we get
+\[
+TK-KT=\frac1{2\pi i}\oint\big(f\otimes\hat g(z)-\hat f(z)\otimes\ip{\cdot}{g}\big)dz .
+\]
+The integral of $\hat f$ does not depend on the radius $R>r_1$, and for $|z|>\|T\|$ we have $\hat f(z)=(T-z)^{-1}f$. Hence $\frac1{2\pi i}\oint\hat f=-f$. Also $\oint\hat g=0$ by Cauchy's theorem in the disc. Therefore $TK-KT=f\otimes g$, which is nonzero, so $K\ne0$.
+\end{proof}
+
+\begin{remark}[not formalized]
+The same computation applies to a cycle $\Gamma$ with winding number $1$ about a compact set $F_1$ and $0$ about a disjoint compact set $F_2$, when $\hat f$ is analytic off $F_1$ and $\hat g$ off $F_2$; this uses the general Cauchy theorem. With local spectral theory \cite{LN} it shows that every decomposable operator whose spectrum is not a single point lies in $\Delta(H)$, and so does every operator with disconnected spectrum. The formal verification covers only the circle version above.
+\end{remark}
+
+\begin{theorem}\label{thm:rank3}
+Let $T=D+u\otimes v$ with $D$ bounded, and assume that $T$ and $T^*$ have no eigenvalues, that $u$ is cyclic for $T$, and that $v$ is cyclic for $T^*$. Let $f,g\in H$ be nonzero, let $c_1,c_2\in\C$ and $\rho_1,\rho_2>0$, and let $\rho_1<R$ with $R+\rho_2<|c_1-c_2|$. Suppose $\hat f$ is an analytic local resolvent of $f$ on $U_1=\{|z-c_1|>\rho_1\}$, and $\hat g$ is an analytic local resolvent of $g$ for $T^*$ on $U_2=\{|z-c_2|>\rho_2\}$. Let $K$ be the operator of Theorem~\ref{thm:rosenblum} for the circle $|z-c_1|=R$. Then $\rank[D,K]=3$.
+\end{theorem}
+
+No diagonal structure of $D$ is used. The disc $\{|z-c_1|<|c_1-c_2|-\rho_2\}$ lies in $U_2$, so Theorem~\ref{thm:rosenblum} applies.
+
+\begin{proof}
+By \eqref{eq:basic}, $[D,K]=f\otimes g-u\otimes p+q\otimes v$ with $q=Ku$ and $p=K^*v$. So it suffices to show that $\{f,u,q\}$ and $\{g,p,v\}$ are independent.
+
+\emph{Gluing.} For $z\in U_1\cap U_2$, applying $\hat g(z)$ to $f=(T-z)\hat f(z)$ gives $\hat g(z)(f)=\ip{\hat f(z)}g$. The function equal to $\ip{\hat f(z)}g$ on $U_1$ and to $\hat g(z)(f)$ on $U_2$ is therefore entire. It tends to $0$ at $\infty$, so by Liouville's theorem it vanishes. Then $(w-z)\,\hat g(z)(\hat f(w))=\hat g(z)(f)-\ip{\hat f(w)}g=0$, so $\hat g(z)(\hat f(w))=0$ for $z\in U_2$, $w\in U_1$, $z\ne w$.
+
+\emph{Functional calculus.} Put $r_2=|c_1-c_2|-\rho_2$. For $\varphi$ analytic on $|z-c_1|<r_2$ let $\varphi[f]=-\frac1{2\pi i}\oint_{|z-c_1|=R}\varphi\hat f$. Then $1[f]=f$, $T(\varphi[f])=(z\varphi)[f]$, and $Kh=-\psi_h[f]$ with $\psi_h(z)=\hat g(z)(h)$. The key point is that $\varphi[f]=0$ forces $\varphi\equiv0$. Otherwise, on a closed disc of radius between $R$ and $r_2$, factor $\varphi=Pe$ with $P$ a polynomial and $e$ zero-free. The Taylor polynomials of $1/e$ converge uniformly on the circle, so $P[f]=P(T)f=0$. Since $T$ has no eigenvalues, $P(T)$ is injective, which forces $f=0$, a contradiction.
+
+\emph{$u\notin\spn\{f,q\}$.} If $u=af+bq$, then $u=\psi[f]$ with $\psi=a-b\,\hat g(\cdot)(u)$, and $T^mu=(z^m\psi)[f]$. For $z_0\in U_2$ off the circle, $\hat g(z_0)$ annihilates every $\varphi[f]$, because it annihilates $\hat f(w)$ for $w\ne z_0$. Hence $\ip{T^mu}g=\hat g(z_0)(T^{m+1}u)-z_0\hat g(z_0)(T^mu)=0$ for all $m$, and cyclicity of $u$ gives $g=0$.
+
+\emph{$q\notin\C f$.} If $Ku=\alpha f$, then $(\hat g(\cdot)(u)+\alpha)[f]=0$. So $\hat g(z)(u)=-\alpha$ near $c_1$, and hence on the connected set $U_2$. Now $\|\hat g(z)\|\to0$ at $\infty$, which forces $\alpha=0$. Induction on $m$ then gives $\ip{T^mu}g=0$ for all $m$, so again $g=0$.
+
+\emph{$v\notin\spn\{g,p\}$.} For $w\in U_1$ off the circle, $K\hat f(w)=0$ by the gluing step. Hence $\ip{\hat f(w)}p=\ip{K\hat f(w)}v=0$ and $\ip{\hat f(w)}g=0$. If $v=ag+bp$, then $\ip{\hat f(w)}v=0$ for all large $w$. Expanding at $\infty$ gives $\ip{T^mf}v=0$ for all $m$, and cyclicity of $v$ for $T^*$ gives $f=0$.
+
+\emph{$p\notin\C g$.} Let $b(z)=\ip{\hat f(z)}v$, which is analytic on $U_1$ and $O(1/|z|)$. Choose a circle $|z-c_2|=R_2$ with $\rho_2<R_2<|c_1-c_2|-R$. For decaying functions analytic outside two disjoint discs, the integrals over the two circles add up to zero; this follows from the exterior Cauchy formula and Fubini. Hence $h\mapsto\ip{Kh}v$ equals $-\frac1{2\pi i}\oint_{|z-c_2|=R_2}b(z)\hat g(z)\,dz$. This is the functional calculus of $b$ for the operator $\ell\mapsto\ell\circ T$ on $H^*$, applied to $\ip{\cdot}{g}$. That operator has no eigenvalues because $T^*$ has none. If $p=\alpha g$, the calculus annihilates $b-\bar\alpha$, so $b\equiv\bar\alpha$ near $c_2$ and hence on the connected set $U_1$. As above this gives $f=0$.
+\end{proof}
+
+\section{Questions}
+
+\begin{question}
+Does $T\in\Delta(H)$ imply that $T$ has two vectors with disjoint local spectra? A positive answer would identify $\Delta(H)$ with the class of operators whose local spectra split.
+\end{question}
+
+\begin{question}
+For $\{\lambda_n\}$ dense in a disc and $u,v$ cyclic, solve the linear interpolation problem that characterizes local spectral vectors of $T$. Off a compact set $F_1$, $f_n=u_nb(\lambda_n)$ with $b$ analytic and
+\[
+b(z)\Big(1+\sum\frac{u_n\bar v_n}{\lambda_n-z}\Big)=\sum\frac{f_n\bar v_n}{\lambda_n-z}.
+\]
+\end{question}
+
+\section{Formal verification}\label{sec:lean}
+
+The directory \texttt{MathFormal/Subspace/} of the accompanying Lean~4/Mathlib project contains the following theorems, all in the namespace \texttt{MathFormal.Subspace}:
+\begin{itemize}
+\item \texttt{RankOne.exists\_invariant\_of\_finiteRank\_commutator} (Lemma~\ref{lem:finite}), \texttt{RankOne.pow\_mul\_sub\_mul\_pow} (telescoping), \texttt{RankOne.powerSeries\_dichotomy} and \texttt{RankOne.moment\_dichotomy} (Proposition~\ref{prop:abstract});
+\item \texttt{kim\_pearcy\_shields}: the theorem of \cite{KPS75}, proved via a Lomonosov lemma whose Schauder step uses a vendored formal Brouwer fixed-point theorem;
+\item \texttt{Pearcy.pearcy\_structure} and \texttt{Pearcy.pearcy\_converse} (Proposition~\ref{prop:structure}), \texttt{Pearcy.pearcy\_moment\_obstruction} (Theorem~\ref{thm:moment});
+\item \texttt{Pearcy.no\_witness\_on\_circle} (Corollary~\ref{cor:circle});
+\item \texttt{Pearcy.separated\_witness} and \texttt{Pearcy.separated\_hyperinvariant} (Theorem~\ref{thm:separated});
+\item \texttt{Pearcy.contour\_witness\_explicit} (Theorem~\ref{thm:rosenblum});
+\item \texttt{Pearcy.rank\_commutator\_eq\_three} (Theorem~\ref{thm:rank3}).
+\end{itemize}
+Each is proved without \texttt{sorry} and depends only on the standard axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. Example~\ref{ex:volterra} and the two remarks marked ``not formalized'' are not covered.
+
+\begin{thebibliography}{99}
+\bibitem{FJKP} C.~Foia\c{s}, I.~B.~Jung, E.~Ko, C.~Pearcy, \emph{On rank-one perturbations of normal operators}, J. Funct. Anal. 253 (2007), 628--646.
+\bibitem{GGGD24} E.~A.~Gallardo-Guti\'errez, F.~J.~Gonz\'alez-Do\~na, \emph{Finite rank perturbations of normal operators: hyperinvariant subspaces and a problem of Pearcy}, arXiv:2401.17060.
+\bibitem{Gar} M.~T.~Garayev, \emph{On the solution of Kim, Pearcy and Shields problem and its consequences}, arXiv:2607.16373 (withdrawn by the author).
+\bibitem{KPS75} H.~W.~Kim, C.~Pearcy, A.~L.~Shields, \emph{Rank-one commutators and hyperinvariant subspaces}, Michigan Math. J. 22 (1975), 193--194.
+\bibitem{KPS76} H.~W.~Kim, C.~Pearcy, A.~L.~Shields, \emph{Sufficient conditions for rank-one commutators and hyperinvariant subspaces}, Michigan Math. J. 23 (1976), 235--243.
+\bibitem{LN} K.~B.~Laursen, M.~M.~Neumann, \emph{An Introduction to Local Spectral Theory}, Oxford, 2000.
+\bibitem{Lom} V.~I.~Lomonosov, \emph{Invariant subspaces for the family of operators which commute with a completely continuous operator}, Funct. Anal. Appl. 7 (1973), 213--214.
+\bibitem{Pea} C.~Pearcy, \emph{Some Recent Developments in Operator Theory}, CBMS Regional Conf. Ser. Math. 36, AMS, 1978.
+\bibitem{Wolff} J.~Wolff, \emph{Sur les s\'eries $\sum A_k/(z-z_k)$}, C. R. Acad. Sci. Paris 173 (1921), 1057--1058, 1327--1328.
+\end{thebibliography}
+
+\end{document}
