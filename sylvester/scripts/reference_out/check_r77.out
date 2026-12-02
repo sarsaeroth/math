@@ -1,0 +1,55 @@
+  ***   Warning: new stack size = 134217728 (128.000 Mbytes).
+  ***   Warning: new maximum stack size = 536870912 (512.000 Mbytes).
+--- Block 1: Proposition 2 (local form of Lambda_p in Lambda_q) against direct containment
+  pairs (p,q): 28182, containments: 75
+  => Block 1 (Proposition 2 / Theorem 1): 0 failures
+--- Block 2: 2-adic and odd-r local densities: enumeration against the closed forms; the table of e_2
+  per-j enumerations (j<=6, a<=4, 9 representatives, both cases): 432
+  e_2 table: 3!|M: a=1 65/56, a=2 9/7, a>=3 B 16/7, A/C 2/7;  3|M: a=1 37/28, a=2 A 18/7, B/C 4/7, a>=3 4/7
+  => Block 2 (local densities, e_2 table): 0 failures
+--- Block 3: Lemma 3 (necessary condition) and the counts against Theorem 1' for ten q, p <= 10^6
+  primes p: 78496
+      l    M  a2 3|M cls   e2      obs      pred      z   generic   z_gen
+      5    4   2   0   C     9/7    6263    6307.6  -0.59    5606.8    9.09
+      7    6   1   1   B   37/28    3010    2992.1   0.33    2587.7    8.44
+     13   12   2   1   A    18/7    1450    1455.6  -0.15     646.9   31.70
+     17   16   4   0   B    16/7     721     700.8   0.76     350.4   19.84
+     71   35   0   0   C       1      52      64.8  -1.59      64.8   -1.59
+     73   36   2   1   B     4/7      29      35.9  -1.16      71.9   -5.06
+     83   82   1   0   A   65/56      17      13.6   0.94      13.3    1.00
+     89   88   3   0   B    16/7      20      23.2  -0.66      11.6    2.47
+     97   48   4   1   C     4/7      17      20.2  -0.72      40.4   -3.69
+    109  108   2   1   A    18/7      16      18.0  -0.46       8.0    2.84
+  max |z| (Theorem 1'): 1.58886
+  => Block 3 (Lemma 3, Theorem 1' counts): 0 failures
+--- Block 4: lattice lemmas B1-B3 and the gcd g_p, 5 <= p < 3000
+  pairs (p,l) with l | g_p, l != p: 74
+  V = 3.93959,  2/sqrt(V) = 1.00764
+  => Block 4 (B1-B3): 0 failures
+--- Block 5: B2 tower and the identity log G(n) = sum_{d(q) | n} Lambda(q)
+  tower checks (l < 400): 228
+  prime factors checked (n <= 600): 970
+  => Block 5 (B2, identity): 0 failures
+--- Block 6: T(D) >= L(D) and T/(D log D)
+  divisibilities p | G(k(p-1)), k(p-1) <= 3000: 4674
+      D   T/(DlogD)   L/(DlogD)   prime-power share of T
+    200     0.8426      0.6142    0.0359
+    500     0.9256      0.6524    0.0346
+   1000     0.9913      0.6850    0.0318
+   2000     1.0501      0.7113    0.0291
+   3000     1.0783      0.7255    0.0280
+  min_{5<=D<=3000} (T(D) - L(D)) = 0.E-37
+  => Block 6 (T-criterion data): 0 failures
+--- Block 7: M(y)/y at y = 250, 500, 1000; B4 for M and W, y <= 1000; B10(b)
+  candidate primes from the box r = 31: 2197
+  primes with d_l <= 1000: 238;  with w_l >= 2: 0;  largest: l = 67033, d_l = 931
+      y    M/y    (l<=y+1)  (l>y+1)   W/y    B4 bound/y
+    250  1.4198   0.9213   0.4985   1.4603    26.66
+    500  1.3730   0.9455   0.4274   1.4181    40.80
+   1000  1.5229   0.9545   0.5685   1.5523    55.99
+  => Block 7 (M(y), B4, B10): 0 failures
+--- Block 8: constants
+  zeta(2) = 1.64493,  zeta(2)*295/288 = 1.68492,  partial sum k<=2e5: 1.68491
+  log 6 = 1.79176,  9 log 6 = 16.1258,  (log 2)/3 = 0.231049
+  => Block 8 (constants): 0 failures
+TOTAL: 0 failures;  wall time 8 s

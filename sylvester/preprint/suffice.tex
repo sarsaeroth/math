@@ -1,0 +1,99 @@
+\section{What would suffice}\label{sec:suffice}
+
+This section collects, in one place, the implications proved in this paper between the open targets and the
+statements that would give them. Nothing in the left column of Table~\ref{tab:suffice} is known unless it is marked
+as proved. Figure~\ref{fig:targets} shows how the targets are related.
+
+\begin{figure}[ht]
+\centering
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}ccccc@{}}
+\fbox{\parbox{3.3cm}{\centering Q1: infinitely many $s_n$ squarefree}} & $\Longrightarrow$ &
+\fbox{\parbox{3.3cm}{\centering L1: infinitely many $s_n$ not powerful}} & $\Longleftarrow$ &
+\fbox{\parbox{2.9cm}{\centering $abc$}}\\[10pt]
+$\Updownarrow$ {\footnotesize Thm.~\ref{ar:thm:mt}} & & $\vdots$ {\footnotesize target $\tau_p$ replaced by $0$} & & $\Downarrow$\\[6pt]
+\fbox{\parbox{3.3cm}{\centering $q_p(2)\not\equiv\tau_p$ at the generic primes, and $p^2\nmid C_k$ at the critical primes, of infinitely many terms}} & &
+\fbox{\parbox{3.3cm}{\centering NW: infinitely many non-Wieferich primes}} & $\Longleftarrow$ &
+\fbox{\parbox{2.9cm}{\centering rung 3: \eqref{nw:eq:Rhalf}}}\\[20pt]
+ & & $\Downarrow$ & & \\[4pt]
+ & & \fbox{\parbox{3.3cm}{\centering (2B): $2$ or $3$ is non-Wieferich at infinitely many primes}} & & \\
+\multicolumn{5}{c}{\rule{0pt}{16pt}}\\
+\fbox{\parbox{3.3cm}{\centering $h(p)=3$, i.e.\ $G(p)=1$, for infinitely many $p$}} & $\Longrightarrow$ &
+\fbox{\parbox{3.3cm}{\centering $h(p)\le B$ for infinitely many $p$, some fixed $B$}} & &
+\end{tabular}
+\caption{The targets. All boxes are open. Double arrows are proved implications ($abc$ gives rung~3 directly, and L1
+by~\cite{GNT13}); the dotted link is an analogy, not an implication: the non-Wieferich problem is the fixed-target
+case of the criterion of Theorem~\ref{ar:thm:mt}. The bottom row contains no square, and there is no implication in
+either direction between it and \textup{(2B)}. The proved theorems of Section~\ref{sec:twobases} lie below the bottom
+row: $h(p)\le(\log p)^{1.85}$ for almost all $p$.}\label{fig:targets}
+\end{figure}
+
+For the base $2$ every sufficient statement ends at the same point: a statement about the size or the factorisation of
+individual numbers $2^n-1$, or of their primitive parts, beyond the reach of local, averaged and sieve-theoretic
+information, such as the $abc$ inequality with exponent $\frac12$ for the triples $(1,2^n-1,2^n)$ along a thin set of
+$n$, or an upper bound for the number of primes with odd $w_p\ge3$. Averaging does not replace it
+(Lemma~\ref{ba:lem:averaging}), local data do not see it (Theorem~\ref{ba:thm:teich}, Lemma~\ref{nw:lem:shapeinv}), and
+the sieve input for it is at least as strong (Theorem~\ref{ba:thm:sieve}). For two bases the gap is not narrower: the
+archimedean criterion asks for a bound on the excess of the doubly Wieferich primes, which is again a statement about
+$\ell^2$ (Remark~\ref{tb:rem:circular}). The count $M(y)\ll y^{3/2}$ serves only Silverman's problem, which contains no
+square and has no bearing on Sylvester's sequence; there it would be needed with exponent $1$ and an explicit
+constant, and a power saving gives nothing (Remark~\ref{tb:rem:nosaving}). For Sylvester's sequence itself, the
+analogue of each base-$2$ statement would be needed at a target that moves with the prime, on the set $S$ of density
+zero.
+
+{\small
+\begin{longtable}{@{}p{0.47\textwidth}p{0.25\textwidth}p{0.2\textwidth}@{}}
+\caption{Dependency table. ``i.o.''\ means for infinitely many values of the parameter; NW i.o.\ means that there
+are infinitely many non-Wieferich primes.}\label{tab:suffice}\\
+\toprule
+statement & implies & reference\\
+\midrule
+\endfirsthead
+\toprule
+statement & implies & reference\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\multicolumn{3}{@{}l}{\emph{Sylvester's sequence}}\\
+$W$ misses infinitely many indices & $\Leftrightarrow$ Q1 & Section~\ref{sec:arith}\\
+$q_p(2)\not\equiv\tau_p$ at every generic $p\mid s_m$, and $p^2\nmid C_k$ at every critical one & $\Leftrightarrow$ $s_m$ squarefree & Theorem~\ref{ar:thm:mt}\\
+$S\setminus W$ infinite & $\Leftrightarrow$ L1 & Section~\ref{sec:arith}\\
+$abc$ & L1; square factors of $s_n$ are small & Proposition~\ref{ar:prop:abc}\\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Base $2$}}\\
+rung 3: $\rad M_n>C\,M_n^{1/2}$ for every $C$, i.o. & NW i.o. & Section~\ref{nw:sec:ladder}\\
+$\SW(X)\le(3C-\delta)\log_2X$ i.o.\ ($3C=7.70$) & NW i.o. & Corollary~\ref{nw:cor:main}\\
+finitely many primes with $w_p\ge3$ & $\NW(x)\ge(C-o(1))\log_2x$ & Corollary~\ref{nw:cor:main}\\
+$\Omega(M_\ell)\le4$ for infinitely many primes $\ell$ & NW i.o. & Theorem~\ref{nw:thm:omega4}\\
+$\Omega(M_\ell)\le6$, $M_\ell\ne p^3q^2$, i.o. & NW i.o. & Theorem~\ref{nw:thm:omega6}\\
+the closure chain does not stabilise for some $a$ & NW i.o. & Theorem~\ref{nw:thm:chain}\\
+Leibniz map with defect $\le2^{(1-\varepsilon)n}$ i.o. & $\Leftrightarrow$ rung 2 & Corollary~\ref{nw:cor:MSslack}\\
+Leibniz map with defect $\le M_n^{1/2-\delta}$ i.o. & NW i.o. & Corollary~\ref{nw:cor:MSslack}\\
+$|\Delta_{\min}(T_n)|\le N_n^{8-\delta}$, or $h_{\mathrm F}(T_n)\le(1-\delta)\log N_n$, i.o. & NW i.o. & Proposition~\ref{nw:prop:frey}\\
+polynomial bound for the modular degree of $T_n$ i.o. & $\Leftrightarrow$ rung 2 & Proposition~\ref{nw:prop:moddeg}\\
+exact single-prime reformulations (orbits, continued fractions, digits) & $\Leftrightarrow$ NW i.o. & Theorem~\ref{ba:thm:orbit}\\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Two bases}}\\
+$d_p<V\log^2p$ & $2$ or $3$ non-Wieferich at $p$; holds for finitely many $p$ only & Proposition~\ref{tb:prop:minkowski}, Theorem~\ref{tb:thm:varju}\\
+$g_p<p^2$ i.o. & (2B) & Proposition~\ref{tb:prop:gp}\\
+$M(y)\le(2.68492-\delta)y$ i.o. & (2B); circular & Proposition~\ref{tb:prop:mcrit}, Remark~\ref{tb:rem:circular}\\
+$M(y)\ll y^{3/2-\delta}$ & nothing & Remark~\ref{tb:rem:nosaving}\\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Silverman's problem at prime exponents}}\\
+all prime factors of $2^p-1$ exceed $e^{c_M\sqrt p}$ & $G(p)=1$ (proved) & Theorem~\ref{tb:thm:rough}\\
+infinitely many Mersenne primes & $G(p)=1$ i.o. & Corollary~\ref{tb:cor:mersenne}\\
+$T^\circ(D)\le(2-\delta)D\log D$ i.o. & $G(p)=1$ i.o. & Theorem~\ref{tb:thm:Tcrit}\\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Erd\H{o}s's $h(p)$ (all proved)}}\\
+$h(p)=3$ & $\Leftrightarrow$ $G(p)=1$ & Lemma~\ref{tb:lem:hbasic}\\
+large sieve, confinement, two-prime tournament & $h(p)\le(\log p)^\alpha$ for all but $O(y^{1-\delta})$ primes $p\le y$, $\alpha>1.8471$ & Theorem~\ref{tb:thm:F4}\\
+GRH & $h(p)\le(8+o(1))\log^2p$ for all $p$ & Theorem~\ref{tb:thm:F23}\\
+Burgess's bound & $h(p)\ll p^{1/(4\sqrt e)+\varepsilon}$ for all $p$ & Theorem~\ref{tb:thm:F23}\\
+\end{longtable}
+}
+
+The requirements \textup{(R1)--(R9)} of Remark~\ref{ba:rem:need} describe what a proof of rung~3 must look like. In
+the shortest form: it must use the archimedean size of $2$, work for individual $n$, concern the single triple
+$(1,2^n-1,2^n)$, and give an inequality $\log(2^n-1)\le\kappa\log\rad(2^n-1)$ with $\kappa<2$. We know of no
+candidate.

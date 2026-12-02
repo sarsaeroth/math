@@ -1,0 +1,36 @@
+A: s_m mod 8 for m=2..2000 in {3 (m even), 7 (m odd)}: True
+A: s_m mod 9 == 7 for m=3..2000: True
+A: s_m mod 5 in {2,3} (non-residues) for all m<=2000: True
+   s_2 = {3: 1} ; odd-exp primes = 7 mod 12: [] ; 3-not-dividing-exp primes = 4,7 mod 9: [] ; squarefree True
+   s_3 = {7: 1} ; odd-exp primes = 7 mod 12: [7] ; 3-not-dividing-exp primes = 4,7 mod 9: [7] ; squarefree True
+   s_4 = {43: 1} ; odd-exp primes = 7 mod 12: [43] ; 3-not-dividing-exp primes = 4,7 mod 9: [43] ; squarefree True
+   s_5 = {13: 1, 139: 1} ; odd-exp primes = 7 mod 12: [139] ; 3-not-dividing-exp primes = 4,7 mod 9: [13, 139] ; squarefree True
+   s_6 = {3263443: 1} ; odd-exp primes = 7 mod 12: [3263443] ; 3-not-dividing-exp primes = 4,7 mod 9: [3263443] ; squarefree True
+   s_7 = {547: 1, 607: 1, 1033: 1, 31051: 1} ; odd-exp primes = 7 mod 12: [547, 607, 31051] ; 3-not-dividing-exp primes = 4,7 mod 9: [547, 607, 1033] ; squarefree True
+   s_8 = {67003: 1, 29881: 1, 9119521: 1, 6212157481: 1} ; odd-exp primes = 7 mod 12: [67003] ; 3-not-dividing-exp primes = 4,7 mod 9: [67003] ; squarefree True
+
+C: sigma_m and N_m for m<=8 (s_m squarefree there):
+   m=2 sigma=3.333e-01 N_m=1 t_p={3: 1}
+   m=3 sigma=1.429e-01 N_m=1 t_p={7: 1}
+   m=4 sigma=2.326e-02 N_m=1 t_p={43: 1}
+   m=5 sigma=8.412e-02 N_m=152 t_p={13: 9, 139: 13}
+   m=6 sigma=3.064e-07 N_m=1 t_p={3263443: 1}
+   m=7 sigma=4.476e-03 N_m=47668156618 t_p={547: 248, 607: 473, 1033: 771, 31051: 27662}
+   m=8 sigma=4.850e-05 N_m=5501118460275236395570 t_p={67003: 36967, 29881: 29812, 9119521: 4090245, 6212157481: 140998992}
+   sum_{m<=8} sigma_m = 0.588088
+
+identity t_p = q_p(s_m - 1) for p in S, p<1e5 (79 primes): failures 0
+#{p in S, p < 1e7} = 603 ; any t_p = 0 (p^2 | s_m): []
+sum_{p in S, p<1e7} 1/p = 0.61437
+   t_p = 1 mod p for p in S, p<1e7: [3, 7, 43, 3263443]
+   t_p = -1 mod p for p in S, p<1e7: []
+   t_p = 2 mod p for p in S, p<1e7: []
+   t_p = 1/2 mod p for p in S, p<1e7: []
+   t_p = 3 mod p for p in S, p<1e7: []
+
+D: c_1..c_5 = [3, 13, 217, 57073, 3811958497]
+   recurrence c_{j+1} = c_j^2 - 2^{2^j} c_j + 2^{2^{j+1}} agrees: True
+   primes p<1e7 with p | 2s_k-1 and p | s_m: [(3, 1, 2), (13, 3, 5)]
+   p=3 k=1 m=2 j=1: s_m mod p^2 = 3, c_j/2^{2^j} mod p^2 = 3, c_j = 3, p^2 | c_j: False
+   p=13 k=3 m=5 j=2: s_m mod p^2 = 117, c_j/2^{2^j} mod p^2 = 117, c_j = 13, p^2 | c_j: False
+   congruence s_{k+j} = f^j(1/2) mod p^2 when p | 2s_k-1: 245 cases, 0 failures

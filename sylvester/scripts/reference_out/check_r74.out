@@ -1,0 +1,66 @@
+  ***   Warning: new stack size = 268435456 (256.000 Mbytes).
+--- (T1) orbit dictionary: (i)-(v),(vii) and the discrepancy bounds; odd p < 400, p = 1093, 3511
+  p=1093 (Wieferich): d=364, D*=0.0675, 1/(2d)=0.001374, (floor(log2 p)+1)/d-1/p=0.0293
+  p=3511 (Wieferich): d=1755, D*=0.0239, 1/(2d)=0.000285, (floor(log2 p)+1)/d-1/p=0.0066
+  primes 79  failures 0
+--- (T1vi) S_h(O_p) = 0 for all p not dividing h (NW, 3 <= p <= 31); |S_1| at 1093, 3511; Parseval value p(p-1)d
+  NW p <= 31, all h mod p^2 with p !| h: failures 0
+  p=1093: |S_1| = 54.10;  sum over p!|h of |S_h|^2 predicted p(p-1)d = 434454384
+  p=3511: |S_1| = 46.23;  sum over p!|h of |S_h|^2 predicted p(p-1)d = 21627935550
+  Parseval sum_{p!|h}|S_h(H_d)|^2 = p(p-1)d for 5 <= p <= 23: failures 0
+--- (T1viii,ix) y_p = x_p + 1/p^2; ||2^{p-1}/p^2|| > 1/p^2 iff NW (then >= (p-1)/p^2); binary window, odd p < 10^6
+  failures 0;  Wieferich List([1093, 3511]);  all-zero windows List([1093, 3511])
+--- (C) one real per scale: sum_{X/2<p<=X} x_p is an integer iff all p in (X/2,X] are Wieferich
+  X=50: #primes 6, sum x_p mod 1 = non-integer (integer: 0), all Wieferich: 0
+  X=200: #primes 21, sum x_p mod 1 = non-integer (integer: 0), all Wieferich: 0
+  X=1200: #primes 87, sum x_p mod 1 = non-integer (integer: 0), all Wieferich: 0
+  X=1500: #primes 107, sum x_p mod 1 = non-integer (integer: 0), all Wieferich: 0
+  X=4000: #primes 247, sum x_p mod 1 = non-integer (integer: 0), all Wieferich: 0
+  X=7100: #primes 412, sum x_p mod 1 = non-integer (integer: 0), all Wieferich: 0
+  CRT step, primes 3,5,7 exhaustive: failures 0
+--- (Sh) mod-p shadow: Fourier coefficients of A_p and of the fake orbit H_d agree at multiples of p (NW p <= 29)
+  failures 0
+--- (Sh c) <2,3> mod p^2 is +p invariant iff (1+p) in it iff p is NW for 2 or for 3; 5 <= p < 300
+  failures 0  (base-3 Wieferich primes in range: List([11]))
+--- (Coll) x -> x^{p-1} maps (Z/p^2)^* onto 1+pZ/p^2 with fibres of size p-1 (so x_p is uniform for Haar lambda); p < 100
+  failures 0
+--- (P) Pisot transfer: t_{p-1} = k + p q_p(|N|) mod p^2 on split primes p < 20000, p !| N disc
+  golden ratio  N=1: split primes 1122, failures 0, split primes with q_p(|N|)=0: List([])
+  2+sqrt2       N=2: split primes 1121, failures 0, split primes with q_p(|N|)=0: List([3511])
+  1+sqrt3       N=2: split primes 1121, failures 0, split primes with q_p(|N|)=0: List([1093])
+  3+sqrt7       N=2: split primes 1115, failures 0, split primes with q_p(|N|)=0: List([1093])
+  plastic       N=1: split primes 366, failures 0, split primes with q_p(|N|)=0: List([])
+--- (P') fractional parts {lambda^{p-1}/p^2} = {(k - eps_p)/p^2 + x_p(|N|)}; units: < (2k-1)/p^2; norm 2: >= 2/p^2 iff NW
+  2+sqrt2, p=3511: p^2*{lambda^{p-1}/p^2} = 2.000000 (< 2)
+  1+sqrt3, p=1093: p^2*{lambda^{p-1}/p^2} = 2.000000 (< 2)
+  3+sqrt7, p=1093: p^2*{lambda^{p-1}/p^2} = 2.000000 (< 2)
+  cases 155  failures 0
+--- (Q) cusp factorisation for s: s(x,K) = R(x,K) + s(x-r,x), r = K mod x; on random pairs and on (p^2, 2^{p-1}), p < 3000
+  cases 2267  failures 0
+--- (O) fake obstruction: K'' = 2^{p-1} mod M, = 1 mod p^2, |K''-2^{p-1}| <= M p^2/2; 11 <= p <= 61, p !| M <= 40, M p^2 <= 2^{p-1}
+  cases 503  failures 0  max |dR|/(M/2+3p^2/2^{p-1}) = 0.98360655737704744875843555923891931129
+--- (G) continued fraction of h_p/p^2: W iff [0;p^2]; NW => all partial quotients <= p+1; 5 <= p < 10^6
+  failures 0;  Wieferich List([1093, 3511]);  NW primes with max partial quotient = p+1: List([29, 37, 3373]);  q_p(2)=1 cases: 3
+  p = 29: h = 30, CF = [0, 28, 30]
+--- (K) Walum-type expansion and flat L-value weights S_j (numerical, digamma), p = 5, 7, 11
+  p=5: max_h |expansion - s(h,p^2)| = 1.1 e-37;  |S_0 - pred| = 7.6 e-38;  max_{j!=0} |S_j - pred| = 1.8 e-37
+  p=7: max_h |expansion - s(h,p^2)| = 6.1 e-37;  |S_0 - pred| = 2.1 e-37;  max_{j!=0} |S_j - pred| = 6.3 e-37
+  p=11: max_h |expansion - s(h,p^2)| = 3.1 e-36;  |S_0 - pred| = 4.5 e-37;  max_{j!=0} |S_j - pred| = 2.4 e-36
+--- (D) base-p digits of 2^{p-1}: d_0 = 1, d_1 = q_p(2) mod p, zero run of length w_p - 1 then nonzero; 5 <= p < 3000, 1093, 3511
+  cases 428  failures 0
+  p=1093: length 109 (L_p = 108), lowest digits [1, 0, 487, 173], zero digits 1, w_p = 2
+  p=3511: length 299 (L_p = 298), lowest digits [1, 0, 51, 2894], zero digits 1, w_p = 2
+--- (D1b) d_1(a^n) = r (q_p(r) - n q_p(a)) mod p, r = a^n mod p; random a, n, p
+  20000 cases, failures 0
+--- (D1c) affine law d_1(2^{k(p-1)+j}) = d_1(2^j) + k r_j q_p(2) mod p; 5 <= p < 400, 0 <= k <= 5, 0 <= j < p-1; and k <= 5 at 1093, 3511
+  cases 82846  failures 0
+--- (Zinf) zeroless 2^{p-1} in base p, 5 <= p <= 60000; heuristic model sum_p (1-1/p)^{L_p-1}
+  primes 6055, zeroless 5617 (model 5640), total zero digits 451 (zeros at position 1: 2, just below the top: 5), max 3 at p=38153
+--- (Sc) scales: L_p and the Yu-type bound as read in [BK, (2.2)] (n = 1, A_1 = e, B = p-1)
+  p=1093: L_p = 108;  (16e)^4 (log 2)^2 p log(p-1)/(log p)^2 = 2.685 e8
+  p=3511: L_p = 298;  (16e)^4 (log 2)^2 p log(p-1)/(log p)^2 = 7.393 e8
+  p=10007: L_p = 752;  (16e)^4 (log 2)^2 p log(p-1)/(log p)^2 = 1.868 e9
+  p=1000003: L_p = 50171;  (16e)^4 (log 2)^2 p log(p-1)/(log p)^2 = 1.244 e11
+--- (Z1) w_p for p = P(2^l - 1): w_p <= l log2/log p < l (small l, from factorisations)
+  primes l <= 89: cases 23 failures 0
+total wall time 18.8 s

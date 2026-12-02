@@ -1,0 +1,18 @@
+name = "SylvesterLean"
+version = "0.1.0"
+defaultTargets = ["SylvesterLean"]
+
+[leanOptions]
+pp.unicode.fun = true
+relaxedAutoImplicit = false
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.37.0-rc1"
+
+[[lean_lib]]
+name = "SylvesterLean"
+srcDir = "."
+roots = ["Witness", "C7", "BP", "F0", "LemmaM", "Minkowski", "Sublattice", "Matthews", "G1", "Tcirc", "NW", "Omega4", "Omega6", "Additive", "MSslack", "Cyc", "Sylvester", "MovingTarget", "Residues", "SSE", "Inv", "Sieve", "LemmaF", "Prop5", "PastenC2", "FactK", "B10", "Opt", "Bookkeeping", "Arith"]

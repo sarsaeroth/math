@@ -1,0 +1,74 @@
+  ***   Warning: new maximum stack size = 2147483648 (2048.000 Mbytes).
+  *** factor: Warning: increasing stack size to 16000000.
+  *** factor: Warning: increasing stack size to 32000000.
+--- (1) Theorem D: v_r(2 - omega_r) = w_r for odd primes r < 30000
+  primes: 3244  failures: 0
+--- (1b) dichotomy min(v F(2), w) = min(v F(omega), w); r = 1093, 3511
+  r=1093 w=2: random polys 3000, violations 0, v=w-1 at 2 without v=w-1 at omega 0; q-binomials [n,k], n in {d,2d}, all k: 1090, violations 0
+  r=3511 w=2: random polys 3000, violations 0, v=w-1 at 2 without v=w-1 at omega 0; q-binomials [n,k], n in {d,2d}, all k: 5263, violations 0
+--- (2) horizontal Wronskian: v_p(n 2^{n-1}) = v_p(M_n) - w_p, odd p | M_n, n <= 120
+  pairs 616  failures 0
+  n=364, p=1093: v_p(M)=2 v_p(W)=0 w=2
+--- (3) Example: F_m(a) = (a^{m+1}-a)/B_m, B_m = prod_{(r-1)|m} r
+  integer-valued (m<=80, |a|<=30): failures 0
+  v_r(F_m(2)) = w_r - 1 for (r-1)|m, r!|m, m<=400: cases 602, failures 0
+  r=1093: v_r(F_m(2))=1  log2 F_m(2)=1033  lower bound m - tau(m)log2(m+1)=850  phi(d)/2+1=73
+  r=3511: v_r(F_m(2))=1  log2 F_m(2)=3450  lower bound m - tau(m)log2(m+1)=3133  phi(d)/2+1=433
+  d in [3,2000] with min over multiples m of d, m<=max(30000,10d), of (m - log2 B_m) <= phi(d)/2+1: List([3, 4, 6, 12])
+  (for m > 30000: tau(m) <= 2 sqrt(m) gives m - log2 B_m > m/2 > 10d)
+--- (4) Frey curve T_n: y^2 = x(x+1)(x+2^n)
+  5<=n<=64: N = 2 rad M_n, |Delta_min| = 2^{2n-8} M_n^2, semistable: failures 0
+  n=4: N=15 (not of the form; n>=5 needed)
+--- (4b) isogeny classes, 5<=n<=40: |Delta_min| of members as (v2, odd part = M^k?)
+  n=5 #class=4 members [v2, k] (k=-1: odd part not a power of M): [[2, 2], [1, 1], [4, 1], [1, 4]]  max 2log|D|/log M = 8.4040000000000000000000000000000000000  max |h_i-h_1| = 0.34700000000000000000000000000000000000
+  n=6 #class=6 members [v2, k] (k=-1: odd part not a power of M): [[4, 2], [2, 1], [8, 1], [2, 4], [1, -1], [1, -1]]  max 2log|D|/log M = 10.699000000000000000000000000000000000  max |h_i-h_1| = 0.69300000000000000000000000000000000000
+  n=7 #class=4 members [v2, k] (k=-1: odd part not a power of M): [[6, 2], [3, 1], [12, 1], [3, 4]]  max 2log|D|/log M = 8.8590000000000000000000000000000000000  max |h_i-h_1| = 0.34700000000000000000000000000000000000
+  n=8 #class=8 members [v2, k] (k=-1: odd part not a power of M): [[8, 2], [4, 1], [16, 1], [4, 4], [2, -1], [2, -1], [1, -1], [1, -1]]  max 2log|D|/log M = 12.153000000000000000000000000000000000  max |h_i-h_1| = 1.0400000000000000000000000000000000000
+  n=9 #class=4 members [v2, k] (k=-1: odd part not a power of M): [[10, 2], [5, 1], [20, 1], [5, 4]]  max 2log|D|/log M = 9.1110000000000000000000000000000000000  max |h_i-h_1| = 0.34700000000000000000000000000000000000
+  n=10 #class=6 members [v2, k] (k=-1: odd part not a power of M): [[12, 2], [6, 1], [24, 1], [6, 4], [3, -1], [3, -1]]  max 2log|D|/log M = 10.654000000000000000000000000000000000  max |h_i-h_1| = 0.69300000000000000000000000000000000000
+  n=11 #class=4 members [v2, k] (k=-1: odd part not a power of M): [[14, 2], [7, 1], [28, 1], [7, 4]]  max 2log|D|/log M = 9.2730000000000000000000000000000000000  max |h_i-h_1| = 0.34700000000000000000000000000000000000
+  n=12 #class=8 members [v2, k] (k=-1: odd part not a power of M): [[16, 2], [8, 1], [32, 1], [8, 4], [4, -1], [4, -1], [2, -1], [2, -1]]  max 2log|D|/log M = 11.662000000000000000000000000000000000  max |h_i-h_1| = 1.0400000000000000000000000000000000000
+  n=40 #class=8 members [v2, k] (k=-1: odd part not a power of M): [[72, 2], [36, 1], [144, 1], [36, 4], [18, -1], [18, -1], [9, -1], [9, -1]]  max 2log|D|/log M = 11.451000000000000000000000000000000000  max |h_i-h_1| = 1.0400000000000000000000000000000000000
+  the four members 2^{n-4}M, 2^{2n-8}M^2, 2^{4n-16}M, 2^{n-4}M^4 present for all n: failures 0
+  (1/2)log 8 = 1.0397207708399179641258481821872648521
+--- (5) Faltings height h(T_n) = -1/2 log(area) vs (n/2)log2 - 1/2 log((n+4)log2) + 1/2 log(pi) - log(2 pi)
+  n=5 h=-0.45465127579900718174643553566801919032 diff=-0.0066512753369475309115443843725637166877
+  n=20 h=4.2601890031448818036748369220163145046 diff=-2.2408678524769128727389855228252559190 E-7
+  n=35 h=9.2160391735333996640178301047389743791 diff=-7.0068040766394635168222183317869814426 E-12
+  n=50 h=14.251931827522682094534259280652732659 diff=-2.1611233362167043351299208879632779925 E-16
+  n=65 h=19.327974452705779631969684113773765970 diff=-6.634581232240392105 E-21
+  n=80 h=24.428223159782342336039027325424203657 diff=-2.0324345859170757481 E-25
+  max |diff|, 5<=n<=80: 0.0066512753369475309115443843725637166877
+--- (6) modular degree, 5<=n<=18: log deg - 2h - log N
+  n=5 N=62 deg=4  log deg - 2h - log N = -1.8320000000000000000000000000000000000
+  n=6 N=42 deg=8  log deg - 2h - log N = -1.3430000000000000000000000000000000000
+  n=7 N=254 deg=48  log deg - 2h - log N = -1.9520000000000000000000000000000000000
+  n=8 N=510 deg=256  log deg - 2h - log N = -1.5830000000000000000000000000000000000
+  n=9 N=1022 deg=640  log deg - 2h - log N = -1.9760000000000000000000000000000000000
+  n=10 N=2046 deg=3072  log deg - 2h - log N = -1.7210000000000000000000000000000000000
+  n=11 N=4094 deg=9856  log deg - 2h - log N = -1.8730000000000000000000000000000000000
+  n=12 N=2730 deg=16384  log deg - 2h - log N = -1.5890000000000000000000000000000000000
+  n=13 N=16382 deg=182016  log deg - 2h - log N = -1.6050000000000000000000000000000000000
+  *** _lfuninit_worker: Warning: increasing stack size to 64000000.
+  n=14 N=32766 deg=737280  log deg - 2h - log N = -1.5360000000000000000000000000000000000
+  *** _lfuninit_worker: Warning: increasing stack size to 128000000.
+  n=15 N=65534 deg=1926144  log deg - 2h - log N = -1.9080000000000000000000000000000000000
+  *** _lfuninit_worker: Warning: increasing stack size to 256000000.
+  n=16 N=131070 deg=12582912  log deg - 2h - log N = -1.3660000000000000000000000000000000000
+  *** _lfuninit_worker: Warning: increasing stack size to 512000000.
+  n=17 N=262142 deg=30121728  log deg - 2h - log N = -1.8300000000000000000000000000000000000
+  n=18 N=58254 deg=20299776  log deg - 2h - log N = -1.3680000000000000000000000000000000000
+--- (7) necklace (big Witt) coordinates y_k of [2^n]-[1]: y_k = (1/k) sum_{e|k} mu(k/e)(2^{ne}-1)
+  v_p(y_{p^j}) = v_p(M_n) - 1 (n<=60, j<=2, p^j<=600): cases 255 failures 0
+  y_p = 2^n q_p(2^n): 1
+  n=364: v_1093(M)=2, v_1093(y_1093)=1 log10|y_1093| = 119762
+--- (8) etale orbit: v_p(M_n) = w_p + v_p(n); Smirnov sum for q = 2^n (n<=120)
+  failures 0; max sum delta = 2.0928391610423712800731325514370359609 at n=21
+--- (9) rung 1: rad M_n >= n^{tau(n)/2}/6; quality log M/log rad M (n<=120)
+  failures 0; max quality 1.3608488067145301732450837965043052601 at n=6
+  n=30 tau=8 log2(n^{tau/2}/6)=17
+  n=210 tau=16 log2(n^{tau/2}/6)=59
+  n=2310 tau=32 log2(n^{tau/2}/6)=176
+  n=30030 tau=64 log2(n^{tau/2}/6)=473
+--- (10) isogeny class sizes of T_n, 5<=n<=40 (odd n / even n)
+  odd n: [4]  even n: [6, 8]

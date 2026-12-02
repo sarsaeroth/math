@@ -1,0 +1,117 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.6cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=green!35!black,urlcolor=blue!50!black]{hyperref}
+
+\setlist{itemsep=1pt,topsep=3pt}
+\setlength{\emergencystretch}{3em}
+\newcommand{\file}[1]{\path{#1}}
+\newcommand{\lean}[1]{\path{#1}}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Zp}{\mathbb{Z}_{(p)}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\li}{\operatorname{li}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Disc}{\operatorname{Disc}}
+\newcommand{\NW}{\mathrm{NW}}
+\newcommand{\SW}{\mathrm{SW}}
+\newcommand{\DW}{\mathrm{DW}}
+\newcommand{\Frob}{\mathrm{Frob}}
+\newcommand{\Ssmall}{S_{\mathrm{small}}}
+\newcommand{\Slarge}{S_{\mathrm{large}}}
+\newcommand{\Tp}{\mathcal{T}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cV}{\mathcal{V}}
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\cO}{\mathcal{O}}
+\DeclareMathOperator{\lcm}{lcm}
+% status tags: [P] proved here, [C] exact computation, [L, read], [L, recalled], [H] heuristic
+\newcommand{\lab}[1]{\textup{[#1]}}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Squarefree terms of Sylvester's sequence\\ and the non-Wieferich problem:\\
+exact criteria, partial results and barriers}
+\author{}
+\date{1 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Sylvester's sequence is $s_1=2$, $s_{n+1}=s_n^2-s_n+1$. Whether infinitely many of its terms are squarefree is
+open, and this paper does not settle it. We give an account of the theory around the question in four parts.
+
+First, we determine the missing $p$-adic digit exactly: at a prime $p\mid s_m$ that is not critical, $p^2\mid s_m$ if
+and only if the Fermat quotient $q_p(2)$ equals a target $\tau_p\in\F_p$ computed from the orbit of $2$ modulo $p$. So
+squarefreeness is a Wieferich problem with a moving target. The target cannot be removed by an arithmetic first
+integral of degree below $p/2$, and over $\F_q[T]$, where the derivative is additive, the analogous questions can be
+answered. We also record the unconditional partial results, among them a lower bound
+$\gg(\log s_n)^2/(\log\log s_n)^4$ for the squarefree part of $s_n$.
+
+Secondly, we treat the fixed-target case, the existence of infinitely many non-Wieferich primes, as the stepping
+stone. With $w_p=v_p(2^{p-1}-1)$ we prove that at least $(C-o(1))\log_2x$ primes $p\le x$ have $w_p$ odd, with
+$C=1.6478$ by hand and $C=2.5678$ with computer assistance; that $2^n-1$ has a non-Wieferich prime factor whenever
+$\Omega(2^n-1)\le4$; and exact criteria for the missing step in terms of Leibniz maps on $\Z$, of the orbit of $2$,
+and of one family of Frey curves.
+
+Thirdly, we weaken the problem along the number of bases. For $G(p)=\gcd(2^p-1,3^p-1)$ (Silverman's problem at prime
+exponents) every prime factor of $G(p)$ is below $e^{1.0077\sqrt p}$, so $G(p)=1$ at every Mersenne prime exponent.
+For Erd\H{o}s's function $h(p)$, the least $m>2$ with $\gcd(2^p-1,\dots,m^p-1)=1$ (Erd\H{o}s Problem~\#770), we prove
+$h(p)\ll p^{1/(4\sqrt e)+\varepsilon}$ for all primes $p$, $h(p)\le(8+o(1))\log^2p$ under GRH, and
+$h(p)\le(\log p)^\alpha$ for all but $O(y^{1-\delta})$ primes $p\le y$, for every $\alpha>\frac{5+\sqrt{37}}6=1.8471$.
+
+Fourthly, we prove barrier theorems which explain why the methods stop there: $p$-adic data are shared by an element
+that is Wieferich at every prime; a sieve for pairwise coprime sequences needs an input as strong as its conclusion;
+for two and for three bases, sets of virtual primes satisfy five specified types of counting input (congruences and
+sieves, bounded Kummer data, sizes, gcd sizes, GRH--Chebotarev counts) and have mass of order $y^{3/2}$, resp.\
+$y^{4/3}$; and per-prime data cannot separate real from virtual primes. We do not prove that there are infinitely many non-Wieferich primes, that $2$ or $3$ is non-Wieferich at
+infinitely many primes, or that $G(p)=1$ for infinitely many $p$. Several finite statements are formalised in Lean.
+\end{abstract}
+
+\setcounter{tocdepth}{2}
+\tableofcontents
+
+\input{intro}
+\input{arithmetic}
+\input{nonwieferich}
+\input{twobases}
+\input{barriers}
+\input{suffice}
+\input{computations}
+
+{\footnotesize\setlength{\itemsep}{0pt}
+\bibliographystyle{plain}
+\bibliography{refs}
+}
+
+\end{document}

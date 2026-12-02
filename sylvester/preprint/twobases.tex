@@ -1,0 +1,879 @@
+\section{Two bases, Silverman's problem and Erd\H{o}s's \texorpdfstring{$h(p)$}{h(p)}}\label{sec:twobases}
+
+Sections~\ref{sec:arith} and~\ref{sec:nw} reduced the squarefreeness of Sylvester's sequence to a Wieferich problem with
+a moving target, and showed that already the problem with a fixed target, infinitely many non-Wieferich primes to
+base~$2$, is open. In this section we weaken the problem along a different axis, the number of bases, and climb a ladder
+of three relaxations. First we allow a second base and ask for \textup{(2B)}: is $2$ or $3$ non-Wieferich at infinitely
+many primes? This is open, but the second base brings a lattice, a product-formula certificate and exact criteria
+(Subsection~\ref{tb:sec:two}). Secondly we drop the square: Silverman asks whether $G(n)=\gcd(2^n-1,3^n-1)=1$ infinitely
+often, and at prime exponents this is a question about the primes $\ell$ with $|\langle2,3\rangle\bmod\ell|$ prime. It
+is open as well, but now there are unconditional partial theorems (Subsection~\ref{tb:sec:silv}). Thirdly we let the
+number of bases grow: Erd\H{o}s's function $h(p)$ is the least $m$ with $\gcd(2^p-1,\dots,m^p-1)=1$, and for it we prove
+almost-all theorems with $h(p)$ a power of $\log p$ (Subsection~\ref{tb:sec:hp}); these are the strongest new positive
+results of the paper. Each relaxation buys theorems, and the theorems stop exactly where the number of bases stops
+growing (Subsection~\ref{tb:sec:stop}). Nothing in this section proves \textup{(2B)}, or $G(p)=1$ for infinitely many
+primes $p$, conditionally or not; why the methods stop is the subject of Section~\ref{sec:barriers}.
+
+\subsection{The base axis: what is known}\label{tb:sec:axis}
+
+Let $\ell_p$ be the least integer $a\ge2$ with $q_p(a)\not\equiv0\pmod p$, the \emph{least non-Wieferich base}; it is
+prime, because $q_p$ is additive modulo $p$:
+\begin{equation}\label{tb:eq:additive}
+q_p(xy)\equiv q_p(x)+q_p(y)\pmod p\qquad(p\nmid xy),
+\end{equation}
+from $(xy)^{p-1}-1=(x^{p-1}-1)y^{p-1}+(y^{p-1}-1)$. The non-Wieferich problem for base $2$ is ``$\ell_p=2$ infinitely
+often'', and \textup{(2B)} is ``$\ell_p\le3$ infinitely often''. What is known about $\ell_p$ is collected in the upper half of
+Table~\ref{tb:tab:ladder} \lab{L, read}: Lenstra's and Granville's pigeonhole bound $(\log p)^2$, its improvements by
+Bourgain, Ford, Konyagin and Shparlinski~\cite{BFKS10} through exponential sums over the subgroup of order $p-1$ of
+$(\Z/p^2)^\times$, and almost-all results with smaller exponents. In~\cite[\S9]{BFKS10} it is noted that the best possible
+form of the method would give exponent $1+o(1)$. Thus every known result needs a number of bases that grows like a power
+of $\log p$. Rosen~\cite[\S5.1]{Rosen18} states that ``it is an open problem to produce an $r$ for which there are
+infinitely many non-Wieferich primes'' \lab{L, read}. By the pigeonhole principle, $\ell_p\le K$ for infinitely many $p$
+and some fixed $K$ if and only if some integer $N\ge2$ is non-Wieferich at infinitely many primes, which is Seki's
+Problem~5.2~\cite{Seki23} \lab{L, read}; so for no fixed finite set of bases is an unconditional result known, and we
+found none in the literature.
+
+\begin{table}[ht]
+\centering\small
+\caption{The base axis. Above: the least non-Wieferich base $\ell_p$ \lab{L, read}. Below: the analogous ladder for
+Erd\H{o}s's $h(p)=b_p$ proved in Subsection~\ref{tb:sec:hp}. Here $\alpha_0=(5+\sqrt{37})/6=1.8471\ldots$}\label{tb:tab:ladder}
+\begin{tabular}{@{}p{0.34\textwidth}p{0.31\textwidth}p{0.29\textwidth}@{}}
+\toprule
+bound & for which primes & source\\
+\midrule
+$\ell_p\le(\log p)^2$ & all $p\ge5$ & Lenstra~\cite{Lenstra79}, Granville (via~\cite{BFKS10})\\
+$\ell_p\le(\log p)^{463/252+o(1)}$ & all large $p$ & \cite[Thm.~1]{BFKS10}\\
+$\ell_p\le(\log p)^{5977/3276+o(1)}$ & all large $p$ & Shkredov--Solodkova--Vyugin~\cite{SSV17}\\
+$\ell_p\le(\log p)^{59/35+\varepsilon}$ & all but one $p\in(Q^{1-\delta},Q]$ & \cite[Thm.~3]{BFKS10}\\
+$\ell_p\le(\log p)^{3/2+\varepsilon}$ & all but $O(Q^{1-\delta})$ primes $p\le Q$ & Shteinikov~\cite{Shteinikov12}; $5/3$ in~\cite[Thm.~4]{BFKS10}\\
+$\ell_p\le K$ ($K$ fixed); $\ell_p\le3$, i.e.\ \textup{(2B)} & infinitely many $p$ & open\\
+\midrule
+$b_p\ll_\varepsilon p^{1/(4\sqrt e)+\varepsilon}$ & all $p$ & Theorem~\ref{tb:thm:F23}(b)\\
+$b_p\le(8+o(1))\log^2p$; $(3.2+o(1))\log^2p$ & all $p$, under GRH & Theorem~\ref{tb:thm:F23}(a)\\
+$b_p\le(\log p)^\alpha$, $\alpha>2$ & all but $O(y^{1/(\alpha-1)+\varepsilon})$ primes $p\le y$ & Theorem~\ref{tb:thm:F1}\\
+$b_p\le(\log p)^\alpha$, $\alpha>\alpha_0$ & all but $O(y^{1-\delta})$ primes $p\le y$ & Theorem~\ref{tb:thm:F4}\\
+$b_p\le B$ ($B$ fixed); $b_p=3$, i.e.\ $G(p)=1$ & infinitely many $p$ & open\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The two halves of the table are parallel: in both, the last row is the problem with a fixed number of bases, and in
+both it is open. The difference is that $\ell_p$ concerns the square $p^2$, whereas $b_p$ contains no square.
+
+\subsection{Two bases}\label{tb:sec:two}
+
+With two bases the Fermat quotients $q_p(2),q_p(3)$ are replaced by a lattice, and the product formula produces
+certificates that a prime is not doubly Wieferich. We describe the certificates, show that the simplest one applies to
+finitely many primes only, identify the weakest one (the lattice gcd), and end with exact criteria for \textup{(2B)} in
+terms of the primes $\ell$ at which $\langle2,3\rangle$ is small. The criteria are correct but circular
+(Remark~\ref{tb:rem:circular}).
+
+\subsubsection{The lattice and the Minkowski criterion}
+For $e\in\Z^2$ write $x_e=2^{e_1}3^{e_2}=u_e/v_e$ in lowest terms and $h(e)=\log\max(u_e,v_e)$, the Weil height of
+$x_e$. With $\phi(e)=e_1^+\log2+e_2^+\log3$ we have $h(e)=\max(\phi(e),\phi(-e))$; $\phi$ is convex and positively
+homogeneous, so $h$ extends to a norm on $\R^2$. In the coordinates $t_i=e_i\log a_i$ ($a_1=2$, $a_2=3$) the body
+$\{h\le R\}$ consists of two squares of side $R$ and two right triangles of area $R^2/2$, so
+\begin{equation}\label{tb:eq:V}
+\vol\{h\le R\}=VR^2,\qquad V=\frac3{\log2\log3}.
+\end{equation}
+Recall that $\Lambda_p=\{e:x_e\equiv1\pmod p\}$ has index $d_p$ in $\Z^2$.
+
+\begin{lemma}\label{tb:lem:dw}
+Let $p\ge5$ and $0\ne e\in\Lambda_p$. Then $p\mid u_e-v_e\ne0$, so $h(e)>\log p$. If $p$ is DW, then $p^2\mid u_e-v_e$, so
+$h(e)>2\log p$ and $\Lambda_p=\Lambda_{p^2}$. If $p$ is not DW, then $\Lambda_{p^2}\ne\Lambda_p$.
+\end{lemma}
+\begin{proof}
+$u_e\ne v_e$ since $2,3$ are multiplicatively independent. If $p$ is DW, then $x=x_e$ satisfies
+$x^{p-1}=(2^{p-1})^{e_1}(3^{p-1})^{e_2}\equiv1\pmod{p^2}$; writing $x=1+pt$ with $t\in\Zp$ gives
+$x^{p-1}\equiv1-pt\pmod{p^2}$, so $p\mid t$. If, say, $2$ is non-Wieferich at $p$, then
+$(p-1,0)\in\Lambda_p\setminus\Lambda_{p^2}$.
+\end{proof}
+
+\begin{proposition}[Minkowski criterion]\label{tb:prop:minkowski}
+Let $p\ge5$. If $d_p<V\log^2p=3.9396\ldots\log^2p$, then $p$ is not DW.
+\end{proposition}
+\begin{proof}
+By hypothesis there is $R<2\log p$ with $VR^2>4d_p$. By~\eqref{tb:eq:V} and Minkowski's theorem, the convex symmetric
+body $\{h\le R\}$ contains some $0\ne e\in\Lambda_p$. Then $0<|u_e-v_e|<e^{h(e)}<p^2$ and $p\mid u_e-v_e$, so
+$p^2\nmid u_e-v_e$, and $p$ is not DW by Lemma~\ref{tb:lem:dw}.
+\end{proof}
+The same proof gives, for multiplicatively independent $a_1,\dots,a_k\ge2$, that some $a_i$ is non-Wieferich at $p$
+whenever $|\langle a_1,\dots,a_k\rangle\bmod p|<\binom{2k}k(\log p)^k/(k!\prod\log a_i)$; for $k=1$ this is the familiar
+condition $\ord_p(a)<2\log_ap$. The criterion is the only place in this paper where a second base produces a certificate
+from residue data alone, and it is satisfied by exactly $28$ primes $p\le2\cdot10^6$, the largest being $6553$ with
+$d_p=117$ \lab{C}. This is no accident:
+
+\begin{theorem}[finiteness of the Minkowski criterion; Varj\'u~{\cite[Cor.~3]{Varju21}}]\label{tb:thm:varju}
+For every $C>0$ only finitely many primes $p$ satisfy $d_p\le C\log^2p$. In particular the hypothesis of
+Proposition~\ref{tb:prop:minkowski} holds for finitely many primes only. The statement is ineffective.
+\end{theorem}
+\begin{proof}[Proof \textup{(after~\cite{Varju21}; included for completeness)}]
+The input is the theorem of Corvaja and Zannier~\cite[Cor.~1, (1.3)]{CZ05} \lab{L, read}: for a finitely generated
+$\Gamma\subset\mathbb G_m^2(\overline\Q)$ and $\varepsilon>0$,
+$\sum_\mu\log^-\max(|x_1-1|_\mu,|x_2-1|_\mu)>-\varepsilon\max(h(x_1),h(x_2))$ for all multiplicatively independent
+$(x_1,x_2)\in\Gamma$ outside a finite set, the sum being over all places and $\log^-=\min(0,\log)$. Let $d_p\le C\log^2p$
+and let $\lambda_1\le\lambda_2$ be the successive minima of $\Lambda_p$ for $h$. Minkowski's second theorem gives
+$V\lambda_1\lambda_2\le4d_p$, and $\lambda_1>\log p$ by Lemma~\ref{tb:lem:dw}, so $\lambda_2<A\log p$ with $A=4C/V$. Take
+independent $e^{(1)},e^{(2)}\in\Lambda_p$ with $h(e^{(i)})=\lambda_i$ and $x_i=x_{e^{(i)}}$; these are multiplicatively
+independent elements of $\langle2,3\rangle$. The place $p$ contributes at most $-\log p$ to the sum and every other
+place at most $0$, so the sum is at most $-\log p$, while with $\varepsilon=1/A$ the inequality would make it larger than
+$-\lambda_2/A>-\log p$. Hence $(x_1,x_2)$ is
+one of finitely many exceptional pairs, and each of them belongs to finitely many $p$, since $p$ divides the numerator of
+$x_1-1\ne0$.
+\end{proof}
+Varj\'u states that the result is not new: it is well known to follow from Hern\'andez--Luca~\cite{HL03} and
+Corvaja--Zannier~\cite{CZ03}. The method gives $d_p/\log^2p\to\infty$ and no power of $\log p$ more. The one-base analogue
+(finitely many $p$ with $\ord_p2\le C\log p$) is open, and false if there are infinitely many Mersenne primes.
+
+\subsubsection{The lattice gcd}
+The Minkowski criterion uses one short vector of $\Lambda_p$. The following object uses all of $\Lambda_p$ and is the
+weakest certificate that the product formula can give. Let $J_p\subset\Z[1/6]$ be the ideal generated by the $x_e-1$,
+$e\in\Lambda_p$. Since $\Z[1/6]$ is a principal ideal domain, $J_p=g_p\Z[1/6]$ for a unique positive integer $g_p$ prime to
+$6$, the \emph{lattice gcd}. As $xy-1=x(y-1)+(x-1)$ and $x^{-1}-1=-x^{-1}(x-1)$, two generators suffice: for any basis
+$e,e'$ of $\Lambda_p$, $g_p$ is the prime-to-$6$ part of $\gcd(u_e-v_e,u_{e'}-v_{e'})$.
+
+\begin{proposition}[the lattice gcd]\label{tb:prop:gp}
+Let $p\ge5$.
+\begin{enumerate}[label=(\alph*)]
+\item $p\mid g_p$, and $v_p(g_p)=1$ if and only if $p$ is not DW. Hence \textup{(2B)} holds if and only if $v_p(g_p)=1$
+for infinitely many $p$.
+\item $g_p$ is the least positive element of $J_p\cap\Z$. If some non-zero integer $N\in J_p$ has $|N|<p^2$, then
+$g_p<p^2$; and $g_p<p^2$ implies that $p$ is not DW.
+\item $g_p\le|u_e-v_e|$ for every $0\ne e\in\Lambda_p$, and $g_p\mid G(d_p)\mid G(p-1)$.
+\item For a prime $\ell\nmid6p$ and $k\ge1$: $\ell^k\mid g_p$ if and only if $\Lambda_p\subseteq\Lambda_{\ell^k}$, and then
+$d(\ell^k)\mid d_p$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(a) Every generator $x_e-1$ has numerator divisible by $p$, and by $p^2$ if $p$ is DW (Lemma~\ref{tb:lem:dw}). If $2$
+is non-Wieferich at $p$, then $2^{p-1}-1\in J_p$ has $p$-adic valuation $1$; likewise for $3$.
+(b) $J_p\cap\Z=g_p\Z$ because $g_p$ is prime to $6$. So $g_p\mid N$, whence $g_p\le|N|<p^2$; and $g_p<p^2$ with $p\mid g_p$
+gives $v_p(g_p)=1$.
+(c) $u_e-v_e=v_e(x_e-1)$ is a non-zero element of $J_p\cap\Z$. Since $(d_p,0),(0,d_p)\in\Lambda_p$, the integers
+$2^{d_p}-1$ and $3^{d_p}-1$ lie in $J_p$, and $G(n)$ is prime to $6$; finally $d_p\mid p-1$.
+(d) $\ell^k\mid g_p$ iff $\ell^k\mid u_e-v_e$ for all $e\in\Lambda_p$, i.e.\ iff $\Lambda_p\subseteq\Lambda_{\ell^k}$; then take
+indices in $\Z^2$.
+\end{proof}
+Part~(a), for the ideal of $\Z$ generated by the $u_e-v_e$, is formalised in Lean (Section~\ref{sec:comp}). The
+certificates therefore form a chain: the Minkowski criterion (finitely many primes, Theorem~\ref{tb:thm:varju}); a
+single pair of coprime $\{2,3\}$-units $u>v$ with $p\mid u-v$ and $u<p^2$ (the pairs with $u<10^{14}$ certify $1292$
+primes \lab{C}; this happens at every prime $2^a3^b\pm1$ and at every Mersenne prime); and $g_p<p^2$, which is implied by
+each of the former by~(c). Among the $2260$ primes $5\le p<2\cdot10^4$, $g_p<p^2$ fails only at $p=2081$, where
+$g_p=17\cdot521\cdot2081$, and $g_p=p$ holds at $1876$ of them \lab{C}. Heuristically $g_p<p^2$ for a set of primes of density
+one \lab{H}. We cannot prove it for infinitely many $p$: by (d) the size of $g_p/p$ is governed by the primes
+$\ell\ne p$ with $\Lambda_p\subseteq\Lambda_\ell$, and counting these on average over $p$ runs into a diagonal obstruction
+(Proposition~\ref{ba:prop:diag}). Moreover no residue datum can decide: replacing $2,3$ by primes congruent to their
+Teichm\"uller lifts modulo $p^K$ leaves $\Lambda_p$ unchanged and makes $p^K$ divide the lattice gcd
+(Theorem~\ref{ba:thm:teich}).
+
+\subsubsection{The tower over a prime and Matthews' bound}
+From now on $\ell$ is a prime $\ge5$ and $q=\ell^k$ a power of such a prime; we write $\Lambda(q)=\log\ell$ for von
+Mangoldt's function (no confusion with the lattices $\Lambda_q$ will arise). The group $(\Z/q)^\times$ is cyclic, so
+$\Z^2/\Lambda_q$ is cyclic of order $d(q)$. Note $d(q)\ge3$, since $\gcd(2^2-1,3^2-1)=1$. Recall
+$w_\ell=\min(v_\ell(2^{d_\ell}-1),v_\ell(3^{d_\ell}-1))\ge1$.
+
+\begin{lemma}[the $\ell$-adic tower]\label{tb:lem:tower}
+\begin{enumerate}[label=(\alph*)]
+\item $\Lambda_{\ell^k}=\Lambda_\ell$ for $1\le k\le w_\ell$, and $d(\ell^{w_\ell+j})=\ell^jd_\ell$ for $j\ge0$.
+\item $q\mid G(n)$ if and only if $d(q)\mid n$. Hence $v_\ell(G(n))=w_\ell+v_\ell(n/d_\ell)$ if $d_\ell\mid n$, and $=0$
+otherwise; and
+\[
+\log G(n)=\sum_{d(q)\mid n}\Lambda(q),\qquad T(D)=\sum_q\Lambda(q)\Bigl\lfloor\frac D{d(q)}\Bigr\rfloor,\qquad
+T^\circ(D)=\sum_{\ell}\log\ell\,\Bigl\lfloor\frac D{d_\ell}\Bigr\rfloor .
+\]
+\item $\ell$ is DW if and only if $w_\ell\ge2$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) Let $w=w_\ell$, $U_i=1+\ell^i\Z_\ell$, and let $\rho\colon\Lambda_\ell\to U_1/U_{w+j}$ be $e\mapsto x_e$, with kernel
+$\Lambda_{\ell^{w+j}}$. By the definition of $w$, $\rho$ maps $d_\ell\Z^2$ into $U_w/U_{w+j}$. The quotient
+$\Lambda_\ell/d_\ell\Z^2$ has order $d_\ell$, prime to $\ell$, and $U_1/U_{w+j}$ is an $\ell$-group; so $\rho$ maps all of
+$\Lambda_\ell$ into $U_w/U_{w+j}\cong\Z/\ell^j$. For $j=0$ this gives $\Lambda_{\ell^k}=\Lambda_\ell$ for $k\le w$. One of
+$2^{d_\ell},3^{d_\ell}$ lies in $U_w\setminus U_{w+1}$ and generates $U_w/U_{w+j}$, so $\rho$ is onto and
+$[\Lambda_\ell:\Lambda_{\ell^{w+j}}]=\ell^j$.
+(b) $q\mid G(n)$ iff $(n,0),(0,n)\in\Lambda_q$ iff $n\Z^2\subseteq\Lambda_q$ iff $d(q)\mid n$, as $\Z^2/\Lambda_q$ is cyclic of
+order $d(q)$. The valuation follows from (a), because $d_\ell\mid\ell-1$ is prime to $\ell$; the sums follow by counting,
+$G(n)$ being prime to $6$.
+(c) By lifting the exponent (Lemma~\ref{nw:lem:lte}, whose proof applies to any base),
+$v_\ell(a^{\ell-1}-1)=v_\ell(a^{d_\ell}-1)$ for $a=2,3$, since $(\ell-1)/d_\ell$ is prime to $\ell$.
+\end{proof}
+
+The mass $M(y)=\sum_{d_\ell\le y}w_\ell\log\ell$ of Section~\ref{sec:notation} counts the prime powers $\ell^k$, $k\le w_\ell$,
+of the tower; let $M^+(y)=\sum_{d(q)\le y}\Lambda(q)\ge M(y)$ count all of them. The basic upper bound is due to
+Matthews.
+
+\begin{lemma}[Matthews' bound; C.~R.~Matthews~\cite{Matthews82}]\label{tb:lem:matthews}
+For $y\ge1$ and $s=\lfloor\sqrt y\rfloor$,
+\[
+M(y)\le M^+(y)\le\tfrac{\log6}2\,s(s+1)(2s+1)\le3\log6\cdot y^{3/2},\qquad\text{and}\quad M^+(y)\le(\log6+o(1))\,y^{3/2}.
+\]
+\end{lemma}
+\begin{proof}
+Let $H=\{(a,b):1\le a\le s,\ |b|\le s\}\cup\{(0,b):1\le b\le s\}$, one half of $[-s,s]^2\setminus\{0\}$. If $d(q)\le y$, two of
+the $(s+1)^2>y$ points of $[0,s]^2$ are congruent modulo $\Lambda_q$, so $\Lambda_q$ contains some $e\in H$, and
+$q\mid u_e-v_e\ne0$. For each $\ell$ let $k_\ell$ be the largest $k$ with $d(\ell^k)\le y$. The prime powers $\ell^{k_\ell}$
+are pairwise coprime and each divides some $u_e-v_e$, $e\in H$, so
+$M^+(y)=\sum_\ell k_\ell\log\ell\le\sum_{e\in H}\log|u_e-v_e|<\sum_{e\in H}(|e_1|\log2+|e_2|\log3)=\frac{\log6}2s(s+1)(2s+1)$.
+\end{proof}
+Matthews proved, for $k$ multiplicatively independent integers, that
+$\#\{\ell:|\langle a_1,\dots,a_k\rangle\bmod\ell|\le y\}\ll y^{1+1/k}$ \lab{L, read as quoted in~\cite[Lemma~2.1]{AP20}}; the lemma is
+his pigeonhole argument for $(2,3)$ in weighted form. The exponent $\frac32$ is where every unconditional count of this
+kind stands today. It is optimal for arguments that do not see the individual primes $\ell$
+(Proposition~\ref{ba:prop:blind}), whereas the truth is expected to be linear: $M(y)\sim\frac{295}{288}\zeta(2)\,y=1.685\,y$
+\lab{H}, and $M(2000)/2000=1.5798$ \lab{C}.
+
+\subsubsection{Archimedean criteria}
+How small must $M(y)$ be to imply \textup{(2B)}? The answer is a linear bound with an explicit constant. Fix $y\ge4$ and
+split the primes with $d_\ell\le y$ at $\ell=y+1$ (every $\ell\le y+1$ has $d_\ell\le\ell-1\le y$):
+\begin{gather*}
+\theta'=\sum_{5\le\ell\le y+1}\log\ell,\qquad D_{\DW}=\sum_{5\le\ell\le y+1}(w_\ell-1)\log\ell,\qquad
+\Slarge=\sum_{\ell>y+1,\ d_\ell\le y}w_\ell\log\ell,
+\end{gather*}
+so that $\Ssmall:=\sum_{5\le\ell\le y+1}w_\ell\log\ell=\theta'+D_{\DW}$ and
+\begin{equation}\label{tb:eq:exact}
+M(y)=\theta'+D_{\DW}+\Slarge,\qquad\theta'=\theta(y+1)-\log6=y+o(y).
+\end{equation}
+$D_{\DW}$ is the \emph{DW excess}; it vanishes if and only if no prime $\le y+1$ is DW. The term $\Slarge$ is a sum over
+primes $\ell>y+1$ with large index $i_\ell$; to bound it from below we need the density of the primes with index divisible
+by $k$. Let $K_k=\Q(\zeta_k,2^{1/k},3^{1/k})$, $\varepsilon(k)=2^{[8\mid k]+[12\mid k]}$ and
+$\rho(k)=\varepsilon(k)/(k^2\varphi(k))$.
+
+\begin{lemma}[the index as complete splitting]\label{tb:lem:index}
+For $\ell\nmid6k$: $k\mid i_\ell$ if and only if $\ell$ splits completely in $K_k$. Moreover
+$[K_k:\Q]=k^2\varphi(k)/\varepsilon(k)$, so the set of such $\ell$ has natural density $\rho(k)$. In particular
+$2\mid i_\ell$ if and only if $\ell\equiv\pm1\pmod{24}$.
+\end{lemma}
+\begin{proof}[Sketch]
+$k\mid i_\ell$ iff $\ell\equiv1\pmod k$ and $2,3$ are $k$-th powers modulo $\ell$, i.e.\ iff $\Phi_k$, $X^k-2$, $X^k-3$ split
+into linear factors modulo $\ell$; this is complete splitting by the Dedekind--Kummer theorem. The degree is Kummer theory
+over $\Q(\zeta_k)$: by Capelli's theorem an element of $\langle2,3\rangle$ that is a $k$-th power in $\Q(\zeta_k)$ is a
+$(k/2)$-th power in $\langle2,3\rangle$ up to the squares $\sqrt2\in\Q(\zeta_8)$, $\sqrt3\in\Q(\zeta_{12})$, which account
+for $\varepsilon(k)$. We omit the details, which are standard. The density is Chebotarev's theorem. For $k=2$: $2$ and $3$
+are squares modulo $\ell$ iff $\ell\equiv\pm1\pmod8$ and $\ell\equiv\pm1\pmod{12}$.
+\end{proof}
+
+\begin{proposition}[archimedean criteria]\label{tb:prop:mcrit}
+Let $\mathcal N(y)=\sum\log\ell$ over the primes $5\le\ell\le y+1$ that are not DW.
+\begin{enumerate}[label=(\alph*)]
+\item \textup{(exact form)} For all $y\ge4$,
+$\ \mathcal N(y)\ \ge\ \theta'-D_{\DW}\ =\ 2\theta'-M(y)+\Slarge\ \ge\ 2\theta(y+1)-2\log6-M(y)$.
+\item \textup{(M-crit)} If $M(y)\le(2-\delta)y$ for infinitely many $y$, then along those $y$ at least
+$(\delta-o(1))\,y/\log y$ primes $\ell\le y+1$ are not DW; in particular \textup{(2B)} holds.
+\item \textup{(M-crit$^*$)} $\Slarge(y)\ge(c-o(1))\,y$ for every $c<c_\infty:=\frac{295}{288}\zeta(2)-1=0.684915\ldots$
+Consequently the conclusion of \textup{(b)} holds if $M(y)\le(\vartheta-\delta)y$ for infinitely many $y$, for any threshold
+$\vartheta<1+\frac{295}{288}\zeta(2)=2.68492\ldots$
+\item \textup{(T-form)} If $T(D)\le(2-\delta)D\log D$ for infinitely many $D$, then \textup{(2B)} holds.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(a) A DW prime has $w_\ell-1\ge1$ (Lemma~\ref{tb:lem:tower}(c)), so $\sum_{\ell\le y+1,\,\DW}\log\ell\le D_{\DW}$ and
+$\mathcal N=\theta'-\sum_{\DW}\log\ell\ge\theta'-D_{\DW}$. The equality is~\eqref{tb:eq:exact}, and $\Slarge\ge0$.
+
+(b) By (a) and the prime number theorem, $\mathcal N(y)\ge2y-(2-\delta)y-o(y)$, and each prime contributes at most
+$\log(y+1)$ to $\mathcal N(y)$.
+
+(c) \emph{Sketch.} Fix $I\ge2$, let $L=\lcm(1,\dots,I)$, and for $g\mid L$ let $J(g)=\max\{j\le I:j\mid g\}$ and
+$P_g=\{\ell\nmid6L:\gcd(i_\ell,L)=g\}$. If $\ell\in P_g$ and $y+1<\ell\le J(g)y+1$, then $i_\ell\ge J(g)\ge(\ell-1)/y$, so
+$d_\ell\le y$ and $\ell$ is counted in $\Slarge$. By inclusion--exclusion and Lemma~\ref{tb:lem:index}, $P_g$ is a union of
+Frobenius classes in $K_L$, of density $\delta_g=\sum_{d\mid L/g}\mu(d)\rho(gd)$, and the prime number theorem for these
+classes gives
+\[
+\Slarge(y)\ \ge\ \sum_{g\mid L}\ \sum_{\substack{y+1<\ell\le J(g)y+1\\ \ell\in P_g}}\log\ell\ =\ (c_I+o(1))\,y,\qquad
+c_I=\sum_{g\mid L}\delta_gJ(g)-1 .
+\]
+Rearranging, $c_I+1=\sum_{m\mid L}\rho(m)\,(J*\mu)(m)$; here $(J*\mu)(m)=\varphi(m)$ for $m\le I$ and
+$|(J*\mu)(m)|\le I\,2^{\omega(m)}$ in general, so $c_I+1\to\sum_k\rho(k)\varphi(k)=\sum_k\varepsilon(k)/k^2
+=\zeta(2)(1+\frac1{64}+\frac1{144}+\frac1{576})=\frac{295}{288}\zeta(2)$, using
+$\varepsilon(k)-1=[8\mid k]+[12\mid k]+[24\mid k]$. (Omitted: the routine tail estimate, and the exact values $c_2=\frac14$,
+$c_3=\frac{25}{72}$, $c_4=\frac{13}{32}$, \dots, $c_{16}=0.6010$ \lab{C}, which increase to $c_\infty$.) The case $I=2$ needs
+only the prime number theorem modulo $24$ and gives the threshold $2.25$. The second statement follows from (a) as in (b),
+choosing $I$ with $2+c_I>\vartheta$.
+
+(d) If only finitely many primes are not DW, then $w_\ell\ge2$ for $\ell\ge\ell_0$, and by Lemma~\ref{tb:lem:tower}(b)
+and $d_\ell\mid\ell-1$,
+$T(D)\ge\sum_{5\le\ell\le D+1}w_\ell\log\ell\,\lfloor D/(\ell-1)\rfloor\ge2D\sum_{\ell\le D+1}\frac{\log\ell}{\ell-1}-O_{\ell_0}(D)
+=2D\log D-O_{\ell_0}(D)$ by Mertens' theorem.
+\end{proof}
+The finite inequality in (a), in the form $\mathcal N(y)\ge2\theta'-M(y)$, is formalised in Lean (Section~\ref{sec:comp}).
+Since heuristically $M(y)\sim1.685\,y$, the hypothesis of (M-crit$^*$) is expected to hold with a margin of $1.0$. With one
+base the analogous mass is $\sum_{\ord_\ell2\le y}\log\ell$, for which the trivial bound is $\frac{\log2}2y^2$; with two bases
+the trivial bound is $y^{3/2}$ and the target is again linear. This looks like progress, but it is not:
+
+\begin{remark}[\textup{(M-crit)} and \textup{(M-crit$^*$)} are circular for \textup{(2B)}]\label{tb:rem:circular}
+By the exact form~\eqref{tb:eq:exact}, the hypothesis $M(y)\le(2+c-\delta)y+o(y)$ is equivalent to
+\[
+D_{\DW}+(\Slarge-cy)\le(1-\delta)y+o(y).
+\]
+The term $\Slarge$ is the only one that a count of primes with small $\langle2,3\rangle$ can reach. Suppose that problem
+were solved completely, $\Slarge=(c_\infty+o(1))y$. Then the hypothesis of \textup{(M-crit$^*$)} at the threshold
+$2+c_\infty-\delta$ reads $D_{\DW}\le(1-\delta)y+o(y)$, and by Proposition~\ref{tb:prop:mcrit}(a) this is, up to the
+multiplicities $w_\ell\ge3$, the conclusion itself: the non-DW primes $\le y+1$ have weight
+$\ge\theta'-D_{\DW}\ge(\delta-o(1))y$. So the hypothesis is essentially the conclusion. The DW excess is a statement about
+$\ell^2$ at the primes $\ell\le y+1$, invisible to congruences and Frobenius conditions modulo $\ell$
+(Remark~\ref{ba:rem:need}), and no counting result for $M(y)$ or $\Slarge$ bounds it. The criteria are correct
+implications; they are not routes to \textup{(2B)}. The same applies to part~(d). What the count $M(y)$ does serve is
+Silverman's problem (Subsection~\ref{tb:sec:silv}), which contains no square: there only the unweighted mass
+$M^\circ(y)=\sum_{d_\ell\le y}\log\ell$ matters.
+\end{remark}
+
+\begin{remark}[a power saving gives nothing]\label{tb:rem:nosaving}
+Every criterion of this section that is fed by $M(y)$, $T(D)$ or their relatives is linear with a constant:
+$(2+c_\infty-\delta)y$ in \textup{(M-crit$^*$)}, $(2-\delta)D\log D$ in Theorem~\ref{tb:thm:Tcrit}, $(\frac12-\delta)y$ in
+Remark~\ref{tb:rem:pi}. A bound $M(y)\ll y^{3/2-\delta}$, or even $M(y)\ll y^{1+\varepsilon}$, implies none of these hypotheses.
+So ``a power saving below Matthews' exponent $\frac32$'' is not a target with a theorem attached; what is needed is the
+exponent $1$ with an explicit constant, and for \textup{(2B)} even that does not suffice
+(Remark~\ref{tb:rem:circular}). Savings on restricted classes of $\ell$ exist; they merely localise the mass
+$y^{3/2}$ in the class that contains the virtual configurations of Theorem~\ref{ba:thm:virtual}.
+\end{remark}
+
+\subsection{Silverman's problem at prime exponents}\label{tb:sec:silv}
+
+Silverman's Problem~225~\cite{Silverman20} \lab{L, read} asks whether $G(n)=\gcd(2^n-1,3^n-1)=1$ for infinitely many $n$;
+it is the case $(a,b)=(2,3)$ of Conjecture~A of Ailon and Rudnick~\cite{AR04} \lab{L, read}, who prove the analogue
+over $\C[t]$. We restrict to prime exponents $p\ge5$. By Lemma~\ref{tb:lem:tower}(b) the problem is then about the primes
+$\ell$ with $d_\ell=p$, the witnesses of $p$, with multiplicity one: the square, and with it all Wieferich content, has
+been dropped. The problem remains open, but several things can now be proved: witnesses are small (Lemma~\ref{tb:lem:M}),
+hence exponents $p$ for which $2^p-1$ has no small prime factor are good (Theorem~\ref{tb:thm:rough}); witnesses of small
+index are rare (Theorem~\ref{tb:thm:ranges}); and a linear bound for an average of $\log\rad G(n)$ would give infinitely
+many good primes (Theorem~\ref{tb:thm:Tcrit}), while the known average is of order $y^{3/2}$
+(Proposition~\ref{tb:prop:avg}). \emph{None of this proves that $G(p)=1$ for infinitely many primes $p$.}
+
+\begin{lemma}[witnesses]\label{tb:lem:wit}
+Let $p\ge5$ be prime and $\ell$ a prime.
+\begin{enumerate}[label=(\alph*)]
+\item $\ell\mid G(p)$ if and only if $\ord_\ell2=\ord_\ell3=p$, if and only if $d_\ell=p$. In that case $\ell=mp+1$ with
+$m=i_\ell$ even, $\ell$ splits completely in $K_m$, and $v_\ell(G(p))=w_\ell$. Conversely a prime $\ell=mp+1$ that splits
+completely in $K_m$ divides $G(p)$.
+\item $\gcd(G(p),6p)=1$; if $G(p)>1$ then $G(p)\ge2p+1$; and $\gcd(G(p),G(p'))=1$ for primes $p\ne p'$.
+\item Every witness $\ell=mp+1$ of $p$ satisfies $\ell\equiv\pm1\pmod{24}$, and either $24\mid m$, or $m\equiv2\pmod4$ and
+$3\nmid m$.
+\item If $p\equiv11\pmod{12}$ and $2p+1$ is prime, then $2p+1\mid G(p)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) $\ell\mid2^p-1$ iff $\ord_\ell2=p$, as $\ell\nmid2-1$; likewise for $3$. Since $\F_\ell^\times$ is cyclic,
+$d_\ell=\lcm(\ord_\ell2,\ord_\ell3)$, and $d_\ell=p$ forces both orders to be $p$ because $2,3\not\equiv1\pmod\ell$. Then $p\mid\ell-1$ and
+$\ell$ is odd, so $m$ is even. The splitting statement and its converse are Lemma~\ref{tb:lem:index} with $k=m$ (note
+$\ell>m$), and $v_\ell(G(p))=w_\ell$ is Lemma~\ref{tb:lem:tower}(b).
+(b) $2^p-1$ is odd, $3\nmid3^p-1$ and $2^p-1\equiv1\pmod p$. A witness is $\equiv1\pmod{2p}$, and it determines $p=d_\ell$.
+(c) $2\mid i_\ell$, so $\ell\equiv\pm1\pmod{24}$ by Lemma~\ref{tb:lem:index}. If $3\mid m$, then $\ell\equiv1\pmod3$, so
+$\ell\equiv1\pmod{24}$ and $24\mid mp$. If $3\nmid m$, then $\ell\not\equiv1\pmod3$, so $\ell\equiv23\pmod{24}$,
+$mp\equiv6\pmod8$, and $m\equiv2\pmod4$.
+(d) $\ell=2p+1\equiv23\pmod{24}$, so $2$ and $3$ lie in the subgroup of squares, which has order $p$.
+\end{proof}
+
+\begin{lemma}[the size of witnesses]\label{tb:lem:M}
+Let $L\subset\Z^2$ be a lattice of index $d$ and $N\ne0$ an integer dividing $u_e-v_e$ for every $e\in L$. Then
+$|N|<e^{c_M\sqrt d}$, where $c_M=2/\sqrt V=1.007637\ldots$ In particular $\log\ell<c_M\sqrt{d_\ell}$ for every prime
+$\ell\ge5$, every witness $\ell$ of $p$ satisfies $\log\ell<c_M\sqrt p$, and $\log g_p<c_M\sqrt{d_p}$.
+\end{lemma}
+\begin{proof}
+For $R=2\sqrt{d/V}=c_M\sqrt d$ the compact convex symmetric body $\{h\le R\}$ has area $4d$ by~\eqref{tb:eq:V}, so by
+Minkowski's theorem it contains some $0\ne e\in L$. Then $N$ divides $u_e-v_e\ne0$ and
+$|u_e-v_e|<\max(u_e,v_e)=e^{h(e)}\le e^R$. Take $(L,N)=(\Lambda_\ell,\ell)$ and $(\Lambda_p,g_p)$.
+\end{proof}
+The bound is far from the truth for real witnesses: the largest value of $\log\ell/\sqrt p$ over the witnesses of the
+primes $p\le2\cdot10^4$ is $0.9454$ ($p=11$, $\ell=23$), over $100\le p\le2\cdot10^4$ it is $0.4868$, and over
+$1000\le p\le2\cdot10^4$ it is $0.2463$ \lab{C}. But it is an archimedean fact about every lattice of index $p$, and it has a consequence that no
+counting argument gives.
+
+\begin{theorem}[rough Mersenne exponents are good]\label{tb:thm:rough}
+Let $p\ge5$ be prime. If every prime factor of $2^p-1$ exceeds $e^{c_M\sqrt p}$, then $G(p)=1$. More precisely, $G(p)=1$
+as soon as $2^p-1$ has no prime factor $\ell\equiv\pm1\pmod{24}$ with $\log\ell<c_M\sqrt p$.
+\end{theorem}
+\begin{proof}
+A witness of $p$ divides $2^p-1$, is $\equiv\pm1\pmod{24}$ by Lemma~\ref{tb:lem:wit}(c), and satisfies
+$\log\ell<c_M\sqrt p$ by Lemma~\ref{tb:lem:M}.
+\end{proof}
+
+\begin{corollary}\label{tb:cor:mersenne}
+If $2^p-1$ is prime, then $G(p)=1$. Hence, if there are infinitely many Mersenne primes, then $G(p)=1$ for infinitely
+many primes $p$.
+\end{corollary}
+\begin{proof}
+$\log(2^p-1)>c_M\sqrt p$ for $p\ge5$, and $G(2)=G(3)=1$.
+\end{proof}
+
+Let $E_{\mathrm r}$ be the set of primes $p$ to which Theorem~\ref{tb:thm:rough} applies in its first form. Then
+$|E_{\mathrm r}|=\infty$ implies that infinitely many primes are good, and it is much weaker than the infinitude of Mersenne
+primes: in Wagstaff's model of Mersenne divisors~\cite{Wagstaff83} one expects $|E_{\mathrm r}\cap[1,y]|\asymp\sqrt y$ \lab{H},
+and $37$ of the $76$ primes $5\le p\le400$ lie in $E_{\mathrm r}$ \lab{C}. But it is a lower-bound sieve problem for a thin set at level $e^{\sqrt p}$, beyond every
+known sieve. What matters for Section~\ref{sec:barriers} is the nature of the proof:
+it uses the real factorisation of $2^p-1$ together with an archimedean bound, and the virtual configurations of
+Theorem~\ref{ba:thm:virtual}, which declare primes to be witnesses without asking whether they divide $2^p-1$, are not
+consistent with it.
+
+There is also an exact criterion in terms of base $2$ alone: \emph{$G(p)=1$ if and only if
+$\gcd(2^p-1,\,3\cdot2^j-1)=1$ for all $1\le j\le p-1$.} Indeed, if $\ord_\ell2=p$, then $\langle2\rangle$ is the subgroup of
+order $p$ of $\F_\ell^\times$, so $3^p\equiv1$ iff $3\equiv2^\gamma\pmod\ell$ for some $\gamma\in[1,p-1]$, and
+$3\cdot2^j-1=2^j(3-2^{p-j})+(2^p-1)$. Likewise $G(p)=1$ if $(3^p-1)/2$ is prime, since $G(p)$ is odd and divides both
+$(3^p-1)/2$ and the smaller number $2^p-1$.
+
+\subsubsection{Which witnesses can be excluded}
+A witness of $p\in\cP_y$ is a prime $\ell=2kp+1$ that splits completely in $K_{2k}$ (Lemma~\ref{tb:lem:wit}(a)). The next
+theorem determines the range of $k$ that present methods control; the \emph{mass} of a set of witnesses is
+$\sum\log\ell$. Under GRH we use the effective Chebotarev theorem in the form of Serre \lab{L, recalled:~\cite{LO77},
+\cite[Thm.~4, Prop.~6]{Serre81}}: for a Galois field $K$ of degree $n_K$ and discriminant $d_K$, the primes $\ell\le x$ that
+split completely in $K$ satisfy $\sum\log\ell=x/n_K+O\bigl(x^{1/2}\log x\,(\log d_K/n_K+\log x)\bigr)$.
+
+\begin{theorem}[witness ranges]\label{tb:thm:ranges}
+\begin{enumerate}[label=(\alph*)]
+\item \textup{(sieve range)} For every $\delta>0$ there is $c>0$ such that, for large $y$, the witnesses $2kp+1$ of the
+primes $p\in\cP_y$ with $k\le c\log y$ have total mass $\le\delta y$. If $\psi(y)=o(\log y)$, then the $p\in\cP_y$ with a
+witness $\le\psi(y)\,p$ number $o(y/\log y)$; so for almost all primes $p$, $G(p)$ has no prime factor below
+$\psi(p)\,p$.
+\item \textup{(GRH range)} Assume GRH for the Dedekind zeta functions of the fields $K_t$, $t\ge2$. Then for every
+$\varepsilon>0$ the witnesses $2kp+1$ of the $p\in\cP_y$ with $k\le y^{1/3}(\log y)^{-4/3-\varepsilon}$ have total mass $o(y)$.
+Consequently, for every $\eta>0$ and almost all primes $p$, $G(p)$ has no prime factor below $p^{4/3-\eta}$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}[Sketch]
+(a) The upper-bound sieve~\cite[Thm.~3.12]{HR74} \lab{L, recalled} gives, uniformly for $1\le k\le y$,
+$\#\{p\le y:2kp+1\text{ prime}\}\le C_0\frac k{\varphi(k)}\frac y{\log^2y}$. Summing over $k\le K$ with
+$\sum_{k\le K}k/\varphi(k)\ll K$ bounds the mass by $C_1Ky/\log y$ and the number of $p$ by $C_1Ky/\log^2y$. Only the
+primality of $2kp+1$ is used, not the Kummer condition.
+(b) A witness of index $2k$ of some $p\in\cP_y$ lies in $(ky+1,2ky+1]$ and splits completely in $K_{2k}$, a field of
+degree $n_{2k}=4k^2\varphi(2k)/\varepsilon(2k)$ (Lemma~\ref{tb:lem:index}), unramified outside $6k$, so that
+$\log d_{K_{2k}}/n_{2k}\ll\log(6k)$. By the effective Chebotarev theorem the mass of index $2k$ is at most
+$\frac{\varepsilon(2k)}{4k\varphi(2k)}\,y+O((ky)^{1/2}\log^2y)$. For $k\le\sqrt{\log y}$ use (a). For
+$\sqrt{\log y}<k\le K=y^{1/3}(\log y)^{-4/3-\varepsilon}$ the main terms sum to $o(y)$, as $\sum_k1/(k\varphi(k))$ converges, and the
+error terms to $O(K^{3/2}y^{1/2}\log^2y)=O(y(\log y)^{-3\varepsilon/2})$. Each witness has weight $\ge\log y$, which gives the
+statement on almost all $p$. (Omitted: the uniformity of the constants in the Chebotarev error term.)
+\end{proof}
+Both ranges are limits of their methods. Beyond $k\asymp\log y$ the sieve bound for the pairs $(p,2kp+1)$ has mass
+$\gg y$ and the Kummer condition must supply the saving; under GRH the error terms $(ky)^{1/2}$ of the individual fields sum
+to $y$ at $K=y^{1/3}$. The analogous one-base statement is the bound
+$P(2^p-1)>p^{4/3-o(1)}$ for almost all $p$ under GRH of Murata and Pomerance~\cite{MurataPomerance04} \lab{L, recalled}. The
+witnesses in the range $p^{4/3}<\ell<e^{c_M\sqrt p}$ are controlled by no method known to us, and
+Proposition~\ref{ba:prop:walls} shows that counting inputs cannot control them.
+
+\subsubsection{Averages}
+The sum $T^\circ(D)=\sum_{n\le D}\log\rad G(n)=\sum_\ell\log\ell\lfloor D/d_\ell\rfloor$ aggregates all exponents. Its version
+with multiplicities, $T(D)$, implies \textup{(2B)} below the threshold $2D\log D$ (Proposition~\ref{tb:prop:mcrit}(d)), so
+its hypothesis carries Wieferich content and is subject to Remark~\ref{tb:rem:circular}. The radical version carries none,
+and it is the one that Silverman's problem needs.
+
+\begin{theorem}[the $T^\circ$-criterion]\label{tb:thm:Tcrit}
+\begin{enumerate}[label=(\alph*)]
+\item If $T^\circ(D)\le(2-\delta)D\log D$ for infinitely many $D$, then along those $D$
+\[
+\sum_{\substack{p\le D\\ G(p)=1}}\frac{\log p}p\ \ge\ (\delta-o(1))\log D .
+\]
+In particular $G(p)=1$ for infinitely many primes $p$.
+\item Assume GRH for the fields $K_t$. If $T^\circ(D)\le(\frac73-\delta)D\log D$ for infinitely many $D$, then along those $D$
+the same sum is $\ge(\frac34\delta-o(1))\log D$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(a) Fix an integer $I\ge2$. For each bad prime $p\le D$ choose a witness $\ell_p=i_pp+1$; then $d_{\ell_p}=p$, $i_p\ge2$, and
+distinct $p$ have distinct $\ell_p$. Using $d_\ell\le\ell-1$ for every $\ell$, and $d_\ell=p$ for the chosen witnesses,
+\[
+T^\circ(D)\ \ge\ \sum_{5\le\ell\le D+1}\log\ell\,\Bigl\lfloor\frac D{\ell-1}\Bigr\rfloor\ +\ \sum_{\text{bad }p\le D}x_p,
+\]
+where $x_p=\log\ell_p\lfloor D/p\rfloor$ if $\ell_p>D+1$, and
+$x_p=\log\ell_p\bigl(\lfloor D/p\rfloor-\lfloor D/(\ell_p-1)\rfloor\bigr)$ if $\ell_p\le D+1$. In both cases
+$x_p\ge0$ and $x_p\ge\log p\,\bigl((1-\frac1{i_p})\frac Dp-1\bigr)$; hence
+$x_p\ge\log p\,\bigl((1-\frac1I)\frac Dp-1\bigr)$ unless $p$ belongs to the set $\mathcal A_I$ of primes $p$ for which
+$ip+1$ is prime for some even $i<I$. By Mertens' theorem the first sum is $D\log D-O(D)$, and
+$\sum_{p\le D}\log p=O(D)$, so
+\[
+T^\circ(D)\ \ge\ D\log D+\Bigl(1-\frac1I\Bigr)D\sum_{\substack{\text{bad }p\le D\\ p\notin\mathcal A_I}}\frac{\log p}p-O(D).
+\]
+The upper-bound sieve~\cite[Thm.~3.12]{HR74} \lab{L, recalled} gives $\#\{p\le x:ip+1\text{ prime}\}\ll_ix/\log^2x$, so
+$\sum_{p\le D,\,p\in\mathcal A_I}\log p/p\ll_I\log\log D$ by partial summation. If $T^\circ(D)\le(2-\delta)D\log D$, we get
+\[
+\sum_{\text{bad }p\le D}\frac{\log p}p\ \le\ \frac{1-\delta}{1-1/I}\log D+O_I(\log\log D).
+\]
+Since $\sum_{5\le p\le D}\log p/p=\log D+O(1)$, the good primes contribute at least
+$\bigl(1-\frac{1-\delta}{1-1/I}\bigr)\log D-O_I(\log\log D)$, and $I$ is arbitrary.
+
+(b) \emph{Sketch.} Fix $\eta>0$ and let $\ell_p$ be the least witness of $p$. By Theorem~\ref{tb:thm:ranges}(b), summed over dyadic blocks, the bad $p\le D$ with a witness
+$\le p^{4/3-\eta}$ contribute $o(\log D)$ to $\sum\log p/p$. For every other bad $p$, $\log\ell_p\ge(\frac43-\eta)\log p$ and
+$i_p\ge p^{1/3-\eta}$, so $x_p\ge(\frac43-\eta)\log p\,\bigl((1-p^{-1/3+\eta})\frac Dp-1\bigr)$, and the argument of (a) gives
+$\sum_{\text{bad}}\log p/p\le\frac{4/3-\delta}{4/3-\eta}\log D+o(\log D)$.
+\end{proof}
+The theorem aggregates all scales through the multiples of $p$: a configuration in which every large $p$ has a witness
+$\ge p^{L}$ has $T^\circ(D)\ge(1+L-o(1))D\log D$. Heuristically $T^\circ(D)\sim1.685\,D\log D$ \lab{H}, below the threshold; for
+$D=3000$ one finds $T^\circ(D)\le T(D)=1.078\,D\log D$ \lab{C}. Unconditionally we know only the following.
+
+\begin{proposition}[the average of $\log G(p)$]\label{tb:prop:avg}
+For $y\ge1$ and $s=\lfloor\sqrt y\rfloor$,
+\[
+\sum_{p\le y}\log G(p)\ \le\ \frac{\log6}2\,s(s+1)(2s+1)\ =\ (\log6+o(1))\,y^{3/2}.
+\]
+Hence $\log G(p)\le\sqrt p\,(\log p)^{1+\varepsilon}$ for all but $O(\pi(y)(\log y)^{-\varepsilon})$ primes $p\le y$.
+\end{proposition}
+\begin{proof}
+By Lemma~\ref{tb:lem:wit}(a), $\log G(p)=\sum_{d_\ell=p}w_\ell\log\ell$, and by Lemma~\ref{tb:lem:wit}(b) the primes
+$\ell$ occurring for different $p$ are distinct. So $\sum_{p\le y}\log G(p)\le M(y)$, and Lemma~\ref{tb:lem:matthews}
+applies. For the second statement, the bound on $\cP_y$ shows that at most
+$O(y(\log y)^{-1-\varepsilon})$ primes $p\in\cP_y$ have $\log G(p)>\sqrt{y/2}\,(\log(y/2))^{1+\varepsilon}$; sum over dyadic blocks.
+\end{proof}
+Bugeaud, Corvaja and Zannier~\cite{BCZ03} prove $\log G(n)=o(n)$, ineffectively \lab{L, read as stated in~\cite{AR04}}. On
+average over primes, Proposition~\ref{tb:prop:avg} is effective and much stronger, but it says nothing about an individual
+$p$, and it misses the linear target by the factor $y^{1/2}$ that separates Matthews' exponent from the truth.
+
+\begin{remark}[$\Pi$-criteria, the density, and bad primes]\label{tb:rem:pi}
+(1) A bad prime $p$ has $\log\rad G(p)\ge\log(2p+1)$ by Lemma~\ref{tb:lem:wit}(b). Hence, with
+$\Pi^\circ_y=\sum_{p\in\cP_y}\log\rad G(p)$: if $\Pi^\circ_y\le(\frac12-\delta)y$ for infinitely many $y$, then along those $y$
+at least $(\delta-o(1))y/\log y$ primes $p\in\cP_y$ are good; and if $\sum_{p\le D}\log\rad G(p)\le\theta(D)$ for infinitely
+many $D$, then infinitely many primes are good. Under GRH, Theorem~\ref{tb:thm:ranges}(b) raises $\frac12$ to $\frac23$.
+The hypothesis $\Pi^\circ_y\le(\frac12-\delta)y$ follows from $M^\circ(y)\le(\frac32+c-\delta)y$ for any $c<c_\infty$, because the
+primes $\ell\le y+1$ are not witnesses of any $p\in\cP_y$, and the primes counted in the proof of
+Proposition~\ref{tb:prop:mcrit}(c) have bounded index, so that only a mass $o(y)$ of them are
+(Theorem~\ref{tb:thm:ranges}(a)).
+(2) A Hardy--Littlewood heuristic for the pairs $(p,mp+1)$, with the Kummer condition of Lemma~\ref{tb:lem:wit}(a) and the
+congruences of Lemma~\ref{tb:lem:wit}(c), predicts about $0.769\,x/\log^2x$ bad primes $p\le x$ \lab{H}; so the bad primes
+should have density zero, with $86\%$ of them caused by the index $m=2$. Among the $9590$ primes $5\le p<10^5$, $652$ are
+bad \lab{C}.
+(3) By Lemma~\ref{tb:lem:wit}(d), infinitely many primes $p\equiv11\pmod{12}$ with $2p+1$ prime would give infinitely many
+bad primes; so even ``infinitely many bad $p$'' is a problem of Sophie Germain type and is open.
+(4) The support formula of Lemma~\ref{tb:lem:wit}(a) is also in Nguyen-Dang~\cite{ND26} (preprint, not refereed). We
+found no result on $G(p)=1$ at prime exponents in the literature.
+\end{remark}
+
+\subsection{Many bases: Erd\H{o}s's function \texorpdfstring{$h(p)$}{h(p)}}\label{tb:sec:hp}
+
+Erd\H{o}s~\cite{Erdos74} \lab{L, read} defined $h(n)$ as the least $m>2$ with $\gcd(2^n-1,3^n-1,\dots,m^n-1)=1$, and wrote
+that probably $h(n)=3$ for infinitely many $n$. This and his other questions on $h$ form Erd\H{o}s
+Problem~\#770~\cite{EP770} \lab{L, read}, which is open (a Lean statement is in~\cite{FC770}; the companion function of
+Problem~\#820~\cite{EP820} is $H(n)\ge h(n)$). For a prime $p\ge5$ we write $b_p=h(p)$. Then $b_p=3$ if and only if $G(p)=1$
+(Lemma~\ref{tb:lem:hbasic}), so Silverman's problem at prime exponents is ``$b_p=3$ for infinitely many $p$'': the bottom
+rung of a ladder in the number of bases, exactly as \textup{(2B)} is the bottom rung of the ladder for $\ell_p$
+(Table~\ref{tb:tab:ladder}). The discussion of Problem~\#770 contains a heuristic that $h(p)=3$ for a set of primes of
+density one and, in a proof claim of July~2026 (AI-assisted according to its summary), the bound
+$h(n)\le\lfloor2\sqrt n\rfloor+1$ for odd $n$; we report this as it is stated there and have not checked it. In this
+subsection we let the number of bases grow and prove the lower half of Table~\ref{tb:tab:ladder}. As far as we could
+determine, Theorems~\ref{tb:thm:F1} and~\ref{tb:thm:F4} are the first rigorous almost-all results on Problem~\#770 at prime
+arguments \lab{L, search negative, not exhaustive}. None of the results gives $b_p=3$, or $b_p\le B$ for a fixed $B$, on an
+infinite set of primes.
+
+Recall from Section~\ref{sec:notation} that a witness of $p$ for $r$ is a prime $\ell$ with $q^p\equiv1\pmod\ell$ for all
+primes $q\le r$ (for $r=3$: a witness of $p$ as before), and that for a prime $\ell\equiv1\pmod p$, $H_\ell$ is the subgroup
+of order $p$ of $\F_\ell^\times$, $k_\ell=(\ell-1)/p$ its index, and $n_\ell$ the least positive integer not in $H_\ell$. Let
+$\Psi^*(x,r)$ be the number of odd squarefree $r$-smooth integers $n\le x$.
+
+\begin{lemma}[basic facts]\label{tb:lem:hbasic}
+Let $p\ge5$ be prime.
+\begin{enumerate}[label=(\alph*)]
+\item A witness $\ell$ of $p$ for $r\ge2$ has $\ord_\ell2=p$, $\ell\equiv1\pmod{2p}$ and $\ell>r$; the index $k_\ell$ is even,
+$H_\ell$ lies in the subgroup of squares, and every prime $q\le r$ lies in $H_\ell$. Distinct primes $p$ have disjoint sets
+of witnesses.
+\item For every $m\ge2$, $\gcd(a^p-1:2\le a\le m)=\gcd(q^p-1:q\le m\text{ prime})$. Hence $b_p$ is the least prime $b$ such
+that the gcd of the $q^p-1$ over the primes $q\le b$ is $1$, and for real $r\ge2$: $b_p>r$ if and only if $p$ has a witness
+for $r$.
+\item $n_\ell$ is prime, and $b_p=\max\{n_\ell:\ \ell\text{ prime},\ \ell\equiv1\pmod p\}$; the maximum is attained at some
+$\ell\mid2^p-1$.
+\item $b_p\ge3$, and $b_p=3$ if and only if $G(p)=1$. If $2p+1$ is prime, then $b_p$ is at least the least quadratic
+non-residue modulo $2p+1$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) $2^p\equiv1$ and $\ell\nmid2-1$ give $\ord_\ell2=p$, and $\ell$ is odd, so $2p\mid\ell-1$, $k_\ell$ is even and
+$H_\ell\subseteq(\F_\ell^\times)^2$. Each prime $q\le r$ satisfies $q^p\equiv1$, so $q\ne\ell$ and $q\in H_\ell$; as no prime
+$\le r$ equals $\ell$, $\ell>r$. Finally $p=\ord_\ell2$ is determined by $\ell$.
+(b) Every $a\in[2,m]$ is a product of primes $q\le m$, so a prime dividing all $q^p-1$ divides all $a^p-1$; the converse
+is trivial. Thus the gcd over $2\le a\le m$ changes only at primes $m$, and $b_p>r$ iff the gcd over the primes $q\le r$
+exceeds $1$, i.e.\ iff some prime $\ell$ divides it.
+(c) If $n_\ell$ were composite, its prime factors, being smaller, would lie in $H_\ell$, and so would $n_\ell$. For a prime $b$,
+the gcd over the primes $q\le b$ exceeds $1$ iff some prime $\ell\equiv1\pmod p$ has all primes $q\le b$ in $H_\ell$, iff
+$n_\ell>b$ for some such $\ell$. So $b_p=\max n_\ell$, a prime; and $n_\ell=2$ unless $\ell\mid2^p-1$.
+(d) The gcd at $b=2$ is $2^p-1>1$. If $\ell=2p+1$ is prime, $H_\ell$ is the group of quadratic residues; apply (c).
+\end{proof}
+So $b_p$ is a ``least non-residue'' for the worst subgroup of order $p$ in any field $\F_\ell$. We use the following
+results from the literature; each theorem below names those it depends on.
+\begin{enumerate}[label=(\textbf{\arabic*}),leftmargin=*,itemsep=2pt]
+\item[(KP)] \lab{L, read: Konyagin--Pomerance~\cite[Thm.~2.1]{KP97}; also~\cite[Lemma~5]{BFKS10}} For $x\ge4$ and
+$2\le r\le x$: $\Psi(x,r)>x^{1-\log\log x/\log r}$.
+\item[(LS)] \lab{L, recalled: the multiplicative large sieve, e.g.~\cite{MV73}} For complex $a_n$, with $\sum^*$ over primitive characters,
+$\sum_{q\le Q}\sum^*_{\chi\bmod q}\bigl|\sum_{n\le N}a_n\chi(n)\bigr|^2\le(N+Q^2)\sum_{n\le N}|a_n|^2$.
+\item[(HB)] \lab{L, read: Heath-Brown~\cite[Thm.~1]{HB95}} For complex $a_n$,
+$\sum^*_{m\le M}\bigl|\sum^*_{n\le N}a_n(\frac nm)\bigr|^2\ll_\varepsilon(MN)^\varepsilon(M+N)\sum^*_{n\le N}|a_n|^2$, where
+$\sum^*$ is over positive odd squarefree integers and $(\frac nm)$ is the Jacobi symbol.
+\item[(Ma)] \lab{L, read: Mattarei~\cite[Corollary]{Mattarei07}} Let $\ell$ be prime, $a,b\in\F_\ell^\times$, and $n\ge4$ a
+divisor of $\ell-1$ with $n^4\ge4(\ell-1)$. Then $ax^n+by^n=z^n$ has fewer than $3\cdot2^{-2/3}n^{4/3}(\ell-1)^{2/3}$
+projective points over $\F_\ell$. Consequently, for the subgroup $H\le\F_\ell^\times$ of index $n$ and every $v\ne0$,
+\[
+|H\cap(H+v)|<1.89\,|H|^{2/3}.
+\]
+Indeed, each $(X,Y)\in H^2$ with $X-Y=v$ lifts to $n^2$ points $(x:y:1)$ of $v^{-1}x^n-v^{-1}y^n=z^n$, so
+$|H\cap(H+v)|<3\cdot2^{-2/3}(\ell-1)^{2/3}n^{-2/3}=3\cdot2^{-2/3}|H|^{2/3}$. A bound of the same shape is Lemma~5 of Heath-Brown
+and Konyagin~\cite{HBK00} \lab{L, recalled}. (The earlier bound of Garc\'ia and Voloch~\cite{GV88} counts $x^n+y^n=a$, which
+is $|H\cap(H+v)|$ only if $-1\in H$; our $H$ will have odd order.)
+\item[(Bu)] \lab{L, read as stated in~\cite{HB12}; Burgess~\cite{Burgess62}} For every $\varepsilon>0$ there is
+$\delta>0$ such that for every prime $\ell$, every non-principal character $\chi$ modulo $\ell$ and every
+$N\ge\ell^{1/4+\varepsilon}$: $|\sum_{n\le N}\chi(n)|\ll_\varepsilon\ell^{-\delta}N$.
+\item[(Ba)] \lab{L, read as quoted in~\cite[\S1.1]{LLS15}; Bach~\cite{Bach90}} Under GRH, for every modulus $m$ and every
+proper subgroup $H$ of $(\Z/m)^\times$, the least prime not in $H$ is $<2\log^2m$.
+\item[(LLS)] \lab{L, read: Lamzouri--Li--Soundararajan~\cite[Thm.~1.2]{LLS15}} Under GRH, as $m\to\infty$, for a
+proper subgroup $H$ of $(\Z/m)^\times$ the least prime not in $H$ is $<(0.8+o(1))\log^2m$.
+\item[(Comb)] \lab{L, read:~\cite[Lemma~14]{BFKS10}} For finite sets $T_1,T_2$ and $A\subseteq T_1\times T_2$ there are
+$B\subseteq A$ and integers $k_1,k_2\ge1$ such that: every row of $B$ has at most $k_1$ elements and every column at most
+$k_2$; and the columns with more than $k_2/2$ elements together contain at least $c|A|/\log(|T_1|+|T_2|)$ elements of $B$,
+as do the rows with more than $k_1/2$ elements. Here $c>0$ is absolute.
+\end{enumerate}
+
+\subsubsection{Confinement of witnesses}
+The starting point is that a prime at which many small primes lie in a subgroup of order $p$ cannot be large.
+
+\begin{lemma}[confinement lemma]\label{tb:lem:F0}
+Let $\ell$ be a witness of $p$ for $r$, and $4\le x\le\ell$. Then $\Psi(x,r)\le p$. Consequently, given \textup{(KP)}:
+\begin{enumerate}[label=(\alph*)]
+\item if $A>1$ and $\ell\ge p^A$, then $r\le(A\log p)^{A/(A-1)}$;
+\item if $\alpha>1$, $A>\alpha/(\alpha-1)$, $r=(\log(y/2))^\alpha$ and $p\le y$, then $\ell<y^A$ for $y\ge y_0(\alpha,A)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{tb:lem:hbasic}(a), $\ell>r$ and all primes $q\le r$ lie in $H_\ell$. So every $r$-smooth $n\le x$ reduces into
+$H_\ell$; these $n$ satisfy $1\le n<\ell$ (the prime $\ell>r$ is not $r$-smooth) and are distinct modulo $\ell$. Hence
+$\Psi(x,r)\le|H_\ell|=p$.
+
+(a) First, $r<p+1$: otherwise every $n\le p+1\le\ell$ is $r$-smooth and $\Psi(p+1,r)=p+1>p$. If $r\le p^A$, take $x=p^A$ in
+(KP): $p\ge\Psi(p^A,r)>p^{A(1-\log(A\log p)/\log r)}$, so $\log r<\frac A{A-1}\log(A\log p)$. If $r>p^A$, then
+$p^A<r<p+1$, so $A-1<1/(p\log p)$, and $(A\log p)^{A/(A-1)}\ge(\log5)^{p\log p}>p+1>r$.
+
+(b) If $\ell\ge y^A$, take $x=y^A$ in (KP): $y\ge p\ge\Psi(y^A,r)>y^{A(1-\log(A\log y)/(\alpha\log\log(y/2)))}$. The exponent tends to
+$A(1-\frac1\alpha)>1$, which is impossible for large $y$.
+\end{proof}
+With $r=(\log p)^\alpha$ the lemma confines the witnesses to $\ell<p^{\alpha/(\alpha-1)+o(1)}$. It becomes a polynomial bound on
+$\ell$ exactly when the number of bases grows like a power of $\log p$ larger than $1$; for two bases the same argument
+gives only $d_\ell\gg\log^2\ell$.
+
+\begin{lemma}[odd squarefree smooth numbers]\label{tb:lem:Sq}
+Let $\alpha>1$ and $\beta>0$ be fixed, $r=(\log(y/2))^\alpha$ and $Q=y^\beta$. Then $\Psi^*(Q,r)\ge Q^{1-1/\alpha-o(1)}$ as
+$y\to\infty$.
+\end{lemma}
+\begin{proof}
+Let $u=\lfloor\log Q/\log r\rfloor$, and let $P\ge r/(3\log r)$ be the number of primes in $(r/2,r]$. The products of $u$
+distinct primes from $(r/2,r]$ are odd, squarefree, $r$-smooth, at most $Q$, and pairwise distinct; there are
+$\binom Pu\ge(P/u)^u$ of them. Now $P/u\ge r/(3\log Q)=(\log(y/2))^\alpha/(3\beta\log y)$, so
+$\log(P/u)\ge(\alpha-1-o(1))\log\log y$, while $u\ge\beta\log y/(\alpha\log\log y)-1$. Hence
+$\log\binom Pu\ge(1-\frac1\alpha-o(1))\log Q$.
+\end{proof}
+
+\subsubsection{Almost all primes, above exponent \texorpdfstring{$2$}{2}}
+Witnesses are moduli at which every smooth number is a $k_\ell$-th power residue; this is exactly what a large sieve
+detects.
+
+\begin{lemma}[small witnesses; given \textup{(HB)}]\label{tb:lem:small}
+Let $\alpha>1$, $\beta>0$ and $\varepsilon>0$ be fixed. The number of primes $p\in\cP_y$ that have a witness $\ell\le y^\beta$ for
+$r=(\log(y/2))^\alpha$ is $\ll_\varepsilon y^{\beta/\alpha+\varepsilon}$.
+\end{lemma}
+\begin{proof}
+Let $Q=y^\beta$ and let $\mathcal W$ be the set of these witnesses. For $\ell\in\mathcal W$, $H_\ell$ lies in the squares and
+contains every odd prime $q\le r$ (Lemma~\ref{tb:lem:hbasic}(a)), so $(\frac n\ell)=1$ for every odd squarefree $r$-smooth
+$n$. Apply (HB) with $M=N=Q$, the outer sum restricted to $m\in\mathcal W$, and $a_n$ the indicator of the odd squarefree
+$r$-smooth $n\le Q$:
+\[
+|\mathcal W|\,\Psi^*(Q,r)^2\ \ll_\varepsilon\ Q^{2\varepsilon}\cdot2Q\cdot\Psi^*(Q,r).
+\]
+By Lemma~\ref{tb:lem:Sq}, $|\mathcal W|\ll Q^{1/\alpha+3\varepsilon}$, and distinct $p$ have distinct witnesses.
+\end{proof}
+
+\begin{theorem}[almost all $p$, exponent $\alpha>2$]\label{tb:thm:F1}
+Let $\alpha>2$ be fixed.
+\begin{enumerate}[label=(\alph*)]
+\item Given \textup{(LS)} and \textup{(KP)}: $\#\{p\le y:\ b_p>(\log p)^\alpha\}\ll y^{2/\alpha+o(1)}$.
+\item Given \textup{(HB)} and \textup{(KP)}: $\#\{p\le y:\ b_p>(\log p)^\alpha\}\ll_\varepsilon y^{1/(\alpha-1)+\varepsilon}$ for every
+$\varepsilon>0$.
+\end{enumerate}
+\end{theorem}
+\noindent Since $\frac2\alpha-\frac1{\alpha-1}=\frac{\alpha-2}{\alpha(\alpha-1)}>0$, (b) is stronger; (a) is included because it
+uses only the classical large sieve and shows the mechanism.
+\begin{proof}
+Let $p\in\cP_y$ with $b_p>(\log p)^\alpha$, and put $r=(\log(y/2))^\alpha\le(\log p)^\alpha$. By Lemma~\ref{tb:lem:hbasic}, $p$ has a
+witness $\ell(p)$ for $r$, and $p\mapsto\ell(p)$ is injective. Fix $A>\alpha/(\alpha-1)$; by Lemma~\ref{tb:lem:F0}(b) every witness
+of $p$ for $r$ is $<y^A$.
+
+(a) Let $W_K$ be the number of the $\ell(p)$ with index $k_\ell\in[K,2K)$, where $K=2^j$, $j\ge1$ (indices are even). Such
+$\ell$ satisfy $\ell\le Q:=2Ky$, and $4y\le Q\le4y^A$. The $k_\ell-1\ge K-1$ non-principal characters of $\F_\ell^\times$ that
+are trivial on $H_\ell$ are primitive and equal $1$ at every $r$-smooth $n$. Apply (LS) with $N=Q^2$ and $a_n$ the
+indicator of the $r$-smooth $n\le N$, keeping on the left only these moduli and characters:
+\[
+W_K\,(K-1)\,\Psi(Q^2,r)^2\ \le\ 2Q^2\,\Psi(Q^2,r).
+\]
+By (KP), $\Psi(Q^2,r)>Q^{2-2\log\log Q^2/\log r}$, and $\log\log Q^2/\log r=\frac1\alpha+O(1/\log\log y)$ uniformly in $Q$. As
+$K-1\ge K/2$ and $\alpha>2$,
+\[
+W_K\ \le\ \frac{4Q^{2/\alpha+o(1)}}K\ =\ y^{2/\alpha+o(1)}K^{2/\alpha-1}\ \le\ y^{2/\alpha+o(1)} .
+\]
+There are $O(\log y)$ values of $K$, so $\cP_y$ contains at most $y^{2/\alpha+o(1)}$ such $p$. Finally sum over the blocks
+$\cP_{y2^{-i}}$: those with $y2^{-i}\ge y^{2/\alpha}$ contribute $\le y^{2/\alpha+o(1)}$ each, and the primes $p\le y^{2/\alpha}$ are
+counted trivially.
+
+(b) By Lemma~\ref{tb:lem:small} with $\beta=A$ there are $\ll y^{A/\alpha+\varepsilon}$ such $p$ in $\cP_y$. As $A$ may be taken
+arbitrarily close to $\alpha/(\alpha-1)$, the exponent is $\frac1{\alpha-1}+\varepsilon$, which is $<1$ as $\alpha>2$. Sum over dyadic
+blocks as in (a).
+\end{proof}
+For $\alpha\le2$, Lemma~\ref{tb:lem:small} still excludes witnesses below $p^{\alpha-\varepsilon}$ for almost all $p$, but the
+confinement lemma leaves the window $p^\alpha\le\ell\le p^{\alpha/(\alpha-1)}$. It is treated in Theorem~\ref{tb:thm:F4}.
+
+\subsubsection{All primes}
+\begin{theorem}[all $p$]\label{tb:thm:F23}
+\begin{enumerate}[label=(\alph*)]
+\item Assume GRH for Dirichlet $L$-functions. Given \textup{(Ba)} and \textup{(KP)}, $b_p\le(8+o(1))\log^2p$ for all
+primes $p$; given \textup{(LLS)} in place of \textup{(Ba)}, $b_p\le(3.2+o(1))\log^2p$.
+\item Given \textup{(Bu)} and \textup{(KP)}: for every $\varepsilon>0$, $b_p\ll_\varepsilon p^{1/(4\sqrt e)+\varepsilon}$ for all
+primes $p$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+By Lemma~\ref{tb:lem:hbasic}(c), $b_p=\max n_\ell$ over the primes $\ell\mid2^p-1$; for these $\ell\ge2p+1$ and $H_\ell$ is a
+proper subgroup. If $n_\ell\ge3$, then $\ell$ is a witness of $p$ for $n_\ell-1$.
+
+(a) Let $\eta\ge0$. If $\ell\le p^{2+\eta}$, then $n_\ell<2\log^2\ell\le2(2+\eta)^2\log^2p$ by (Ba). If $\ell>p^{2+\eta}$, then
+Lemma~\ref{tb:lem:F0}(a) with $A=2+\eta$ gives $n_\ell-1\le((2+\eta)\log p)^{(2+\eta)/(1+\eta)}$. With $\eta=0$ the two cases
+give $b_p\le\max(8\log^2p,\,4\log^2p+1)$. With (LLS), fix $\eta>0$: the first case gives
+$n_\ell\le(0.8+o(1))(2+\eta)^2\log^2p$, and the second $n_\ell=o(\log^2p)$ because $(2+\eta)/(1+\eta)<2$; let $\eta\to0$. (The
+split at $p^{2+\eta}$ rather than $p^2$ is needed for the constant $3.2$, since at $\eta=0$ the second case gives
+$4\log^2p$.)
+
+(b) Let $\eta\in(0,\frac1{10})$, $n=n_\ell$, and let $\chi$ be a non-principal character modulo $\ell$ that is trivial on
+$H_\ell$. Every prime $q<n$ lies in $H_\ell$, so $\chi(m)=1$ for every $(n-1)$-smooth $m$.
+\emph{Case $\ell\ge p^{1+\eta}$.} Lemma~\ref{tb:lem:F0}(a) with $A=1+\eta$ gives $n-1\le((1+\eta)\log p)^{(1+\eta)/\eta}$, a power
+of $\log p$.
+\emph{Case $\ell<p^{1+\eta}$.} Put $x=\ell^{1/4+\eta}$ and suppose $n-1\ge x^{1/\sqrt e+\eta}$. The integers $m\le x$ that are not
+$(n-1)$-smooth have a prime factor $q\in(n-1,x]$, so by Mertens' theorem their number is at most
+\[
+\sum_{n-1<q\le x}\frac xq=x\Bigl(\log\frac{\log x}{\log(n-1)}+o(1)\Bigr)\le x\Bigl(\tfrac12-c(\eta)+o(1)\Bigr),\qquad
+c(\eta)=\log(1+\eta\sqrt e)>0 .
+\]
+Since $|\chi|\le1$, $\mathrm{Re}\sum_{m\le x}\chi(m)\ge\lfloor x\rfloor-2x(\frac12-c(\eta)+o(1))\ge(2c(\eta)-o(1))\,x$, which
+contradicts (Bu) for large $\ell$. Hence $n-1<x^{1/\sqrt e+\eta}<p^{(1+\eta)(1/4+\eta)(1/\sqrt e+\eta)}$. The constants in (Bu) do
+not depend on $\chi$, so this is uniform in the index $k_\ell$. Both cases give
+$n_\ell\ll_\eta p^{(1+\eta)(1/4+\eta)(1/\sqrt e+\eta)}$; let $\eta\to0$.
+\end{proof}
+The second case of (b) is the classical Burgess--Vinogradov bound for the least $n$ with $\chi(n)\ne1$, for a non-principal
+character to a prime modulus (Norton~\cite{Norton71} \lab{L, recalled}); what is new is the reduction of the range
+$\ell\ge p^{1+\eta}$ to the confinement lemma. Part (b) is the limit of its method: by Lemma~\ref{tb:lem:hbasic}(d), any
+improvement of the exponent $\frac1{4\sqrt e}$ for all $p$ would improve the Burgess--Vinogradov exponent for the least
+quadratic non-residue modulo the primes of the form $2p+1$. For prime $p$ it is stronger than the bound
+$\lfloor2\sqrt p\rfloor+1$ reported above.
+
+\subsubsection{Almost all primes, below exponent \texorpdfstring{$2$}{2}}
+Shteinikov's proof~\cite{Shteinikov12} of $\ell_p\le(\log p)^{3/2+\varepsilon}$ for almost all $p$ is a tournament between many
+exceptional primes, in which collisions of smooth numbers modulo one prime are counted modulo another by means of a
+coset lemma in $(\Z/p^2)^\times$. For $b_p$ the coset lemma fails: the relevant products of witnesses have size $\ell^2$,
+far above the modulus. We replace it by the pointwise bound (Ma), which needs only two
+exceptional primes.
+
+\begin{proposition}[two-prime tournament; given \textup{(Ma)}, \textup{(Comb)}, \textup{(KP)}]\label{tb:prop:F4a}
+Let $1<\alpha\le2$ and $\beta_1>\frac1{\alpha-1}+\frac23$ be fixed, and $r=(\log(y/2))^\alpha$. For $y\ge y_0(\alpha,\beta_1)$, at most
+one prime $p\in\cP_y$ has a witness $\ell>y^{\beta_1}$ for $r$.
+\end{proposition}
+\begin{proof}
+Suppose $p_1\ne p_2$ in $\cP_y$ have witnesses $\ell_1,\ell_2>y^{\beta_1}$ for $r$; these are distinct primes. Write
+$H_i=H_{\ell_i}$, so $|H_i|=p_i\le y$. Since $\alpha\le2$ we have $\beta_1>\frac53$, so $p_i<\ell_i^{3/5}$, and the index
+$n_i=(\ell_i-1)/p_i$ satisfies $n_i\ge4$ and $n_i^4\ge4(\ell_i-1)$ for large $y$. So (Ma) gives
+$|H_i\cap(H_i+v)|<1.89\,y^{2/3}$ for $v\not\equiv0\pmod{\ell_i}$.
+
+\emph{Choice of $x$.} Choose $\gamma$ with
+$\frac\alpha{\alpha-1}<\gamma<\min\bigl(\alpha(\beta_1-\tfrac23),\,2\beta_1\bigr)$. This is possible:
+$\alpha(\beta_1-\frac23)>\frac\alpha{\alpha-1}$ iff $\beta_1>\frac1{\alpha-1}+\frac23$, and
+$2\beta_1>\frac1{\alpha-1}+1=\frac\alpha{\alpha-1}$. Put $x=y^\gamma$ and let $S$ be the set of $r$-smooth $n\le x$. By (KP),
+$|S|\ge x^{1-1/\alpha-o(1)}\ge y^{1+\mu}$ for some $\mu>0$ and large $y$, since $\gamma(1-\frac1\alpha)>1$.
+
+\emph{The array.} Each $n\in S$ lies in $H_1$ modulo $\ell_1$ and in $H_2$ modulo $\ell_2$. As $x<y^{2\beta_1}<\ell_1\ell_2$,
+the map $n\mapsto(n\bmod\ell_1,n\bmod\ell_2)$ is injective on $S$. Let $A\subseteq H_1\times H_2$ be its image, apply (Comb)
+with $T_i=H_i$, and identify the resulting $B$ with a subset of $S$; rows are residue classes modulo $\ell_1$, columns
+residue classes modulo $\ell_2$. The hypotheses are symmetric in the indices, so we may assume $k_1\le k_2$.
+
+\emph{Many collisions modulo $\ell_2$.} The columns with more than $k_2/2$ elements contain $\ge c|S|/\log(2y)$ elements of
+$B$, each has at most $k_2$ elements, and there are at most $|H_2|\le y$ columns; so $k_2\ge c|S|/(y\log2y)\ge y^\mu/\log y$,
+and $k_2\ge4$ for large $y$. A column with $s>k_2/2$ elements contains $s(s-1)/2\ge sk_2/8$ pairs. Hence the number $L$ of
+pairs $m<n$ in $B$ with $n\equiv m\pmod{\ell_2}$ satisfies $L\ge\frac{k_2}8\cdot\frac{c|S|}{\log2y}$.
+
+\emph{Counting the pairs modulo $\ell_1$.} For such a pair, $n-m=i\ell_2$ with $1\le i\le Z:=x/\ell_2$. If
+$g=n\bmod\ell_1$, then $g\in H_1$ and $g-i\ell_2\equiv m\in H_1$, so $g\in H_1\cap(H_1+i\ell_2)$. A given $g$ is the residue of at
+most $k_1$ elements $n\in B$, and $n$ and $i$ determine $m$. Hence the number of pairs with a given $i$ is at most
+$k_1|H_1\cap(H_1+i\ell_2)|$, and
+\[
+\sum_{1\le i\le Z}|H_1\cap(H_1+i\ell_2)|\ \ge\ \frac L{k_1}\ \ge\ \frac{c\,|S|}{8\log2y}.
+\]
+Since $1\le i\le Z<\ell_1$ and $\ell_2\ne\ell_1$, $i\ell_2\not\equiv0\pmod{\ell_1}$, and (Ma) bounds each term by
+$1.89\,y^{2/3}$. Therefore
+\[
+\frac{c\,|S|}{8\log2y}\ \le\ 1.89\,Z\,y^{2/3}\ <\ 1.89\,x\,y^{2/3-\beta_1}.
+\]
+With $|S|\ge x^{1-1/\alpha-o(1)}$ this gives $y^{\beta_1-2/3}\le x^{1/\alpha+o(1)}=y^{\gamma/\alpha+o(1)}$, i.e.\
+$\gamma\ge\alpha(\beta_1-\frac23)-o(1)$, contradicting the choice of $\gamma$ for large $y$.
+\end{proof}
+
+\begin{theorem}[almost all $p$, exponent $\alpha>\alpha_0$; given \textup{(HB)}, \textup{(Ma)}, \textup{(Comb)},
+\textup{(KP)}]\label{tb:thm:F4}
+Let $\alpha_0=\frac{5+\sqrt{37}}6=1.847127\ldots$, the positive root of $3\alpha^2-5\alpha-1$. For every $\alpha>\alpha_0$ there is
+$\delta=\delta(\alpha)>0$ such that
+\[
+\#\{p\le y:\ b_p>(\log p)^\alpha\}\ \ll\ y^{1-\delta}.
+\]
+\end{theorem}
+\begin{proof}
+For $\alpha>2$ this is Theorem~\ref{tb:thm:F1}(b). Let $\alpha_0<\alpha\le2$. Since
+$3(\alpha-1)\bigl(\alpha-\frac1{\alpha-1}-\frac23\bigr)=3\alpha^2-5\alpha-1>0$, we can choose $\beta_1$ with
+$\frac1{\alpha-1}+\frac23<\beta_1<\alpha$. Let $p\in\cP_y$ with $b_p>(\log p)^\alpha$; then $p$ has a witness for
+$r=(\log(y/2))^\alpha$. Either some witness is $\le y^{\beta_1}$: by Lemma~\ref{tb:lem:small} there are
+$\ll y^{\beta_1/\alpha+\varepsilon}$ such $p$, and $\beta_1/\alpha<1$. Or all witnesses exceed $y^{\beta_1}$: by
+Proposition~\ref{tb:prop:F4a} there is at most one such $p$. Sum over dyadic blocks.
+\end{proof}
+The threshold $\alpha_0$ is the root of $\frac1{\alpha-1}+\frac23=\alpha$, and the $\frac23$ is the exponent in (Ma). If
+$\max_{v\ne0}|H\cap(H+v)|\ll|H|^{1-\tau}$ were known, the threshold would be the root of $\alpha^2+(\tau-2)\alpha-\tau=0$; the ideal
+value $\tau=1$ gives the golden ratio $1.618$, so this scheme cannot reach Shteinikov's $\frac32$. The obstruction is the
+window of witnesses $p^\alpha\le\ell\le p^{1/(\alpha-1)+2/3}$, where neither the quadratic large sieve nor the tournament
+applies. For ``infinitely many $p$'' we know nothing better than for ``almost all $p$''.
+
+\smallskip\noindent\emph{Data} \lab{C}. For the $9590$ primes $5\le p<10^5$ the values of $b_p$, computed directly from the
+definition by two independent implementations, are: $b_p=3$ for $8938$ primes, $b_p=5$ for $443$, $b_p=7$ for $90$, and
+$11\le b_p\le29$ for the remaining $119$.
+The maximum is $b_{19319}=29$: here $\ell=2\cdot19319+1=38639$ is prime and $29$ is its least quadratic non-residue
+(Lemma~\ref{tb:lem:hbasic}(d)). In this range $b_p<(\log p)^{1.85}$ for all $p>100$, but the data cannot distinguish
+exponents, since $(\log10^5)^{1.85}\approx92$.
+
+\subsection{Where the ladder stops}\label{tb:sec:stop}
+
+All theorems of Subsection~\ref{tb:sec:hp} need a number of bases that grows with $p$, at least like
+$\pi((\log p)^{\alpha})$ with $\alpha>\alpha_0$. We close the section by showing that this is not a defect of the exposition:
+each of the inputs becomes empty when the number of bases is fixed. Let $r\ge2$ be fixed, let $2,3,\dots,p_r$ be the
+first $r$ primes, and for a prime $\ell>p_r$ let $d^{(r)}_\ell=|\langle2,\dots,p_r\rangle\bmod\ell|$. A prime $\ell$ is a
+witness of $p$ for $p_r$ if and only if $d^{(r)}_\ell=p$, and ``$b_p\le p_r$'' says that there is no such $\ell$.
+
+\begin{proposition}[the inputs are vacuous at fixed rank]\label{tb:prop:vacuous}
+Let $r\ge2$ be fixed, and let $S_N$ be the set of $p_r$-smooth integers $n\le N$, so that $|S_N|\le(1+\log_2N)^r$.
+\begin{enumerate}[label=(\alph*)]
+\item \textup{(LS)}, applied as in Theorem~\ref{tb:thm:F1}(a) with the indicator of $S_N$, bounds the number of primes
+$\ell\le Q$ at which all $r$ bases lie in a proper subgroup of $\F_\ell^\times$ by $(N+Q^2)/|S_N|$, which exceeds $\pi(Q)$ for
+every $N$ and all large $Q$. \textup{(HB)}, applied as in Lemma~\ref{tb:lem:small}, bounds the number of $\ell\le Q$ at
+which all odd bases are quadratic residues by $C_\varepsilon Q^{1+2\varepsilon}/2^{r-2}$, which exceeds $\pi(Q)$ for large $Q$.
+\item The confinement lemma gives only $d^{(r)}_\ell\ge|S_\ell|\gg_r(\log\ell)^r$, that is, $\log\ell\ll_r(d_\ell^{(r)})^{1/r}$;
+no witness is confined to a range polynomial in $p$.
+\item The tournament of Proposition~\ref{tb:prop:F4a} needs a set $S_x$ with $x<\ell_1\ell_2$ and $|S_x|\ge y^{1+\mu}$, where
+$\ell_1,\ell_2$ are witnesses of primes $p_1,p_2\le y$. But $|S_x|\ll_ry$ for every such $x$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(a) An integer in $S_N$ is $\prod p_j^{a_j}$ with $\sum a_j\le\log_2N$, whence the bound for $|S_N|$. The large sieve
+inequality reads (number of moduli)$\,\cdot|S_N|^2\le(N+Q^2)|S_N|$, and
+$(N+Q^2)/|S_N|\ge\max(N,Q^2)/(1+\log_2\max(N,Q^2))^r\ge Q^2/(1+2\log_2Q)^r$ for large $Q$, as $t/(1+\log_2t)^r$ is eventually
+increasing. The odd squarefree $p_r$-smooth integers are the $2^{r-1}$ products of distinct odd primes $\le p_r$, so the
+inequality (HB) with $M=N=Q$ gives $|\mathcal W|\cdot2^{2(r-1)}\ll_\varepsilon Q^{2\varepsilon}\cdot2Q\cdot2^{r-1}$.
+(b) The proof of Lemma~\ref{tb:lem:F0} gives $|S_x|\le d^{(r)}_\ell$ for $x\le\ell$, and $S_\ell$ contains the
+$\prod p_j^{a_j}$ with $\sum a_j\le\log\ell/\log p_r$.
+(c) Let $\ell$ be a witness of $p\le y$ for $p_r$, and $s=\lfloor p^{1/r}\rfloor$. Two of the $(s+1)^r>p$ integers
+$\prod p_j^{a_j}$, $0\le a_j\le s$, are congruent modulo $\ell$, so $\ell$ divides a non-zero difference of two coprime
+$p_r$-smooth integers below $(p_1\cdots p_r)^s$ (this is Matthews' argument for $r$ bases). Hence
+$\log\ell<y^{1/r}\log(p_1\cdots p_r)$, so $\log_2x<2y^{1/r}\log_2(p_1\cdots p_r)$ for $x<\ell_1\ell_2$, and
+$|S_x|\le(1+\log_2x)^r\ll_ry$.
+\end{proof}
+For two bases the large sieve is empty for a structural reason: every character trivial on $\langle2,3\rangle$ takes the
+value $1$ on the whole test set $\{2^a3^b\}$, so the test set cannot tell these characters apart. The large sieve is a
+genuine counting input, and it is decisive when the number of bases grows; it switches on at about $\log p/\log\log p$
+bases, where the confinement lemma first gives a polynomial range. Below that point the situation is the one described
+in Section~\ref{sec:barriers}. For $r$ fixed bases Matthews' exponent $1+\frac1r$ is optimal for every certificate that
+does not see the individual primes $\ell$, and virtual configurations of mass $\asymp y^{1+1/r}$ satisfy every input of
+the types (I1)--(I5) of Definition~\ref{ba:def:inputs} (for $r=2$ Proposition~\ref{ba:prop:blind} and
+Theorem~\ref{ba:thm:virtual}, for $r=3$ Proposition~\ref{ba:prop:fixedrank}; for larger $r$ only in outline), while ``$b_p\le p_r$ infinitely often'' needs fewer than
+$\pi(y)-\pi(y/2)$ witnesses at the prime indices in $\cP_y$. The Invariance Lemma~\ref{ba:lem:inv} explains why: no
+automorphism-invariant datum of $(\F_\ell^\times,2,3)$ distinguishes a real prime $\ell$ from a virtual one, and only the
+factorisations of specific integers, as in Theorem~\ref{tb:thm:rough}, do. To state the outcome plainly: we do not obtain
+$b_p\le B$ for infinitely many primes $p$ for any fixed $B$; in particular we do not obtain $b_p=3$, that is $G(p)=1$,
+for infinitely many $p$, nor \textup{(2B)}. The ladder of this section descends from $p^{0.152}$ bases to
+$(\log p)^{1.848}$ bases, and stops there.

@@ -1,0 +1,208 @@
+\section{Computations and formal verification}\label{sec:comp}
+
+\subsection{Check scripts}
+The statements tagged \lab{C}, and numerical instances of most of the proved statements, are checked by the scripts
+listed in Table~\ref{tab:scripts}. The PARI/GP scripts are run by \file{run_all.sh} under a 2\,GB memory cap; the
+Python and C programs are in \file{scripts/other/}. All use exact integer or rational arithmetic, except for a few
+high-precision floating-point checks that the scripts mark as such. Every script prints a failure count after each
+block, and every count is $0$. A check of a theorem on a finite range is evidence for the correctness of its
+statement, not a substitute for its proof. The only results whose \emph{proofs} depend on a computation are the
+constants $2.2662$ and $2.5678$ in Theorem~\ref{nw:thm:main}: the first uses an exact finite sum of rational numbers,
+the second in addition class-number and unit computations certified by PARI/GP's \texttt{bnfcertify}.
+
+{\small
+\begin{longtable}{@{}p{0.3\textwidth}p{0.64\textwidth}@{}}
+\caption{Check scripts and the statements they verify.}\label{tab:scripts}\\
+\toprule
+script & statements checked\\
+\midrule
+\endfirsthead
+\toprule
+script & statements checked\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\file{sylv_orbit.c}, \file{check_sylvester.py} & Theorem~\ref{ar:thm:residues} ($m\le2000$); the Sylvester quotient in
+Theorem~\ref{ar:thm:fq} (all $p\in S$, $p<10^7$); the critical case of Theorem~\ref{ar:thm:mt} (245 cases)\\
+\file{check_thm1.py} & Lemma~\ref{nw:lem:cyc} and the residues of $\Phi_n(2)$ modulo $8$ ($n\le1500$); the counts used
+in Theorem~\ref{nw:thm:main} up to $10^6$\\
+\file{check_r69_jacobi.gp} & Theorem~\ref{nw:thm:jac} and its two Jacobi-symbol lemmas (all $738$ pairs $(d,k)$,
+$d\le700$); the primitive part of $\Phi_d(2)$ is not a square for $3\le d\le2000$, $d\ne6$\\
+\file{check_r69_density.gp}, \file{check_r69_density2.gp}, \file{check_r70_constants.py} & the exact rational sums
+behind $C=2.2662$ in Theorem~\ref{nw:thm:main}, recomputed independently; the constants of Corollary~\ref{nw:cor:main}\\
+\file{aurif_fields.gp}, \file{check_r69_aurif.gp} & the certified class-number and unit computations behind
+$C=2.5678$\\
+\file{check_powerful.py}, \file{chain_m5.py} & Lemma~\ref{nw:lem:lte} (87\,474 cases); Theorem~\ref{nw:thm:E} against the
+factorisations of $2^n-1$, $n\le120$; the first steps of the chain of Theorem~\ref{nw:thm:chain}\\
+\file{check_r70_c1_pell.gp}, \file{check_r71.gp} & Theorems~\ref{nw:thm:omega4} and~\ref{nw:thm:omega6} ($n\le180$,
+resp.\ primes $\ell\le179$); Lemma~\ref{nw:lem:shapeinv} (70 instances); Theorem~\ref{ba:thm:sieve} on random pairwise
+coprime families\\
+\file{check_r72.gp} & Lemma~\ref{nw:lem:etale}; Theorem~\ref{ba:thm:teich}; the model, conductor and height of the curves
+$T_n$ in Proposition~\ref{nw:prop:frey}; $\log M_n/\log\rad M_n\le1.361$ for $2\le n\le120$\\
+\file{check_r73.gp}, \file{check_barriers.py} & Theorem~\ref{ba:thm:fourier} (Parseval, small $p$); the Dedekind-sum
+indicator (odd $p<10^6$); the collapse of auxiliary polynomials\\
+\file{check_r74.gp} & the equivalent forms in Theorem~\ref{ba:thm:orbit} (odd $p<400$ and $1093$, $3511$; the
+continued-fraction form for $p<10^6$)\\
+\file{check_r75.gp} & Lemma~\ref{nw:lem:defect} and Theorem~\ref{nw:thm:MSslack} ($n\le200$, with certified
+factorisations); Theorem~\ref{ba:thm:additive}; Proposition~\ref{tb:prop:minkowski} ($p\le2\cdot10^6$)\\
+\file{check_r76.gp} & Lemma~\ref{nw:lem:forced} (2066 cases); Theorem~\ref{nw:thm:sdc2} (exact lattice minima for all
+$n\le400$ with $\omega(M_n)=2$); Proposition~\ref{tb:prop:gp} ($p<2\cdot10^4$); the data behind Theorem~\ref{ba:thm:rem}\\
+\file{check_r77.gp}, \file{check_r78.gp} & Lemmas~\ref{tb:lem:tower} and~\ref{tb:lem:matthews} ($n\le600$, $y\le1000$);
+the finite form and the constants of Proposition~\ref{tb:prop:mcrit}; the normalisation in
+Proposition~\ref{nw:prop:moddeg}; the constants in Theorem~\ref{ba:thm:virtual}\\
+\file{check_r80.gp} & Lemmas~\ref{tb:lem:wit} and~\ref{tb:lem:M} ($p\le2\cdot10^4$); Theorem~\ref{tb:thm:rough} and
+Proposition~\ref{tb:prop:avg} on the same range\\
+\file{check_r82.gp} & $h(p)$ from the definition for $p<10^5$ and Lemma~\ref{tb:lem:hbasic}; the exponent $\alpha_0$ of
+Theorem~\ref{tb:thm:F4} exactly in $\Q(\sqrt{37})$; the constants of Proposition~\ref{ba:prop:fixedrank}\\
+\end{longtable}
+}
+
+
+The computational record for Sylvester's sequence quoted in Section~\ref{sec:arith} comes from separate search
+programs in \file{scripts/search/}, written in C with 128-bit modular arithmetic. \file{searchB.c} computes the full
+orbit of $2$ modulo every prime $p<1.62\cdot10^{10}$ and tests $p^2\mid s_{m(p)}$; \file{searchA.c} is the search
+restricted to $n\le100$ ($p<10^{13}$); \file{searchC.c} is the search over the critical orbit. The scripts
+\file{verify.py} and \file{brute_check.py} re-check the hits independently, and \file{analyze.py} and \file{stats.py}
+collect the counts. These searches are long-running and are not rerun by \file{run_all.sh}.
+
+\subsection{Formal verification}
+The statements in Table~\ref{tab:lean} are formalised in Lean~4 with Mathlib, in the library \texttt{SylvesterLean}
+(directory \file{lean/}; Lean and Mathlib \texttt{v4.37.0-rc1}). The file \file{Axioms.lean} prints the axioms of $213$
+theorems. Each of them depends only on \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}, and no file
+uses \lean{sorry} or \lean{native_decide}. Where only part of a statement is formalised, the table says which part; the
+rest is proved in this paper only. Everything that rests on analytic inputs is outside the scope of the formalisation:
+the large sieve, Burgess' bound, GRH, the prime number theorem, Mertens' theorems, the Konyagin--Pomerance bounds,
+Mattarei's bound, Baker's method, the Bombieri--Vinogradov theorem and Chebotarev's density theorem. So are all
+computer-assisted and conditional statements. The small differences between the Lean definitions and those of the
+paper are listed in \file{lean/README.md}.
+
+{\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.17\textwidth}>{\raggedright\arraybackslash}p{0.41\textwidth}>{\raggedright\arraybackslash}p{0.36\textwidth}@{}}
+\caption{Statements formalised in Lean. File names refer to \texttt{lean/}.}\label{tab:lean}\\
+\toprule
+statement & content & Lean name, file\\
+\midrule
+\endfirsthead
+\toprule
+statement & content & Lean name, file\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Lemma~\ref{ar:lem:basic} & (a)--(d) in full & \lean{sylv_succ_sub_one_prod}, \lean{four_mul_sub_three},
+\lean{sylv_modEq_one}, \lean{sylv_coprime}, \lean{three_dvd_sylv_iff}, \lean{orderOf_sylv_eq_six}, \lean{six_dvd_pred},
+\lean{sylv_ne_mod}, \lean{sylv_ne_one_mod}, \lean{two_mul_le}; \file{Sylvester.lean}\\
+Theorem~\ref{ar:thm:fq} & in full: $v_p(s_{n+1})=1+v_p(q_p(s_n))=1+v_p(q_p(s_n-1))$, $t_p\equiv\sum_kq_p(s_k)$ &
+\lean{fq_valuation}, \lean{fq_tp}, \lean{fq_sum}, \lean{fq_mul}; \file{Sylvester.lean}\\
+Lemma~\ref{ar:lem:chain} & in full, with the integer $\delta(a)=(a-a^p)/p$ & \lean{chain_rule}, \lean{Gam_congr};
+\file{MovingTarget.lean}\\
+Proposition~\ref{ar:prop:orbit} & in full & \lean{delta_orbit}, \lean{AB_congr}; \file{MovingTarget.lean}\\
+Theorem~\ref{ar:thm:mt} & (mt), (a) and (b), with (b) stated for $s_m$ modulo $p^2$; not formalised: the normalisation
+$C_k=2^{2^k}c_k$ & \lean{moving_target}, \lean{moving_target_generic}, \lean{critical_sq}, \lean{critical_orbit};
+\file{MovingTarget.lean}\\
+Corollary~\ref{ar:cor:lift} & in full & \lean{bad_lift}, \lean{bad_lift_iff}; \file{MovingTarget.lean}\\
+Theorem~\ref{ar:thm:residues} & (i), (ii) and the first statement of (iii); not formalised: the bound
+$\ge\log_2\log x-O(1)$ in (iii), which uses the growth of $s_n$ & \lean{sylv_mod_eight}, \lean{sylv_mod_nine};
+\file{Sylvester.lean}; \lean{exists_odd_exp_three_mod_four}, \lean{mod12_of_three_mod_four},
+\lean{exists_exp_mod_nine}, \lean{dichotomy_count}; \file{Residues.lean}\\
+Theorem~\ref{ar:thm:sse} & (a); not formalised: (b), which is only sketched & \lean{sse_a}, \lean{sse_core};
+\file{SSE.lean}\\
+\midrule
+Lemma~\ref{nw:lem:lte} & in full, and $p\mid2^n-1\iff d_p\mid n$ & \lean{lte}, \lean{dvd_two_pow_sub_one_iff};
+\file{NW.lean}\\
+Lemma~\ref{nw:lem:cyc} & in full & \lean{cyc_valuation}, \lean{cyc_valuation_e}, \lean{cyc_valuation_eqa},
+\lean{cyc_valuation_zero}, \lean{primitive_part}, \lean{nonprimitive_part}; \file{Cyc.lean}\\
+Theorem~\ref{nw:thm:E} & in full & \lean{mem_E_iff}, \lean{E_of_finite}, \lean{not_mem_E_of_infinite},
+\lean{F_infinite_iff_no_progression}; \file{NW.lean}\\
+Theorem~\ref{nw:thm:chain} & the closure step, hence $E\cap a\Z\subseteq m_k\Z$; not formalised: the statements
+about stabilisation, and the count $2^{\omega(m)}-1-2\omega(m)$, which needs Lemma~\ref{nw:lem:res} (the coefficient of $x$ in $\Phi_n$ is not in Mathlib)
+& \lean{chain_step}; \file{NW.lean}\\
+Theorem~\ref{nw:thm:omega4} & in full & \lean{omega4}, \lean{not_square}, \lean{not_cube},
+\lean{square_or_cube_of_powerful}, \lean{omega4_count}; \file{Omega4.lean}\\
+Theorem~\ref{nw:thm:omega6} & (a) and (b) in full & \lean{omega6}, \lean{powerful_six}, \lean{not_odd_pow},
+\lean{omega6_count}, \lean{omega6_b}; \file{Omega6.lean}\\
+Lemma~\ref{nw:lem:powerful} & the divisibility statements; not formalised: $\log E(M_n)<2\sqrt n$ and
+$g_n/G_n\le n^{1.8\sqrt n}$ (prime-sum estimates) & \lean{gcd_dvd_leibniz}, \lean{Q_dvd_gcd}, \lean{pow_dvd_leibniz},
+\lean{leibniz_mod}; \file{MSslack.lean}, \file{NW.lean}, \file{Additive.lean}\\
+Lemma~\ref{nw:lem:forced} & (a); not formalised: (b) & \lean{lemmaF}, \lean{lemmaF_core}; \file{LemmaF.lean}\\
+Lemma~\ref{nw:lem:defect} & not formalised: needs $R(n)$, $E(M_n)$, the gcd computation of
+Lemma~\ref{nw:lem:powerful} at primes with $p\mid v_p(M_n)$, and Lemma~\ref{nw:lem:forced}(b) & --\\
+Theorem~\ref{nw:thm:MSslack} & (a) and (b); not formalised: (c), the B\'ezout construction of the weights &
+\lean{MSslack_a}, \lean{MSslack_b}; \file{MSslack.lean}\\
+Corollary~\ref{nw:cor:MSslack} & not formalised: uses $g_n/G_n\le n^{1.8\sqrt n}$, a prime-sum estimate & --\\
+Theorem~\ref{nw:thm:sdc2} & (b); in (c), $(0,p,-q)\in\Tp(1,M_n)$, the determinant identity and
+$2p\psi\in\Z(0,p,-q)+\Z\psi^*$; (d) in full, including uniqueness of $\pm\psi^*$; not formalised: (a), the explicit
+parametrisation in (c), (e)--(g) & \lean{psiStar_identity}, \lean{psiStar_mem}, \lean{kernel_mem}, \lean{det_identity},
+\lean{two_p_smul_mem_span}, \lean{alpha_zero_multiple}, \lean{alpha_bound}, \lean{C2d_min_norm}, \lean{C2d_unique};
+\file{PastenC2.lean}; \lean{sdc2d}, \lean{sdc2d_unique}; \file{NW.lean}\\
+\midrule
+Lemma~\ref{tb:lem:dw} & the core: $p^2$ divides a difference of two congruent $\{2,3\}$-units iff
+$p\mid(a-c)q_p(2)+(b-d)q_p(3)$ & \lean{sq_dvd_two_three_iff}, \lean{sq_dvd_two_three_sub_one_iff}; \file{Prop5.lean}\\
+Proposition~\ref{tb:prop:gp} & (a), for the ideal of $\Z$ generated by the $u_e-v_e$; not formalised: (b)--(d) &
+\lean{prop5a}, \lean{prop5a_padicVal}; \file{Prop5.lean}\\
+Lemma~\ref{tb:lem:tower} & (c); the first statement of (a), as $\Lambda_\ell\subseteq\Lambda_{\ell^{w_\ell}}$; not formalised:
+the index formula in (a), and (b) & \lean{two_le_wEll_iff}, \lean{wEll_pos}; \file{B10.lean}; \lean{tower};
+\file{Matthews.lean}\\
+Lemma~\ref{tb:lem:matthews} & $M(y)\le\frac{\log6}2s(s+1)(2s+1)\le3\log6\cdot y^{3/2}$ by pigeonhole; not formalised:
+$M^+(y)$ and the asymptotic form & \lean{exists_mem_Hbox}, \lean{sum_Hbox}, \lean{log_uv_lt}, \lean{matthews},
+\lean{matthews_pow}; \file{Matthews.lean}\\
+Lemma~\ref{tb:lem:index} & the elementary part: $k\mid i_\ell$ iff $k\mid\ell-1$ and $2,3$ are $k$-th powers modulo
+$\ell$; $\ell\equiv\pm1\pmod{24}\Rightarrow2\mid i_\ell$; not formalised: splitting, degree and density
+(Dedekind--Kummer, Chebotarev) & \lean{factK_general}, \lean{factK}, \lean{two_dvd_iEll}; \file{FactK.lean}\\
+Proposition~\ref{tb:prop:mcrit} & the finite inequality of (a), $\mathcal N(y)\ge2\theta'-M(y)$; not formalised: (b)--(d)
+(prime number theorem, Mertens) & \lean{B10b}, \lean{B10b_w}, \lean{B10_sum_le_M}, \lean{B10_two_theta},
+\lean{mem_M_support}; \file{B10.lean}\\
+Lemma~\ref{tb:lem:wit} & witness structure: $\ord_\ell2=\ord_\ell3=p$, $\ell\equiv1\pmod{2p}$, $\ell\ge2p+1$, coprimality
+of $G(p)$ and $G(p')$, $\ell\equiv\pm1\pmod{24}$; (d) (Sophie Germain forcing) in full; not formalised: the splitting
+statements and the converse in (a), $v_\ell(G(p))=w_\ell$, and the condition on $m$ in (c) & \lean{witness_orderOf},
+\lean{witness_dvd_sub_one}, \lean{witness_two_mul_dvd}, \lean{witness_ge}, \lean{G_coprime}, \lean{witness_mod24},
+\lean{sophieGermain_dvd_G}; \file{Witness.lean}\\
+Lemma~\ref{tb:lem:M} & via Minkowski: $\vol\{h\le R\}\ge VR^2$, a short vector in every lattice of prime index or given
+in triangular form, $\log|N|<c_M\sqrt d$, and $\log\ell<c_M\sqrt p$ for witnesses; also the weaker pigeonhole form
+$\ell<6^{\lfloor\sqrt p\rfloor}$; not formalised: reduction of an arbitrary lattice to triangular form (Hermite normal
+form), hence the cases $d_\ell$ and $g_p$ & \lean{volume_hexagon_ge}, \lean{exists_short_vector}, \lean{lemmaM}, \lean{witness_log_lt_cM};
+\file{Minkowski.lean}; \lean{index_prime_classify}, \lean{minkowski_index_prime}, \lean{lemmaM_index_prime};
+\file{Sublattice.lean}; \lean{exists_small_relation}, \lean{witness_lt_six_pow}, \lean{witness_log_lt};
+\file{LemmaM.lean}\\
+Theorem~\ref{tb:thm:rough} & in full, both forms, as the inclusions $E_{\mathrm r}\subseteq E_{24}\subseteq\{p:G(p)=1\}$,
+where $E_{24}$ is the set of $p$ to which the second form applies; also with $\log6$ in place of $c_M$ &
+\lean{E_good_cM}, \lean{E24_good_cM}, \lean{E_subset_E24}, \lean{E24_good_of_bound}; \file{Minkowski.lean},
+\file{LemmaM.lean}; \lean{E_good}, \lean{E24_good}, \lean{G_eq_one_of_rough}; \file{LemmaM.lean}\\
+Corollary~\ref{tb:cor:mersenne} & certified good primes: $2^p-1$ prime $\Rightarrow G(p)=1$, by Euler's criterion &
+\lean{G_eq_one_of_mersenne_prime}; \file{C7.lean}\\
+Theorem~\ref{tb:thm:Tcrit} & the finite core: $p\mid G(k(p-1))$ for $p\ge5$, and
+$T^\circ(D)\ge\sum_{5\le p\le D+1}\lfloor D/(p-1)\rfloor\log p$; not formalised: the theorem itself (Mertens, GRH) &
+\lean{dvd_G_mul_pred}, \lean{Tcirc_ge}, \lean{logRadG_eq_log_prod}; \file{Tcirc.lean}\\
+Lemma~\ref{tb:lem:hbasic} & $h(p)$ and $n_\ell$: (a)--(d), with $b_p\ge n_\ell$ for every prime $\ell$; not formalised:
+``$k_\ell$ even, $H_\ell$ in the squares'' in (a) and the quadratic non-residue clause of (d) &
+\lean{IsWitness.orderOf_two}, \lean{IsWitness.two_mul_dvd}, \lean{IsWitness.lt}, \lean{IsWitness.mem_powers_two},
+\lean{IsWitness.eq_of_witness}, \lean{gcdUpTo_eq_gcdPrimesUpTo}, \lean{bp_spec}, \lean{bp_isLeast_prime},
+\lean{lt_bp_iff_witness}, \lean{nEll_prime}, \lean{nEll_le_bp}, \lean{exists_nEll_eq_bp}, \lean{card_ker_pow},
+\lean{three_le_bp}, \lean{bp_eq_three_iff}; \file{BP.lean}\\
+Lemma~\ref{tb:lem:F0} & the first statement, $\Psi(x,r)\le p$, also for any subgroup $H$; not formalised: (a) and (b),
+which use (KP) & \lean{F0}, \lean{F0_subgroup}; \file{F0.lean}\\
+\midrule
+Theorem~\ref{ba:thm:sieve} & in full, with the condition on $\omega$ stated as $a^2\le D^{\omega(a)}$ &
+\lean{sieve_wall}, \lean{sieve_wall_two}, \lean{isP2_of_omega}, \lean{key_ineq}; \file{Sieve.lean}\\
+Theorem~\ref{ba:thm:additive} & (a), (b) and the first sentence of (c); not formalised: $D(N)=N\lambda(N)$ in (c) &
+\lean{additive_a}, \lean{pow_dvd_leibniz}; \file{NW.lean}; \lean{additive_b}, \lean{additive_c};
+\file{Additive.lean}\\
+Proposition~\ref{ba:prop:blind} & the combinatorial core (G1 lattice counting): the $m+1$ lattices of index $m$, each
+$e\ne0$ in exactly one, so $|E|>m$; every lattice of prime index is one of them; not formalised: the sum bound for
+$\|e\|_\infty$ and the prime count $|\cP_y|$ (prime number theorem) & \lean{card_points}, \lean{card_points_orth},
+\lean{latt_index}, \lean{G1_count}, \lean{G1_two}, \lean{exists_latt_eq}; \file{G1.lean}\\
+Proposition~\ref{ba:prop:fixedrank} & the combinatorial core of (a) for every $r$ ($1+m+\dots+m^{r-1}$ lattices, each
+$e\ne0$ in $1+\dots+m^{r-2}$); not formalised: the bound in (a), and (b) & \lean{G1_count}, \lean{G1_three},
+\lean{exists_latt_eq}; \file{G1.lean}\\
+Lemma~\ref{ba:lem:inv} & (i)--(iv), for any finite cyclic group in (i); (ii) for every automorphism-invariant function,
+with the orders and $k$-th powers as instances & \lean{inv_lemma}, \lean{inv_invariant}, \lean{inv_orderOf_kthPower},
+\lean{subgroup_eq_of_card_eq}, \lean{realisation}; \file{Inv.lean}\\
+\end{longtable}
+}
+
+The library also contains results that are not statements of this paper: the criteria ``$(3^p-1)/2$ prime
+$\Rightarrow G(p)=1$'' and ``$G(p)=1$ iff $\gcd(2^p-1,3\cdot2^j-1)=1$ for $1\le j<p$'' (\lean{G_eq_one_of_half_prime},
+\lean{G_eq_one_iff_gcd}, \file{C7.lean}), a characterisation of $\ell\mid\Phi_j(2)$, $\ell\mid\Phi_k(3)$ by the orders of
+$2$ and $3$ (\lean{lemma4a}, \file{FactK.lean}), and an optimisation lemma, exponent bookkeeping and root bounds ported
+from earlier notes (\file{Opt.lean}, \file{Bookkeeping.lean}, \file{Arith.lean}).
