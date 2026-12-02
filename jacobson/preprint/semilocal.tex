@@ -82,7 +82,7 @@ Consequently every property of $\hat R$ alone, or of $\gr_JR$ alone (noetherian,
 \subsection{The second layer condition}\label{sec:slc}
 We turn to the second layer condition. Recall \cite[Ch.~12]{GW04} that $Q\rightsquigarrow P$ ($Q$ is linked to $P$) if there is an ideal $A$ with $QP\subseteq A\subsetneq Q\cap P$ such that $(Q\cap P)/A$ is torsion-free as a left $R/Q$-module and as a right $R/P$-module; cliques are the connected components of the resulting graph. We use two known results.
 
-\begin{lemma}[{\cite[Thm.~7.11]{GW04}}\inp]\label{lem:artclique}
+\begin{lemma}[{\cite[Thm.~7.11]{GW04}}]\label{lem:artclique}
 Let $R$ be noetherian. If $Q\rightsquigarrow P$, then $R/Q$ is artinian if and only if $R/P$ is. So the set of primes with artinian factor ring is a union of cliques.
 \end{lemma}
 
@@ -416,7 +416,7 @@ Moreover, if $R$ is a semilocal minimal counterexample with $\rK(R),\lK(R)\le2$,
 
 (a)$\Rightarrow$(b). A minimal counterexample among the factor rings of a ring as in (a) is a semilocal minimal counterexample $R$ with $\rK(R),\lK(R)\le2$. We work in $R$.
 
-\emph{Step 1 (the torsion ideal).} $F:=\{x:xJ^n=0\text{ for some }n\}$ is an ideal of finite length on both sides, and $F=\{x:J^nx=0\text{ for some }n\}$; fix $n$ with $FJ^n=J^nF=0$. Indeed $F$ is an ideal and a finitely generated right ideal, so $FJ^n=0$ for some $n$ and $F$ has finite right length; by \cite{Len75}\inp\ it has finite left length, so $J^mF=0$ for some $m$ and $F$ lies in the mirror ideal $F'$. Symmetrically $F'\subseteq F$.
+\emph{Step 1 (the torsion ideal).} $F:=\{x:xJ^n=0\text{ for some }n\}$ is an ideal of finite length on both sides, and $F=\{x:J^nx=0\text{ for some }n\}$; fix $n$ with $FJ^n=J^nF=0$. Indeed $F$ is an ideal and a finitely generated right ideal, so $FJ^n=0$ for some $n$ and $F$ has finite right length; by \cite{Len75} it has finite left length, so $J^mF=0$ for some $m$ and $F$ lies in the mirror ideal $F'$. Symmetrically $F'\subseteq F$.
 
 \emph{Step 2 (saturation).} If $A$ is an ideal with $A\not\subseteq F$, then $H\subseteq AJ^m\cap J^mA$ for all $m$, so $\bigcap_mAJ^m=\bigcap_mJ^mA=H$. Indeed, if $A'$ is an ideal with $A'J\neq0$, then $R/A'J$ satisfies JC, so $H\subseteq\bigcap_m(J^m+A'J)=A'J$. Apply this to $A'=AJ^{m-1}$, which has $A'J=AJ^m\neq0$ because $A\not\subseteq F$. The left side is the mirror argument, using $F=F'$. Both intersections lie in $\Jw=H$.
 
@@ -445,7 +445,7 @@ Let $(B',B,M,H)$ be as in Theorem~\ref{thm:NF}(b), $N=M/H$, $\mathfrak m'=\lann_
 \begin{proof}
 $H$ is a simple bimodule killed by $J(B')$ on the left, so $\mathfrak m'$ is a prime ideal containing $J(B')$, hence maximal; likewise $\mathfrak m$. Note $M\neq H$, since otherwise $H=\bigcap_mHJ(B)^m=0$.
 
-(i) If $cx\in H$ then $c\bar x=0$ in $N$, so $\bar x=0$, $x\in H$ and $cx\in\mathfrak m'H=0$. Hence $cM\cap H=0$, and $cM$ contains no nonzero sub-bimodule, since every such contains $H$. If $\mathfrak a'\neq0$ is an ideal of $B'$, it contains a regular element $d$\inp, and $dN\neq0$ by torsion-freeness, so $\mathfrak a'M$ is a sub-bimodule not contained in $H$; if $\mathfrak a'\subseteq cB'$, then $0\neq\mathfrak a'M\subseteq cM$, which is impossible. If a nonzero ideal $\mathfrak b$ of $B$ killed $N/cN$, then $M\mathfrak b\subseteq cM+H$, and $M\mathfrak bJ(B)\subseteq cMJ(B)+HJ(B)\subseteq cM$; the ideal $\mathfrak bJ(B)$ is nonzero ($B$ is prime and $J(B)\neq0$), so it contains a regular element, and $M\mathfrak bJ(B)$ is a sub-bimodule not contained in $H$, contained in $cM$: impossible. The mirror is the same argument.
+(i) If $cx\in H$ then $c\bar x=0$ in $N$, so $\bar x=0$, $x\in H$ and $cx\in\mathfrak m'H=0$. Hence $cM\cap H=0$, and $cM$ contains no nonzero sub-bimodule, since every such contains $H$. If $\mathfrak a'\neq0$ is an ideal of $B'$, it contains a regular element $d$, and $dN\neq0$ by torsion-freeness, so $\mathfrak a'M$ is a sub-bimodule not contained in $H$; if $\mathfrak a'\subseteq cB'$, then $0\neq\mathfrak a'M\subseteq cM$, which is impossible. If a nonzero ideal $\mathfrak b$ of $B$ killed $N/cN$, then $M\mathfrak b\subseteq cM+H$, and $M\mathfrak bJ(B)\subseteq cMJ(B)+HJ(B)\subseteq cM$; the ideal $\mathfrak bJ(B)$ is nonzero ($B$ is prime and $J(B)\neq0$), so it contains a regular element, and $M\mathfrak bJ(B)$ is a sub-bimodule not contained in $H$, contained in $cM$: impossible. The mirror is the same argument.
 
 (ii) Let $V\subseteq H$ be a simple right $B$-submodule. Then $B'V=H$, so $H\rann_B(V)=0$ and $\rann_B(V)=\mathfrak m$. Choose $L\subseteq M$ maximal among right submodules with $L\cap V=0$. Then $M/L$ is a finitely generated essential extension of $V$, with $V\subseteq(M/L)J(B)^m$ for every $m$; it is not artinian, since an artinian finitely generated module has finite length and is killed by a power of $J(B)$. The mirror gives the left statement.
 
