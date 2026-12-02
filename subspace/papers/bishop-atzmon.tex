@@ -1,0 +1,222 @@
+\documentclass[11pt]{amsart}
+\usepackage{amssymb,amsmath,amsthm,enumitem}
+\usepackage[margin=1.1in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\tT}{\widetilde{T}_\alpha}
+\DeclareMathOperator{\rank}{rank}
+
+\title{The exact threshold of the Atzmon method for Bishop operators}
+\author{}
+\date{November 30, 2026}
+
+\begin{document}
+
+\begin{abstract}
+For an irrational $\alpha\in(0,1)$, the Bishop operator acts on $L^p[0,1)$ by $T_\alpha f(t)=t\,f(\{t+\alpha\})$. Let $(q_j)$ be the denominators of the convergents of $\alpha$, and put
+\[
+\sigma(\alpha)=\sum_j\frac{\log q_j\,\log q_{j+1}}{q_j}.
+\]
+If $\sigma(\alpha)<\infty$, then $T_\alpha$ has a nontrivial closed hyperinvariant subspace. If $\sigma(\alpha)=\infty$, then for every nonzero $f$ the orbit norms $\|(eT_\alpha)^nf\|$ violate the Beurling--Wermer summability condition, so Atzmon's theorem cannot be applied. In fact more holds in that case: no function vanishing on an arc admits a termwise bounded functional calculus along the orbit of any vector. This closes the gap between the condition $\log q_{j+1}=O(q_j/(\log q_j)^3)$ of Chamizo, Gallardo-Guti\'errez, Monsalve-L\'opez and Ubis and their non-applicability threshold. It also identifies $\sigma(\alpha)<\infty$ as the exact range of the Atzmon method. We add two structural facts. First, no nontrivial invariant subspace of $T_\alpha$ is invariant under multiplication by $e^{2\pi it}$. Second, there is a windowed zero-divisor criterion for hyperinvariant subspaces. Theorems~1.1(ii) and~4.1, the two structural facts and the reduction behind Theorem~1.1(i) are verified in Lean~4 with Mathlib.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Bishop proposed the operators $T_\alpha$ as candidates for operators without invariant subspaces. Davie \cite{Davie} gave hyperinvariant subspaces for non-Liouville $\alpha$, using a functional calculus over a Beurling algebra and Wermer's theorem. MacDonald \cite{MacD} and Flattot \cite{Flat} extended this. Chamizo, Gallardo-Guti\'errez, Monsalve-L\'opez and Ubis \cite{CGMU} proved existence under
+\begin{equation}\label{eq:cgmu}
+\log q_{j+1}=O\big(q_j/(\log q_j)^3\big).
+\end{equation}
+They also showed that Atzmon's theorem \cite{Atz} cannot be applied when $\limsup_j \log q_{j+1}/(q_j/\log q_j)=\infty$. The range between these two conditions was left open; the same pair of statements appears in Monsalve-L\'opez's thesis \cite{ML}.
+
+Throughout, $\tT=e\,T_\alpha$, the operator is on $L^p[0,1)$ with $1\le p<\infty$, and
+\[
+L_n(t)=\sum_{j<n}\big(1+\log\{t+j\alpha\}\big),
+\]
+so that $\tT^nf(t)=e^{L_n(t)}f(\{t+n\alpha\})$. Backward iterates are interpreted as in \cite{CGMU}, with $\|\tT^{-n}f\|=\infty$ when the $n$-th backward iterate does not exist in $L^p$.
+
+\begin{theorem}\label{thm:main}
+Let $\sigma(\alpha)=\sum_j\log q_j\log q_{j+1}/q_j$.
+\begin{enumerate}[label=(\roman*)]
+\item If $\sigma(\alpha)<\infty$, then $T_\alpha$ has a nontrivial closed hyperinvariant subspace in $L^p[0,1)$ for $1\le p<\infty$.
+\item If $\sigma(\alpha)=\infty$, then $\sum_{n\in\Z}\log(1+\|\tT^nf\|)/(1+n^2)=\infty$ for every nonzero $f\in L^p[0,1)$.
+\end{enumerate}
+\end{theorem}
+
+Condition \eqref{eq:cgmu} implies $\sigma(\alpha)<\infty$, since the terms are then $O((\log q_j)^{-2})$ and $\log q_j\gtrsim j$. The converse fails: for example, $\log q_{j+1}=q_j/(\log q_j)^2$ gives $\sigma(\alpha)<\infty$ but violates \eqref{eq:cgmu}. If instead $\log q_{j+1}\asymp q_j/\log q_j$, then $\sigma(\alpha)=\infty$, so (ii) applies. That case lies in the class where \cite[Thm.~4.1]{CGMU} says nothing.
+
+Part (ii) excludes Beurling majorants, which is the hypothesis of Atzmon's theorem. Theorem~\ref{thm:windowed} shows that irregular weights cannot help either.
+
+\section{Proof of Theorem~\ref{thm:main}(i)}
+
+We use the following bound from \cite[Cor.~3.17]{CGMU}. There is an explicit set $B_\alpha$ of positive measure such that, with $x=y=1_{B_\alpha}$, for every pair of consecutive denominators $q<Q$ and every $|n|\le Q^{3/2}$,
+\begin{equation}\label{eq:c317}
+\log\big(1+\|\tT^nx\|+\|\tT^{*n}y\|\big)\le C\Big(q+\frac{|n|}q\log(q+1)+\frac{|n|+Q}Q\log(|n|+2)\Big),
+\end{equation}
+with $C$ absolute. By Atzmon's theorem in the form \cite[Thm.~3.6]{CGMU}, it suffices to dominate both orbit sequences by a Beurling sequence.
+
+Put $N_k=q_k^{3/2}$ and $\varepsilon_k=\log(q_k+1)/q_k$; the latter is nonincreasing in $k$. For $N_k\le|n|<N_{k+1}$, apply \eqref{eq:c317} with $(q,Q)=(q_k,q_{k+1})$. Since $q_k\le|n|^{2/3}$ and $q_{k+1}>|n|^{2/3}$, this gives
+\begin{equation}\label{eq:scale}
+\log(1+\|\tT^nx\|+\|\tT^{*n}y\|)\le C'\big(|n|^{2/3}+|n|\varepsilon_k\big).
+\end{equation}
+
+Let $A_k=\max_{m<k}N_{m+1}\varepsilon_m$, and define
+\[
+h(s)=\min\Big(\varepsilon_0s,\ \inf_{k\ge1}(A_k+\varepsilon_ks)\Big),\qquad s\ge0.
+\]
+This is an infimum of nondecreasing affine functions with nonnegative intercepts, one of which passes through the origin. Hence $h$ is concave, nondecreasing, satisfies $h(0)=0$, and is therefore subadditive.
+
+\emph{Domination.} We claim $h(s)\ge s\varepsilon_k$ for $N_k\le s<N_{k+1}$. For pieces with index $i\le k$ this follows from $\varepsilon_i\ge\varepsilon_k$. For pieces with $i>k$ we have $s\varepsilon_k\le N_{k+1}\varepsilon_k\le A_i$.
+
+\emph{The Beurling sequence.} Set $\omega(s)=C'(s^{2/3}+h(s))+c$, $\rho_0=1$ and $\rho_n=e^{\omega(|n|)}$. Since $\omega$ is subadditive and nondecreasing, $\rho$ is submultiplicative, and by \eqref{eq:scale} it dominates both orbits.
+
+\emph{Summability.} For $N_k\le n<N_{k+1}$ we have $h(n)\le A_k+\varepsilon_kn$, so
+\[
+\sum_{N_k\le n<N_{k+1}}\frac{h(n)}{n^2}\le\frac{2A_k}{N_k}+\varepsilon_k\Big(1+\tfrac32\log q_{k+1}\Big).
+\]
+Moreover
+\[
+\sum_k\frac{A_k}{N_k}\le\sum_m\varepsilon_m\sum_{k>m}\Big(\frac{q_{m+1}}{q_k}\Big)^{3/2}\le C\sum_m\varepsilon_m<\infty,
+\]
+because $q_{k+2}\ge2q_k$. Since also $\sum_k\varepsilon_k\log q_{k+1}\asymp\sigma(\alpha)<\infty$, we get $\sum\log\rho_n/(1+n^2)<\infty$, so $\rho$ is a Beurling sequence. \qed
+
+\begin{remark}
+The smooth majorant $n/(\log n(\log\log n)^2)$ used in \cite{CGMU} is what costs the factor $(\log q_j)^2$ in \eqref{eq:cgmu}. Our majorant follows the scale structure exactly.
+\end{remark}
+
+\section{Proof of Theorem~\ref{thm:main}(ii)}
+
+We use the argument of \cite[Lemma~4.2]{CGMU}. Let $a/q$ and $A/Q$ be consecutive convergents, let $\varepsilon\in(0,\frac14)$, and put
+\[
+I_q=[\varepsilon^{-2}q^2\log q,\ \varepsilon^2Q/q].
+\]
+Then there is a set $S_{q,\varepsilon}$ with $|S_{q,\varepsilon}|\le20\varepsilon$ such that, for $t\notin S_{q,\varepsilon}$ and $n\in I_q$, the numbers $L_n(t-n\alpha)$ and $L_n(t)$ both lie within $3\varepsilon n/q$ of $\frac{n'}{q}L(\{qt\})$, where $n'=q\lfloor n/q\rfloor$, and $|L(\{qt\})|>8\varepsilon\log q$. Consequently both numbers have the sign of $L(\{qt\})$, and both have modulus greater than $\varepsilon\frac nq\log q$. (The statement of \cite[Lemma~4.2]{CGMU} records only the modulus bound, but the sign agreement is part of its proof.)
+
+\emph{Choice of $\varepsilon$.} Normalize $\|f\|_p=1$. By absolute continuity of the integral, choose $\varepsilon$ so that $\int_E|f|^p\le\frac12$ whenever $|E|\le20\varepsilon$. The point of the argument is that this single $\varepsilon$ serves every convergent; \cite{CGMU} instead let $\varepsilon\to0$ along a subsequence.
+
+\emph{Lower bound on each window.} By \cite[(4.1)]{CGMU},
+\[
+\|\tT^nf\|^p+\|\tT^{-n}f\|^p=\int\big(e^{pL_n(t-n\alpha)}+e^{-pL_n(t)}\big)|f|^p.
+\]
+The sign agreement gives $e^{pL_n(t-n\alpha)}+e^{-pL_n(t)}\ge e^{p\varepsilon(n/q)\log q}$ off $S_{q,\varepsilon}$, and $f$ has at least half its mass there. Hence, for $n\in I_{q_j}$,
+\[
+\log(1+\|\tT^nf\|)+\log(1+\|\tT^{-n}f\|)\ge\varepsilon\frac n{q_j}\log q_j-C_p .
+\]
+
+\emph{Summing.} Let $J=\{j:q_{j+1}\ge q_j^5\}$. For large $j\in J$, the window $I_{q_j}$ spans a ratio whose logarithm is at least $\frac14\log q_{j+1}$, so it contributes at least $\frac\varepsilon8\log q_j\log q_{j+1}/q_j$ to the series. The windows are pairwise disjoint. The indices $j\notin J$ contribute at most $\sum5(\log q_j)^2/q_j<\infty$ to $\sigma(\alpha)$, so $\sigma(\alpha)=\infty$ forces divergence along $J$. \qed
+
+\section{Windowed quasi-analyticity}
+
+The proof above shows more. For each large $j\in J$ there is a sign $s_j$, depending on $f$ and $j$ but not on $n$, such that
+\begin{equation}\label{eq:sign}
+\|\tT^{s_jn}f\|\ge4^{-1/p}e^{\varepsilon(n/q_j)\log q_j}\qquad(n\in I_{q_j}).
+\end{equation}
+To see this, split the complement of $S_{q_j,\varepsilon}$ according to the sign of $L(\{q_jt\})$; one of the two parts carries at least a quarter of $\int|f|^p$.
+
+\begin{theorem}\label{thm:windowed}
+Let $\sigma(\alpha)=\infty$ and $f\ne0$. Suppose $\varphi\in L^1(\T)$ vanishes on a nonempty open arc and $\sup_{n\in\Z}|\hat\varphi(n)|\,\|\tT^nf\|<\infty$, with $0\cdot\infty=0$ when a backward iterate is missing. Then $\varphi=0$.
+\end{theorem}
+
+\begin{proof}
+Measure angles in turns, $\T=\R/\Z$. After a rotation, $\varphi$ vanishes outside $[-b,b]$ with $b<\frac12$. Put
+\[
+\Phi(z)=\int_{-b}^{b}\varphi(\theta)e^{-2\pi iz\theta}\,d\theta .
+\]
+Then $\Phi$ is entire and $|\hat\varphi(n)|=|\Phi(n)|$. Moreover $G(z)=\Phi(z)e^{2\pi ibz}$ is bounded by $\|\varphi\|_1$ on the closed upper half-plane, and $|G|=|\Phi|$ on $\R$.
+
+Write $I_{q_j}=[A_j,B_j]$ and $\eta_j=\varepsilon\log q_j/q_j$. By \eqref{eq:sign}, $|\Phi(s_jn)|\le Ke^{-\eta_jn}$ for integers $n\in I_{q_j}$.
+
+\emph{Sampling.} Let $h$ be continuous and integrable, with $\hat h$ integrable and $O(|\xi|^{-2})$, and with summable samples. Poisson summation applied to $\hat h$, together with Fourier inversion, gives
+\[
+|h(x)|\le\sum_{n\in\Z}|h(n)|+2\int_{|\xi|>1/2}|\hat h(\xi)|\,d\xi .
+\]
+Apply this to $h(y)=\Phi(y)e^{-\pi s(y-x)^2}$ with $s=(\frac12-b)/|x|$, and fix $x$ with $2A_j\le s_jx\le B_j/2$. The tail of $\hat h$ is at most $\sqrt2\|\varphi\|_1e^{-\pi(1/2-b)^2/(2s)}$. Split the samples at $|n-x|=|x|/2$ and bound the theta sums by $\theta_0/\sqrt s$. For large $j$ this yields
+\[
+|\Phi(x)|\le C(1+|x|)e^{-\eta_j|x|/2}.
+\]
+
+\emph{Divergence.} Integrate $\log^-|\Phi|$ against $dx/(1+x^2)$ over these disjoint windows; the real zeros of $\Phi\not\equiv0$ form a null set. The summation argument of \S3 shows that the integral diverges. But if $\Phi\not\equiv0$, then $G$ is bounded and analytic in the upper half-plane and $G(z_0)\neq0$ for some $\operatorname{Im}z_0>0$. Jensen's formula on discs, Fatou's lemma and a M\"obius change of variables then give $\int\log^-|\Phi(x)|\,dx/(1+x^2)<\infty$. Hence $\Phi\equiv0$. Testing $\varphi$ against smooth compactly supported functions via Fourier inversion gives $\varphi=0$.
+\end{proof}
+
+So for $\sigma(\alpha)=\infty$, the space of Laurent symbols that act boundedly, term by term, on the orbit of $f$ is quasi-analytic for every $f$. Any functional-calculus construction of invariant subspaces must therefore exploit cancellation.
+
+\section{Two structural facts}
+
+\begin{lemma}\label{lem:solid}
+Let $M\subset L^p[0,1)$ be a closed $T_\alpha$-invariant subspace with $e^{2\pi it}M=M$. Then $M=\{0\}$ or $M=L^p$. In particular, every closed solid $T_\alpha$-invariant subspace (one whose membership depends only on $|f|$) is trivial.
+\end{lemma}
+
+\begin{proof}
+Trigonometric polynomials are uniformly dense in $C(\T)$, so $M$ is invariant under multiplication by continuous functions. A bounded measurable $\chi$ is an a.e.\ limit of continuous functions bounded by $2\|\chi\|_\infty$ (clip continuous $L^1$-approximants and pass to a subsequence). By dominated convergence $M$ is invariant under multiplication by $L^\infty$. Multiplying $T_\alpha g$ by $t^{-1}1_{\{t\ge1/k\}}$ and letting $k\to\infty$ shows that $M$ is invariant under the rotation $g\mapsto g(\cdot+\alpha)$.
+
+If $h\in M$ and $g\in L^p$, the functions $(g/h)1_{\{h\ne0,\,|g|\le k|h|\}}\,h$ lie in $M$ and converge to $1_{\{h\ne0\}}g$. Let $f\in M$ be nonzero, and let $U=\bigcup_{n\ge0}\{f(\cdot+n\alpha)\ne0\}$. Then $U-\alpha\subset U$, and the two sets have the same measure, so $U$ is invariant mod null sets. By ergodicity of the irrational rotation $U$ is conull. Hence every $g$ is a limit of $1_{A_N}g\in M$ with $A_N\uparrow U$, so $M=L^p$.
+\end{proof}
+
+Lemma~\ref{lem:solid} rules out every scheme based only on the sizes of orbit norms. Such schemes produce solid manifolds, so any successful construction must use phases.
+
+\begin{proposition}\label{prop:zd}
+Let $x\in L^p$ and $y\in L^{p'}$ have full backward orbits under $\tT$ and $\tT^*$ respectively. Suppose there are Laurent polynomials $\varphi_k,\psi_k$ with $\varphi_k(\tT)x\to x_\infty\ne0$ in norm, $\psi_k(\tT^*)y\to y_\infty\neq0$ weak$^*$, and $\|(\varphi_k\psi_k)(\tT)x\|\to0$. Then $\overline{\{Ax_\infty:A\in\{T_\alpha\}'\}}$ is a nontrivial hyperinvariant subspace, annihilated by $y_\infty$.
+\end{proposition}
+
+\begin{proof}
+Let $A$ commute with $T_\alpha$. Since $T_\alpha$ is injective, $A$ maps backward orbits to backward orbits, so
+\[
+\langle A\varphi_k(\tT)x,\psi_k(\tT^*)y\rangle=\langle A(\varphi_k\psi_k)(\tT)x,y\rangle\to0 .
+\]
+The left side tends to $\langle Ax_\infty,y_\infty\rangle$.
+\end{proof}
+
+At stage $k$ only the orbit up to time $\deg\varphi_k+\deg\psi_k$ matters. By Theorem~\ref{thm:windowed}, when $\sigma(\alpha)=\infty$ the required convergence must come from cancellation.
+
+\begin{remark}
+For $\sigma(\alpha)<\infty$, the Beurling functional calculus of \S2 produces vectors with local spectra in small arcs. Rotating by the similarity $M_{e^{2\pi it}}$ makes two such arcs disjoint. By the contour construction of the companion note on rank-one commutators, it should then follow that $T_\alpha$ admits a compact $K$ with $\rank[T_\alpha,K]=1$, on $L^2$. We state this as a remark only, since it depends on internal steps of Atzmon's proof.
+\end{remark}
+
+\section{Formal verification}\label{sec:lean}
+
+The directory \texttt{MathFormal/Subspace/} of the accompanying Lean~4/Mathlib project contains the following theorems, in the namespace \texttt{MathFormal.Subspace}. Each is proved without \texttt{sorry}, and each depends only on the standard axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+\begin{itemize}
+\item \texttt{Bishop.bishop\_beurling\_domination} (Theorem~\ref{thm:main}(i), reduction). It assumes the bound \eqref{eq:c317} of \cite[Cor.~3.17]{CGMU} for $|n|\le q_{k+1}^{3/2}$ and $\sigma(\alpha)<\infty$, and concludes that a Beurling sequence dominates the orbit. The formal majorant is the running maximum of $n\varepsilon_{k(n)}$, a variant of the concave $h$ above. Atzmon's theorem \cite[Thm.~3.6]{CGMU} itself is not formalized.
+\item \texttt{Bishop.bishop\_atzmon\_divergence} (Theorem~\ref{thm:main}(ii)). The conclusion reads: some backward iterate is not in $L^p$, or $\sum_{n\ge0}[\log(1+\|\tT^nf\|)+\log(1+\|\tT^{-n}f\|)]/(1+n^2)=\infty$. It uses \texttt{Bishop.cgmu\_lemma42\_sign} (the lemma of \cite{CGMU} quoted in \S3, sign statement included), \texttt{Bishop.volume\_Sexc} ($|S_{q,\varepsilon}|\le20\varepsilon$), \texttt{Bishop.identity\_41} (identity (4.1)) and \texttt{Bishop.bwd\_unique} (uniqueness of backward iterates).
+\item \texttt{Bishop.bishop\_mul\_invariant\_trivial} and \texttt{Bishop.bishop\_solid\_trivial} (Lemma~\ref{lem:solid}).
+\item \texttt{zero\_divisor\_hyperinvariant} (Proposition~\ref{prop:zd}). It is stated for two-sided orbits $x_n$, with $Tx_n=x_{n+1}$, in an arbitrary Banach space.
+\end{itemize}
+In both parts of Theorem~\ref{thm:main} the denominators $q_k$ enter through the properties of convergents that the proofs use:
+\begin{itemize}
+\item $q_k\ge2$ and $q_k\le q_{k+1}$;
+\item $q_{k+2}\ge2q_k$;
+\item $\gcd(a_k,q_k)=1$;
+\item $|q_k\alpha-a_k|<1/q_{k+1}$.
+\end{itemize}
+\begin{itemize}
+\item \texttt{Windowed.windowed\_quasianalytic} (Theorem~\ref{thm:windowed}). The arc is $c_0+\{b<|\theta|\le\frac12\}$ with $b<\frac12$, and the hypothesis is $|\hat\varphi(n)|\,\|\tT^nf\|\le C$ in $[0,\infty]$. The ingredients are:
+  \begin{itemize}
+  \item \texttt{Bishop.sign\_split} (equation~\eqref{eq:sign});
+  \item \texttt{Windowed.sampling\_bound} and \texttt{Windowed.sampling\_Phi} (the sampling estimate);
+  \item \texttt{LogInt.halfplane\_log\_integral} (the log-integral theorem for bounded analytic functions in the half-plane);
+  \item \texttt{Windowed.psi\_ae\_zero} (uniqueness).
+  \end{itemize}
+\end{itemize}
+The closing remark is not formalized.
+
+\begin{thebibliography}{99}
+\bibitem{Atz} A.~Atzmon, \emph{On the existence of hyperinvariant subspaces}, J. Operator Theory 11 (1984), 3--40.
+\bibitem{CGMU} F.~Chamizo, E.~A.~Gallardo-Guti\'errez, M.~Monsalve-L\'opez, A.~Ubis, \emph{Invariant subspaces for Bishop operators and beyond}, Adv. Math. 375 (2020), 107365; arXiv:1812.08059.
+\bibitem{Davie} A.~M.~Davie, \emph{Invariant subspaces for Bishop's operators}, Bull. London Math. Soc. 6 (1974), 343--348.
+\bibitem{Flat} A.~Flattot, \emph{Hyperinvariant subspaces for Bishop-type operators}, Acta Sci. Math. (Szeged) 74 (2008), 689--718.
+\bibitem{MacD} G.~W.~MacDonald, \emph{Invariant subspaces for Bishop-type operators}, J. Funct. Anal. 91 (1990), 287--311.
+\bibitem{ML} M.~Monsalve-L\'opez, \emph{Bishop operators: invariant subspaces and spectral theory}, PhD thesis, Universidad Complutense de Madrid, 2020.
+\end{thebibliography}
+
+\end{document}

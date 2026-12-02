@@ -1,0 +1,4 @@
+lean/.lake/
+papers/*.aux
+papers/*.log
+papers/*.out
