@@ -1,0 +1,149 @@
+\section{The degree-split bound and Abebe's conjecture}\label{sec:abebe}
+
+Index $L$ by $(k-1)$-sets $G$. Then $L_{GG}=d_G$, the number of facets containing $G$, and for $G\ne G'$, $L_{GG'}=\pm1$ if $G\cup G'\in\cF$ and $0$ otherwise, because two distinct $(k-1)$-sets lie in at most one common $k$-set. Write $L=D+B$ with $D=\diag(d_G)$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:split}]
+By Ky Fan's inequality $S_t(D+B)\le S_t(D)+S_t(B)$. First, $S_t(D)=\sum_{G\in T}d_G$ for a set $T$ of at most $t$ faces, and $\sum_{G\in T}d_G=\sum_{F\in\cF}j_F$ with $j_F=|\{G\in T:G\subset F\}|$. For integers $j\ge0$ we have $j\le[j\ge1]+\binom j2$, since $(j-1)(j-2)\ge0$. Every pair of faces in $T$ lies in at most one facet, so $\sum_F\binom{j_F}2\le\binom t2$, and $S_t(D)\le f+\binom t2$. Second, $\tr B^2$ counts ordered pairs $(G,G')$ of distinct faces of a common facet, so $\tr B^2=k(k-1)f$; hence $S_t(B)\le\sum_{i\le t}|\nu_i(B)|\le\sqrt{t\tr B^2}=\sqrt{k(k-1)tf}$. If $t$ exceeds the size of $L$ the same argument applies with $S_t(B)=\tr B=0$. For the consequence, put $x=\sqrt f$: $\sqrt{k(k-1)t}\,x-(k-2)x^2\le k(k-1)t/(4(k-2))$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:abebe}]
+For $t=1$: the nonzero spectrum of $L$ equals that of the facet Gram matrix $M=(\langle b_F,b_{F'}\rangle)$, which has diagonal $k$ and off-diagonal entries in $\{0,\pm1\}$, so by Gershgorin $\lambda_1\le k+f-1\le(k-1)f+1$. For $t\ge2$, by Theorem~\ref{thm:split} it suffices that $A(t):=\binom{t+k-1}{k}\ge R(t):=\binom t2+ct$ with $c=\frac{k(k-1)}{4(k-2)}$. At $t=2$, $A=k+1\ge1+2c$ is equivalent to $2(k-2)\ge k-1$. For the step, $A(t+1)-A(t)=\binom{t+k-1}{k-1}$ is at least both $\binom{t+2}2$ and $\binom{k+1}2$, hence at least $\frac14[(t+2)(t+1)+k(k+1)]\ge t+c=R(t+1)-R(t)$, because $t^2-t+2>0$ and $(k+1)(k-2)\ge k-1$.
+\end{proof}
+
+\begin{remark}
+The inequality $A(t)\ge R(t)$ is an equality only at $(k,t)=(3,2)$. Theorem~\ref{thm:split} is not sharp; the slack is at least $0.449$ in all our tests. The analogous route to Lew's conjecture would need $S_t(L)\le S_t(D)+(k-1)t$, which fails already for graphs (the complement of the $7$-cycle, $t=2$).
+\end{remark}
+
+\section{The rank function \texorpdfstring{$g_k$}{g\_k}}\label{sec:rank}
+
+\begin{lemma}\label{lem:shiftrank}
+If $\mathcal Y$ is a shifted family of $k$-sets and $d_1$ is the number of its members containing $1$, then $\rk\{b_F:F\in\mathcal Y\}=d_1$ and $|\mathcal Y|\le g_k(d_1)$.
+\end{lemma}
+
+\begin{proof}
+The $b_F$ with $1\in F$ are independent: the coordinate $F\setminus\{1\}$ appears in no other of them. For $1\notin F$, $\partial\partial(F\cup\{1\})=0$ gives $b_F=\sum_{x\in F}\pm b_{F-x+1}$, and each $F-x+1\in\mathcal Y$ by shiftedness. This proves the rank formula. Let $\mathcal D$ be the members avoiding $1$ and $\mathrm{Lk}=\{G:G\cup\{1\}\in\mathcal Y\}$. If $S\in\mathcal D$ and $x\in S$, then $S-x+1\in\mathcal Y$, so the shadow satisfies $\partial\mathcal D\subseteq\mathrm{Lk}$ and $|\partial\mathcal D|\le d_1$. By Kruskal--Katona $|\mathcal D|\le KK_k(d_1)$, the largest family of $k$-sets with shadow at most $d_1$, and $|\mathcal Y|\le d_1+KK_k(d_1)$. Finally $d+KK_k(d)=g_k(d)$: with the $(k-1)$-cascade $d=\sum_i\binom{a_i}i$, the colex segment of length $m=\sum_i\binom{a_i}{i+1}$ has shadow at most $d$, while by Kruskal--Katona any $m+1$ sets have shadow larger than $d$; so $KK_k(d)=m$, and $d+m=\sum_i\bigl[\binom{a_i}{i}+\binom{a_i}{i+1}\bigr]=g_k(d)$.
+\end{proof}
+
+For $i<j$ the combinatorial shift $S_{ij}$ replaces each $F\in\mathcal Y$ with $j\in F\not\ni i$ by $F-j+i$, unless that set is already in $\mathcal Y$.
+
+\begin{lemma}\label{lem:shiftmono}
+$\rk\{b_F:F\in S_{ij}(\mathcal Y)\}\le\rk\{b_F:F\in\mathcal Y\}$.
+\end{lemma}
+
+\begin{proof}
+Let $\theta$ act on chains (in every dimension) by $\theta e_G=e_G$ if $j\notin G$, $\theta e_G=0$ if $i,j\in G$, and $\theta e_G=s_Ge_{G-j+i}$ otherwise, where $s_G=[G:G-j]\,[G-j+i:G-j]$ is a product of incidence signs. Then $\partial\theta=\theta\partial$: if $i,j\in G$ this is the relation $\partial\partial=0$ on the square below $G$; if $j\in G\not\ni i$ it reduces, face by face, to an identity among the incidence signs of the $3$-cube spanned by $i,j,x$ inside $G\cup\{i\}$, which follows from $\partial\partial=0$ on its square faces. Let $W=\operatorname{span}\{e_F:F\in\mathcal Y\}$ and $\psi_\mu=1+\mu\theta$. Since $\psi_\mu$ commutes with $\partial$, $\dim\partial(\psi_\mu W)=\dim\psi_\mu(\partial W)\le\rk\mathcal Y$ for every $\mu$. For $\mu\notin\{0,-1\}$ and $\varepsilon=1/\mu$, the space $\psi_\mu W$ contains $u_\varepsilon(F)=e_F$ for the members $F$ that the shift does not move and $u_\varepsilon(F)=\varepsilon e_F+s_Fe_{F-j+i}$ for those it moves; at $\varepsilon=0$, $\partial u_0(F)=\pm b_T$ for the members $T$ of $S_{ij}(\mathcal Y)$. Choose $r=\rk S_{ij}(\mathcal Y)$ of these with $\partial u_0$ independent. Their Gram determinant is a polynomial in $\varepsilon$, nonzero at $0$, hence nonzero for all but finitely many $\varepsilon$; for such $\varepsilon$, $r\le\dim\partial(\psi_\mu W)\le\rk\mathcal Y$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:rank}]
+Shifts $S_{ij}$ with $i<j$ strictly decrease $\sum_{F}\sum_{x\in F}x$ unless they fix the family, so finitely many shifts produce a shifted family $\mathcal Y'$ with $|\mathcal Y'|=|\mathcal Y|$ and, by Lemma~\ref{lem:shiftmono}, $\rk\mathcal Y'\le\rk\mathcal Y$. Lemma~\ref{lem:shiftrank} gives $|\mathcal Y|\le g_k(\rk\mathcal Y')\le g_k(\rk\mathcal Y)$. For equality at rank $t$, let $\mathcal D$ be a family of $k$-sets with $KK_k(t)$ members and shadow of size at most $t$ on vertices $\neq v$, let $\mathcal L\supseteq\partial\mathcal D$ consist of $t$ such $(k-1)$-sets, and take $v*\mathcal L\cup\mathcal D$: the cone part has rank $t$ and each $b_F$, $F\in\mathcal D$, lies in its span, so it has $t+KK_k(t)=g_k(t)$ members and rank $t$. (Exterior algebraic shifting \cite{Kal02,BK88} gives another proof.)
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:B}}\label{sec:B}
+
+\emph{(c), unions and cones.} Always $S_t\le\tr L=kf$, so $S_t-(k-1)f\le f$. If $t\ge r=\rk L$, then $f\le g_k(r)\le g_k(t)$ by Theorem~\ref{thm:rank}. If $f\le g_k(t)$ there is nothing to prove. If all facets contain $v$, then $X=v*Y$ and $\partial_X^{\!\top}\partial_X=I+\partial_Y^{\!\top}\partial_Y$, so $S_t(X)\le t+(k-1)f$, and $t\le g_k(t)$. If $X,X'$ share no $(k-1)$-face then $L(X\cup X')=L(X)\oplus L(X')$, and superadditivity of $g_k$, which follows from Theorem~\ref{thm:rank} applied to vertex-disjoint unions, gives the claim.
+
+\emph{(b).} Let $t<f$. The facet Gram matrix is $M=kI+A$ with $A$ symmetric, zero diagonal, entries in $\{0,\pm1\}$, so $\tr A=0$ and $\tr A^2\le f(f-1)$. If $\mu_1+\dots+\mu_t=\sigma$, the other $f-t$ eigenvalues of $A$ sum to $-\sigma$, and Cauchy--Schwarz gives $\tr A^2\ge\sigma^2f/(t(f-t))$. Hence
+\[
+  S_t-(k-1)f\le h_t(f):=kt-(k-1)f+\sqrt{t(f-t)(f-1)},
+\]
+a concave function of $f\ge t$. By (c) we may assume $f\ge g_k(t)+1$. For $t\le k-1$ the cascade gives $g_k(t)=t$, and $h_t(t+1)=2t-k+1\le t$, $h_t'(t+1)=\frac{t+1}2-(k-1)\le0$. For $t=k$, $g_k(k)=k+1$, and $h_k(k+2)=2-k+\sqrt{2k(k+1)}\le k+1$ because $2k^2-6k+1\ge0$, while $h_k'(k+2)\le0$ because $7k^3-14k^2-17k+8\ge0$ for $k\ge3$. Concavity finishes the proof. The same computation, carried out exactly for each $(k,t)$, gives Table~\ref{tab:T}.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{c|ccccccccccccc}
+$k$ & 3&4&5&6&7&8&9&10&11&12&13&14&15\\\hline
+$T(k)$ & 4&7&8&9&10&11&12&14&15&17&18&20&21
+\end{tabular}
+\caption{Conjecture~\ref{conj:B} holds for all $t\le T(k)$ (for $k\le7$ including case (d); computer-assisted: finitely many explicit inequalities, see the paragraph after the proof of (e)).}\label{tab:T}
+\end{table}
+
+\emph{(e).} Write $\bar e=2e/f$, so $\tr A^2=\bar ef$ and, for $t<f$ and $x=f-t$, the bound above reads $S_t-(k-1)f\le\varphi(x):=t-(k-1)x+\sqrt{\bar e\,t\,x}$, concave in $x$ with maximizer $x^*=\bar et/(4(k-1)^2)$.
+
+\begin{lemma}\label{lem:KKlow}
+For $t\ge k$, $KK_k(t)\ge(t-k+2)/k$.
+\end{lemma}
+
+\begin{proof}
+With the cascade $t=\sum_i\binom{a_i}i$, $KK_k(t)=\sum_i\binom{a_i}{i+1}$, and $\binom{a}{i+1}\ge\frac1k\binom ai$ when $a\ge i+1$. The terms with $a_i=i$ are trailing, contribute $1$ to $t$ and $0$ to $KK_k$, and number at most $k-2$, because $t\ge k$ forces $a_{k-1}\ge k$.
+\end{proof}
+
+Let $y=KK_k(t)+1$. If $\bar e\le(ky-1)^2/(ty)$ then Conjecture~\ref{conj:B} holds at $t$: we may assume $f\ge g_k(t)+1$, so $x\ge y\ge x^*$ (as $\bar e\le k^2y/t\le4(k-1)^2y/t$), and $\varphi(x)\le\varphi(y)\le t-(k-1)y+(ky-1)=g_k(t)$. If $e\le kf/2$ then $\bar e\le k$, and for $t\ge k$ Lemma~\ref{lem:KKlow} gives $ky\ge t+2$, hence $(ky-1)^2/(ty)\ge k(ky-2)/t\ge k$; for $t\le k$ use (b). For a pseudomanifold $2e=\sum_Gd_G(d_G-1)\le\sum_Gd_G=kf$.
+
+\emph{Table~\ref{tab:T}.} Two further facts sharpen (b). First, if a vertex $v$ lies in $d_v$ facets, then $S_t-(k-1)f\le t+(f-d_v)$: the facets through $v$ form a cone $v*Y$ with $S_t(v*Y)\le t+S_t(Y)\le t+(k-1)d_v$, the remaining $f-d_v$ facets $R$ have $S_t(R)\le\tr L(R)=k(f-d_v)$, and $S_t(X)\le S_t(v*Y)+S_t(R)$ by Ky Fan. So we may assume $d_v\le f-KK_k(t)-1$ for all $v$, hence every $(k-1)$-face has degree at most $f-KK_k(t)-1$. Second (book peeling), if $G_0$ is a $(k-1)$-face of largest degree $d$, a facet not containing $G_0$ shares a $(k-1)$-face with at most two facets containing $G_0$, so $2e\le d(d-1)+4(f-d)+2e(R)$ with $R$ the facets not containing $G_0$; iterating gives an explicit bound $E(f,d)$ on $\tr A^2=2e$. Inserting $\min\bigl(f(f-1),E(f,f-KK_k(t)-1)\bigr)$ for $\tr A^2$ in the Gram bound and inducting on $f$ (face-disjoint components and cones being already covered), Conjecture~\ref{conj:B} at $t$ reduces to finitely many explicit numerical inequalities, one for each $f$ up to the stationary point of the concave bound. Checking them exactly gives Table~\ref{tab:T}; in every case the first $t$ that fails does so at $f=g_k(t)+1$. For $k=3$ the second-moment method alone stops at $t=4$, where $f=6,7,8$ remain; these are settled by enumeration in case (d).
+
+\emph{(a).} Let $\cF$ be shifted. By Duval--Reiner \cite{DR02} the nonzero spectrum of $L$ is the conjugate of the vertex-degree sequence $(d_v)$, so $S_t=\sum_v\min(d_v,t)$ and $S_t-(k-1)f=\Phi(\cF):=f-\sum_v(d_v-t)_+$. Only the inequality $S_t\le\sum_v\min(d_v,t)$ is used below. It has a short direct proof by induction on the vertex set: with $m$ the least vertex, $\mathcal D$ the members avoiding $m$, $\mathrm{Lk}$ its link, $C$ the matrix with columns $b_{G\cup m}$ ($G\in\mathrm{Lk}$), $P$ the coordinate projection onto $\mathrm{Lk}$ and $B$ the boundary matrix of $\mathrm{Lk}$, one has $L(\cF)=C(P+L(\mathcal D))C^{\!\top}$ and $C^{\!\top}C=P+B^{\!\top}B$, so $L(\cF)$ and $P+L(\mathcal D)+B^{\!\top}B$ have the same nonzero spectrum, and $L(\mathcal D)B^{\!\top}B=0$ by $\partial\partial=0$; the degrees satisfy $d_v(\cF)=d_v(\mathcal D)+d_v(\mathrm{Lk})$ for $v\ne m$ and $d_m=|\mathrm{Lk}|$. Degrees are non-increasing in the vertex label, so the vertices with $d_v>t$ (``high'') form an initial segment $[h]$.
+
+\emph{Pruning.} If a Gale-maximal member $S$ of $\cF$ contains a high vertex, then $\cF-S$ is shifted and $\Phi$ changes by $-1+|\{u\in S:d_u>t\}|\ge0$. Repeating, we reach a shifted $\cF^*$ with $\Phi(\cF^*)\ge\Phi(\cF)$ in which no maximal set contains a high vertex.
+
+\emph{Nothing is high in $\cF^*$.} Suppose the high vertices of $\cF^*$ are $[h]$, $h\ge1$. Take a maximal $S\in\cF^*$; it avoids $[h]$, so $w=h+1\le n$. Map each $T\in\cF^*$ containing $1$ to $T$ if $w\in T$ and to $T'=T-1+w$ otherwise. Write $T=\{1\}\cup J\cup U$ with $J\subseteq[2,h]$, $U\subseteq[h+2,n]$, and choose a maximal $S\ge T$; then $S\subseteq[w,n]$. Comparing coordinatewise, the $|J|$ smallest entries of $T'$ are at most $h<\min S$, the next entry $w$ is at most every element of $S$, and the entries of $U$ sit where they sat in $T\le S$. So $T'\le S$ and $T'\in\cF^*$. The map is injective (images of the two kinds are distinguished by containing $1$), so $d_w\ge d_1>t$, a contradiction.
+
+\emph{Kruskal--Katona.} Now $\Phi(\cF^*)=|\cF^*|$ and $d_1\le t$. As in Lemma~\ref{lem:shiftrank}, $|\cF^*|\le d_1+KK_k(d_1)=g_k(d_1)\le g_k(t)$. \qed
+
+\begin{remark}\label{rem:sharp}
+Equality in Conjecture~\ref{conj:B} holds for every $t$ once $n$ is large: take $\{1\}*\mathcal C_1\cup\mathcal C_2$, where $\mathcal C_1$ is the first $t$ colex $(k-1)$-sets and $\mathcal C_2$ the first $KK_k(t)$ colex $k$-sets on $\{2,3,\dots\}$; it is shifted with $\Phi=g_k(t)$. Combinatorial shifting does not reduce the general case to (a): it can decrease $S_t$ (for $k=3$, $n=6$, the shift $S_{0,4}$ of $\{012,013,015,024,034,045,124,234,235,245,345\}$ lowers some $S_t$ by $0.63$).
+\end{remark}
+
+\section{Complement duality and Lew's conjecture}\label{sec:dual}
+
+Fix $N\ge k\ge2$, let $\Omega=\binom{[N]}k$, $T=\binom{N-1}{k-1}$, and for $X\subseteq\Omega$ write $X^c=\Omega\setminus X$, $f^c=|X^c|$. All Laplacians act on $\R^{\binom{[N]}{k-1}}$.
+
+\begin{theorem}[duality]\label{thm:dual}
+For $t+u=T$, $S_t(X)=kf-uN+S_u(X^c)$.
+\end{theorem}
+
+\begin{proof}
+For the complete family, $\partial_k\partial_k^{\!\top}+\partial_{k-1}^{\!\top}\partial_{k-1}=NI$ on $(k-1)$-chains, and the two summands have orthogonal ranges, so $L(\Omega)=N\Pi$ with $\Pi$ the projection onto $Z=\operatorname{im}\partial_k$, $\dim Z=T$. Then $L(X)+L(X^c)=N\Pi$, both vanish on $Z^\perp$, and on $Z$ the $t$ largest eigenvalues of $L(X)$ are $N$ minus the $t$ smallest of $L(X^c)|_Z$. So $S_t(X)=tN-kf^c+S_u(X^c)$, and $tN-kf^c=kf-uN$ because $NT=k\binom Nk$.
+\end{proof}
+
+Put $\ell_N(u)=uN-\binom Nk+g_k(T-u)$. By Theorem~\ref{thm:dual}, $S_t(X)-(k-1)f-g_k(t)=S_u(X^c)-f^c-\ell_N(u)$: Conjecture~\ref{conj:B} on $N$ vertices is \emph{equivalent} to $S_u(Y)\le f(Y)+\ell_N(u)$ for all $Y\subseteq\Omega$, $u\le T$.
+
+\begin{lemma}\label{lem:ell}
+$\ell_N(u)=\binom u2+(k-1)u$ for $0\le u\le N-k+1$, and $\ell_N(u)\le\binom u2+(k-1)u$ for all $u\le T$.
+\end{lemma}
+
+\begin{proof}
+By the hockey-stick identity $T-u=\sum_{i=2}^{k-1}\binom{N-k-1+i}{i}+\binom{N-k+1-u}1$ is a $(k-1)$-cascade, so $\binom Nk-g_k(T-u)=\binom{N-k+2}2-\binom{N-k+2-u}2=u(N-k+2)-\binom{u+1}2$, which gives the first claim. For the second, the complement $Y$ of the colex segment of length $g_k(T-u)$ attains $S_u(Y)=f(Y)+\ell_N(u)$ (the segment has rank $T-u$ and excess $g_k(T-u)$); $Y$ is shifted for the reversed vertex order, so Corollary~\ref{cor:lewshift} below, whose proof only uses $u\le N-k+1$ through the first claim and otherwise only Theorem~\ref{thm:B}(a), bounds it by Lew's right-hand side.
+\end{proof}
+
+\begin{corollary}\label{cor:BLew}
+Conjecture~\ref{conj:B} implies Lew's conjecture $S_u\le f+\binom u2+(k-1)u$. More precisely, Lew's inequality for $Y$ at $u$ follows from Conjecture~\ref{conj:B} for the complement of $Y$ in $\binom{[N]}k$ at $t=T-u$, for any $N\ge\max(n,u+k-1)$.
+\end{corollary}
+
+\begin{corollary}\label{cor:lewshift}
+Lew's conjecture holds for every shifted complex and every $u$.
+\end{corollary}
+
+\begin{proof}
+A shifted family is an order ideal of the Gale order on $\binom{[N]}k$; its complement is an order ideal for the reversed order, hence satisfies Conjecture~\ref{conj:B} by Theorem~\ref{thm:B}(a). Apply Corollary~\ref{cor:BLew} with $N\ge n+u$, where $u\le N-k+1$ and Lemma~\ref{lem:ell} is an identity.
+\end{proof}
+
+For $k=2$ the duality is the classical self-duality of Brouwer's conjecture under complementation. For $k\ge3$ it exchanges the top range of Conjecture~\ref{conj:B} with Lew's conjecture. Combined with the results above it also gives Conjecture~\ref{conj:B} for complexes \emph{close to} the complete skeleton; for instance at $t=T-1$ for every $X$, since Lew's inequality holds at $u=1$.
+
+\begin{theorem}[Lew's conjecture, further cases]\label{thm:lewcases}
+Lew's conjecture holds for: \textup{(i)} every $2$-dimensional complex with $e\le3f/2$ and every $3$-dimensional complex with $e\le2f$, in particular all pseudomanifolds of dimension $2$ and $3$ (for $f\le7$ by exhaustive computation); \textup{(ii)} every coherently orientable pseudomanifold at $t\le4$, in every dimension, and hence at every $t$ in dimension at most $7$.
+\end{theorem}
+
+\begin{proof}
+(i) With $\bar e=2e/f$ the Gram bound gives $S_t\le kt+\sqrt{\bar e\,t(f-t)}$; for $x=f-t\ge1$, $x+\binom t2\ge\sqrt{2t(t-1)x}$, so Lew holds whenever $\bar e\le2(t-1)$. This covers $t\ge3$ (resp.\ $t\ge3$) since $\bar e\le3$ (resp.\ $4$). At $t=2$ it suffices that $2\bar ex\le(x+1)^2$, true for $f\ge6$ (resp.\ $f\ge8$); smaller $f$ were checked exactly over all families, which suffices because Lew's inequality is preserved by unions without common $(k-1)$-faces. (ii) With $D=\diag(\varepsilon_F)$ for a coherent orientation, $DMD=kI-A_\Gamma$ with $A_\Gamma$ the adjacency matrix of the dual graph. For $t<f$, $S_t=kt+S$ with $S$ minus the sum of the $t$ smallest eigenvalues of $A_\Gamma$; the Perron eigenvalue $\mu_1\ge E/f$ ($E=2e$) is not among them, so $S^2\le t(E-E^2/f^2)\le tf^2/4$, and $\sqrt t\,f/2\le f-t+\binom t2$ for $t=3,4$ and for $t=2$, $f\ge4$; the cases $f\le3$ are immediate, and $t\ge1+k/2$ is covered by (i)'s argument with $\bar e\le k$.
+\end{proof}
+
+A positive answer to the following would give Lew's conjecture for all orientable pseudomanifolds: \emph{is the sum of the $t$ smallest adjacency eigenvalues of every graph on $f$ vertices at least $-(f-t+\binom t2)$?} It holds for $t\le4$ and for all graphs on at most $7$ vertices.
+
+\section{An approximate form of Conjecture~\ref{conj:B}}\label{sec:approxB}
+
+\begin{lemma}\label{lem:wg}
+For every family, $t\ge1$ and $d>0$, $S_t\le t\max_F\sum_{G\subset F}\min(d_G,d)+\sum_G(d_G-d)_+$. Hence $S_t$ is at most the sum of the $kt$ largest $(k-1)$-face degrees \cite[Thm.~1.6]{Lew25}.
+\end{lemma}
+
+\begin{proof}
+Write $M=\sum_Gc_Gc_G^{\!\top}$ with $c_G$ the row of $\partial$ at $G$, and $M_w=\sum_G\min(1,d/d_G)c_Gc_G^{\!\top}$. Then $M-M_w\succeq0$ has trace $\sum_G(d_G-d)_+$, and by Gershgorin $\lambda_1(M_w)\le\max_F\sum_{G\subset F}\min(d_G,d)$; apply Ky Fan. For the consequence take $d$ the $kt$-th largest degree.
+\end{proof}
+
+\begin{theorem}\label{thm:approxB}
+For every pure complex and every $t$, $S_t-(k-1)f\le KK_k(kt)=g_k(kt)-kt$. In particular $S_t-(k-1)f\le(k^{k/(k-1)}+o(1))\,g_k(t)$ as $t\to\infty$, so Conjecture~\ref{conj:B} holds up to a constant factor depending only on $k$.
+\end{theorem}
+
+\begin{proof}
+Let $\mathcal T$ be the $kt$ faces of largest degree and $j_F=|\{G\subset F:G\in\mathcal T\}|$. By Lemma~\ref{lem:wg}, $S_t\le\sum_Fj_F$, so the excess is at most $\sum_F(j_F-(k-1))\le|\{F:j_F=k\}|$; these facets have shadow inside $\mathcal T$, so there are at most $KK_k(kt)$ of them.
+\end{proof}
+

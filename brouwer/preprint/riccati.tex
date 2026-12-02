@@ -1,0 +1,127 @@
+\section{Tools}
+
+All matrices are real. Eigenvalues of a symmetric matrix $X$ are listed as $\lambda_1(X)\ge\lambda_2(X)\ge\cdots$. $\one$ is an all-ones vector, $J$ an all-ones matrix, and inequalities between matrices or vectors are entrywise.
+
+\begin{lemma}[Courant--Fischer]\label{lem:cf}
+If $X$ is symmetric of order $n$ and $U$ is a subspace of dimension $r$, then $\lambda_r(X)\ge\min_{0\ne u\in U}\frac{u^\top Xu}{u^\top u}$ and $\lambda_{n-r+1}(X)\le\max_{0\ne u\in U}\frac{u^\top Xu}{u^\top u}$.
+\end{lemma}
+
+\begin{lemma}[Gershgorin, column form]\label{lem:gersh}
+Every eigenvalue of a square matrix $T$ lies in some disc $\{z:|z-T_{jj}|\le\sum_{i\ne j}|T_{ij}|\}$.
+\end{lemma}
+
+\begin{lemma}[Brauer \cite{Brauer52}]\label{lem:brauer}
+Let $Bv=\mu v$ with $v\neq 0$, and let $w$ be any vector. Then the characteristic polynomial of $B+vw^\top$ is obtained from that of $B$ by replacing the root $\mu$ by $\mu+w^\top v$. Spectra are multisets.
+\end{lemma}
+
+\begin{proof}
+Complete $v$ to a basis $v,x_2,\dots,x_n$ in which $B$ is block upper triangular with first column $\mu e_1$. In this basis $vw^\top$ is nonzero only in its first row, so $B+vw^\top$ is block upper triangular with $(1,1)$ entry $\mu+w^\top v$ and the same lower-right block as $B$.
+\end{proof}
+
+\section{Proof of Theorem \ref{thm:main}}\label{sec:proof}
+
+Fix the data of Theorem~\ref{thm:main} and write
+\[
+  \Abar=J_{N\times M}-A\ \ (\text{so }\Abar\in[0,1]^{N\times M}),\qquad d=A\one_M,\qquad f=A^{\!\top}\one_N .
+\]
+Thus $D_1=\diag(d)$, $D_2=\diag(f)$, $0\le f_j\le N$, and $\Abar^{\!\top}\one_N=N\one_M-f$. If $M=0$ then $\spec L=\{N^{(N-1)},0\}$ and both sides of the theorem vanish, so assume $M\ge1$.
+
+\begin{lemma}[Bai {\cite[Prop.~5]{Bai11}}, weighted]\label{lem:interlace}
+$\lambda_{N-1}(L)\ge N\ge\lambda_{N+1}(L)$ (the first inequality is vacuous for $N=1$).
+\end{lemma}
+
+\begin{proof}
+On $U_1=\{(u,0):u\perp\one_N\}$, which has dimension $N-1$, the Rayleigh quotient of $L$ is $N+\sum_i d_iu_i^2/|u|^2\ge N$. On $U_2=\{(0,z)\}$, which has dimension $M$, it is $\sum_j f_jz_j^2/|z|^2\le N$. Apply Lemma~\ref{lem:cf}.
+\end{proof}
+
+\subsection{The Riccati equation}
+Consider the NARE, for an unknown $X\in\R^{M\times N}$,
+\begin{equation}\label{eq:R}
+  XD_1+(NI-D_2)X-X\Abar X=A^{\!\top}.\tag{R}
+\end{equation}
+Equivalently $X(NI+D_1)=A^{\!\top}+D_2X+X\Abar X$. In Guo's notation \cite{Guo01}, \eqref{eq:R} is the NARE attached to
+\[
+  \mathcal K=\begin{pmatrix}D_1&-\Abar\\-A^{\!\top}&NI-D_2\end{pmatrix},
+\]
+which is a $Z$-matrix with $\one^\top\mathcal K=(d-A\one,\ N\one-f-\Abar^{\!\top}\one)^\top=0$. Hence $\mathcal K$ is a singular $M$-matrix. We use only the elementary consequences derived below.
+
+\begin{lemma}\label{lem:iter}
+Define $X_0=0$ and $X_{k+1}=\bigl(A^{\!\top}+D_2X_k+X_k\Abar X_k\bigr)(NI+D_1)^{-1}$. Then $0\le X_k\le X_{k+1}$ and $X_k^{\!\top}\one_M\le\one_N$ for all $k$. In particular $0\le X_k\le1$ entrywise. Consequently $X_k\to X$ where $X\ge0$ solves \eqref{eq:R} and $\sigma:=X^{\!\top}\one_M\le\one_N$.
+\end{lemma}
+
+\begin{proof}
+The map $\Phi(Y)=(A^{\!\top}+D_2Y+Y\Abar Y)(NI+D_1)^{-1}$ has nonnegative coefficients, so it is monotone on $\{Y\ge0\}$. Since $X_1=\Phi(0)\ge0=X_0$, induction gives $X_k\le X_{k+1}$. For the column sums, let $\sigma_k=X_k^{\!\top}\one$ and suppose $\sigma_k\le\one$. Then $\sigma_k^\top\Abar\le\one^\top\Abar=(N\one-f)^\top$, and since $X_k\ge0$,
+\[
+  \sigma_{k+1}^\top(NI+D_1)=d^\top+f^\top X_k+\sigma_k^\top\Abar X_k\le d^\top+f^\top X_k+(N\one-f)^\top X_k=d^\top+N\sigma_k^\top\le(d+N\one)^\top .
+\]
+Dividing coordinatewise by $N+d_i$ gives $\sigma_{k+1}\le\one$. The sequence is entrywise nondecreasing and bounded by $1$, so it converges. The limit is a fixed point of the continuous map $\Phi$, which is \eqref{eq:R}.
+\end{proof}
+
+From now on $X$ denotes the solution of Lemma~\ref{lem:iter}. Put
+\[
+  T=NI-D_2-X\Abar\in\R^{M\times M},\qquad R=D_1-\Abar X\in\R^{N\times N}.
+\]
+
+\begin{lemma}\label{lem:T}
+Every eigenvalue of $T$ has nonnegative real part.
+\end{lemma}
+
+\begin{proof}
+The off-diagonal entries of $T$ are $-(X\Abar)_{jj'}\le0$. Its column sums are
+\[
+  \one^\top T=(N\one-f)^\top-\sigma^\top\Abar\ \ge\ (N\one-f)^\top-\one^\top\Abar=0 .
+\]
+Hence $T_{jj}\ge\sum_{i\neq j}|T_{ij}|\ge0$ for each $j$. By Lemma~\ref{lem:gersh} every eigenvalue $z$ satisfies $|z-T_{jj}|\le T_{jj}$ for some $j$, so $\operatorname{Re}z\ge0$.
+\end{proof}
+
+\subsection{The Hamiltonian-type matrix}
+Let
+\[
+  \Hc=\begin{pmatrix}D_1&-\Abar\\A^{\!\top}&D_2-NI\end{pmatrix},\qquad
+  Q=\begin{pmatrix}I_N&0\\X&I_M\end{pmatrix}.
+\]
+
+\begin{lemma}\label{lem:block}
+$Q^{-1}\Hc Q=\begin{pmatrix}R&-\Abar\\0&-T\end{pmatrix}$. Hence $\spec\Hc=\spec R\uplus\spec(-T)$.
+\end{lemma}
+
+\begin{proof}
+$\Hc Q=\begin{pmatrix}D_1-\Abar X&-\Abar\\A^{\!\top}+(D_2-NI)X&D_2-NI\end{pmatrix}$ and $Q^{-1}=\begin{pmatrix}I&0\\-X&I\end{pmatrix}$. The lower-left block of $Q^{-1}\Hc Q$ is $A^{\!\top}-(NI-D_2)X-XD_1+X\Abar X$, which vanishes by \eqref{eq:R}. The lower-right block is $D_2-NI+X\Abar=-T$.
+\end{proof}
+
+\begin{lemma}\label{lem:brauerH}
+$\spec\Hc$ is obtained from $\spec(L-NI)$ by replacing one copy of $-N$ by $0$. In particular $\spec\Hc\subset\R$.
+\end{lemma}
+
+\begin{proof}
+Let $\Sigma=\diag(I_N,-I_M)$ and $B=\Sigma(L-NI)\Sigma=\begin{pmatrix}D_1-J&A\\A^{\!\top}&D_2-NI\end{pmatrix}$, which is symmetric and has the same spectrum as $L-NI$. With $e=(\one_N;0)$ and $g=\Sigma\one=(\one_N;-\one_M)$, a direct check gives $\Hc=B+eg^\top$, hence $\Hc^{\!\top}=B+ge^\top$. Since $L\one=0$, $Bg=\Sigma(L-NI)\one=-Ng$. Lemma~\ref{lem:brauer} applied to $\Hc^\top$, with $v=g$, $\mu=-N$ and $w=e$, replaces the root $-N$ by $-N+e^\top g=0$. Finally $\spec\Hc=\spec\Hc^{\!\top}$.
+\end{proof}
+
+\subsection{Conclusion of the proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Write $\lambda_i=\lambda_i(L)$. We treat three cases.
+
+\emph{Case $\lambda_N>N$.} By the case hypothesis and Lemma~\ref{lem:interlace}, $\lambda_1,\dots,\lambda_N>N\ge\lambda_{N+1}$. By Lemma~\ref{lem:brauerH}, the positive eigenvalues of $\Hc$, counted with multiplicity, are exactly $\lambda_1-N,\dots,\lambda_N-N$, and all other eigenvalues of $\Hc$ are $\le0$. By Lemma~\ref{lem:block}, $\spec(-T)\subset\spec\Hc$, which is real by Lemma~\ref{lem:brauerH}; with Lemma~\ref{lem:T}, $\spec(-T)$ is real and nonpositive. Lemma~\ref{lem:block} therefore puts all $N$ positive eigenvalues of $\Hc$ in $\spec R$, which has exactly $N$ elements. Hence
+\[
+  \sum_i(\lambda_i-N)_+=\sum_{i\le N}(\lambda_i-N)=\tr R=\tr D_1-\tr(\Abar X)=E-\tr(\Abar X)\le E,
+\]
+because $\Abar,X\ge0$.
+
+\emph{Case $\lambda_N<N$.} Let $\bar L=nI-J-L$. Its blocks are
+\[
+  \bar L=\begin{pmatrix}MI-D_1&-\Abar\\-\Abar^{\!\top}&K_M+(NI-D_2)\end{pmatrix},
+\]
+and $MI-D_1=\diag(\Abar\one)$, $NI-D_2=\diag(\Abar^{\!\top}\one)$. So, after swapping the two vertex blocks, $\bar L$ is the matrix of Theorem~\ref{thm:main} for clique size $M$, independent-set size $N$, and weights $\Abar^{\!\top}\in[0,1]^{M\times N}$, with total weight $NM-E$. In particular $\bar L$ is positive semidefinite (it is the Laplacian of the complementary weights). Since $L$ and $J$ commute and $L\one=0$, the spectrum of $\bar L$ is $\{n-\lambda_i:1\le i\le n-1\}\cup\{0\}$, so $\lambda_M(\bar L)=n-\lambda_N>M$. The first case applied to $\bar L$ gives
+\[
+  \sum_{i\le M}\bigl(\lambda_i(\bar L)-M\bigr)=\sum_{j=N}^{n-1}(n-\lambda_j)-M^2=NM-\sum_{j\ge N}\lambda_j\ \le\ NM-E,
+\]
+that is, $\sum_{j\ge N}\lambda_j\ge E$. Since $\tr L=N(N-1)+2E$, this gives $\sum_{i\le N-1}\lambda_i\le N(N-1)+E$. Because $\lambda_{N-1}\ge N>\lambda_N$, the left side minus $N(N-1)$ is exactly $\sum_i(\lambda_i-N)_+$.
+
+\emph{Case $\lambda_N=N$.} The function $p(A)=\det(L_A-NI)$ is a polynomial in the entries of $A$. It does not vanish identically on $[0,1]^{N\times M}$. For $A=tJ$ with $0<t<1$ and $t\ne N/n$, the spectrum of $L_A$ consists of $N+tM$ on $\one_N^\perp\oplus0$, $tN$ on $0\oplus\one_M^\perp$, and $tn$ and $0$ on $\operatorname{span}\{(\one_N;0),(0;\one_M)\}$, and none of these equals $N$. (This uses $M\ge1$.) A nonzero polynomial cannot vanish on a nonempty open set, so $\{p\ne0\}$, and hence the set where $\lambda_N(L_A)\ne N$, is dense in the cube. On that set the theorem holds by the first two cases. Both sides of the inequality are continuous in $A$, since ordered eigenvalues of symmetric matrices are continuous (for instance by Weyl's inequality). Hence the theorem holds on the whole cube.
+\end{proof}
+
+\begin{remark}
+In the first case the proof gives the identity $\sum_i(\lambda_i-N)_+=E-\tr(\Abar X)$, so the deficit in \eqref{eq:S} is $\tr(\Abar X)$. Numerically, $R=D_1-\Abar X$ is also an $M$-matrix (spectrum in the closed right half-plane) in every case we tested, including $\lambda_N\le N$. If true in general, the first-case argument would apply in every case (zero eigenvalues of $\Hc$ may then split between $R$ and $-T$, but contribute $0$ to $\tr R$) and the complement and continuity steps would be unnecessary. This would be the singular, possibly reducible, analogue of the statement in \cite{Guo01} that both diagonal blocks of the Wiener--Hopf factorization are $M$-matrices. We have not proved it.
+\end{remark}
+

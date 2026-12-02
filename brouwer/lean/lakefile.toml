@@ -1,0 +1,18 @@
+name = "BrouwerLean"
+version = "0.1.0"
+defaultTargets = ["BrouwerLean"]
+
+[leanOptions]
+pp.unicode.fun = true
+relaxedAutoImplicit = false
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.37.0-rc1"
+
+[[lean_lib]]
+name = "BrouwerLean"
+srcDir = "."
+roots = ["Abebe", "ApproxAsymp", "ApproxB", "Cascade", "CertB34", "CertB46", "CertB57", "CertB68", "CertBits", "CertBridge", "CertComplete", "CertCompleteB", "CertDefs", "CertL3", "CertL4", "CertMB47", "CertMB47D10_0", "CertMB47D11_0", "CertMB47D12_0", "CertMB47D2_0", "CertMB47D3_0", "CertMB47D4_0", "CertMB47D5_0", "CertMB47D6_0", "CertMB47D7_0", "CertMB47D8_0", "CertMB47D8_1", "CertMB47D9_0", "CertMB47L10_0", "CertMB47L11_0", "CertMB47L12_0", "CertMB47L2_0", "CertMB47L3_0", "CertMB47L4_0", "CertMB47L5_0", "CertMB47L6_0", "CertMB47L7_0", "CertMB47L8_0", "CertMB47L8_1", "CertMB47L9_0", "CertMB47T", "CertMB47W", "CertMB69", "CertMB69D10_0", "CertMB69D11_0", "CertMB69D12_0", "CertMB69D2_0", "CertMB69D3_0", "CertMB69D4_0", "CertMB69D5_0", "CertMB69D6_0", "CertMB69D7_0", "CertMB69D7_1", "CertMB69D8_0", "CertMB69D8_1", "CertMB69D8_10", "CertMB69D8_11", "CertMB69D8_12", "CertMB69D8_13", "CertMB69D8_14", "CertMB69D8_15", "CertMB69D8_2", "CertMB69D8_3", "CertMB69D8_4", "CertMB69D8_5", "CertMB69D8_6", "CertMB69D8_7", "CertMB69D8_8", "CertMB69D8_9", "CertMB69D9_0", "CertMB69D9_1", "CertMB69D9_2", "CertMB69D9_3", "CertMB69L10_0", "CertMB69L11_0", "CertMB69L12_0", "CertMB69L2_0", "CertMB69L3_0", "CertMB69L4_0", "CertMB69L5_0", "CertMB69L6_0", "CertMB69L7_0", "CertMB69L7_1", "CertMB69L8_0", "CertMB69L8_1", "CertMB69L8_10", "CertMB69L8_11", "CertMB69L8_12", "CertMB69L8_13", "CertMB69L8_14", "CertMB69L8_15", "CertMB69L8_2", "CertMB69L8_3", "CertMB69L8_4", "CertMB69L8_5", "CertMB69L8_6", "CertMB69L8_7", "CertMB69L8_8", "CertMB69L8_9", "CertMB69L9_0", "CertMB69L9_1", "CertMB69L9_2", "CertMB69L9_3", "CertMB69T", "CertMB69W", "CertMB710", "CertMB710D10_0", "CertMB710D11_0", "CertMB710D12_0", "CertMB710D2_0", "CertMB710D3_0", "CertMB710D4_0", "CertMB710D5_0", "CertMB710D6_0", "CertMB710D7_0", "CertMB710D7_1", "CertMB710D8_0", "CertMB710D8_1", "CertMB710D8_2", "CertMB710D8_3", "CertMB710D9_0", "CertMB710L10_0", "CertMB710L11_0", "CertMB710L12_0", "CertMB710L2_0", "CertMB710L3_0", "CertMB710L4_0", "CertMB710L5_0", "CertMB710L6_0", "CertMB710L7_0", "CertMB710L7_1", "CertMB710L8_0", "CertMB710L8_1", "CertMB710L8_2", "CertMB710L8_3", "CertMB710L9_0", "CertMB710T", "CertMB710W", "CertMain", "CertSpectral", "ConjB", "ConjBTable", "ConjC", "Duality", "DuvalReiner", "Equality", "GMB", "GraphEqExtra", "GraphEqSpec", "GraphEqSplit", "GraphEqThreshold", "Lew", "LewExtra", "LewH", "LewShifted", "Main", "Paley", "PaleyUpper", "ProjectionBound", "RankForm", "RankSharp", "RankShift", "Riccati", "ShiftRank", "Shifted", "SplitCase1", "SplitCase2", "Unconditional", "WeightedBrouwer", "WeightedGMB"]

@@ -1,0 +1,49 @@
+\section{\texorpdfstring{$H$}{H}-free graphs and refinements}\label{sec:hfree}
+Write $\varepsilon_k(G)=S_k(L_G)-m$. Lew \cite[Conj.~7.1]{Lew26} conjectured $\varepsilon_k(G)\le\operatorname{ex}(k+1;H)$ for every $H$-free graph $G$, which would be attained by an extremal graph on $k+1$ vertices plus isolated vertices. This is false.
+
+\begin{proposition}\label{prop:lew}
+Let $\delta(H)\ge2$. If $k\le|V(H)|-2$, Lew's inequality holds (it is Brouwer's). If $k\ge|V(H)|-1$, it fails: for every $D\ge1$ there is an $H$-free graph with $\varepsilon_k\ge k+\operatorname{ex}(k;H)\frac{D-1}{D+1}$, and $k+\operatorname{ex}(k;H)>\operatorname{ex}(k+1;H)$. The smallest instance is $H=K_3$, $k=2$, $G=P_4$, with $\varepsilon_2=1+\sqrt2>2$.
+\end{proposition}
+
+\begin{proof}
+If $|V(H)|\ge k+2$ then $K_{k+1}$ is $H$-free and $\operatorname{ex}(k+1;H)=\binom{k+1}2$. Otherwise, deleting a vertex of an extremal graph on $k+1$ vertices gives $\operatorname{ex}(k+1;H)\le\operatorname{ex}(k;H)+k$, with equality only for $K_{k+1}\supseteq H$; so $\operatorname{ex}(k+1;H)\le\operatorname{ex}(k;H)+k-1$. Let $F$ be extremal $H$-free on hubs $h_1,\dots,h_k$ and attach $D$ pendant leaves to each hub; the result is $H$-free since $\delta(H)\ge2$, and has $m=kD+e(F)$. The vectors $x_h=e_h-\one_{L(h)}/D$ ($L(h)$ the leaves of $h$) are orthogonal with Rayleigh quotients $D+1+d_F(h)\frac D{D+1}$, so by Ky Fan $S_k\ge k(D+1)+2e(F)\frac D{D+1}$. Take $D\ge2\operatorname{ex}(k;H)$.
+\end{proof}
+
+The natural replacement $\varepsilon_k\le k+\max_{|U|=k}e(G[U])$, which holds for $k\le2$, forests, threshold graphs, cycles and graphs with $\omega\ge k$, is also false: for $G=2K_4\vee2K_4$ (join of two copies of $2K_4$, $n=16$, $m=88$) and $k=13$: an explicit rank-$13$ projection gives $S_{13}\ge160$, so $\varepsilon_{13}\ge72$, while $\max_{|U|=13}e(G[U])=58$ and $13+58=71$. (In fact the spectrum is $16,12^{13},8^2,0$, so $\varepsilon_{13}=72$.)
+
+
+\subsection*{The order of the defect}
+Write $\nu_k(G)=\max_{|U|=k}e(G[U])$. Lew \cite{Lew26} proved $\varepsilon_k\le\nu_k+(4k-2)\sqrt k$. The example above extends to the family $2K_a\vee2K_a$, with $\varepsilon_k-k-\nu_k=a-3$ at $k=4a-3$, a defect linear in $k$; blow-ups of Paley graphs give more.
+
+\begin{lemma}\label{lem:reg}
+Let $G$ be $d$-regular on $n$ vertices with adjacency eigenvalues $\theta_1=d\ge\dots\ge\theta_n$, and $k+j=n$. Then $\varepsilon_k(G)-\nu_k(G)=\sum_{i\le j}\theta_i-\nu_j(G)$.
+\end{lemma}
+
+\begin{proof}
+$S_k=kd-(\text{sum of the $k$ smallest }\theta_i)=kd+\sum_{i\le j}\theta_i$ since $\tr A=0$; and a $k$-set with complement $W$ spans $m-jd+e(W)$ edges, so $\nu_k=nd/2-jd+\nu_j$.
+\end{proof}
+
+\begin{theorem}\label{thm:blowup}
+Let $\Gamma$ be $d$-regular on $N$ vertices with adjacency eigenvalues $\theta_1\ge\dots\ge\theta_N$, let $j\le N$ with $\theta_j\ge0$, $s\ge1$, and $G=\Gamma[\overline{K_s}]$ (each vertex replaced by $s$ independent copies). For $k=Ns-j$,
+\[
+  \varepsilon_k(G)-k-\nu_k(G)\ \ge\ s\Bigl(\sum_{i\le j}\theta_i(\Gamma)-N\Bigr)-\binom j2+j.
+\]
+\end{theorem}
+
+\begin{proof}
+$G$ is $ds$-regular with adjacency matrix $A_\Gamma\otimes J_s$, whose eigenvalues are $s\theta_i$ and $0$; as $\theta_j\ge0$ its $j$ largest are $s\theta_1,\dots,s\theta_j$. Apply Lemma~\ref{lem:reg} and $\nu_j\le\binom j2$.
+\end{proof}
+
+\begin{theorem}\label{thm:paley}
+Let $q\equiv1\pmod4$ be a prime power, $\Gamma$ the Paley graph on $\mathbb F_q$, $j=(q+1)/2$, $s\ge1$ and $k=qs-j$. Then
+\[
+  \varepsilon_k(G)-k-\nu_k(G)\ \ge\ s\Bigl[\tfrac{(q-1)(\sqrt q+1)}4-q\Bigr]-\binom{(q+1)/2}2+\tfrac{q+1}2 .
+\]
+With $s\sim2\sqrt q$ this is $(\tfrac38-o(1))q^2=(0.148\ldots-o(1))k^{4/3}$. Hence $\sup_G(\varepsilon_k-\nu_k)\ge(0.148-o(1))k^{4/3}$ for infinitely many $k$.
+\end{theorem}
+
+\begin{proof}
+The Paley graph is $\frac{q-1}2$-regular with eigenvalues $\frac{q-1}2$ and $\frac{-1\pm\sqrt q}2$, each of the latter with multiplicity $\frac{q-1}2$, so $\sum_{i\le j}\theta_i=\frac{(q-1)(\sqrt q+1)}4$. Apply Theorem~\ref{thm:blowup}; for $s\sim2\sqrt q$, $k\sim2q^{3/2}$.
+\end{proof}
+
+For regular graphs the order $k^{4/3}$ is the truth: if $G$ is regular on $n\ge8$ vertices then $\varepsilon_k-\nu_k\le4k+(4k)^{4/3}$, by Lemma~\ref{lem:reg}, Cauchy--Schwarz ($\sum_{i\le j}\theta_i\le d+\sqrt{(j-1)nd}$) and the averaging bound $\nu_j\ge d\,j(j-1)/(2(n-1))$. So the true order of $\sup_G(\varepsilon_k-\nu_k)$ lies between $k^{4/3}$ and $k^{3/2}$. For a fixed forbidden graph $H$ the question remains open, already for triangle-free graphs at $k=3$ ($S_3\le m+5$?).

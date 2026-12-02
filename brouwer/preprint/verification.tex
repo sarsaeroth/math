@@ -1,0 +1,10 @@
+\section{Numerical and computer-assisted verification}\label{sec:verif}
+\paragraph{Graphs.}
+As sanity checks, not part of the proof, we verified numerically: the iteration limit $X$ spans Bai's top-$N$ invariant subspace when $\lambda_N>N$ (2026 random split graphs, agreement to $10^{-7}$); $\sigma\le\one$ and $\operatorname{Re}\spec T\ge0$ (3000 cases); Theorem~\ref{thm:main} for random $A\in[0,1]^{N\times M}$ with $N\le7$, $M\le8$ ($2\cdot10^4$ cases, maximal violation $6\cdot10^{-15}$); and Corollaries~\ref{cor:gm} and \ref{cor:brouwer} for $4\cdot10^4$ random weighted graphs with $n\le9$ (maximal violations $4\cdot10^{-14}$ and $5\cdot10^{-15}$). The iteration of Lemma~\ref{lem:iter} converges slowly in critical (singular) cases, and $\Hc$ has a Jordan block at $0$ there, which limits numerical accuracy for its spectrum to about $10^{-8}$.
+
+
+
+\paragraph{Complexes.}
+
+Not part of the proofs. Over all $2^{20}$ pure $2$-complexes on $6$ vertices: the maximum of $S_t-2f$ equals $g_3(t)$ for every $t\le10$; Theorem~\ref{thm:split}, \eqref{eq:abebe} and Lew's conjecture hold; the maximal $f$ at each rank $r$ equals $g_3(r)$. Over all shifted families with $(n,k)\in\{(6..10,3),(7..9,4),(9,5)\}$ (up to $683{,}464$ families), $\max\Phi=g_k(t)$ wherever the complete family fits. Random and adversarial searches for $k\le6$ found no violation of Theorem~\ref{thm:split}, \eqref{eq:abebe} or Conjecture~\ref{conj:B}.
+
