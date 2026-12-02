@@ -1,0 +1,95 @@
+%============================================================================
+\section{Function fields: Carmichael--Giuga polynomials exist}\label{sec:ff}
+%============================================================================
+
+Let $q$ be a power of a prime $p$ and $A=\F_q[T]$. Primes are monic irreducible polynomials, and
+$|M|=q^{\deg M}$.
+
+\begin{definition}
+A monic squarefree $M\in A$ with at least two prime factors is a \emph{polynomial Giuga number} if
+$P\mid M/P-1$ for every prime $P\mid M$. It satisfies the \emph{Korselt condition} if $P-1\mid M-1$
+for every prime $P\mid M$.
+\end{definition}
+
+The Korselt condition is the analogue of $p-1\mid n-1$: for squarefree $M$ it is equivalent to $M$
+being a Carlitz--Carmichael polynomial in the sense of Hsu \cite{Hsu98}, because the Carlitz module of
+$A/P$ is cyclic, isomorphic to $A/(P-1)$.
+
+\begin{lemma}\label{lem:s0}
+If $M$ is a polynomial Giuga number, then $\sum_{P\mid M}M/P=1$; that is, $\sum_{P\mid M}1/P-1/M=0$.
+\end{lemma}
+
+\begin{proof}
+As over $\Z$, $\sum_{P\mid M}M/P-1$ is divisible by every $P\mid M$, hence by $M$. Its degree is less
+than $\deg M$, so it vanishes.
+\end{proof}
+
+So in $A$ the Giuga integer is always $0$, whereas over $\Z$ it is at least $1$
+(Lemma~\ref{lem:giuga-equiv}).
+
+\begin{theorem}[Theorem E]\label{thm:ff}
+Let $p$ be a prime and $q=p^m$ with $6\mid m$. Over $\F_q$ the polynomial
+\[
+  M=T^{p^2}-T^p+T
+\]
+is a product of $p^2$ distinct monic linear polynomials, and every prime $P\mid M$ satisfies
+$P\mid M/P-1$ and $P-1\mid M-1$. Thus $M$ is a polynomial Giuga number satisfying the Korselt
+condition.
+\end{theorem}
+
+\begin{proof}
+$M=L(T)$ with $L$ additive ($\F_p$-linear) and $L'=1$, so $M$ is separable and its roots form a
+$2$-dimensional $\F_p$-vector space $V\subset\overline{\F}_p$. The Frobenius $\phi(v)=v^p$ satisfies
+$\phi^2-\phi+1=0$ on $V$, hence $\phi^3=-1$ (because $(\phi+1)(\phi^2-\phi+1)=\phi^3+1$) and
+$\phi^6=1$. So $V\subseteq\F_{p^6}\subseteq\F_q$, and $M$ splits into distinct linear factors $T-a$.
+For $P=T-a$, $M/P\equiv M'(a)=1\pmod P$. Moreover $P-1=T-(a+1)$ and
+$M(a+1)=L(a)+L(1)=0+1=1$, so $P-1\mid M-1$.
+\end{proof}
+
+For $p=2$ the condition $3\mid m$ suffices. The smallest example is $T^4+T^2+T$ over $\F_8$, with four
+linear prime factors. The mechanism is additivity in characteristic $p$, and it describes all
+examples with linear factors.
+
+\begin{proposition}\label{prop:ffclass}
+Let $M\in\F_q[T]$ be a product of $k\ge2$ distinct monic linear polynomials. Then $M$ is a polynomial
+Giuga number satisfying the Korselt condition if and only if $M=T+J\bigl((T^p-T)^p\bigr)$ for a
+non-constant $J\in\F_q[Y]$. In particular there is no such $M$ over the prime field $\F_p$.
+\end{proposition}
+
+\begin{proof}
+For linear primes the Giuga condition is $M'(a)=1$ at every root, that is $M'=1$ (as $\deg M'<k$), and
+the Korselt condition at $T-a$ is $M(a+1)=1$. Then $G=M(T+1)-M(T)-1$ has degree less than $k$ and
+vanishes at the $k$ roots of $M$, so $G=0$ and $g=M-T$ satisfies $g(T+1)=g(T)$. Such $g$ is a
+polynomial in $T^p-T$: $g-g(0)$ vanishes on $\F_p$, so $g=g(0)+(T^p-T)g_1$ with $g_1$ again
+translation invariant, and one inducts on the degree. Writing $M=T+H(T^p-T)$, the condition $M'=1$
+gives $H'(T^p-T)=0$, so $H\in\F_q[Y^p]$. The converse is a direct check. Over $\F_p$, $T^p-T$ vanishes
+on $\F_p$, so $M(a)=a+J(0)$ has at most one root in $\F_p$.
+\end{proof}
+
+\subsection*{What this says about the integers}
+
+Theorem~\ref{thm:ff} shows that the defining conditions of a counterexample are consistent in
+$\F_q[T]$. Any argument that uses only properties shared by $\Z$ and $\F_q[T]$ cannot prove the
+Agoh--Giuga conjecture: this includes the Chinese remainder theorem, Korselt's criterion read as an
+annihilator condition on a rank-one module, the Egyptian-fraction reformulation, and finiteness of
+residue fields. In the examples the Giuga integer vanishes (Lemma~\ref{lem:s0}), whereas over $\Z$
+positivity forces $\gi(n)\ge1$. This archimedean inequality is what drives every structural bound we
+know: the mod-$4$ lemma combined with $\gi\ge1$, Theorem~\ref{thm:omega14}, and the $4771$ primes of
+\cite{BMS13}. A second difference appears inside the core of Theorem~\ref{thm:core}: in $\Z$ the map
+$p\mapsto p-1$ is injective, so at most $\tau(L)$ primes have $p-1\mid L$, while in $\F_q[T]$ all $q$
+linear primes $P$ share $|P|-1=q-1$, and the examples above use exactly that.
+
+Proposition~\ref{prop:vSC} has the same moral from the Bernoulli side: Agoh's congruence sees only
+the polar part of $B_{n-1}$ at each prime, so Kummer congruences and $p$-adic interpolation, which
+govern the regular part, add no constraint beyond~\eqref{eq:giuga-carm}.
+
+\begin{remark}[elliptic analogues]\label{rem:elliptic}
+For the curve $y^2=x^3-x$, Hurwitz's analogue of the theorem of von Staudt and Clausen gives
+residues $a_p^{k/(p-1)}/p$ at the primes $p\equiv1\pmod4$ with $p-1\mid k$, where $a_p$ is the trace of
+Frobenius, in place of $-1/p$. The analogue of the target $-1$ is then $a_p$, which varies with $p$
+and vanishes at the supersingular primes. Natural elliptic versions of Agoh's criterion therefore do
+not force Korselt's condition, and they fail: with the Hecke target $a_n$ the composite $n=21$ is a
+solution, and with the target $n+1-\#E(\Z/n\Z)$ the composite $n=159=3\cdot53$ is one (both found by
+direct computation). These analogues are weaker than the classical statement and give no leverage
+on it.
+\end{remark}

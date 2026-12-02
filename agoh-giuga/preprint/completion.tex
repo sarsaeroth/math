@@ -1,0 +1,134 @@
+%============================================================================
+\section{A prime factor removes the twist}\label{sec:completion}
+%============================================================================
+
+By Lemma~\ref{lem:reduction}, a Giuga number $n\le x$ is determined by any divisor $d>\sqrt n$, and
+$r(d)=n/d$ is then small: $r(d)/d\le x/d^2$. To go below $x^{1/2}$ we must therefore show that few
+$d$ slightly larger than $\sqrt x$ have $r(d)/d$ that small. Lemma~\ref{lem:explicit} expresses
+$r(d)/d$ as a sum of Kloosterman fractions whose numerators depend on $d$, which no available
+estimate can handle. In this section we show that a single prime factor $y$ of $d$ changes this.
+Writing $d=fy$, the fraction $r(d)/d$ becomes a Kloosterman fraction modulo $f^2$ in the variable
+$y$, and the number $r(f)$ that carries the dependence on $f$ only translates $y$. Completing the
+sum over $y$ then gives the first power saving, for Giuga numbers with a prime factor larger than
+$x^{1/4}$.
+
+\subsection{The large-prime parametrisation}
+
+\begin{lemma}\label{lem:param}
+Let $f\ge2$ be squarefree, let $y$ be a prime with $y\nmid f$, and put $d=fy$ and $k=r(d)$. Then
+$a:=(fk-1)/y$ is an integer with $1\le a<f^2$,
+\[
+  a\,(y+f\,r(f))\equiv-1\pmod{f^2},\qquad\text{and}\qquad \frac{r(d)}{d}=\frac{a}{f^2}+\frac1{f^2y}.
+\]
+\end{lemma}
+
+\begin{proof}
+We have $d'=f'y+f$ and $k\,d'\equiv1\pmod{fy}$. Modulo $y$ this gives $kf\equiv1$, so $y\mid fk-1$.
+Since $1\le k<fy$, we get $f-1\le fk-1<f^2y$; as $fk-1\ge1$ is divisible by $y$, it is at least $y$,
+so $1\le a<f^2$. Modulo $f$ the congruence $kd'\equiv1$ gives $kf'y\equiv1$, that is,
+$ky\equiv r(f)\pmod f$. Then
+\[
+  y\cdot a\,(y+f\,r(f))=(fk-1)(y+fr(f))=-y+f(ky-r(f))+f^2kr(f)\equiv-y\pmod{f^2},
+\]
+and $y$ is invertible modulo $f^2$. Finally $fk=ay+1$ gives
+$k/d=(ay+1)/(f^2y)=a/f^2+1/(f^2y)$.
+\end{proof}
+
+If $n\in\W$ and $d=fy\mid n$ with $d^2>n$, then $k=n/d$ and $a=(n/y-1)/y$ is the cofactor in the
+Giuga condition at $y$. The lemma turns the condition ``$r(d)/d$ is small'' into a condition on the
+residue of $-\inv{(y+fr(f))}$ modulo $f^2$. The modulus does not depend on $y$, and the
+uncontrolled number $r(f)$ only translates the variable. This is the mechanism behind all results on
+Giuga numbers with a large prime factor in this paper.
+
+\begin{remark}\label{rem:bijection}
+Equivalently, the map $y\mapsto r(f)\,f\,\inv y^{\,2}-\inv y$ is a permutation of
+$(\Z/f^2\Z)^\times$ with inverse $a\mapsto-\inv a-f\,r(f)$; this is the form in which it is
+formalised (Appendix~\ref{app:lean}). By reciprocity~\eqref{eq:reciprocity} and
+Lemma~\ref{lem:explicit}, $r(fy)/(fy)\equiv r(f)\inv y^{\,2}/f+\inv{f^2}/y$, and the
+lemma is the statement that this phase equals $-\inv{(y+fr(f))}/f^2+1/(f^2y)$ modulo $1$.
+\end{remark}
+
+\subsection{Counting by completion}
+
+\begin{lemma}\label{lem:W}
+Let $f\ge2$ be squarefree, $\rho\in\Z$, $P\ge1$, $0<\eta\le1$ and $H=\lceil1/\eta\rceil$. For an
+integer $y$ coprime to $f$ let $a_\rho(y)\in[1,f^2)$ be the residue of $-\inv{(y+f\rho)}$ modulo
+$f^2$, and put
+\[
+  N(f)=\#\{y\in\Z\cap[P,2P]:\ (y,f)=1,\ a_\rho(y)\le\eta f^2\}.
+\]
+Then
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $N(f)\le\lfloor\eta f^2\rfloor(P/f^2+1)$; in particular $N(f)\le\eta P+2f$ if $f\le H$;
+\item if $f>H$, then $N(f)\le2\eta(P+1)+4\tau(f^2)^2(1+2\log f)(1+\log H)\,f$.
+\end{enumerate}
+In all cases $N(f)\ll\eta P+f^{1+o(1)}(1+\log H)$, uniformly in $\rho$.
+\end{lemma}
+
+\begin{proof}
+(i) Each value $a\in[1,\eta f^2]$ determines $y+f\rho\equiv-\inv a$, hence $y$, modulo $f^2$, and an
+interval of length $P$ contains at most $P/f^2+1$ integers of a given class. If $f\le H$, then
+$\eta f\le\eta(1/\eta+1)\le2$, so $\eta f^2\le2f$.
+
+(ii) By Lemma~\ref{lem:majorant} applied to the numbers $a_\rho(y)/f^2$,
+\[
+  N(f)\le2\eta(P+1)+4\sum_{h=1}^{H}\frac{|S_h|}{h},\qquad
+  S_h=\sum_{\substack{P\le y\le2P\\(y,f)=1}}\ex{\frac{h\,a_\rho(y)}{f^2}}
+     =\sum_{\substack{z\in J\\(z,f)=1}}\ex{\frac{-h\inv z}{f^2}},
+\]
+where $J=[P+f\rho,2P+f\rho]$. The summand has period $f^2$, and its complete sums are the
+Kloosterman sums $S(u,-h;f^2)$. At $u=0$ this is the Ramanujan sum $c_{f^2}(-h)$, which vanishes
+because $h\le H<f$ and so $f\nmid h$ (Lemma~\ref{lem:kloosterman}). Lemmas~\ref{lem:completion}
+and~\ref{lem:kloosterman} give
+$|S_h|\le\tau(f^2)\gcd(h,f^2)^{1/2}f\,(1+2\log f)$. Finally
+\[
+  \sum_{h\le H}\frac{\gcd(h,f^2)^{1/2}}h\le\sum_{e\mid f^2}e^{1/2}\sum_{\substack{h\le H\\e\mid h}}\frac1h
+  \le\tau(f^2)(1+\log H).\qedhere
+\]
+\end{proof}
+
+The vanishing of the zero frequency is essential. Without the hypothesis $f\ge2$ the statement
+would fail: for $f=1$ the set counted contains every prime, since $r(y)=1$. For small $f$ the
+elementary bound (i) replaces the exponential sums; for those $f$ some $h\le H$ is divisible by $f$,
+and the zero frequency no longer vanishes.
+
+\begin{theorem}\label{thm:basic}
+For every fixed $\varepsilon\in(0,1/4)$,
+\[
+  \#\{n\le x:\ n\in\W,\ P(n)\ge x^{1/4+\varepsilon}\}\ll x^{1/2-2\varepsilon/3+o(1)} .
+\]
+\end{theorem}
+
+\begin{proof}
+It suffices to count $n\in(x/2,x]$: if $n\in(x/2^{i+1},x/2^i]$, then
+$P(n)\ge x^{1/4+\varepsilon}\ge(x/2^i)^{1/4+\varepsilon}$, and the bounds for $x/2^i$ sum to the
+claimed bound. Put
+\[
+  \delta=\tfrac23\varepsilon,\qquad X=x^{1/2+\delta},\qquad \eta=x/X^2=x^{-2\delta},\qquad
+  C=\max(2,\omega^*(x)).
+\]
+Let $n\in\W\cap(x/2,x]$ and $y=P(n)\ge x^{1/4+\varepsilon}$. By Lemma~\ref{lem:gap}, $y<\sqrt n<X$.
+The primes of $n/y$ form an initial segment of the primes of $n$, so (Section~\ref{sec:pomerance})
+there is $f\mid n/y$ with $X/y\le f\le CX/y$. Then $d=fy\mid n$, $d\in[X,CX]$ and $d^2>n$, so by
+Lemma~\ref{lem:reduction} $n=d\,r(d)$ and $r(d)/d=n/d^2\le\eta$. Moreover $f\ge2$, since $f=1$
+would give $d=y<X$. By Lemma~\ref{lem:param}, $a_{r(f)}(y)<\eta f^2$.
+
+The map $n\mapsto(f,y)$ is injective, because $n=fy\,r(fy)$. Let $y\in[P,2P]$ with $P$ a power of
+$2$; then $P\ge x^{1/4+\varepsilon}/2$ and $f\in[X/(2P),CX/P]$. For fixed $f$ the number of $y$ is
+at most $N(f)$ of Lemma~\ref{lem:W} with $\rho=r(f)$ (we drop the primality of $y$), and $\log H\ll\log x$.
+Summing over $f$ and over the $O(\log x)$ values of $P$,
+\[
+  \#\{n\}\ll x^{o(1)}\sum_P\Bigl(\eta P\cdot\frac{CX}{P}+\Bigl(\frac{CX}{P}\Bigr)^2\Bigr)
+  \ll x^{o(1)}\bigl(x^{1/2-\delta}+x^{1+2\delta-1/2-2\varepsilon}\bigr)=x^{1/2-2\varepsilon/3+o(1)}.
+  \qedhere
+\]
+\end{proof}
+
+\begin{remark}\label{rem:quarter}
+The exponent $1/4$ is the limit of completion. Completing modulo $f^2$ costs $f^{1+o(1)}$ per $f$,
+which is non-trivial only if $P>f$, that is $y>\sqrt d$; and $d>\sqrt x$ is forced by
+Lemma~\ref{lem:reduction}. Bound (i) alone, summed over $f$, gives $\eta X+\eta(X/P)^3$ and hence the
+threshold $1/3$; the Kloosterman bound is what reaches $1/4$. Counting the points of the modular
+hyperbola $a(y+f r(f))\equiv-1\pmod{f^2}$ in the box $[1,\eta f^2]\times[P,2P]$ is a classical
+problem, and Lemma~\ref{lem:W} is its Kloosterman-sum bound.
+\end{remark}

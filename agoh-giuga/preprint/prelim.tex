@@ -1,0 +1,270 @@
+%============================================================================
+\section{Preliminaries}\label{sec:prelim}
+%============================================================================
+
+\subsection{Giuga numbers and the Agoh--Giuga conjecture}
+
+\begin{lemma}\label{lem:giuga-equiv}
+For a composite integer $n$ the following are equivalent:
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $p\mid n/p-1$ for every prime $p\mid n$;
+\item $n$ is squarefree and $n'\equiv1\pmod n$;
+\item $n$ is squarefree and $\gi(n)=\sum_{p\mid n}1/p-1/n\in\Z$.
+\end{enumerate}
+If they hold, then $\gi(n)\ge1$.
+\end{lemma}
+
+\begin{proof}
+If $p^2\mid n$ then $p\mid n/p$, so (a) forces $n$ to be squarefree. For squarefree $n$ and $p\mid n$
+we have $n'\equiv n/p\pmod p$, since every other term $n/q$ is divisible by $p$. Hence (a) and (b)
+are equivalent by the Chinese remainder theorem, and (b) and (c) are equivalent because
+$\gi(n)=(n'-1)/n$. Finally $\gi(n)>0$ because $\sum_{p\mid n}1/p\ge1/P(n)>1/n$ for composite $n$.
+\end{proof}
+
+The following pointwise form of Agoh's congruence is essentially the theorem of von Staudt and
+Clausen; it explains why only the polar parts of Bernoulli numbers matter.
+
+\begin{proposition}\label{prop:vSC}
+Let $n>1$ be odd and $k=n-1$. In $\Z_{(n)}$,
+\[
+  nB_{n-1}\equiv-\sum_{\substack{p\mid n\\ p-1\mid n-1}}\frac np\pmod n .
+\]
+Consequently $nB_{n-1}\equiv-1\pmod n$ if and only if $n$ is prime or $n\in\G$, that is, $n$ is
+squarefree, $p-1\mid n-1$ and $p\mid n/p-1$ for every $p\mid n$.
+\end{proposition}
+
+\begin{proof}
+By von Staudt--Clausen, $B_k=A_k-\sum_{\ell-1\mid k}1/\ell$ with $A_k\in\Z$, the sum over primes
+$\ell$. The term $nA_k$ is $0$ modulo $n$, and so is $n/\ell$ for $\ell\nmid n$, because
+$1/\ell\in\Z_{(n)}$. This proves the congruence. Put $S=\{p\mid n: p-1\mid n-1\}$. If
+$\sum_{p\in S}n/p\equiv1\pmod n$, then for each $p\mid n$ all terms with $q\ne p$ vanish modulo $p$,
+so $p\in S$ and $n/p\equiv1\pmod p$; in particular $p^2\nmid n$. Conversely these conditions give
+$\sum_{p\mid n}n/p\equiv1$ modulo every $p\mid n$, hence modulo the squarefree $n$.
+\end{proof}
+
+For even $n>2$ the number $B_{n-1}$ vanishes, so Agoh's congruence fails; thus $\G$ consists of odd
+Carmichael numbers, and its elements have at least three prime factors.
+
+\subsection{The gap lemma and dense divisors}\label{sec:pomerance}
+
+The next two lemmas are the Giuga-number case of Pomerance's method \cite[Lemma~3,
+Thm.~1, Lemma~4]{Pom77}; see also \cite[Lemmas~6--7 and Remark~2]{APP13}, where the divisors are
+called dense in the sense of Saias \cite{Sai97}. The inequality in Lemma~\ref{lem:gap} is the
+classical step of Kellogg and Curtiss for Egyptian fractions \cite{Cur22}.
+
+\begin{lemma}[gap lemma]\label{lem:gap}
+Let $n\in\W$ have prime factors $q_1<\dots<q_r$ and put $a_i=q_1\cdots q_i$ $(a_0=1)$. Then for
+$0\le i<r$,
+\[
+  a_i\,\gi(n)-a_i'\ \ge 1\qquad\text{and}\qquad q_{i+1}<(r-i)\,a_i\le\omega(n)\,a_i .
+\]
+In particular $P(n)<\sqrt n$.
+\end{lemma}
+
+\begin{proof}
+Let $b=n/a_i>1$. Since $\varrho(n)=\varrho(a_i)+\varrho(b)$,
+\[
+  \varrho(b)-\frac1n=\gi(n)-\varrho(a_i)=\frac{a_i\gi(n)-a_i'}{a_i}.
+\]
+The left side is positive because $\varrho(b)\ge1/q_r>1/n$, and the numerator on the right is an
+integer; so it is at least $1$, and the left side is at least $1/a_i$. On the other hand
+$\varrho(b)<(r-i)/q_{i+1}$, because $b$ has $r-i$ prime factors, all at least $q_{i+1}$. Hence
+$1/a_i<(r-i)/q_{i+1}$. For $i=r-1$ this reads $q_r<n/q_r$.
+\end{proof}
+
+\begin{lemma}[dense divisors]\label{lem:dense}
+Let $C\ge1$ and let $q_1<\dots<q_t$ be primes with $q_{i+1}\le C\,q_1\cdots q_i$ for $0\le i<t$. Put
+$N=q_1\cdots q_t$. Then every real $u\in[1,N]$ satisfies $u\le d\le Cu$ for some $d\mid N$.
+\end{lemma}
+
+\begin{proof}
+Induction on $t$; for $t=0$ take $d=1$. Let $M=q_1\cdots q_{t-1}$ and $q=q_t\le CM$, and let
+$u\in[1,Mq]$. If $u\le M$, use the induction hypothesis. If $M<u\le q$, take $d=q$: then $u\le q\le
+CM<Cu$. If $u>q$, then $u/q\in[1,M]$, so some $d_0\mid M$ has $u/q\le d_0\le Cu/q$, and $d=qd_0$
+works.
+\end{proof}
+
+By Lemma~\ref{lem:gap}, the primes of $n\in\W$ satisfy the hypothesis of Lemma~\ref{lem:dense} with
+$C=\omega(n)$. The hypothesis for $i<t$ only involves $q_1,\dots,q_{i+1}$, so it also holds for every
+initial segment of the primes of $n$: if $m$ is the product of the smallest primes of $n$, then
+every $u\in[1,m]$ has a divisor of $m$ in $[u,\omega(n)u]$.
+
+\subsection{One class per divisor, and the square-root bound}
+
+\begin{lemma}\label{lem:oneclass}
+Let $n\in\W$ and $d\mid n$. Then $n\equiv p\pmod{p^2}$ for every $p\mid d$, so $n$ lies in a single
+residue class modulo $d^2$ that depends only on $d$. In particular
+$\#\{n\le x: n\in\W,\ d\mid n\}\le 1+x/d^2$.
+\end{lemma}
+
+\begin{proof}
+$p\mid n/p-1$ is equivalent to $p^2\mid n-p$; now use the Chinese remainder theorem.
+\end{proof}
+
+\begin{proposition}[Pomerance's method for Giuga numbers]\label{prop:sqrtx}
+Let $x\ge1$ and let $C\ge1$ satisfy $C\ge\omega(n)$ for every $n\in\W$ with $n\le x$. Then for every
+$t>1$,
+\[
+  W(x)\le t+Ct+1+\frac{x}{t-1},
+\]
+and if $x\ge4C$ then $W(x)\le3\sqrt{Cx}+2C+1$. In particular $W(x)\ll\sqrt{x\log x/\log_2x}$.
+\end{proposition}
+
+\begin{proof}
+At most $t$ Giuga numbers are smaller than $t$. If $n\ge t$, Lemmas~\ref{lem:gap}
+and~\ref{lem:dense} give $d\mid n$ with $t\le d\le Ct$, and by Lemma~\ref{lem:oneclass} the
+number of $n\le x$ attached to a given $d$ is at most $1+x/d^2$. Summing over $d$ and using
+$\sum_{d\ge t}d^{-2}\le1/(t-1)$ gives the first bound. For the second take $t=\sqrt{x/C}\ge2$; then
+$t\le Ct=\sqrt{Cx}$ and $x/(t-1)=\sqrt{Cx}+x/(t(t-1))\le\sqrt{Cx}+2C$. The last statement uses
+$\omega^*(x)\ll\log x/\log_2x$.
+\end{proof}
+
+This bound is not stated in the literature for Giuga numbers, but its proof is exactly the method of
+\cite{Pom77,APP13}; we include it because everything below starts from it. It is formalised in Lean
+(Appendix~\ref{app:lean}).
+
+\subsection{The inverse residue \texorpdfstring{$r(d)$}{r(d)}}
+
+For squarefree $d>1$ we have $d'\equiv d/q\not\equiv0\pmod q$ for every $q\mid d$, so
+$\gcd(d',d)=1$.
+
+\begin{definition}
+For squarefree $d>1$ let $r(d)\in[1,d)$ be the least positive residue of $\inv{d'}$ modulo $d$.
+\end{definition}
+
+\begin{lemma}[reduction]\label{lem:reduction}
+Let $n\in\W$ and $d\mid n$. Then $n/d\equiv r(d)\pmod d$. If $d^2>n$, then $n=d\,r(d)$.
+\end{lemma}
+
+\begin{proof}
+Write $n=dk$ with $\gcd(d,k)=1$. Then $n'=d'k+dk'\equiv d'k\pmod d$, and $n'\equiv1\pmod n$ gives
+$k\equiv\inv{d'}\pmod d$. If $d^2>n$, then $1\le k<d$, so $k=r(d)$.
+\end{proof}
+
+Thus every Giuga number $n\in(x/2,x]$ is determined by any of its divisors $d>\sqrt x$, and then
+$r(d)/d=n/d^2$. With $X=x^{1/2+\delta}$ and $d\in[X,CX]$ this says $r(d)/d\le x/X^2=x^{-2\delta}$:
+counting Giuga numbers below $x^{1/2}$ is the problem of showing that $r(d)/d$ is rarely small.
+
+\begin{lemma}[explicit formula]\label{lem:explicit}
+For squarefree $d>1$,
+\[
+  \frac{r(d)}{d}\equiv\sum_{q\mid d}\frac{\inv{(d/q)}^{\,2}}{q}\pmod 1 ,
+\]
+and $r(d)\equiv\inv{d/q}\pmod q$ for every $q\mid d$.
+\end{lemma}
+
+\begin{proof}
+For $q\mid d$ we have $d'\equiv d/q\pmod q$, so $r(d)\equiv\inv{d/q}\pmod q$. By partial fractions,
+$r(d)/d\equiv\sum_{q\mid d}c_q/q\pmod 1$ with $c_q\equiv r(d)\,\inv{d/q}\equiv\inv{(d/q)}^{\,2}\pmod q$.
+\end{proof}
+
+We shall use the reciprocity law for Kloosterman fractions: for coprime positive integers $A,B$,
+\begin{equation}\label{eq:reciprocity}
+  \frac{\inv A}{B}+\frac{\inv B}{A}\equiv\frac1{AB}\pmod 1,
+\end{equation}
+which holds because $A\inv A+B\inv B\equiv1$ modulo $A$ and modulo $B$.
+
+The residues $r(d)$ are not ``some'' residues: if all one uses is that $n$ lies in one class
+modulo $d^2$ for each $d$, nothing below $\sqrt x$ can be proved. The following trivial statement
+makes this precise.
+
+\begin{proposition}[residue-blind barrier]\label{prop:blind}
+Let $D\ge1$ and let $\mathcal M\subset[1,x/D]$ be non-empty. Then
+\[
+  \sup_{(a_d)}\ \sum_{D<d\le2D}\#\{m\in\mathcal M:\ m\equiv a_d\pmod d\}\ \ge\ \#\{d\in(D,2D]\},
+\]
+the supremum being over all assignments of residue classes $a_d$; it is attained at $a_d=m_0$ for
+any fixed $m_0\in\mathcal M$.
+\end{proposition}
+
+\begin{proof}
+With $a_d=m_0$, each $d$ counts $m_0$.
+\end{proof}
+
+So any estimate that is uniform in the residue classes (a large sieve, a Barban--Davenport--Halberstam
+bound, or an Erd\H{o}s--Tur\'an argument with exponential-sum bounds uniform in the numerator) is
+at least the number of moduli, which is $\gg\sqrt x$ in every version of the method. A proof below
+$x^{1/2}$ has to use properties of the particular map $d\mapsto r(d)$. The only ones we use are
+Lemma~\ref{lem:explicit} and the trivial fact that $r(y)=1$ for a prime $y$.
+
+\subsection{Exponential sums}
+
+We collect the standard tools. For a function $G$ on $\Z$ of period $q$ put
+$\widehat G(u)=\sum_{z\bmod q}G(z)\ex{uz/q}$.
+
+\begin{lemma}[majorant]\label{lem:majorant}
+Let $0<\eta\le1$ and $H=\lceil1/\eta\rceil$. For any real numbers $t_1,\dots,t_N$,
+\[
+  \#\{j:\ \fr{t_j}\le\eta\}\le 2\eta N+4\sum_{h=1}^{H}\frac1h\Bigl|\sum_{j}\ex{ht_j}\Bigr| .
+\]
+\end{lemma}
+
+\begin{proof}
+Selberg's majorant \cite[Ch.~1]{Mon94}, \cite{Vaa85} of the indicator of $[0,\eta]$ in $\R/\Z$ is a
+trigonometric polynomial $T(t)=\sum_{|h|\le H}\hat t(h)\ex{ht}$ with $T\ge\mathbf 1_{[0,\eta]}$,
+$\hat t(0)=\eta+1/(H+1)\le2\eta$ and $|\hat t(h)|\le1/(H+1)+1/(\pi|h|)\le2/|h|$ for $1\le|h|\le H$.
+Sum $T(t_j)$ over $j$ and pair $h$ with $-h$.
+\end{proof}
+
+\begin{lemma}[completion]\label{lem:completion}
+Let $G$ have period $q\ge2$ and let $I$ be a set of at most $N$ consecutive integers. Then
+\[
+  \Bigl|\sum_{z\in I}G(z)\Bigr|\le\frac{N}{q}\,|\widehat G(0)|+(1+\log q)\max_{u\not\equiv0}|\widehat G(u)|
+  \le\Bigl(\frac Nq+1+\log q\Bigr)\max_u|\widehat G(u)| .
+\]
+\end{lemma}
+
+\begin{proof}
+Expand $G(z)=q^{-1}\sum_{u\bmod q}\widehat G(-u)\ex{uz/q}$, use
+$|\sum_{z\in I}\ex{uz/q}|\le\min(N,1/(2\nn{u/q}))$ and $\sum_{0<|u|\le q/2}q/(2|u|)\le q(1+\log q)$.
+\end{proof}
+
+\begin{lemma}[Weil, Bombieri]\label{lem:weil}
+Let $p$ be prime and $R=U/V\in\F_p(Y)$ non-constant, with $U,V$ coprime of degree at most $D<p$.
+Then
+\[
+  \Bigl|\sum_{y\in\F_p,\ V(y)\ne0}\ex{R(y)/p}\Bigr|\le 2D\sqrt p .
+\]
+\end{lemma}
+
+This is Weil's bound for rational functions \cite{Wei48} in the explicit form of Bombieri
+\cite{Bom66}: the sum is at most $(\max(\deg U,\deg V)+\ell-2)\sqrt p+1\le 2D\sqrt p$, where
+$\ell\le D$ is the number of distinct zeros of $V$ in $\overline{\F}_p$. The hypothesis that $R$ is
+not of the form $g^p-g+c$ holds because $R$ is non-constant of degree less than $p$. Only the shape
+$O_D(\sqrt p)$ of the bound matters below.
+
+Let $S(a,b;q)=\sum_{z\bmod q,\ (z,q)=1}\ex{(az+b\inv z)/q}$ be the Kloosterman sum and
+$c_q(b)=S(0,b;q)$ the Ramanujan sum.
+
+\begin{lemma}\label{lem:kloosterman}
+For all $q\ge1$,
+\[
+  |S(a,b;q)|\le\tau(q)\gcd(a,b,q)^{1/2}q^{1/2},\qquad |c_q(b)|\le\gcd(b,q),
+\]
+and if $f$ is squarefree and $f\nmid b$, then $c_{f^2}(b)=0$.
+\end{lemma}
+
+\begin{proof}
+The first bound is due to Weil for prime $q$ and to Estermann for prime powers \cite{Est61};
+see \cite[\S11.7]{IK04}. The second is $c_q(b)=\sum_{e\mid(q,b)}e\mu(q/e)$. If $p\mid f$ and
+$p\nmid b$, then $c_{p^2}(b)=\mu(p^2)=0$, and $c$ is multiplicative in $q$.
+\end{proof}
+
+Finally, write $\sq(s)$ for the squarefull part of $s$, that is, $\prod_{p^k\parallel s,\,k\ge2}p^k$.
+
+\begin{lemma}\label{lem:sqfull}
+For $S\ge1$ and squarefree $f$,
+\[
+  \sum_{s\le S}\sq(s)^{1/2}\ll S\log(2S),\qquad
+  \sum_{s\le S}\sq(s)^{1/4}\gcd(f,s)^{1/2}\ll\tau(f)\,S .
+\]
+\end{lemma}
+
+\begin{proof}
+For $0\le\sigma\le1/2$ we have
+$\sum_{s\le S}\sq(s)^{\sigma}\le\sum_{m\le S\ \text{squarefull}}m^{\sigma}\cdot S/m$, and
+squarefull $m\le t$ number $O(t^{1/2})$. By partial summation this is $O(S\log 2S)$ for $\sigma=1/2$
+and $O(S)$ for $\sigma=1/4$. For the second, group $s$ by $g=\gcd(f,s)$ and
+write $s=gs'$. A prime $p\mid g$ divides $s$ to the power $1+v_p(s')$, so $\sq(s)\le g^2\sq(s')$.
+The sum is therefore at most $\sum_{g\mid f}g^{1/2}g^{1/2}\sum_{s'\le S/g}\sq(s')^{1/4}\ll\tau(f)S$.
+\end{proof}

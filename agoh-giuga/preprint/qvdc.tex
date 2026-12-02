@@ -1,0 +1,113 @@
+%============================================================================
+\section{A \texorpdfstring{$q$}{q}-analogue of van der Corput's method}\label{sec:qvdc}
+%============================================================================
+
+Completion modulo $f^2$ needs an interval longer than $f$. When $f$ factors, one Weyl shift by a
+divisor $Q_1$ of $f$ lowers the second-order part of the phase at the primes of $Q_1$ to first order,
+and then completion modulo the smaller period $Q_1Q_2^2$ is enough. This is the $q$-analogue of van
+der Corput's method in the style of Graham and Ringrose (see \cite[\S12]{IK04}), applied to a
+Kloosterman fraction modulo a square. By Lemma~\ref{lem:param} the twist $r(f)$ is a translation and
+plays no role.
+
+\begin{lemma}\label{lem:V}
+Let $f=Q_1Q_2$ be squarefree, $c\in\Z$, $P\ge1$ with $Q_1\le P$, and let $J$ be a set of at most $P$
+consecutive integers. Then
+\[
+  \sum_{\substack{z\in J\\(z,f)=1}}\ex{\frac{c\,\inv z}{f^2}}\ \ll\
+  f^{o(1)}\gcd(c,f)^{1/2}\Bigl(P^{2/3}Q_1^{1/3}+\frac{P}{(Q_1^{1/2}Q_2)^{1/2}}+(P\,Q_1^{1/2}Q_2)^{1/2}\Bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+Let $\psi(z)=\mathbf 1_{(z,f)=1}\ex{c\inv z/f^2}$, a function of period $f^2$, and let $S$ be the
+sum. Put $T=\lfloor(P/Q_1)^{2/3}\rfloor\ge1$, so that $Q_1T\le P$.
+
+\emph{Weyl shift.} We have $TS=\sum_{0\le t<T}\sum_{z}\psi(z+Q_1t)\mathbf 1_J(z+Q_1t)$, where $z$
+runs over a set of at most $P+Q_1T\le2P$ consecutive integers. By Cauchy--Schwarz,
+\[
+  |S|^2\le\frac{2P}{T}\sum_{|\tau|<T}|U_\tau|,\qquad
+  U_\tau=\sum_{w\in J\cap(J-Q_1\tau)}\psi(w+Q_1\tau)\inv{\psi(w)} .
+\]
+The term $\tau=0$ contributes at most $2P^2/T\le4P^{4/3}Q_1^{2/3}$.
+
+\emph{Local structure.} By partial fractions, $\ex{c\inv z/f^2}=\prod_{p\mid f}\ex{c_p\inv z/p^2}$
+with $c_p\equiv c\,\inv{(f/p)}^{\,2}\pmod{p^2}$. Let $\tau\ne0$ and $s=Q_1\tau$. For $p\mid Q_1$,
+since $\inv{w+pk}\equiv\inv w-pk\inv w^{\,2}\pmod{p^2}$, the factor of
+$\Delta_\tau(w)=\psi(w+s)\inv{\psi(w)}$ at $p$ is $\mathbf 1_{p\nmid w}\ex{-c_p(Q_1/p)\tau\inv w^{\,2}/p}$,
+which has period $p$. For $p\mid Q_2$ the factor has period $p^2$. Hence $\Delta_\tau$ has period
+$M=Q_1Q_2^2$, and its complete sums factor over the primes of $f$.
+
+\emph{Complete sums.} Call $p\mid f$ good if $p>3$ and $p\nmid c\tau$. For good $p\mid Q_1$ the local
+sum is $\sum_{w\not\equiv0}\ex{(a\inv w^{\,2}+u_pw)/p}$ with $a\not\equiv0$, which is at most
+$6\sqrt p$ by Lemma~\ref{lem:weil}. For good $p\mid Q_2$ write $w=w_0+pz$ with $w_0,w_0+s$ units
+modulo $p$ and $z$ modulo $p$. Expanding as above, the phase is linear in $z$ with slope
+$\bigl(u_p-c_p(\inv{w_0+s}^{\,2}-\inv{w_0}^{\,2})\bigr)/p$, so the local sum is $p$ times the number
+of $w_0$ with
+\[
+  u_p\,w_0^2(w_0+s)^2+c_p\,s\,(2w_0+s)\equiv0\pmod p .
+\]
+This polynomial is non-zero modulo $p$ (its leading coefficient is $u_p$ if $p\nmid u_p$, and
+otherwise it is $c_ps(2w_0+s)$ with $p\nmid 2c_ps$), so it has at most $4$ roots, and the local sum
+is at most $4p$. For the remaining primes we use the trivial bounds $p$ (for $p\mid Q_1$) and $p^2$
+(for $p\mid Q_2$), which lose at most a factor $p$. Hence every complete sum of $\Delta_\tau$ is at
+most $6^{\omega(f)+1}\gcd(c,f)\gcd(\tau,f)\,Q_1^{1/2}Q_2$.
+
+\emph{Assembly.} By Lemma~\ref{lem:completion},
+$|U_\tau|\ll f^{o(1)}\gcd(c,f)\gcd(\tau,f)\bigl(P/(Q_1^{1/2}Q_2)+Q_1^{1/2}Q_2\bigr)$.
+Since $\sum_{1\le|\tau|<T}\gcd(\tau,f)\le2\tau(f)T$,
+\[
+  |S|^2\ll P^{4/3}Q_1^{2/3}+f^{o(1)}\gcd(c,f)\Bigl(\frac{P^2}{Q_1^{1/2}Q_2}+P\,Q_1^{1/2}Q_2\Bigr),
+\]
+and the lemma follows by taking square roots.
+\end{proof}
+
+The three terms are at most $P^{1-\varepsilon/3}$ when $Q_1\le P^{1-\varepsilon}$,
+$Q_1^{1/2}Q_2\le P^{1-\varepsilon}$ and $Q_1^{1/2}Q_2\ge P^{2\varepsilon/3}$. The last condition holds
+whenever $f\ge P^{4\varepsilon/3}$, because $Q_1^{1/2}Q_2\ge f^{1/2}$; it cannot be dropped, since
+for $f=1$ the sum has size $P$. A factorisation with the first two properties exists only if
+$P\ge f^{2/3+\varepsilon}$, against $P\ge f^{1+\varepsilon}$ for plain completion.
+
+\begin{theorem}\label{thm:smoothP2}
+Fix $\varepsilon\in(0,1/100)$. Then
+\[
+  \#\Bigl\{n\in\W\cap(x/2,x]:\ x^{1/5+\varepsilon}\le P(n)\le x^{1/4+\varepsilon},\
+  P_2(n)\le\frac{P(n)^5}{x^{1+2\varepsilon}}\Bigr\}\ll x^{1/2-\varepsilon/30+o(1)} .
+\]
+\end{theorem}
+
+\begin{proof}
+Put $\delta=\varepsilon/30$, $X=x^{1/2+\delta}$, $\eta=x^{-2\delta}$, $H=\lceil1/\eta\rceil$ and
+$C=\max(2,\omega^*(x))$. As in the proof of Theorem~\ref{thm:basic}, each $n$ in the set gives
+$y=P(n)\in[P,2P]$ with $P$ a power of $2$, and $f\mid n/y$ with $f\in[X/(2P),CX/P]$, $f\ge2$, such that
+$n=fy\,r(fy)$ and $a_{r(f)}(y)<\eta f^2$. Every prime factor of $f$ is at most $P_2(n)$.
+
+\emph{Choice of $Q_1$.} If $f\le P^{1-\varepsilon}$, put $Q_1=f$. Otherwise let
+$A=f^2P^{-2+2\varepsilon}$ and $B=P^{1-\varepsilon}$, so $1<A<B<f$. Using $f\le CX/P$, $P\ge y/2$ and
+$y^{-3\varepsilon}\ge x^{-\varepsilon}$,
+\[
+  \frac BA=\frac{P^{3-3\varepsilon}}{f^2}\ge\frac{P^{5-3\varepsilon}}{C^2X^2}
+  \ge\frac{y^5x^{-1-2\delta-\varepsilon}}{32C^2}\ge\frac{x^{\varepsilon-2\delta}}{32C^2}\,P_2(n)>P_2(n)
+\]
+for large $x$. Multiplying the primes of $f$ one at a time until the product first reaches $A$ gives
+a divisor $Q_1\mid f$ with $A\le Q_1<A\,P_2(n)\le B$. In both cases, with $Q_2=f/Q_1$,
+\[
+  Q_1\le P^{1-\varepsilon},\qquad Q_1^{1/2}Q_2=f/Q_1^{1/2}\le P^{1-\varepsilon},\qquad
+  Q_1^{1/2}Q_2\ge f^{1/2}\ge P^{2\varepsilon/3},
+\]
+the last because $f\ge x^{1/4-\varepsilon+\delta}/2$.
+
+\emph{Counting.} By Lemma~\ref{lem:majorant} the number of $y\in[P,2P]$ with $(y,f)=1$ and
+$a_{r(f)}(y)\le\eta f^2$ is at most $2\eta(P+1)+4\sum_{h\le H}|S_h|/h$, where
+$S_h=\sum_{z}\ex{-h\inv z/f^2}$ over $z\in[P,2P]+f\,r(f)$ coprime to $f$. Lemma~\ref{lem:V} and the
+remark after it give $|S_h|\ll x^{o(1)}\gcd(h,f)^{1/2}P^{1-\varepsilon/3}$, and
+$\sum_{h\le H}\gcd(h,f)^{1/2}/h\le\tau(f)(1+\log H)$. Summing over $f\le CX/P$ and over $P\ge
+x^{1/5+\varepsilon}/2$,
+\[
+  \#\{n\}\ll x^{o(1)}\bigl(\eta X+XP^{-\varepsilon/3}\bigr)\ll
+  x^{o(1)}\bigl(x^{1/2-\delta}+x^{1/2+\delta-\varepsilon/15}\bigr)=x^{1/2-\varepsilon/30+o(1)}.\qedhere
+\]
+\end{proof}
+
+In particular Theorem~\ref{thm:smoothP2} covers the Giuga numbers with
+$x^{1/5+\varepsilon}\le P(n)\le x^{1/4+\varepsilon}$ and $P_2(n)\le x^{\varepsilon/4}$, since then
+$P(n)^5x^{-1-2\varepsilon}\ge x^{3\varepsilon}$.

@@ -1,0 +1,115 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.6cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=green!35!black,urlcolor=blue!50!black]{hyperref}
+
+\setlist{itemsep=1pt,topsep=3pt}
+\setlength{\emergencystretch}{3em}
+\newcommand{\file}[1]{\path{#1}}
+\newcommand{\lean}[1]{\path{#1}}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\W}{\mathcal{W}}
+\newcommand{\G}{\mathcal{G}}
+\newcommand{\Lfun}{\mathcal{L}}
+\newcommand{\ex}[1]{\mathrm{e}\!\left(#1\right)}
+\newcommand{\inv}[1]{\overline{#1}}
+\newcommand{\gi}{\mathfrak{s}}
+\newcommand{\nn}[1]{\lVert #1\rVert}
+\newcommand{\fr}[1]{\{#1\}}
+\newcommand{\sq}{\operatorname{sq}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\Pm}{P^{-}}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem*{theoremA}{Theorem A}
+\newtheorem*{theoremB}{Theorem B}
+\newtheorem*{theoremC}{Theorem C}
+\newtheorem*{theoremD}{Theorem D}
+\newtheorem*{theoremE}{Theorem E}
+\newtheorem*{hypU}{Hypothesis U}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{problem}[theorem]{Open problem}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Below the square-root barrier for Giuga and Lehmer numbers}
+\author{}
+\date{1 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A Giuga number is a composite $n$ with $p\mid n/p-1$ for every prime $p\mid n$; equivalently
+$n'\equiv1\pmod n$, where $n'=\sum_{p\mid n}n/p$. A Lehmer number is a composite $n$ with
+$\varphi(n)\mid n-1$. A counterexample to the Agoh--Giuga conjecture is a number that is both a
+Giuga number and a Carmichael number. All three families are counted by Pomerance's dense-divisor
+method, and for all three that method stops at $x^{1/2}$. Anavi, Pollack and Pomerance wrote that a
+new idea would be needed to go below this exponent.
+
+We supply such an idea for numbers with a large prime factor. If $d\mid n$ and $d>\sqrt n$, then
+$n=d\,r(d)$, where $r(d)$ is the least positive residue of $(d')^{-1}$ modulo $d$. When $d$ has a
+prime factor $y$, the condition that $r(d)$ be small becomes a condition on a Kloosterman fraction
+with a fixed modulus. The arithmetic twist that blocks all bilinear methods turns into a harmless
+shift. Completing the sums gives the first power savings below $x^{1/2}$ in this family:
+\begin{itemize}
+\item Giuga numbers $n\le x$ with largest prime factor $P(n)\ge x^{7/30+\varepsilon}$, or with
+second largest prime factor $P_2(n)\ge x^{1/6+\varepsilon}$, number $O(x^{1/2-c(\varepsilon)})$;
+\item Lehmer numbers $n\le x$ with $P(n)\ge x^{1/4+\varepsilon}$ number
+$O(x^{1/2-2\varepsilon/3+o(1)})$.
+\end{itemize}
+For all Giuga numbers we save a power of $\log x$ over the square root:
+$W(x)\ll\sqrt{x\log_2x/\log_3x}$.
+
+For Agoh--Giuga counterexamples the Carmichael condition already removes every $n$ with a prime
+factor larger than $x^{\varepsilon}$. We show that a power saving is equivalent to one on a core of
+counterexamples with $\lambda(n)\le x^{\delta}$, and that under a standard hypothesis on
+powersmooth shifted primes the divisors with tiny $\lambda$ are not power-sparse, so that an argument
+using the Carmichael condition only through $\lambda$ cannot reach the core. Conditionally on a
+recent theorem of Pollack, the number of counterexamples up to $x$ is
+$O(x^{1/2}\Lfun(x)^{-1/2+o(1)})$, where $\Lfun(x)=\exp(\log x\log_3x/\log_2x)$. We prove that every odd Giuga number has at least
+$14$ prime factors, with a formal proof in Lean. Finally, Carmichael--Giuga polynomials exist over
+$\F_q[T]$: any proof of the conjecture has to use a property of $\Z$ that $\F_q[T]$ lacks, such as
+the inequality $\sum_{p\mid n}1/p-1/n\ge1$.
+\end{abstract}
+
+\tableofcontents
+
+\input{intro}
+\input{prelim}
+\input{completion}
+\input{qvdc}
+\input{cluster}
+\input{lehmer}
+\input{logsaving}
+\input{agohgiuga}
+\input{functionfield}
+\input{barriers}
+
+\appendix
+\input{lean}
+
+\bibliographystyle{plain}
+\bibliography{refs}
+
+\end{document}

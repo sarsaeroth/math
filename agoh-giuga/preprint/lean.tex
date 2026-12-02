@@ -1,0 +1,102 @@
+%============================================================================
+\section{What is formalised in Lean}\label{app:lean}
+%============================================================================
+
+The formalisation is in the directory \file{lean/} of the accompanying repository. It is a flat Lake
+project (library \file{AgohGiugaLean}; namespace \texttt{MathFormal.AgohGiuga}), and it builds with Lean \texttt{v4.37.0-rc1} and the pinned Mathlib. The file
+\file{Axioms.lean} prints the axioms of every theorem below; each reports exactly \texttt{propext},
+\texttt{Classical.choice}, \texttt{Quot.sound}. There is no \texttt{sorry}, no
+\texttt{native\_decide}, and no new axiom. The finite computation in the proof of
+Theorem~\ref{thm:omega14} is evaluated by the kernel (\texttt{decide +kernel}).
+
+The basic definitions are
+\[
+  \texttt{deriv}\ n=\textstyle\sum_{p\mid n}n/p,\qquad
+  \texttt{rr}\ e=\text{the least residue of }(\texttt{deriv}\ e)^{-1}\bmod e,
+\]
+and \texttt{IsGiuga n}, which states that $n>1$ is composite and squarefree and that $p\mid n/p-1$ for
+every prime $p\mid n$. Thus $\omega(n)$ is \texttt{n.primeFactors.card} and $r(e)$ is \texttt{rr e}.
+
+\medskip
+{\small
+\begin{tabular}{@{}>{\raggedright}p{0.31\linewidth}>{\raggedright}p{0.42\linewidth}p{0.17\linewidth}@{}}
+\toprule
+Paper & Lean name & File\\
+\midrule
+Lemma~\ref{lem:giuga-equiv}, (a)$\Leftrightarrow$(b) & \lean{giuga_cond_iff_deriv}, \lean{giuga_iff_deriv} & \file{Deriv.lean}\\
+$\gcd(d',d)=1$; product rule & \lean{deriv_coprime}, \lean{deriv_mul} & \file{Deriv.lean}\\
+$r(d)\,d'\equiv1\pmod d$ & \lean{rr_mul_deriv_modEq} & \file{Deriv.lean}\\
+Lemma~\ref{lem:reduction} & \lean{giuga_div_mod}, \lean{giuga_eq_mul_r} & \file{Deriv.lean}\\
+Lemma~\ref{lem:explicit} (integer form) & \lean{rr_mul_cofactor_modEq}, \lean{rr_partial_fraction} & \file{Deriv.lean}\\
+\midrule
+Lemma~\ref{lem:gap} & \lean{gap_lemma}, \lean{gap_lemma_omega} & \file{GapDense.lean}\\
+Lemma~\ref{lem:dense} & \lean{dense_divisors} & \file{GapDense.lean}\\
+Lemmas~\ref{lem:gap}+\ref{lem:dense} for Giuga numbers & \lean{giuga_dense_divisors} & \file{GapDense.lean}\\
+Lemma~\ref{lem:roughness} & \lean{gap_roughness}, \lean{gap_roughness_not_dvd}, \lean{least_divisor_rough} & \file{Roughness.lean}\\
+Lemma~\ref{lem:param}, congruence form (Remark~\ref{rem:bijection}) & \lean{bijection_units_sq}, \lean{bijEquiv} & \file{Bijection.lean}\\
+\midrule
+Lemma~\ref{lem:oneclass} & \lean{giuga_sq_dvd_sub}, \lean{card_le_of_dvd_sub} & \file{Counting.lean}\\
+$\sum_{c\le d\le N}d^{-2}\le1/(c-1)$ & \lean{sum_inv_sq_Icc_le} & \file{Counting.lean}\\
+Proposition~\ref{prop:sqrtx} & \lean{giuga_count_le}, \lean{giuga_count_le_sqrt} & \file{Counting.lean}\\
+\midrule
+Lemma~\ref{lem:mod4} & \lean{card_mod_four} & \file{ModFour.lean}\\
+Lemma~\ref{lem:mod4} for Giuga numbers & \lean{giuga_eq}, \lean{odd_giuga_card_mod_four} & \file{GiugaEq.lean}\\
+Lemma~\ref{lem:tree} and the search & \lean{search_sound}, \lean{search_excludes} & \file{Omega14.lean}\\
+\textbf{Theorem~\ref{thm:omega14}} & \lean{card_ge_fourteen}, \lean{odd_giuga_omega_ge_fourteen} & \file{Omega14.lean}\\
+Theorem~\ref{thm:omega14} for \texttt{IsGiuga} & \lean{IsGiuga.odd_card_ge_fourteen} & \file{Deriv.lean}\\
+\bottomrule
+\end{tabular}}
+
+\medskip
+For Section~\ref{sec:lehmer} the definitions are \texttt{IsLehmer n} ($n>1$ composite with
+$\varphi(n)\mid n-1$) and \texttt{rL d}, the least residue of $d^{-1}$ modulo $\varphi(d)$. All
+names below are in \file{Lehmer.lean}, with $K=\omega(n)$.
+
+\medskip
+{\small
+\begin{tabular}{@{}>{\raggedright}p{0.38\linewidth}>{\raggedright\arraybackslash}p{0.54\linewidth}@{}}
+\toprule
+Paper & Lean name\\
+\midrule
+Lemma~\ref{lem:lehmerfacts} & \lean{IsLehmer.coprime_totient}, \lean{IsLehmer.squarefree}, \lean{IsLehmer.odd}, \lean{IsLehmer.not_dvd_sub_one}, \lean{IsLehmer.coprime_totient_of_dvd}\\
+Lemma~\ref{lem:lehmerred} & \lean{rL_spec}, \lean{rL_lt}, \lean{IsLehmer.div_modEq_rL}, \lean{IsLehmer.eq_mul_rL}\\
+Lemma~\ref{lem:jvar}: the identity $fyk-1=(y-1)(jy+1)$ & \lean{lemma2_identity}\\
+Lemma~\ref{lem:jvar}: $\varphi(fy)\mid fyk-1\iff\exists j$ & \lean{lemma2_dvd_iff}, \lean{totient_mul_prime}, \lean{lemma2_totient_dvd_iff}, \lean{IsLehmer.exists_j}\\
+Lemma~\ref{lem:jvar}: residues of $j$ and uniqueness mod $f\varphi(f)$ & \lean{lemma2_j_modEq_f}, \lean{lemma2_j_modEq_m}, \lean{lemma2_j_unique}, \lean{IsLehmer.j_unique}\\
+Lemma~\ref{lem:gapL} & \lean{IsLehmer.gap_lemma}, \lean{IsLehmer.gap_lemma_two_mul}, \lean{IsLehmer.largest_prime_sq_le}\\
+Dense divisors for Lehmer numbers, also for $n/P(n)$ & \lean{IsLehmer.dense_divisors}, \lean{IsLehmer.dense_divisors_div_max}\\
+\bottomrule
+\end{tabular}}
+
+\medskip
+In the Lean proof of Lemma~\ref{lem:gapL}, the exp/log step is replaced by the inequality
+$\prod(1+a_i)(1-\sum a_i)\le1$ for $a_i\ge0$ (\lean{prod_one_add_mul_one_sub_sum_le}). The rational
+form of the phase in Lemma~\ref{lem:jvar} is not formalised, but its congruences are.
+
+The formal statements differ from the paper in the following harmless ways.
+\begin{itemize}
+\item Lemma~\ref{lem:explicit} is formalised in integer form: $r(e)(e/q)\equiv1\pmod q$, and
+$e\mid r(e)-\sum_q(e/q)c_q$ for any integers $c_q$ with $c_q(e/q)^2\equiv1\pmod q$. Dividing by $e$
+gives the statement modulo $1$.
+\item The congruence part of Lemma~\ref{lem:param} is formalised as the statement that
+$y\mapsto rf\inv y^{\,2}-\inv y$ is a permutation of $(\Z/f^2\Z)^\times$ with
+$a=rf\inv y^{\,2}-\inv y\iff a(y+fr)=-1$, for every $f$ and every integer $r$.
+\item Lemma~\ref{lem:roughness} is proved without assuming $n$ squarefree, and Lemma~\ref{lem:dense}
+for arbitrary finite sets of positive integers.
+\item Proposition~\ref{prop:sqrtx} is formalised with explicit constants, for any real $C\ge1$ bounding
+$\omega(n)$ for the Giuga numbers $n\le x$.
+\item In \file{Omega14.lean} the search runs over odd, pairwise coprime integers, which is more general
+than primes.
+\end{itemize}
+
+The following are proved on paper only:
+\begin{itemize}
+\item the bound $\omega^*(x)\ll\log x/\log_2x$ used to turn Proposition~\ref{prop:sqrtx} into
+$W(x)\ll\sqrt{x\log x/\log_2x}$;
+\item all exponential-sum arguments: Lemmas~\ref{lem:W}, \ref{lem:V}, \ref{lem:C1}, \ref{lem:C2},
+\ref{lem:K} and \ref{lem:WL}, and Theorems A and B, since the Weil and Weil--Estermann bounds are not in Mathlib;
+\item Theorem~\ref{thm:log} (Theorem C), which uses the Hardy--Ramanujan inequality and a sieve bound;
+\item Section~\ref{sec:AG} apart from Theorem~\ref{thm:omega14};
+\item Theorem~\ref{thm:ff} and Proposition~\ref{prop:ffclass};
+\item Section~\ref{sec:barriers}.
+\end{itemize}

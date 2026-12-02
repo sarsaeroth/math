@@ -1,0 +1,202 @@
+%============================================================================
+\section{Lehmer numbers}\label{sec:lehmer}
+%============================================================================
+
+A Lehmer number is a composite $n$ with $\varphi(n)\mid n-1$. The best bound for their counting
+function is $L(x)\le x^{1/2}(\log x)^{-1/2+o(1)}$ \cite{LP11}, after
+$O(x^{1/2}(\log x)^{3/4})$ \cite{Pom77} and $O(x^{2/3}(\log_2x)^{1/3})$ \cite{Pom76}. In this section
+we prove Theorem B. The proof follows Section~\ref{sec:completion} with $\inv d$ modulo $\varphi(d)$ in
+place of $\inv{d'}$ modulo $d$. The one new difficulty, that $\gcd(\varphi(f),y-1)\ge2$ always, is
+removed by an exact change of variable.
+
+\subsection{Set-up}
+
+\begin{lemma}\label{lem:lehmerfacts}
+Let $n$ be a Lehmer number. Then $n$ is odd and squarefree, $p\nmid q-1$ for all primes $p,q\mid n$,
+and hence $\gcd(d,\varphi(d))=1$ for every $d\mid n$.
+\end{lemma}
+
+\begin{proof}
+If $p^2\mid n$ then $p\mid\varphi(n)\mid n-1$, which is absurd. If $n$ were even, $\varphi(n)$ would be odd,
+forcing $n\le2$. If $p\mid q-1$ for $p,q\mid n$, then $p\mid\varphi(n)\mid n-1$, again absurd.
+\end{proof}
+
+For $d\ge3$ with $\gcd(d,\varphi(d))=1$ let $r_L(d)\in[1,\varphi(d))$ be the least positive residue
+of $\inv d$ modulo $\varphi(d)$.
+
+\begin{lemma}\label{lem:lehmerred}
+Let $n$ be a Lehmer number and $d\mid n$, $d\ge3$. Then $n/d\equiv r_L(d)\pmod{\varphi(d)}$, and if
+$n<d\,\varphi(d)$ then $n=d\,r_L(d)$. For a prime $d=y$ one has $r_L(y)=1$.
+\end{lemma}
+
+\begin{proof}
+With $k=n/d$ we have $\varphi(d)\mid\varphi(n)\mid dk-1$, so $k\equiv\inv d\pmod{\varphi(d)}$, and
+$1\le k<\varphi(d)$ forces $k=r_L(d)$. Finally $y\equiv1\pmod{y-1}$.
+\end{proof}
+
+\begin{lemma}[the variable $j$]\label{lem:jvar}
+Let $f\ge2$, let $y$ be a prime with $y\nmid f$, and put $m=\varphi(f)$, so that
+$\varphi(fy)=m(y-1)$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item For every integer $k$: $m(y-1)\mid fyk-1$ if and only if $y-1\mid fk-1$ and
+$j:=(fk-1)/(y-1)$ satisfies $m\mid jy+1$.
+\item Suppose $\gcd(fy,\varphi(fy))=1$ and put $M=fm$. Let $j(y)\in[0,M)$ be the residue with
+$j(y)\equiv-\inv y\pmod m$ and $j(y)\equiv-\inv{y-1}\pmod f$. Then $1\le j(y)<M$,
+\[
+  r_L(fy)=\frac{j(y)(y-1)+1}{f},\qquad \frac{r_L(fy)}{\varphi(fy)}=\frac{j(y)}{M}+\frac{1}{M(y-1)},
+\]
+and $j(y)/M\equiv-\inv f\,\inv y/m-\inv m\,\inv{y-1}/f\pmod1$, where $\inv f$ is an inverse modulo
+$m$ and $\inv m$ an inverse modulo $f$.
+\item If $n$ is a Lehmer number with $fy\mid n$, then $j=(n/y-1)/(y-1)$ in \textup{(a)}.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Write $z=y-1$. Then $fyk-1=fkz+(fk-1)$, so $z\mid fyk-1$ if and only if $z\mid fk-1$. In that case
+$fyk-1=z(fk+j)=z(jz+j+1)=z(jy+1)$, and $mz\mid fyk-1$ if and only if $m\mid jy+1$.
+
+(b) The hypothesis means $\gcd(f,m)=1$, $\gcd(f,y-1)=1$ and $y\nmid m$. Apply (a) with $k=r_L(fy)$
+and let $j_r=(fk-1)/(y-1)$. Then $j_ry\equiv-1\pmod m$ and $j_r(y-1)=fk-1\equiv-1\pmod f$, so
+$j_r\equiv j(y)\pmod M$ by the Chinese remainder theorem. From $1\le k<m(y-1)$ we get
+$0\le fk-1<fm(y-1)$, so $0\le j_r<M$, hence $j_r=j(y)$; and $j(y)\ne0$ since $fk\ne1$. The two
+displayed identities follow from $fk=j(y)(y-1)+1$. For the last claim use
+$1/M\equiv\inv f/m+\inv m/f\pmod1$, which holds because $f\inv f+m\inv m\equiv1$ modulo $m$ and
+modulo $f$.
+
+(c) Take $k=n/(fy)$, so that $fk=n/y$.
+\end{proof}
+
+So the phase is a sum of two Kloosterman fractions with the fixed moduli $m$ and $f$, and the modulus
+$M=f\varphi(f)$ does not depend on $y$. In particular, unlike the Giuga phase, it is of first order at
+every prime.
+
+\begin{lemma}[gap lemma, {\cite[Lemmas~2--3, Thm.~1]{Pom77}}]\label{lem:gapL}
+Let $n$ be a Lehmer number with prime factors $q_1<\dots<q_K$, and put $a_i=q_1\cdots q_i$ and
+$k=(n-1)/\varphi(n)$. Then $k\ge2$, $e/\varphi(e)<k$ for every proper divisor $e$ of $n$,
+\[
+  q_{i+1}\le(K-i)(a_i+1)\le 2K\,a_i\qquad(0\le i<K),
+\]
+and $P(n)<\sqrt n+1$.
+\end{lemma}
+
+\begin{proof}
+$k$ is an integer, and $k=1$ would make $n$ prime. Let $n=eN$ with $N\ge2$. If $e\ge k\varphi(e)$, then
+$n-1=k\varphi(e)\varphi(N)\le e(N-1)=n-e$, so $e\le1$, and $e=1$ gives $1\ge k$; hence
+$e/\varphi(e)<k$. Now take $e=a_i$ and $N=n/a_i$. The integer $k\varphi(e)-e$ is positive, so
+$k\varphi(e)/e\ge1+1/e$. Since $n/\varphi(n)=k+1/\varphi(n)>k$,
+\[
+  1+\frac1e\le\frac{k\varphi(e)}{e}<\frac{N}{\varphi(N)}\le\Bigl(1+\frac1{q_{i+1}-1}\Bigr)^{K-i},
+\]
+and $\log(1+1/e)\ge1/(e+1)$ gives $q_{i+1}-1<(K-i)(e+1)$, so $q_{i+1}\le(K-i)(e+1)\le2Ke$. The case $i=K-1$
+gives $q_K\le n/q_K+1$.
+\end{proof}
+
+By Lemmas~\ref{lem:gapL} and~\ref{lem:dense} (with $C=2K$), for every $Y\in[1,n/P(n)]$ the number
+$n/P(n)$ has a divisor in $[Y,2KY]$; the hypothesis of Lemma~\ref{lem:dense} for the primes of
+$n/P(n)$ only involves $q_1,\dots,q_{K-1}$.
+
+\subsection{Complete sums and the counting lemma}
+
+Let $f\ge2$ be squarefree with $\gcd(f,m)=1$, $m=\varphi(f)$, $M=fm$. For $h\in\Z$ define $G_h$ on
+$\Z/M\Z$ by $G_h(y)=\ex{h\,j(y)/M}$ if $\gcd(y,m)=1$ and $\gcd(y-1,f)=1$, and $G_h(y)=0$ otherwise;
+here $j(y)$ is the residue of Lemma~\ref{lem:jvar}(b), which is defined for all such $y$.
+
+\begin{lemma}\label{lem:K}
+For all $h,u\in\Z$,
+\[
+  \sum_{y\bmod M}G_h(y)\,\ex{-uy/M}=S(-u\inv f,-h\inv f;m)\,\ex{-u\inv m/f}\,S(-u\inv m,-h\inv m;f).
+\]
+Consequently the left side is at most $\tau(m)\tau(f)\gcd(h,M)^{1/2}M^{1/2}$ in absolute value, and
+for $u\equiv0\pmod M$ it equals $c_m(h)c_f(h)$, of absolute value at most $\gcd(h,M)$.
+\end{lemma}
+
+\begin{proof}
+Write $y_1=y\bmod m$ and $y_2=y\bmod f$. By Lemma~\ref{lem:jvar}(b) and $1/M\equiv\inv f/m+\inv m/f$,
+\[
+  \frac{h\,j(y)-uy}{M}\equiv\frac{\inv f(-h\inv{y_1}-uy_1)}{m}+\frac{\inv m(-h\inv{y_2-1}-uy_2)}{f}\pmod1 .
+\]
+The sum over $y_1$ is $S(-u\inv f,-h\inv f;m)$; in the sum over $y_2$ substitute $t=y_2-1$. The bounds
+follow from Lemma~\ref{lem:kloosterman}, since $\gcd(u,h,m)\gcd(u,h,f)\le\gcd(h,M)$.
+\end{proof}
+
+Since $\varphi(f)$ is never squarefree once $\omega(f)\ge2$, the prime-power case of the
+Weil--Estermann bound is needed here.
+
+\begin{lemma}\label{lem:WL}
+Let $X\ge2$, $C\ge1$, $P\ge2$ and $0<\eta\le1$. Let $\mathcal N$ be the number of pairs $(f,y)$ with
+$y\in[P,2P]$ prime, $f\ge2$, $y\nmid f$, $d=fy\in[X,CX]$, $\gcd(d,\varphi(d))=1$ and
+$r_L(d)\le\eta\varphi(d)$. Then for every $\varepsilon>0$,
+\[
+  \mathcal N\ll_\varepsilon(CX)^\varepsilon\bigl(\eta\,CX+(CX/P)^2\bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+Fix $f$; we may assume $f$ squarefree with $\gcd(f,m)=1$, since otherwise there is no admissible
+$y$. By Lemma~\ref{lem:jvar}(b), $r_L(d)\le\eta\varphi(d)$ implies $1\le j(y)\le\eta M$. Dropping the
+primality of $y$, let $N^*(f)$ be the number of integers $y\in[P,2P]$ with $\gcd(y,m)=\gcd(y-1,f)=1$
+and $1\le j(y)\le\eta M$.
+
+Each value of $j$ determines $y$ modulo $M$ (through $y\equiv-\inv j\pmod m$ and $y\equiv1-\inv
+j\pmod f$), so $N^*(f)\le\lfloor\eta M\rfloor(P/M+1)$, which vanishes if $\eta M<1$. Assume $\eta M\ge1$
+and let $H=\lceil1/\eta\rceil$. By Lemma~\ref{lem:majorant},
+$N^*(f)\le2\eta(P+1)+4\sum_{h\le H}|S_h|/h$ with $S_h=\sum_{P\le y\le2P}G_h(y)$. By
+Lemmas~\ref{lem:completion} and~\ref{lem:K},
+\[
+  |S_h|\le(P+1)\frac{\gcd(h,M)}{M}+\tau(m)\tau(f)\gcd(h,M)^{1/2}M^{1/2}(1+\log M),
+\]
+and $(P+1)/M\le\eta(P+1)$. If $\eta<(CX)^{-2}$ then $\eta M<1$ for every admissible $f$ (as
+$M<f^2\le(CX)^2$), and $\mathcal N=0$; otherwise $\log H\ll\log(CX)$. Using $\sum_{h\le H}\gcd(h,M)/h\le\tau(M)(1+\log H)$ and $M^{1/2}<f$, we get
+$N^*(f)\ll_\varepsilon(CX)^{\varepsilon}(\eta P+f)$, the divisor functions being
+$O((CX)^{\varepsilon/4})$ because $M\le f^2$. Summing over $f\in[X/(2P),CX/P]$ proves the lemma.
+\end{proof}
+
+The zero frequency is now a product of Ramanujan sums rather than $0$; it contributes
+$(P+1)\gcd(h,M)/M\le\eta(P+1)\gcd(h,M)$ when $M\ge1/\eta$, and the count vanishes when $M<1/\eta$. So
+the small-$f$ problem of the Giuga case does not arise.
+
+\subsection{Proof of Theorem B}
+
+\begin{theorem}\label{thm:lehmer}
+For every fixed $\varepsilon\in(0,1/4)$,
+\[
+  \#\{n\le x:\ n\ \text{composite},\ \varphi(n)\mid n-1,\ P(n)\ge x^{1/4+\varepsilon}\}
+  \ll_\varepsilon x^{1/2-2\varepsilon/3+o(1)} .
+\]
+\end{theorem}
+
+\begin{proof}
+As before it suffices to count $n\in(x/2,x]$. Let $K=\omega(n)\le\log x$, let $\Lambda=c_0\log_2x$
+with $c_0$ an absolute constant such that $n/\varphi(n)\le\Lambda$ for all $n\le x$ (Mertens), and put
+\[
+  \delta=\tfrac23\varepsilon,\qquad X=x^{1/2+\delta},\qquad \eta=x\Lambda/X^2=\Lambda x^{-2\delta}<1 .
+\]
+Let $y=P(n)\ge x^{1/4+\varepsilon}$. By Lemma~\ref{lem:gapL}, $y<\sqrt x+1<X$, so there is $f\mid n/y$
+with $X/y<f\le2KX/y$, and $d=fy\in(X,2KX]$ is a proper divisor of $n$. Here $f\ge2$, since
+$f=1$ would give $d=y<X$. By Lemma~\ref{lem:gapL},
+$d/\varphi(d)<k<n/\varphi(n)\le\Lambda$, so $\varphi(d)>X/\Lambda$ and
+\[
+  \frac{n}{d\,\varphi(d)}<\frac{x\Lambda}{X^2}=\eta<1 .
+\]
+By Lemma~\ref{lem:lehmerred}, $n=d\,r_L(d)$ and $r_L(d)/\varphi(d)<\eta$; also
+$\gcd(d,\varphi(d))=1$ by Lemma~\ref{lem:lehmerfacts}. The map $n\mapsto(f,y)$ is injective, and with
+$y\in[P,2P]$, $P\ge x^{1/4+\varepsilon}/2$, the pair is counted by Lemma~\ref{lem:WL} with $C=2K$.
+Summing over the $O(\log x)$ values of $P$,
+\[
+  \#\{n\}\ll x^{o(1)}\sum_P\Bigl(\eta X+\frac{X^2}{P^2}\Bigr)
+  \ll x^{o(1)}\bigl(x^{1/2-\delta}+x^{1/2+2\delta-2\varepsilon}\bigr)=x^{1/2-2\varepsilon/3+o(1)}.\qedhere
+\]
+\end{proof}
+
+The proof uses only three facts about Lehmer numbers: $\gcd(d,\varphi(d))=1$ for $d\mid n$, the
+reduction $n=d\,r_L(d)$, and the dense divisors of $n/P(n)$. The exponent $1/4$ is again the limit of
+completion: the modulus $M=f\varphi(f)\approx f^2$ has complete sums of size about $f$.
+
+\begin{remark}\label{rem:VL}
+The $q$-analogue of van der Corput's method (Lemma~\ref{lem:V}) should transfer to Lehmer numbers in
+a simpler form. By Lemma~\ref{lem:jvar}(b) the local factor of $G_h$ at a prime $p\mid f$ is
+$\ex{c_p\inv{y-1}/p}$, which has period $p$, so a shift by a divisor $Q_1$ of $f$ kills the
+$Q_1$-part outright. What is missing is a bound of square-root strength for the differenced complete
+sums modulo the prime powers $p^a\parallel\varphi(f)$ with $a\ge2$, or else an artificial hypothesis
+on the squarefull part of $\varphi(n)$. We have not written this out, and we state no result.
+\end{remark}
