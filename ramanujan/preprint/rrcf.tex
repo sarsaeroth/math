@@ -1,0 +1,179 @@
+%============================================================================
+\section{Values of the Rogers--Ramanujan continued fraction}\label{sec:rrcf}
+%============================================================================
+
+We now leave Nahm sums for a second descendant of Ramanujan's $q$-series. The Rogers--Ramanujan continued
+fraction
+\[
+  R(q)=\cfrac{q^{1/5}}{1+\cfrac{q}{1+\cfrac{q^2}{1+\cdots}}}
+  =q^{1/5}\frac{(q,q^4;q^5)_\infty}{(q^2,q^3;q^5)_\infty}
+\]
+takes algebraic values at $q=e^{2\pi i\tau}$ for imaginary quadratic $\tau$. Ramanujan recorded several
+of them in radicals, for instance in his first letter to Hardy, and Berndt, Chan and Zhang proved the
+values he recorded and gave a general method \cite{BerndtChan,BCZ,BerndtV,AndrewsBerndtI}. Campbell
+\cite{Campbell} found further closed forms experimentally, proved several with the icosahedral equation,
+and left one as a conjecture. We prove it, and then use the same method to tabulate exact values.
+
+The continued fraction belongs to the same circle of ideas as the rest of this paper. It is the quotient
+$R(q)=q^{1/5}H(q)/G(q)$ of the two Rogers--Ramanujan sums $G=\sum q^{n^2}/(q;q)_n$ and $H=\sum q^{n^2+n}/(q;q)_n$, that
+is, of the two companions of the simplest Sun--Wang pair $(A_1,T_1)$, and these two functions form the
+smallest instance of the vector-valued picture of Section~\ref{sec:sl2}: a two-dimensional
+representation of $\mathrm{SL}_2(\Z)$, with $R^5$ a Hauptmodul for $\Gamma_1(5)$. Special values of $R$ are therefore
+special values of a vector-valued Nahm sum at CM points, and the method below, which passes through a
+Hauptmodul and a class polynomial, is the one that applies to any such quotient of companions.
+
+\subsection{Campbell's conjecture}
+
+\begin{theorem}[proved here; Campbell's Conjecture~1]\label{thm:campbell}
+\[
+  R^5\bigl(e^{-\pi\sqrt{16/15}}\bigr)=\sqrt{a^2+1}-a,\qquad
+  a=\tfrac14\bigl(8472+4875\sqrt3-3770\sqrt5-2175\sqrt{15}\bigr).
+\]
+\end{theorem}
+
+Both sides equal $0.03220764966275526331728472099123414085157\ldots$; they agree to $120$ digits.
+
+\begin{proof}
+Let $\tau=2i/\sqrt{15}$, so that $q=e^{2\pi i\tau}=e^{-\pi\sqrt{16/15}}$. Then $15\tau^2+4=0$, and $\tau$
+corresponds to the primitive form $(15,0,4)$ of discriminant $D=-240$.
+
+\emph{Step 1.} By Ramanujan's identity
+\[
+  R(q)^{-5}-11-R(q)^5=x_\tau:=\Bigl(\frac{\eta(\tau)}{\eta(5\tau)}\Bigr)^6
+\]
+\cite{BerndtIII,AndrewsBerndtI} and $R^5>0$, it suffices to show that $x_\tau=2a-11$: then
+$R^{-5}-R^5=2a$, so $R^5=\sqrt{a^2+1}-a$.
+
+\emph{Step 2.} The function $x=(\eta(\tau)/\eta(5\tau))^6$ is a Hauptmodul for $\Gamma_0(5)$, and
+$j=(x^2+250x+3125)^3/x^5$ (Klein).
+
+\emph{Step 3.} The reduced forms of discriminant $-240$ are $(1,0,60)$, $(3,0,20)$, $(4,0,15)$ and
+$(5,0,12)$. Computing $\prod_Q(X-j(\tau_Q))$ to $120$ digits and rounding gives the class polynomial
+\begin{multline*}
+  H_{-240}(X)=X^4-1370337635584848362400X^3+15510636623637225985530243375X^2\\
+  -3213137488352330508627918491550000X+51848746810441819437662737568196890625,
+\end{multline*}
+with maximal rounding error $8\cdot10^{-84}$.
+
+\emph{Step 4.} In $K=\Q(\sqrt3,\sqrt5)$ put $x_0=2a-11$ and $y=(x_0^2+250x_0+3125)^3/x_0^5$. Then
+\begin{multline*}
+  y=342584408896212090600-\tfrac{395582401392793626375}{2}\sqrt3\\
+  +153208405264700298240\sqrt5-\tfrac{176909828043375943425}{2}\sqrt{15},
+\end{multline*}
+and $H_{-240}(y)=0$ \emph{exactly}, by rational arithmetic on the basis $1,\sqrt3,\sqrt5,\sqrt{15}$.
+
+\emph{Step 5.} Numerically $j(\tau)=193145.8340238049\ldots=y$, while the other roots of $H_{-240}$ are
+about $1.37\cdot10^{21}$, $1.11\cdot10^7$ and $17635.47$; so $j(\tau)=y$. Both $x_\tau$ and $x_0$ are roots
+of the sextic $(X^2+250X+3125)^3-yX^5$. Numerically $x_\tau=20.01631686146896\ldots=x_0$ to more than
+$40$ digits, while the other roots of the sextic are at least $25.6$ away. Hence $x_\tau=x_0$.
+\end{proof}
+
+Steps~3 and~5 identify roots numerically, with separation margins of $10^4$ and $25.6$ against agreement
+to more than $40$ digits; this is the standard level of rigour for singular-value evaluations, and
+the same as in Campbell's own proofs. The step that certifies the value is exact: $H_{-240}(y)=0$ in
+$K$. Campbell's approach needed the class invariant $G_{240}$ together with modular relations of
+orders $9$ and $25$; passing directly through $j$ and the $\Gamma_0(5)$ Hauptmodul avoids modular
+equations altogether. A search of arXiv titles and abstracts from February 2024 to November 2026
+found no earlier proof.
+
+\subsection{A table of exact values}
+
+The same pipeline evaluates $R(e^{-\pi\sqrt r})$ for every rational $r>0$. Put $\tau=i\sqrt r/2$; if
+$r=a/b$, then $\tau$ is a root of $4b\tau^2+a=0$, and reducing to a primitive form gives the discriminant
+$D$.
+\begin{enumerate}
+\item Compute the class polynomial $H_D$.
+\item Factor $\mathrm{Res}_j\bigl(H_D(j),(x^2+250x+3125)^3-jx^5\bigr)\in\Z[x]$.
+\item Factor $\mathrm{Res}_x\bigl(m_x(x),y^2+(11+x)y-1\bigr)$, where $m_x$ is the factor vanishing at
+$x_\tau$, and take the factor vanishing at $R^5$; then factor $m_{R^5}(z^5)$ and take the factor
+vanishing at $R$.
+\end{enumerate}
+Each minimal polynomial is an exact factor over $\Z$ of an exact resultant; the only numerical step is
+the choice of the factor. We computed $R(q)$ from the product to $600$ digits. In all cases the chosen
+factor vanishes at $R$ to within $10^{-608}$, and the nearest other root is at least $3.6\cdot10^{-3}$
+away (the worst case is $r=75$), so every identification is unambiguous.
+
+We carried this out for the $87$ arguments $r=1,\dots,80$ and
+$r\in\{\frac12,\frac13,\frac15,\frac23,\frac35,\frac45,\frac{16}{15}\}$, obtaining the minimal polynomials of
+$R$, $R^5$ and $x$. Table~\ref{tab:rrcf} is an excerpt. The pipeline reproduces the known values:
+\begin{itemize}
+\item $r=4$: $R(e^{-2\pi})$ is a root of $z^4+2z^3-6z^2-2z+1$, which is Ramanujan's
+$\sqrt{(5+\sqrt5)/2}-(1+\sqrt5)/2$;
+\item $r=20$: Ramanujan's value
+$R(e^{-2\pi\sqrt5})=\sqrt5/\bigl(1+(5^{3/4}((\sqrt5-1)/2)^{5/2}-1)^{1/5}\bigr)-(1+\sqrt5)/2$ is a root of
+the computed polynomial of degree $20$ (residual $5\cdot10^{-113}$ at $100$ digits);
+\item $r=\frac{16}{15}$: the minimal polynomial of $R^5$,
+\[
+  y^8+16944y^7+1001797y^6+17955942y^5+97406445y^4-17955942y^3+1001797y^2-16944y+1,
+\]
+vanishes at $\sqrt{a^2+1}-a$ (residual $10^{-111}$), an independent confirmation of
+Theorem~\ref{thm:campbell}.
+\end{itemize}
+Arguments $r$ and $16/r$ give the same minimal polynomials, since $-1/\tau=i\sqrt{16/r}/2$. The largest
+degree in the table is $\deg R=192$, at $r=77$ ($D=-1232$, $h=16$).
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}rrrrrrl@{}}
+\toprule
+$r$ & $D$ & $h(D)$ & $\deg x$ & $\deg R^5$ & $\deg R$ & minimal polynomial of $x=(\eta(\tau)/\eta(5\tau))^6$\\
+\midrule
+$1$ & $-16$ & $1$ & $4$ & $8$ & $8$ & $x^4-286750x^3+1343750x^2+50781250x+244140625$\\
+$2$ & $-8$ & $1$ & $6$ & $12$ & $12$ & $x^6-7250x^5+196875x^4+20312500x^3$\\
+ & & & & & & $\quad{}+615234375x^2+7324218750x+30517578125$\\
+$4$ & $-4$ & $1$ & $2$ & $4$ & $4$ & $x^2-500x-15625$\\
+$5$ & $-80$ & $4$ & $20$ & $40$ & $40$ & \\
+$15$ & $-240$ & $4$ & $20$ & $40$ & $40$ & \\
+$20$ & $-20$ & $2$ & $10$ & $20$ & $20$ & \\
+$44$ & $-44$ & $3$ & $12$ & $24$ & $24$ & \\
+$77$ & $-1232$ & $16$ & $96$ & $192$ & $192$ & \\
+$\frac15$ & $-80$ & $4$ & $4$ & $8$ & $40$ & $x^4-250x^3-5250x^2-31250x+15625$\\
+$\frac35$ & $-240$ & $4$ & $4$ & $8$ & $40$ & $x^4-16900x^3+443375x^2-2112500x+15625$\\
+$\frac45$ & $-20$ & $2$ & $2$ & $4$ & $20$ & $x^2-125$\\
+$\frac{16}{15}$ & $-240$ & $4$ & $4$ & $8$ & $40$ & $x^4-16900x^3+443375x^2-2112500x+15625$\\
+\bottomrule
+\end{tabular}
+\caption{Excerpt from the table of exact values at $q=e^{-\pi\sqrt r}$, $\tau=i\sqrt r/2$. The full
+table covers $87$ arguments.}
+\label{tab:rrcf}
+\end{table}
+
+\subsection{The degrees}
+
+The degrees in the table follow a simple rule.
+
+\begin{theorem}[proved here; proof sketched]\label{thm:degree}
+Let $r\in\Q_{>0}$, $\tau=i\sqrt r/2$, $D$ the discriminant of $\tau$, $h=h(D)$ and
+$x=(\eta(\tau)/\eta(5\tau))^6$. Then $\deg x/h$ is
+\begin{itemize}
+\item $6$, $4$ or $5$ if $5$ does not divide the denominator of $r$, $D\ne-4$, and $5$ is inert, split
+or ramified in $\Q(\sqrt D)$, respectively;
+\item $2$ if $5$ does not divide the denominator of $r$ and $D=-4$ (only $r=4$);
+\item $1$ if $5$ divides the denominator of $r$.
+\end{itemize}
+($D=-3$ does not occur for $\tau\in i\R$.) In the table these cases occur $34$, $32$, $16$, $1$ and $4$
+times, and all $87$ entries agree with the rule.
+\end{theorem}
+
+\begin{proof}[Sketch]
+The function $x$ is a Hauptmodul for $\Gamma_0(5)$ with rational $q$-expansion, so it is a coordinate
+on $X_0(5)\cong\mathbb P^1_\Q$. The point $P=(E_\tau,C)$ with $C=\langle1/5\rangle\subset\C/(\Z+\tau\Z)$
+has $E/C\cong E_{5\tau}$, and $\deg x(P)$ is the size of the Galois orbit of $P$. Since
+$\deg j(\tau)=h$, we have $\deg x=h\cdot N$, where $N$ is the size of the orbit of $P$ among the points of
+$X_0(5)$ over $j(E)$, that is, among the six cyclic subgroups of order $5$ modulo $\mathrm{Aut}(E)$;
+as $x(P)$ and $j(E)$ are real and $\Q(\sqrt D)$ is imaginary, $N=[K(x):K(j)]$ with $K=\Q(\sqrt D)$.
+Galois preserves the CM order of $E/C$. If $5$ does not divide the denominator of $r$, then
+$\mathrm{disc}(5\tau)=25\,\mathrm{disc}(\tau)$ and $C$ is descending (conductor $f\mapsto5f$); otherwise
+$C$ is horizontal ($5$ ramified) or ascending. The curve $E$ has $1+(\frac D5)$ horizontal subgroups if
+$5\nmid f$, one ascending subgroup if $5\mid f$, and $5-(\frac D5)$ descending ones, on whose targets,
+the ring class invariants of conductor $5f$, the group $\mathrm{Gal}(H_{5f}/H_f)$ acts transitively.
+Modulo $\mathrm{Aut}(E)$ this gives $6$, $4$ or $5$ orbits, and $4/2=2$ for $D=-4$. A unique horizontal or
+ascending subgroup is Galois-stable, so $N=1$ in that case.
+\end{proof}
+
+Two further regularities hold. First, $\deg R\in\{\deg R^5,5\deg R^5\}$: the field $\Q(R^5)$ is real
+and does not contain $\zeta_5$, so by Capelli's theorem $z^5-R^5$ is irreducible over it unless $R^5$ is
+a fifth power there, and then the real fifth root, $R$, lies in $\Q(R^5)$. Second, $\deg R^5=2\deg x$ in
+all $87$ cases. The ratio is $1$ or $2$ a priori, since $R^5$ is a root of $y^2+(11+x)y-1$; that it is
+always $2$ is observed, not proved.

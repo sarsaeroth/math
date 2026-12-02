@@ -1,0 +1,93 @@
+%============================================================================
+\section{Other checks}\label{app:other}
+%============================================================================
+
+\subsection{An audit of the Lean proof of the mod-\texorpdfstring{$9$}{9} Kanade--Russell identities}\label{app:kr}
+
+Mizuno's proof of the three symmetric mod-$9$ Kanade--Russell identities \cite{Mizuno} comes with a Lean~4
+formalization, written, according to its README, by an AI system; Xia's independent proof covers all
+five identities \cite{Xia}. Since the Sun--Wang cases $(T_1,G_2)$ and $(G_2,T_1)$ rest on these
+identities, we audited the formalization. It passes.
+
+\paragraph{Artefact.} We checked the repository \texttt{github.com/yuma-mizuno/KR-mod9-lean}, tag
+\texttt{v1} (commit \texttt{f8612fc}, about $50\,000$ lines in $457$ files), with its dependency
+\texttt{AxiomMath/RogersRamanujan} (commit \texttt{f391e276}) and Mathlib for Lean \texttt{v4.31.0}. The
+Lake files are TOML only, so building runs no project code.
+
+\paragraph{Checks.}
+\begin{enumerate}
+\item A search of both repositories for \texttt{sorry}, \texttt{admit}, \texttt{axiom},
+\texttt{native\_decide}, \texttt{implemented\_by}, \texttt{extern}, \texttt{unsafe},
+\texttt{debug.skipKernelTC} and \texttt{ofReduceBool} finds only the six placeholder \texttt{sorry}s of
+the challenge file and one occurrence in a comment.
+\item The statements are made over $\Z[[q]]$ in \texttt{Challenge.lean}, which imports only Mathlib. The
+summand is $q^{m^2+3mn+3n^2+am+bn}/((q;q)_m(q^3;q^3)_n)$, the products are reciprocals of $\prod(1-q^{9n+r})$
+over the residue sets $\{1,3,6,8\}$, $\{2,3,6,7\}$, $\{3,4,5,6\}$, and the identities are unconditional
+\texttt{HasSum} statements over $\N\times\N$ in the coefficientwise topology. The parameters
+$(a,b)=(0,0),(1,3),(2,3)$ match the identities of Mizuno and Xia. Inverses are \texttt{Ring.inverse}, and
+all factors are units. Auxiliary theorems pin the first coefficients of the products, which rules out
+degenerate definitions; a non-multipliable product would make the statement false, not vacuous.
+\item The definitions imported by the solution are textually identical to those of the challenge file,
+and \texttt{\#print} of the elaborated definitions confirms them.
+\item The full build (\texttt{lake build KanadeRussell Comparator}) completes all $9113$ jobs.
+\item An independent axiom check reports exactly \texttt{propext}, \texttt{Classical.choice} and
+\texttt{Quot.sound} for the three challenge theorems, the three initial-coefficient theorems and
+the three main theorems \texttt{KanadeRussell.kanade\_russell\_hasSum}$_{1,2,3}$.
+\end{enumerate}
+We did not run the sandboxed \texttt{comparator} re-check, which covers the same ground as checks~3
+and~5 more formally, and we did not compare the internal route of the proof with the paper; for
+correctness the kernel check suffices. Together with Xia's proof, the mod-$9$ Kanade--Russell
+identities should be regarded as settled.
+
+\subsection{The identity on page 335 of the lost notebook}
+
+Andrews and Berndt's edition of the lost notebook left one entry for last: the divisor-problem identity
+on page~335, in Ramanujan's order of summation. Berndt, Li and Zaharescu proved it \cite{BLZ}, but
+reported that their numerical checks of one equivalent form were inconclusive. We confirm the identity
+numerically and explain why.
+
+With $I_1=-Y_1-\frac2\pi K_1$, $F(y)=\lfloor y\rfloor$ for non-integral $y$ and $F(y)=y-\frac12$ for
+integral $y$, $x>0$ and $0<\theta<1$, the identity reads
+\begin{multline*}
+  \sum_{n\ge1}F\Bigl(\frac xn\Bigr)\cos(2\pi n\theta)
+  =\frac14-x\log(2\sin\pi\theta)\\
+  +\frac{\sqrt x}2\sum_{m\ge1}\sum_{n\ge0}\Bigl[\frac{I_1(4\pi\sqrt{m(n+\theta)x})}{\sqrt{m(n+\theta)}}
+  +\frac{I_1(4\pi\sqrt{m(n+1-\theta)x})}{\sqrt{m(n+1-\theta)}}\Bigr],
+\end{multline*}
+with the inner sum over $n$ taken first. (A wrong sign of the constant would make the two sides differ
+by $\frac12$, which the numerics exclude.)
+
+We computed the inner sums $S_m$ directly up to $N\approx60mx+2000$, beyond the last stationary point of
+the phase after Poisson summation, with an Euler--Maclaurin tail and the exact tail integral. A
+double-precision implementation agrees with a $30$-digit implementation to about $10^{-9}$, and is stable
+to $10^{-9}$--$10^{-11}$ under tripling $N$. We then formed the partial sums
+$P(M)=\frac{\sqrt x}2\sum_{m\le M}S_m$ for $M\le6000$ at $(x,\theta)=(2.5,0.3)$ and $(3,0.2)$.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lcc@{}}
+\toprule
+ & $x=2.5$, $\theta=0.3$ & $x=3$, $\theta=0.2$\\
+\midrule
+target $=$ left side $-\frac14+x\log(2\sin\pi\theta)$ & $-0.4740214205$ & $-0.2057223089$\\
+raw partial sum $P(6000)$ & $-0.47293$ & $-0.21866$\\
+$\max_{M\ge3000}|P(M)-\text{target}|$ & $1.3\cdot10^{-2}$ & $1.8\cdot10^{-2}$\\
+Ces\`aro mean of $P$ over $[1000,6000]$ & $-0.4740545$ & $-0.2057382$\\
+oscillation-model fit, $K=12$ & $-0.4740216187$ & $-0.2057224484$\\
+\quad error of the fit & $2.0\cdot10^{-7}$ & $1.4\cdot10^{-7}$\\
+size of the $K_1$ part of the right side & $6.8\cdot10^{-6}$ & $3.1\cdot10^{-5}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The fit is $P(M)\approx L+\sum_uM^{-s}(a_u\cos(\omega_u\sqrt M)+b_u\sin(\omega_u\sqrt M))$ with
+$\omega_u=4\pi\sqrt{ux}$, $u\in\{n+\theta,n+1-\theta:n<K\}$ and $s\in\{\frac14,\frac34\}$, fitted on
+$M\ge500$; as $K$ grows from $4$ to $8$ to $12$ the error falls from $6.9$ to $3.1$ to $2.0\cdot10^{-7}$
+at the first point and from $8.4$ to $3.0$ to $1.4\cdot10^{-7}$ at the second.
+
+The reason earlier checks were inconclusive is the slow decay of $S_m$, like $m^{-3/4}$, with phases
+$\omega\sqrt m$: the partial sums in Ramanujan's order fluctuate with amplitude of order $M^{-1/4}$, still
+about $10^{-2}$ at $M=6000$, and raw partial sums would need $M$ of order $10^{12}$ to reach $10^{-4}$.
+Resolving the oscillation instead reaches agreement of about $2\cdot10^{-7}$, enough to see the
+exponentially small $K_1$ part of the Bessel kernel. This is a consistency check, not interval-certified;
+the proof is that of Berndt, Li and Zaharescu.

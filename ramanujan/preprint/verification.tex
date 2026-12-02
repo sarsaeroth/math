@@ -1,0 +1,74 @@
+%============================================================================
+\section{Computational verification}\label{sec:verification}
+%============================================================================
+
+Every identity in this paper was compared with a direct computation, independently of its proof.
+Nahm sums were evaluated as truncated power series with exact integer arithmetic. The evaluator was
+validated by recomputing the product side of the first mod-$9$ Kanade--Russell identity,
+$1/(q,q^3,q^6,q^8;q^9)_\infty$, from the $(T_1,G_2)$ sum through $q^{40}$, and the all-rank evaluator was
+compared with brute-force summation for $r\le4$. In the proofs of Section~\ref{sec:tone}, every
+intermediate identity (each Durfee piece, each chain form, each Bailey pair) was checked exactly, as well as
+the end-to-end identities; the Bailey pairs were checked as exact rational identities at several rational
+values of $q$, and Lemma~\ref{lem:moves} symbolically for generic $\alpha$ and $a$ and small $n$.
+Table~\ref{tab:checks} lists the orders. The scripts are in the directory \file{scripts/} of the
+accompanying repository, in the subdirectories named in the last column.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}>{\raggedright}p{0.47\linewidth}>{\raggedright}p{0.27\linewidth}l@{}}
+\toprule
+Identity & checked to & \file{scripts/}\\
+\midrule
+Theorem~\ref{thm:C3A1}: reduction, single sums, closed form & $p^{239}$ & \file{nahm_a1/}\\
+Theorem~\ref{thm:B3A1}: reduction, single sums, closed form & $p^{239}$ & \file{nahm_a1/}\\
+Table~\ref{tab:companions} and Proposition~\ref{prop:companions} & $p^{319}$ & \file{nahm_a1/}\\
+Observation~\ref{obs:b3a1} & $r^{198}=q^{49.5}$ & \file{sl2/}\\
+\midrule
+Theorem~\ref{thm:C3T1}, $B=(0,0,0)$ and $(0,-1,2)$ & $q^{299}$ & \file{t1_c3/}\\
+Theorem~\ref{thm:C3T1}, all four $B$, against the triple sums & $q^{99}$ & \file{t1_c3/}\\
+\quad Durfee pieces~\eqref{eq:c3uv} and chain forms, $B_1\ne0$ & $q^{109}$ & \file{t1_c3/}\\
+\quad chain forms, all eight pieces (Proposition~\ref{prop:chain}) & $q^{69}$ & \file{t1_c3/}\\
+\quad $U_B$, $V_B$ for $B_1\ne0$ as products & $q^{139}$ & \file{t1_c3/}\\
+\quad theta identity for $a=3$ & $q^{59}$ & \file{t1_c3/}\\
+Theorems~\ref{thm:C3T1} ($a=3,4$), independent recomputation & $q^{69}$ & \file{t1_b3/}\\
+\midrule
+Durfee identity~\eqref{eq:b3even} for $B=0$ & $p^{159}$ & \file{t1_b3/}\\
+Theorem~\ref{thm:W}: $W_{0,0}$; $W_{2,2}$, $W_{0,2}$; $W_{0,-2}$ & $p^{597}$; $p^{119}$; $p^{141}$ & \file{t1_b3/}\\
+Theorem~\ref{thm:B3T1}, $B=0$ & $q^{299}$ (direct sum independently to $q^{79}$) & \file{t1_b3/}\\
+Theorem~\ref{thm:B3T1}, $N_1$, $N_2$; $N_3$ & $q^{109}$; $q^{69}$ & \file{t1_b3/}\\
+\midrule
+Lemma~\ref{lem:base} and Table~\ref{tab:pairs} & exact, $n\le7$ to $14$ & \file{t1_c3/}, \file{t1_b3/}\\
+Lemma~\ref{lem:moves} (A), (B); (C) & symbolic, $n\le4$; exact & \file{t1_c3/}\\
+\midrule
+Observation~\ref{obs:sl2}, $S$- and $T$-laws & $38$--$40$ digits, $6$ points & \file{sl2/}\\
+\quad $S^2=1$, $(ST)^3=1$ & $10^{-39}$ & \file{sl2/}\\
+\quad parity pieces of $A_a\pm B_a$ & residual $10^{-37}$ & \file{sl2/}\\
+\midrule
+Theorems~\ref{thm:ceffB}, \ref{thm:ceffC} & $80$ digits, $r=2,\dots,30$ & \file{asymptotics/}\\
+$\ceff$ of the tadpole cases & $80$ digits & \file{asymptotics/}\\
+All-rank data of Section~\ref{sec:asymptotics} & $p^{159}$, $r\le6$ & \file{asymptotics/}\\
+\midrule
+Theorem~\ref{thm:campbell} & $120$ digits; exact $H_{-240}(y)=0$ & \file{rrcf/}\\
+Table~\ref{tab:rrcf} ($87$ arguments) & $600$ digits, margin $\ge3.6\cdot10^{-3}$ & \file{rrcf/}\\
+Theorem~\ref{thm:degree} & all $87$ entries & \file{rrcf/}\\
+\bottomrule
+\end{tabular}
+\caption{Numerical checks. ``Checked to $q^N$'' means that both sides agree as power series through
+$q^N$. The minimal polynomials were computed with PARI through \texttt{cypari2}.}
+\label{tab:checks}
+\end{table}
+
+The numerical searches reported in Sections~\ref{sec:aone}--\ref{sec:asymptotics} were run to the
+following orders: linear terms for the $A_1$ cases in $[-5,8]^3$ to $p^{139}$; single-product linear
+terms for the $T_1$ cases in $[-3,7]^3$ to $q^{129}$; two-product decompositions of $(C_3,T_1)$ and
+$(B_3,T_1)$ of Wang--Wang type with moduli $9$ and $18$ to $q^{90}$ (none found); product tests on the
+$(B_3,T_1)$ pieces $U_B,V_B$ to $q^{130}$; dissection pieces of $g_c$ against $f^B_B$, $B\in[-2,3]^3$, to $q^{49}$;
+and the all-rank data to $p^{159}$. The $S$-matrices of Observation~\ref{obs:sl2} were first obtained by an
+unconstrained least-squares fit (residual below $10^{-39}$), using $40$-digit evaluations of the proved closed
+formulas.
+
+Two of the searches above produced identities that were later proved. The search of linear terms found the
+$(C_3,T_1)$ product companion, and comparison with Slater's list \cite{Slater52,MSZ} identified its pieces
+$U$ and $V$ as Slater's (110) and (107). The failure of every product test on the $(B_3,T_1)$ pieces, together
+with their growth at the cusps, pointed to the dissection of Theorem~\ref{thm:W}.

@@ -1,0 +1,151 @@
+%============================================================================
+\section{The two families as one vector-valued modular function}\label{sec:sl2}
+%============================================================================
+
+A modular Nahm sum is expected to be one component of a vector-valued modular function whose other
+components are its companions. Theorems~\ref{thm:C3T1} and~\ref{thm:B3T1} give four functions of each
+family, each indexed by one of the theta functions $\Theta_1,\dots,\Theta_4$ of modulus $9$. Neither set of four is
+closed under $\mathrm{SL}_2(\Z)$. What closes them is the other family: under $\tau\mapsto-1/\tau$ a $(C_3,T_1)$
+function becomes a combination of $(B_3,T_1)$ functions at $\tau/2$, and vice versa. This section states
+the resulting $12$-dimensional representations. The matrices were found numerically and their structure
+was derived by hand; the transformation laws are verified to about $38$ digits, but not proved.
+
+\subsection{The functions}
+
+From Corollaries~\ref{cor:C3T1} and~\ref{cor:B3T1} we have the modular functions
+\[
+  F_a=q^{C_a}f^C_{B_a}\quad(a=1,\dots,4),\qquad E_c=q^{\nu_c}N_c\quad(c=1,\dots,4),
+\]
+with $C_a=\frac59,\frac29,\frac13,-\frac19$ and $\nu_c=\frac7{36},\frac{19}{36},\frac5{12},-\frac5{36}$. Let $c(a)=4,1,3,2$ for
+$a=1,2,3,4$ (so $c\equiv\pm5a\bmod9$) and $a(c)=4,1,3,2$ for $c=1,2,3,4$. For a function $G$ with expansion in
+powers of $q$ times a fixed $q^\nu$, and a coset $\kappa+\Z$, write $[G]_{\kappa}$ for the part of $G$ whose
+exponents lie in $\kappa+\Z$. Define, with $v=(1,1,-1,-1)$, $\epsilon=(1,-1,1,-1)$ and $\delta=(-1,-1,1,1)$,
+\begin{align*}
+  \mathbb F_a&=(-1)^{a+1}F_a(\tau), &
+  \mathbb H^{\pm}_a&=\sqrt2\,v_a\bigl[E_{c(a)}(\tau/2)\bigr]_{C_a+\frac38,\ C_a-\frac18},\\
+  \mathbb E_c&=\epsilon_cE_c(\tau), &
+  \mathbb G^{\pm}_c&=\sqrt2\,\delta_c\bigl[F_{a(c)}(\tau/2)\bigr]_{\nu_c+\frac14,\ \nu_c-\frac14},
+\end{align*}
+where the first subscript belongs to $+$ and the second to $-$. So $\mathbb H^\pm$ are the two halves of the
+$(B_3,T_1)$ functions at $\tau/2$, and $\mathbb G^\pm$ the two halves of the $(C_3,T_1)$ functions at $\tau/2$.
+
+\subsection{The transformation laws}
+
+Let
+\[
+  S_3=\begin{pmatrix}0&\frac1{\sqrt2}&\frac1{\sqrt2}\\[0.5ex]\frac1{\sqrt2}&\frac12&-\frac12\\[0.5ex]\frac1{\sqrt2}&-\frac12&\frac12\end{pmatrix},\qquad
+  T_3=\mathrm{diag}\bigl(1,e^{3\pi i/4},e^{-\pi i/4}\bigr),\qquad T'_3=\mathrm{diag}(1,i,-i),
+\]
+and, for $a,a'\in\{1,2,3,4\}$,
+\begin{align*}
+  (S_9)_{aa'}&=\tfrac23\sin\frac{8\pi aa'}9, & T_9&=\mathrm{diag}\bigl(e^{2\pi i\cdot5/9},e^{2\pi i\cdot2/9},e^{2\pi i/3},e^{2\pi i\cdot8/9}\bigr),\\
+  (S'_9)_{aa'}&=\tfrac23\sin\frac{10\pi aa'}9, & T'_9&=\mathrm{diag}\bigl(e^{2\pi i\cdot7/36},e^{2\pi i\cdot19/36},e^{2\pi i\cdot15/36},e^{2\pi i\cdot31/36}\bigr).
+\end{align*}
+
+\begin{observation}[numerically verified to $38$ digits]\label{obs:sl2}
+\begin{enumerate}
+\item The vector $\mathbf v=(\mathbb F;\mathbb H^+;\mathbb H^-)$ of $12$ functions satisfies
+\[
+  \mathbf v(-1/\tau)=(S_3\otimes S_9)\,\mathbf v(\tau),\qquad \mathbf v(\tau+1)=(T_3\otimes T_9)\,\mathbf v(\tau).
+\]
+\item The vector $\mathbf w=(\mathbb E;\mathbb G^+;\mathbb G^-)$ of $12$ functions satisfies
+\[
+  \mathbf w(-1/\tau)=(S_3\otimes S'_9)\,\mathbf w(\tau),\qquad \mathbf w(\tau+1)=(T'_3\otimes T'_9)\,\mathbf w(\tau).
+\]
+\end{enumerate}
+\end{observation}
+
+The $T$-laws are immediate from the definitions. For the $S$-laws we evaluated all functions to $40$ digits
+from the proved closed formulas of Section~\ref{sec:tone}, at six random points $\tau$ of the upper half-plane.
+The relative errors are $2\cdot10^{-40}$ (the $S$-law) and $7\cdot10^{-38}$ (the $T$-law) in case~1, and
+$3\cdot10^{-40}$ and $4\cdot10^{-40}$ in case~2, and the matrices satisfy $S^2=1$ and $(ST)^3=1$ to $10^{-39}$. The
+$S$-matrices were first found without any model, by a least-squares fit at $16$ points with $12$ unknowns per
+row (residual below $10^{-39}$); the tensor structure and the signs were then read off.
+
+\begin{proposition}[proved here, given Observation~\ref{obs:sl2}]\label{prop:irred}
+Both $12$-dimensional representations are irreducible. Hence the $\mathrm{SL}_2(\Z)$-closure of any single one
+of the eight modular Nahm-sum functions $F_a$, $E_c$ is the whole $12$-dimensional space; neither family is
+closed, and the closure of each consists of the family itself together with the $2$-dissection pieces of the
+other family at $\tau/2$.
+\end{proposition}
+
+\begin{proof}
+In each case the $12$ eigenvalues of $T$ are distinct: their exponents are
+\begin{gather*}
+  \tfrac1{72}\{40,16,24,64;\,67,7,15,19;\,31,43,51,55\}\quad\text{for }\mathbf v,\\
+  \tfrac1{36}\{7,19,15,31;\,16,28,24,4;\,34,10,6,22\}\quad\text{for }\mathbf w.
+\end{gather*}
+So an invariant subspace is spanned by basis vectors. Since $S_3$ has a single zero entry and
+$S_9$, $S'_9$ have a single zero entry (at $(3,3)$), the graph of non-zero entries of $S_3\otimes S_9$ is connected,
+and the only invariant subspaces are $0$ and the whole space.
+\end{proof}
+
+No functions outside the two Nahm families are needed, except that the fourth $(B_3,T_1)$ function $N_3$ is a
+difference of two Nahm sums. The representation on $\mathbf v$ has level $72$ and that on $\mathbf w$ level $36$.
+The three-dimensional factor $(S_3,T_3)$ is how the cubes of the Weber functions $(-q;q^2)^3_\infty$,
+$(q;q^2)^3_\infty$, $(-q^2;q^2)^3_\infty$ transform, the modular data of three Ising-type objects; the
+four-dimensional factor is a Galois conjugate of the representation of the minimal model $M(2,9)$.
+
+\subsection{Where the structure comes from}
+
+Write $F_a=A_a+B_a$ with the two terms of Theorem~\ref{thm:C3T1} in the character form,
+$A_a=e_1(\tau)\chi_a(4\tau)$ with $e_1=\eta(2\tau)^6/(\eta(\tau)^4\eta(4\tau)^2)$, and $B_a=2\epsilon_ae_2(\tau)\chi_{a'}(\tau+\frac12)$
+with $e_2=\eta(4\tau)^2/\eta(\tau)^2$. Let $\rho$ be the representation of $M(2,9)$, so that
+$\chi(-1/\tau)=\rho(S)\chi(\tau)$ with $\rho(S)_{ac}=\pm\frac23\sin(2\pi ac/9)$. Then:
+\begin{itemize}
+\item $A_a(-1/\tau)=\frac12\sum_c\rho(S)_{ac}Y_c(\tau/4)$, because $e_1(-1/\tau)=\frac12\eta(\tau/2)^6/(\eta(\tau)^4\eta(\tau/4)^2)$ and
+$\chi_a(-4/\tau)=\sum_c\rho(S)_{ac}\chi_c(\tau/4)$; here $Y_c$ is the modular function with $g_c(p)=p^{\lambda_c}Y_c$ from
+the proof of Corollary~\ref{cor:B3T1};
+\item $B_a(-1/\tau)$ is a similar combination of the $Y_c((\tau+2)/4)$, because $\frac12-\frac1\tau=\gamma\cdot\frac{\tau+2}4$ with
+$\gamma=TST^2S$.
+\end{itemize}
+So $F_a(-1/\tau)$ is a combination of $g_c(p)$ and $g_c(-p)$ at $p=q^{1/4}$. That the combination is exactly
+$\sum_c\pm\frac23\sin(2\pi ac/9)E_c(\tau/2)$, that is, a parity piece of each $g_c$, reduces to one finite identity
+between roots of unity for each entry, $\epsilon_a\rho(TST^2S)_{a'c}=\pm\rho(S)_{ac}$ times the phase of
+$Y_c(u+\frac12)$; we checked these numerically, not symbolically. Applying $T$ then splits each $E_c(\tau/2)$ into
+its two halves, which gives the twelve functions.
+
+The same computation with the opposite relative sign, $A_a-B_a=q^{C_a}(\varphi U_{B_a}-\Psi V_{B_a})/(q;q)_\infty$,
+produces the \emph{other} parity pieces of the $g_c$ (numerically, residual $10^{-37}$). So the $24$-dimensional
+space induced from $\Gamma_0(4)$ splits into two $12$-dimensional pieces. The four dissection halves of
+$g_1,\dots,g_4$ that are not Nahm sums (the odd parts of $g_1,g_4$ and the even parts of $g_2,g_3$) lie in the
+second piece: at $p=q^{1/4}$ their $T$-exponents are $\{13,49;\,25,61;\,1,37;\,69,33\}/72$, none of which occurs in
+$\mathbf v$.
+
+This also explains the asymmetry noted in Section~\ref{sec:tone}: the $(C_3,T_1)$ functions are sums over the two
+width-one cusps $\infty$ and $\frac12$ of $\Gamma_0(4)$ (the terms $A_a$ and $B_a$), so the parity of the Durfee
+index is a structural split, while the $(B_3,T_1)$ functions live at the cusp $0$ of width four, where the
+natural variable is $q^{1/4}$ and the $T$-eigenfunctions are dissection pieces.
+
+\subsection{Consequences for growth, and a conjecture}\label{sec:swap}
+
+For a vector-valued modular function, the growth of a component as $q\to1^-$ is governed by the most negative
+exponent among the components that occur in its $S$-image. By Observation~\ref{obs:sl2}, the $S$-image of a
+$(C_3,T_1)$ function consists of $(B_3,T_1)$ functions at $\tau/2$, with non-zero coefficients, and conversely.
+The most negative exponent among the $\mathbb H$ is $\nu_4/2=-\frac5{72}$, and among the $\mathbb G$ it is $C_4/2=-\frac1{18}$.
+Hence
+\[
+  \ceff(C_3,T_1)=24\cdot\tfrac5{72}=\tfrac53=\tfrac12c(B_3,T_1),\qquad
+  \ceff(B_3,T_1)=24\cdot\tfrac1{18}=\tfrac43=\tfrac12c(C_3,T_1),
+\]
+where $c=-24\cdot(\text{most negative exponent of the family itself})$ is the Sun--Wang central charge. This is the
+$B\leftrightarrow C$ swap of Section~\ref{sec:asymptotics}, now explained for the tadpole pair, conditionally on
+Observation~\ref{obs:sl2}. It also explains the growth profile of $f^B_0$ at the cusps: $\frac43$ as $q\to1$, and
+$\frac{10}3$ as $q\to-1$.
+
+The same mechanism is visible for $Y=A_1$. By Theorem~\ref{thm:C3A1}, $q^{-1/8}f_{C_3,A_1}=X_0+6X_1$ with
+$X_0=\eta(4\tau)^6/(\eta(\tau)^3\eta(8\tau)^3)$ and $X_1=\eta(2\tau)^2\eta(8\tau)/\eta(\tau)^3$, and
+$X_0(-1/\tau)=\frac1{2\sqrt2}\eta(\tau/4)^6/(\eta(\tau)^3\eta(\tau/8)^3)$. Observation~\ref{obs:b3a1} says that the
+$(B_3,A_1)$ sum is a dissection piece of $X_0(-1/(2\tau))$, and the exponents match: the normalizing exponent of that
+piece is $q^{-5/32}$, the Sun--Wang exponent of $(B_3,A_1)$, and $\ceff(C_3,A_1)=\frac{15}8=\frac12c(B_3,A_1)$. The full
+$S$-image of $X_0+6X_1$ also contains $(r^4;r^4)^2_\infty(r;r)_\infty/(r^8;r^8)^3_\infty$, $r=q^{1/4}$, which we have not matched with
+$(B_3,A_1)$ sums. The swap formulas of Theorems~\ref{thm:ceffB} and~\ref{thm:ceffC}, which hold for every rank,
+are exactly what the following conjecture predicts.
+
+\begin{conjecture}\label{conj:allrank}
+Let $Y\in\{A_1,T_1\}$ and $r\ge2$. The $\mathrm{SL}_2(\Z)$-closure of the space spanned by the modular $(C_r,Y)$ Nahm
+sums contains the $(B_r,Y)$ Nahm sums at $\tau/2$, as dissection pieces, and conversely.
+\end{conjecture}
+
+The evidence is Observation~\ref{obs:sl2} for $(3,T_1)$, Observation~\ref{obs:b3a1} for $(3,A_1)$, and the
+proved identities $\ceff(C_r,A_1)=\frac12c(B_r,A_1)$ and $\ceff(B_r,A_1)=\frac12c(C_r,A_1)$ for all $r$.

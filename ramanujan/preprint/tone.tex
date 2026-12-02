@@ -1,0 +1,506 @@
+%============================================================================
+\section{The tadpole cases \texorpdfstring{$(C_3,T_1)$}{(C3,T1)} and \texorpdfstring{$(B_3,T_1)$}{(B3,T1)}}\label{sec:tone}
+%============================================================================
+
+For $Y=T_1$ the quadratic form is $n^{\mathsf T}G_Xn/2$ itself, and the leaves no longer carry Euler
+sums: with the other indices fixed, the $n_1$-sum of $(C_3,T_1)$ is
+$\sum_jq^{j^2-jm}/(q;q)_j$, a sum of Rogers--Ramanujan type. Expanding such sums through the
+Rogers--Ramanujan functions $G$ and $H$ does not help either, because the Laurent-polynomial
+coefficients grow faster than the sums they represent, and the resulting series diverge
+separately. A two-variable constant-term formulation exists, but its inner constant term has three
+theta-type factors against one denominator and is not of ${}_1\psi_1$ shape.
+
+The way in is the $A_2$ block. In both $C_3$ and $B_3$ the first two nodes are joined by a simple
+edge, so the form contains $n_1^2-n_1n_2+n_2^2$ (in base $q$ for $C_3$, in base $q^2$ for $B_3$), and
+the third node is coupled to $n_2$ only. The $A_2$ form is a norm form, and a Durfee-rectangle
+argument evaluates it against a linear coupling.
+
+\subsection{The Durfee reduction}
+
+For $k\in\Z$ let $\theta_k(x)=\sum_{m\in\Z}x^{m^2+km}$. Completing the square,
+$\theta_{2l}(x)=x^{-l^2}\varphi(x)$ and $\theta_{2l+1}(x)=x^{-l^2-l}\Psi(x)$.
+
+\begin{lemma}[proved here]\label{lem:durfee}
+For every integer $c\ge0$,
+\[
+  (x;x)_\infty\sum_{n_1,n_2\ge0}\frac{x^{n_1^2-n_1n_2+n_2^2-cn_2}}{(x;x)_{n_1}(x;x)_{n_2}}
+  =\sum_{k=0}^{c}x^{k^2-ck}\qbin{c}{k}_x\theta_k(x).
+\]
+\end{lemma}
+
+\begin{proof}
+Write $n_1=n_2+m$ with $m\in\Z$, so that $n_1^2-n_1n_2+n_2^2=m^2+n_2^2+mn_2$, and put
+\[
+  f_m(z)=\sum_{n\ge0}\frac{x^{n^2+mn}z^n}{(x;x)_n(x;x)_{n+m}} .
+\]
+The left side is $(x;x)_\infty\sum_mx^{m^2}f_m(x^{-c})$. Three facts about $f_m$ are elementary:
+$f_{-m}(z)=z^mf_m(z)$ (shift $n$ by $m$); $f_m(1)=1/(x;x)_\infty$ for $m\ge0$ (the Durfee
+rectangle identity, or Cauchy's), hence for all $m$; and
+\[
+  f_m(z/x)=f_m(z)+zx^mf_{m+1}(z),
+\]
+which follows from $x^{-n}-1=x^{-n}(1-x^n)$ and a shift of $n$. We claim that
+$(x;x)_\infty f_m(x^{-c})=\sum_kx^{k^2-ck+km}\qbin ck_x$ for all $m\in\Z$ and $c\ge0$. For $c=0$ this
+is the Durfee identity. If it holds for $c$, the shift relation with $z=x^{-c}$ gives
+\[
+  (x;x)_\infty f_m(x^{-c-1})=\sum_kx^{k^2-ck+km}\qbin ck_x+\sum_kx^{k^2-k-ck+km}\qbin c{k-1}_x,
+\]
+and the $x$-Pascal rule $\qbin{c+1}k_x=x^k\qbin ck_x+\qbin c{k-1}_x$ turns this into the claim for
+$c+1$. Summing $x^{m^2}\cdot x^{km}$ over $m$ gives $\theta_k$.
+\end{proof}
+
+Grouping $k$ by parity gives
+\begin{equation}\label{eq:durfee}
+  (x;x)_\infty\sum_{n_1,n_2}\frac{x^{n_1^2-n_1n_2+n_2^2-cn_2}}{(x;x)_{n_1}(x;x)_{n_2}}
+  =\varphi(x)\sum_{l}x^{3l^2-2cl}\qbin{c}{2l}_x+\Psi(x)\sum_lx^{3l^2+3l+1-c(2l+1)}\qbin{c}{2l+1}_x.
+\end{equation}
+So whenever the coupling $c$ is a non-negative linear function of the remaining indices, the Nahm
+sum takes the form $(x;x)_\infty f=\varphi(x)U+\Psi(x)V$ with explicit double sums $U$ and $V$. The
+whole difficulty is then to evaluate $U$ and $V$.
+
+
+If the $A_2$ block also carries a linear term $B_1n_1$, then writing $n_1=n_2+m$ shifts the coupling of
+$n_2$ by $-B_1$ and the theta index by $B_1$: the same computation gives
+$\sum_kx^{k^2-ck}\qbin ck_x\theta_{k+B_1}(x)$ with $c$ replaced by $c-B_1$.
+
+\paragraph{Application to $(C_3,T_1)$.} Write, for the rest of this section,
+\[
+  f^C_B(q)=\sum_{n\in\N^3}\frac{q^{n_1^2+n_2^2+2n_3^2-n_1n_2-2n_2n_3+B\cdot n}}{(q;q)_{n_1}(q;q)_{n_2}(q^2;q^2)_{n_3}},
+  \qquad Q=x=q^2 .
+\]
+For $B_1+B_2\le0$ the coupling of the $A_2$ block is $c=2n_3-B_1-B_2\ge0$ and the theta index is
+$k+B_1$. Writing $k+B_1=2l$ or $2l+1$, putting $j=n_3-\lceil k/2\rceil$ or $n_3-\lfloor k/2\rfloor$ as
+appropriate, and using $\qbin{2n_3+\epsilon}{k}/(Q;Q)_{n_3}=(q;Q)_{n_3+\epsilon}/((q;q)_k(q;q)_{2n_3+\epsilon-k})$,
+we obtain
+\begin{equation}\label{eq:c3uv}
+  (q;q)_\infty f^C_B=\varphi(q)\,U_B+\Psi(q)\,V_B
+\end{equation}
+with the double sums of Table~\ref{tab:uv}. The four linear terms in the table are the ones that
+the Sun--Wang duality predicts to be modular: their list for $(T_1,C_3)$ maps to these four.
+
+\begin{table}[ht]
+\centering
+\small
+\renewcommand{\arraystretch}{1.6}
+\begin{tabular}{@{}lll@{}}
+\toprule
+$B$ & $U_B$ & $V_B$\\
+\midrule
+$(0,0,0)$ & $\displaystyle\sum\frac{q^{2j^2+l^2}(q;Q)_{j+l}}{(q;q)_{2l}(q;q)_{2j}}$
+ & $\displaystyle q\sum\frac{q^{2j^2+2j+l^2+l}(q;Q)_{j+l+1}}{(q;q)_{2l+1}(q;q)_{2j+1}}$\\
+$(0,-1,2)$ & $\displaystyle\sum\frac{q^{2j^2+2j+l^2}(q;Q)_{j+l+1}}{(q;q)_{2l}(q;q)_{2j+1}}$
+ & $\displaystyle\sum\frac{q^{2j^2+l^2+l}(q;Q)_{j+l+1}}{(q;q)_{2l+1}(q;q)_{2j}}$\\
+$(-1,1,0)$ & $\displaystyle\sum\frac{q^{2j^2+2j+(l+1)^2}(q;Q)_{j+l+1}}{(q;q)_{2l+1}(q;q)_{2j+1}}$
+ & $\displaystyle\sum\frac{q^{2j^2+l^2+l}(q;Q)_{j+l}}{(q;q)_{2l}(q;q)_{2j}}$\\
+$(1,-1,2)$ & $\displaystyle q^2\sum\frac{q^{2j^2+4j+l^2+2l}(q;Q)_{j+l+1}}{(q;q)_{2l+1}(q;q)_{2j+1}}$
+ & $\displaystyle\sum\frac{q^{2j^2+2j+l^2+l}(q;Q)_{j+l}}{(q;q)_{2l}(q;q)_{2j}}$\\
+\bottomrule
+\end{tabular}
+\caption{The Durfee pieces of the four $(C_3,T_1)$ sums; all sums are over $j,l\ge0$.}
+\label{tab:uv}
+\end{table}
+
+\paragraph{Application to $(B_3,T_1)$.} Now let
+\[
+  f^B_B(q)=\sum_{n\in\N^3}\frac{q^{2n_1^2+2n_2^2+n_3^2-2n_1n_2-2n_2n_3+B\cdot n}}
+  {(q^2;q^2)_{n_1}(q^2;q^2)_{n_2}(q;q)_{n_3}},\qquad p=q^{1/2},\quad x=p^2=q .
+\]
+Nodes $1$ and $2$ form an $A_2$ block in base $q^2$, coupled to $n_3$ by $c=n_3$, so
+Lemma~\ref{lem:durfee} gives $(q^2;q^2)_\infty f^B_0=\varphi(q^2)U+\Psi(q^2)V$. This reduction is exact,
+but, unlike for $(C_3,T_1)$, neither $U$ nor $V$ is a product. No $U_B$ or $V_B$ with
+$B_1,B_2\in\{-2,0,2\}$ and $B_3\in\{-2,\dots,3\}$ is a product (to $q^{130}$), not even after a further split
+by the parity of $n_3$ or of $k$ modulo $3$, $4$ or $6$, and their Bailey $\alpha$-sequences, relative to $1$
+and to $q$, are dense, so no chain of Bailey steps from a sparse pair produces them. The bases are
+reversed relative to $(C_3,T_1)$: the $A_2$ block is in base $q^2$ and the third node in base $q$, and the
+factor $\qbin{n_3}{k}_{q^2}/(q;q)_{n_3}=(-q;q)_{n_3}/((q^2;q^2)_k(q^2;q^2)_{n_3-k})$ couples the indices.
+
+The resolution is that $U$ and $V$ are the wrong objects. Put $n_3=k+j$ in the Durfee sum. Since
+$\qbin{k+j}{k}_{q^2}/(q;q)_{k+j}=(-q;q)_{k+j}/((q^2;q^2)_k(q^2;q^2)_j)$ and the exponent becomes $q^{k^2+j^2}$,
+\[
+  (q^2;q^2)_\infty f^B_0=\sum_{k,j\ge0}\frac{q^{k^2+j^2}(-q;q)_{k+j}}{(q^2;q^2)_k(q^2;q^2)_j}\sum_{m\in\Z}q^{2m^2+2km}.
+\]
+In $p$, the inner theta sum is $p^{-k^2}\sum_{n\equiv k\,(2)}p^{n^2}$, the part of $\varphi(p)$ whose exponents
+have the parity of $k$, while the $(k,j)$-term lies in $p^k\Z[[p^2]]$. So the display says exactly that
+$(p^4;p^4)_\infty f^B_0(p^2)$ is the even part of $\varphi(p)W_{0,0}(p)$, where
+\[
+  W_{a,b}(p)=\sum_{k,j\ge0}\frac{p^{k^2+2j^2+ak+bj}(-p^2;p^2)_{k+j}}{(p^4;p^4)_k(p^4;p^4)_j}.
+\]
+The parity of $k$ is not a structural split, only the $2$-dissection of $\varphi(p)W_{0,0}(p)$, and
+$U(p^2)+p^{-1}V(p^2)=W_{0,0}(p)$. A $2$-dissection of a product is in general not a product, which is why
+all product tests on $U$ and $V$ failed. Numerically, the growth of $U$ and $V$ at the cusps $e^{2\pi ih/k}$
+is swapped between $k=4$ and $k=8$, as one expects from a pair $W(\pm q^{1/2})$; this was the second
+hint, and Section~\ref{sec:sl2} explains it. The same computation with a linear term $B=(t,-t,B_3)$, $t$
+even, gives
+\begin{equation}\label{eq:b3even}
+  (p^4;p^4)_\infty f^B_B(p^2)=p^{-t^2/4}\cdot\bigl(\text{part of }\varphi(p)W_{2B_3-t,\,2B_3}(p)\text{ of parity }t/2\bigr).
+\end{equation}
+
+\subsection{Chain forms}\label{sec:chain}
+
+The double sums $U_B$, $V_B$ and $W_{a,b}$ all have the same shape, and one computation brings each of them
+into the form of one step of the Bailey chain. It uses only the $q$-Chu--Vandermonde sum, in the form
+\begin{equation}\label{eq:cv}
+  \frac{(a;y)_{m+n}}{(a;y)_m(a;y)_n}=\sum_{k\ge0}\frac{a^ky^{k^2-k}(y;y)_m(y;y)_n}{(y;y)_k(a;y)_k(y;y)_{m-k}(y;y)_{n-k}},
+\end{equation}
+which is (CV) for ${}_2\phi_1(y^{-m},y^{-n};a;y,ay^{m+n})$, and Euler's identity in the form
+\begin{equation}\label{eq:eulerk}
+  \sum_{l\ge k}\frac{t^{l^2+\epsilon l}}{(t^2;t^2)_{l-k}}=t^{k^2+\epsilon k}(-t^{2k+1+\epsilon};t^2)_\infty .
+\end{equation}
+
+\begin{proposition}[proved here]\label{prop:chain}
+With $x=q^2$ for the $(C_3,T_1)$ sums and $t$ a variable with $x=t^2$, let
+\begin{align*}
+  \beta^{(1)}_k&=\frac{x^{\binom k2}}{(x;x)_k(x;x^2)_k}, &
+  \beta^{(2)}_k(t)&=\frac{(-1)^kt^{k^2}}{(t^4;t^4)_k(-t;t^2)_k}, &
+  \beta^{(3)}_k(t)&=\frac{(-1)^kt^{k^2}}{(t^4;t^4)_k(-t^3;t^2)_k}.
+\end{align*}
+Then, with all sums over $j\ge k\ge0$ unless indicated,
+\begin{align*}
+  U_{(0,0,0)}&=(-q;x)_\infty\sum\frac{x^{j^2+k^2}\beta^{(1)}_k}{(x;x)_{j-k}},\\
+  V_{(0,0,0)}&=\frac{q(-x;x)_\infty}{1-q}\sum\frac{x^{j^2+j+k^2+k}\beta^{(3)}_k(-q)}{(x;x)_{j-k}},\\
+  U_{(0,-1,2)}&=(-q;x)_\infty\sum_{j\ge0}x^{j^2+j}(1-x^{j+1})\sum_{k}\frac{x^{k^2}\beta^{(1)}_k}{(x;x)_{j+1-k}},\\
+  V_{(0,-1,2)}&=(-x;x)_\infty\sum\frac{x^{j^2+k^2}x^{-k}\beta^{(2)}_k(-q)}{(x;x)_{j-k}},\\
+  U_{(-1,1,0)}&=q(-q;x)_\infty\sum\frac{x^{j^2+j+k^2+k}(1-x^{k+1})\beta^{(1)}_{k+1}}{(x;x)_{j-k}},\\
+  V_{(-1,1,0)}&=(-x;x)_\infty\sum\frac{x^{j^2+k^2}\beta^{(2)}_k(-q)}{(x;x)_{j-k}},\\
+  U_{(1,-1,2)}&=q^2(-q;x)_\infty\sum\frac{x^{j^2+2j+k^2+2k}x^{-k}(1-x^{k+1})\beta^{(1)}_{k+1}}{(x;x)_{j-k}},\\
+  V_{(1,-1,2)}&=(-x;x)_\infty\sum\frac{x^{j^2+j+k^2+k}x^{-k}\beta^{(2)}_k(-q)}{(x;x)_{j-k}},
+\end{align*}
+and, with $t=p$ and $x=p^2$,
+\[
+  W_{a,b}(p)=(-p^{1+a};x)_\infty\sum_{j\ge k\ge0}\frac{(-1)^kp^{2j^2+bj+3k^2+ak}}{(p^4;p^4)_k(-p^{1+a};x)_k(x;x)_{j-k}} .
+\]
+\end{proposition}
+
+\begin{proof}
+For the $(C_3,T_1)$ sums, write $(q;q)_{2m}=(q;Q)_m(Q;Q)_m$ and $(q;q)_{2m+1}=(q;Q)_{m+1}(Q;Q)_m$, and expand the
+ratio of $(q;Q)$-symbols by~\eqref{eq:cv} in base $y=Q$: with $a=q$ when both denominators have even index
+or when they are mixed, and with $a=q^3$ after writing
+$(q;Q)_{j+l+1}/((q;Q)_{j+1}(q;Q)_{l+1})=(q^3;Q)_{j+l}/((1-q)(q^3;Q)_j(q^3;Q)_l)$ when both are odd. The
+$l$-sum is then~\eqref{eq:eulerk} with $t=q$, and the products $(q;Q)_k(-q;Q)_k=(x;x^2)_k$ and
+$(Q;Q)_k(-Q;Q)_k=(q^4;q^4)_k$ collect the result. As an example, for $V_{(0,-1,2)}$ the expansion gives
+\[
+  V_{(0,-1,2)}=\sum_{j,k}\frac{q^{2j^2+k}Q^{k^2-k}}{(Q;Q)_k(q;Q)_k(Q;Q)_{j-k}}
+  \sum_{L\ge k}\frac{q^{L^2-L}(1-Q^L)}{(Q;Q)_{L-k}}\qquad(L=l+1),
+\]
+and writing $1-Q^L=(1-Q^{L-k})+Q^{L-k}(1-Q^k)$, two applications of~\eqref{eq:eulerk} give
+$\sum_L=(-Q;Q)_\infty q^{k^2-k}/(-Q;Q)_k$; the exponent $q^{3k^2-2k}=x^{k^2}q^{k^2-2k}$ and
+$\beta^{(2)}_k(-q)=q^{k^2}/((q^4;q^4)_k(q;q^2)_k)$ give the stated form. The other seven cases are the same
+computation. For $W_{a,b}$, write $(p^4;p^4)_m=(x;x)_m(-x;x)_m$, expand
+$(-x;x)_{k+j}/((-x;x)_k(-x;x)_j)$ by~\eqref{eq:cv} with $y=x$ and $a=-x$, and sum the original index $k$ by
+\eqref{eq:eulerk} with $t=p$.
+\end{proof}
+
+Each chain form was also checked against the double sums as exact power series (to $q^{69}$, resp.\
+$p^{69}$; for the four $(C_3,T_1)$ forms with $B_1\ne0$, to $q^{109}$). No Jackson or Heine transformation is
+needed, in contrast with our first proofs.
+
+\subsection{Three base Bailey pairs and three lemmas}\label{sec:pairs}
+
+By Proposition~\ref{prop:chain}, every piece is a sum $\sum_{j\ge k}a^jx^{j^2}a^kx^{k^2}\beta_k/(x;x)_{j-k}$, up to
+a prefactor, for $a\in\{1,x,x^2\}$ and a sequence $\beta$ built from $\beta^{(1)},\beta^{(2)},\beta^{(3)}$. If
+$(\alpha,\beta)$ is a Bailey pair relative to $a$, one step of the chain followed by Bailey's
+lemma~\eqref{eq:bailey} gives
+\begin{equation}\label{eq:chainbailey}
+  \sum_{j\ge k\ge0}\frac{a^jx^{j^2}\,a^kx^{k^2}\beta_k}{(x;x)_{j-k}}=\frac1{(ax;x)_\infty}\sum_{n\ge0}a^{2n}x^{2n^2}\alpha_n .
+\end{equation}
+So it remains to find the $\alpha$'s. They all come from three evaluations of the terminating
+very-well-poised ${}_6\phi_5$ sum and three short lemmas.
+
+\begin{lemma}[base pairs; proved here]\label{lem:base}
+In base $x=t^2$:
+\begin{enumerate}
+\item[(P1)] relative to $1$: $\beta^{(1)}_n$ and $\alpha^{(1)}_0=1$, $\alpha^{(1)}_{2m}=(-1)^m(x^{m^2-m}+x^{m^2+m})$,
+$\alpha^{(1)}_{2m+1}=0$;
+\item[(P2)] relative to $1$: $\beta^{(2)}_n(t)$ and $\alpha^{(2)}_0=1$, $\alpha^{(2)}_r=(-1)^rt^{r(r-1)/2}(1+t^r)$;
+\item[(P3)] relative to $x$: $\beta^{(3)}_n(t)$ and $\alpha^{(3)}_n=(-1)^nt^{\binom n2}(1-t^{2n+1})/(1-t)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(P1) The equivalent finite identity $\sum_{m\in\Z}(-1)^mx^{m^2-m}\qbin{2n}{n+2m}_x=x^{\binom n2}(-x;x)_n$ is the
+terminating ${}_6\phi_5$ sum in base $x^2$, with $a\to1$, $d\to0$ and $\{b,c\}=\{x^{-n},x^{1-n}\}$, one of which
+terminates the series. Its value $\qbin{2n}{n}_xx^{nN}(x^2;x^2)_N/(x^{n+2};x^2)_N$, $N=\lfloor n/2\rfloor$, simplifies
+to $x^{\binom n2}(-x;x)_n$. (This is the pair behind Rogers' mod-$10$ identity, Slater's (46).)
+
+(P2) The equivalent finite identity is
+$\sum_{r=-n}^n(-1)^rt^{r(r-1)/2}\qbin{2n}{n+r}_{x}=(-1)^nt^{n^2}(t;t^2)_n$. Take the ${}_6\phi_5$ sum in base $t$
+with $a\to1$, $b=-t^{-n}$, $c\to0$. For $a\to1$ the $r$-th term is
+$(1+t^r)\frac{(b,c,t^{-n};t)_r}{(t/b,t/c,t^{n+1};t)_r}\bigl(\frac{t^{n+1}}{bc}\bigr)^r$, and
+\begin{align*}
+  \frac{(t^{-n};t)_rt^{nr}}{(t^{n+1};t)_r}&=(-1)^rt^{\binom r2}\frac{(t;t)_n^2}{(t;t)_{n-r}(t;t)_{n+r}},\qquad
+  \frac{(-t^{-n};t)_rt^{nr}}{(-t^{n+1};t)_r}=t^{\binom r2}\frac{(-t;t)_n^2}{(-t;t)_{n-r}(-t;t)_{n+r}},\\
+  &\lim_{c\to0}\frac{(c;t)_r(t/c)^r}{(t/c;t)_r}=(-1)^rt^{-\binom r2}.
+\end{align*}
+Since $(t;t)_m(-t;t)_m=(x;x)_m$, the $r$-th term is $\alpha^{(2)}_r(x;x)_n^2/((x;x)_{n-r}(x;x)_{n+r})$. The value of the
+${}_6\phi_5$ tends to $(t;t)_nb^{-n}/(-t^{n+1};t)_n=(-1)^nt^{n^2}(t;t)_n(-t;t)_n/(-t;t)_{2n}$, and
+$(-t;t)_{2n}=(-t;t^2)_n(-t^2;t^2)_n$ gives $\beta^{(2)}_n$. (This is the $q\to q^{-1}$ dual of the Rogers--Selberg
+pair.)
+
+(P3) Take the ${}_6\phi_5$ sum in base $t$ with $a=t$, $b=t^{-n}$, $c=-t^{-n}$ and $d\to0$. The $r$-th term is
+$\frac{1-t^{2r+1}}{1-t}\frac{(t^{-n},-t^{-n};t)_r}{(t^{n+2},-t^{n+2};t)_r}t^{2nr-\binom r2}
+=\alpha^{(3)}_r\frac{(x;x)_n(x^2;x)_n}{(x;x)_{n-r}(x^2;x)_{n+r}}$, and the value
+$(t^2;t)_n(-1)^nt^{n^2}/(-t^{n+2};t)_n$ equals $\beta^{(3)}_n(x;x)_n(x^2;x)_n$ by the product identity
+$(x^2;x)_n/((-x;x)_n(-t^3;t^2)_n)=(t^2;t)_n/(-t^{n+2};t)_n$.
+\end{proof}
+
+\begin{lemma}[proved here]\label{lem:moves}
+Let $(\alpha,\beta)$ be a Bailey pair in base $x$.
+\begin{enumerate}
+\item[(A)] ($1\to x$.) If it is relative to $1$, then $\beta'_n=(1-x^{n+1})\beta_{n+1}$ and
+$(1-x)\alpha'_0=\alpha_0+\frac{\alpha_1}{1+x}$, $(1-x)\alpha'_s=\frac{x^s\alpha_s}{1+x^s}+\frac{\alpha_{s+1}}{1+x^{s+1}}$ ($s\ge1$)
+form a pair relative to $x$.
+\item[(B)] ($a\to ax$.) If it is relative to $a$, then $\beta'_n=x^{-n}\beta_n$ and
+$\alpha'_n=\frac{1-ax^{2n+1}}{1-ax}x^{-n}\sum_{r\le n}\alpha_r$ form a pair relative to $ax$.
+\item[(C)] ($x\to1$, same $\beta$.) If it is relative to $x$, then $\beta$ and $\alpha'_0=\alpha_0$,
+$\alpha'_s=(1-x)\bigl[\frac{\alpha_s}{1-x^{2s+1}}-\frac{x^{2s-1}\alpha_{s-1}}{1-x^{2s-1}}\bigr]$ ($s\ge1$) form a pair
+relative to $1$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Each is an identity between Bailey kernels. (A) With $X=x^{n+1}$ and $r\ge1$,
+$1-X=\frac{x^r}{1+x^r}(1-Xx^{-r})+\frac1{1+x^r}(1-Xx^r)$, so
+\[
+  \frac{1-x^{n+1}}{(x;x)_{n+1-r}(x;x)_{n+1+r}}
+  =\frac{x^r}{1+x^r}\frac{1}{(x;x)_{n-r}(x;x)_{n+1+r}}+\frac1{1+x^r}\frac{1}{(x;x)_{n+1-r}(x;x)_{n+r}},
+\]
+and $1/((x;x)_{n-s}(x;x)_{n+s+1})=(1-x)^{-1}/((x;x)_{n-s}(x^2;x)_{n+s})$ is the kernel relative to $x$ at $s=r$ and
+$s=r-1$; the term $r=0$ gives the kernel at $s=0$. (B) Let $t_r=x^{-n}(1-ax)/((x;x)_{n-r}(ax;x)_{n+r})$ with
+$t_{n+1}=0$. Then
+$t_r-t_{r+1}=x^{-r}(1-ax^{2r+1})/((x;x)_{n-r}(ax^2;x)_{n+r})$; summing over $r\ge s$ expresses the kernel
+relative to $a$, times $x^{-n}$, through kernels relative to $ax$, and summing against $\alpha_s$ gives the
+claim (this is Wang and Wang's Lemma~2.4 \cite{WangWang122}). (C) This follows from
+$\frac{1-x^{2r+1}}{(x;x)_{n-r}(x;x)_{n+r+1}}=\frac1{(x;x)_{n-r}(x;x)_{n+r}}-\frac{x^{2r+1}}{(x;x)_{n-r-1}(x;x)_{n+r+1}}$ and
+$1/((x;x)_{n-r}(x^2;x)_{n+r})=(1-x)/((x;x)_{n-r}(x;x)_{n+r+1})$.
+\end{proof}
+
+Table~\ref{tab:pairs} lists the derived pairs and the theta functions that~\eqref{eq:chainbailey} produces
+from them. Each $\alpha$ follows from the lemmas by a two-line computation: for (P1$'$) only one of the
+two terms of (A) survives; for (P1$''$) and (P2$'$) the partial sums telescope,
+$\sum_{r\le n}(1-x)\alpha^{(1')}_r=(-1)^mx^{m^2+m}$ or $0$ for $n=2m$ or $2m-1$, and
+$\sum_{r\le n}\alpha^{(2)}_r=(-1)^nt^{\binom{n+1}2}$; for (P2$''$), with
+$\gamma_r=(1-x)\alpha^{(2')}_r/(1-x^{2r+1})=(-1)^rt^{(r^2-3r)/2}$, one gets
+$\alpha_s=\gamma_s-x^{2s-1}\gamma_{s-1}$. The theta functions are then evaluated by pairing the terms $n$ and
+$-n-1$ (or $n$ and $-n$) and applying Jacobi's triple product. We write
+\[
+  \Theta_a(P)=(P^a,P^{9-a},P^9;P^9)_\infty=\sum_{n\in\Z}(-1)^nP^{(9n^2-(9-2a)n)/2}\qquad(a=1,2,3,4),
+\]
+so that $\Theta_3(P)=(P^3;P^3)_\infty$.
+
+\begin{table}[ht]
+\centering
+\small
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{@{}llll>{\raggedright}p{0.30\linewidth}c@{}}
+\toprule
+pair & from & rel.\ to & $\beta_n$ & $\alpha_n$ & $(ax;x)_\infty\cdot$\eqref{eq:chainbailey}\\
+\midrule
+(P1) & ${}_6\phi_5$ & $1$ & $\beta^{(1)}_n$ & see Lemma~\ref{lem:base} & $\Theta_4(x^2)$\\
+(P1$'$) & A(P1) & $x$ & $(1-x^{n+1})\beta^{(1)}_{n+1}$ & $(1-x)\alpha_{2m}=(-1)^mx^{m^2+m}$, $(1-x)\alpha_{2m-1}=(-1)^mx^{m^2-m}$ & $\Theta_2(x^2)/(1-x)$\\
+(P1$''$) & B(P1$'$) & $x^2$ & $x^{-n}(1-x^{n+1})\beta^{(1)}_{n+1}$ & $(1-x)(1-x^2)\alpha_{2m}=(-1)^mx^{m^2-m}(1-x^{4m+2})$, $\alpha_{2m+1}=0$ & $\dfrac{\Theta_1(x^2)}{(1-x)(1-x^2)}$\\
+(P2) & ${}_6\phi_5$ & $1$ & $\beta^{(2)}_n(t)$ & see Lemma~\ref{lem:base} & $\Theta_4(t)$\\
+(P2$'$) & B(P2) & $x$ & $x^{-n}\beta^{(2)}_n(t)$ & $(-1)^nt^{(n^2-3n)/2}\frac{1-t^{4n+2}}{1-t^2}$ & $\Theta_2(t)/(1-t^2)$\\
+(P2$''$) & C(P2$'$) & $1$ & $x^{-n}\beta^{(2)}_n(t)$ & $(-1)^n\bigl(t^{(n^2-3n)/2}+t^{(n^2+3n)/2}\bigr)$, $\alpha_0=1$ & $\Theta_3(t)$\\
+(P3) & ${}_6\phi_5$ & $x$ & $\beta^{(3)}_n(t)$ & see Lemma~\ref{lem:base} & $\Theta_1(t)/(1-t)$\\
+\bottomrule
+\end{tabular}
+\caption{The seven Bailey pairs (base $x=t^2$) and the sums $\sum_na^{2n}x^{2n^2}\alpha_n$.}
+\label{tab:pairs}
+\end{table}
+
+One piece, $U_{(0,-1,2)}$, uses the pairs in a different order: by Proposition~\ref{prop:chain} it is the
+Bailey sum $\sum_jx^{j^2+j}\beta^c_j$ relative to $x$ for the pair obtained by applying (A) to the
+\emph{chained} pair $(x^{n^2}\alpha^{(1)}_n,\sum_kx^{k^2}\beta^{(1)}_k/(x;x)_{n-k})$. For it, (A) gives
+$(1-x)\alpha^c_0=1$, $(1-x)\alpha^c_{2m-1}=(-1)^mx^{5m^2-m}$ and $(1-x)\alpha^c_{2m}=(-1)^mx^{5m^2+m}$, and
+Bailey's lemma gives $(x;x)_\infty\sum_jx^{j^2+j}\beta^c_j=\sum_{m\in\Z}(-1)^mx^{9m^2+3m}=\Theta_3(x^2)$.
+
+Andrews' summation (Ba), the quintuple product identity and Jackson's transformation, which our first
+proofs used, are no longer needed: besides the three ${}_6\phi_5$ evaluations and the three lemmas, the proofs
+below use only the Durfee reduction, \eqref{eq:cv}, Euler's identity, Bailey's lemma and Jacobi's triple
+product.
+
+\subsection{The four \texorpdfstring{$(C_3,T_1)$}{(C3,T1)} functions}\label{sec:c3t1}
+
+\begin{theorem}[proved here]\label{thm:C3T1}
+For $a=1,2,3,4$ let $B_a$, $s_a$, $a'$, $s'_a$ and $C_a$ be as follows:
+\begin{center}
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+$a$ & $B_a$ & $s_a$ & $a'$ & $s'_a$ & $C_a$\\
+\midrule
+$1$ & $(1,-1,2)$ & $2$ & $2$ & $0$ & $\frac59$\\
+$2$ & $(-1,1,0)$ & $1$ & $4$ & $0$ & $\frac29$\\
+$3$ & $(0,-1,2)$ & $0$ & $3$ & $0$ & $\frac13$\\
+$4$ & $(0,0,0)$ & $0$ & $1$ & $1$ & $-\frac19$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Then $U_{B_a}=q^{s_a}(-q;q^2)_\infty\Theta_a(q^4)/(q^2;q^2)_\infty$ and
+$V_{B_a}=q^{s'_a}(-q^2;q^2)_\infty\Theta_{a'}(-q)/(q^2;q^2)_\infty$, so that
+\[
+  (q;q)_\infty f^C_{B_a}(q)=q^{s_a}(-q;q^2)^3_\infty\Theta_a(q^4)+2q^{s'_a}(-q^2;q^2)^3_\infty\Theta_{a'}(-q).
+\]
+Moreover $f^C_{(0,-1,2)}=3(q^3;q^3)^2_\infty(q^6;q^6)_\infty/((q;q)^2_\infty(q^2;q^2)_\infty)$.
+\end{theorem}
+
+Here $a'\equiv\pm2a\pmod9$. For $a=4$ the theta functions are $\Theta_4(q^4)=(q^{16},q^{20},q^{36};q^{36})_\infty$ and
+$\Theta_1(-q)=\sum_{m\in\Z}(-1)^{m(m+1)/2}q^{(9m^2+7m)/2}=(-q,q^8,-q^9;-q^9)_\infty$; for $a=2$ they are
+$\Theta_2(q^4)=(q^8,q^{28},q^{36};q^{36})_\infty$ and $\Theta_4(-q)=(q^4,-q^5,-q^9;-q^9)_\infty$; for $a=1$,
+$\Theta_1(q^4)=(q^4,q^{32},q^{36};q^{36})_\infty$ and $\Theta_2(-q)=(q^2,-q^7,-q^9;-q^9)_\infty$. All are products of
+level $36$.
+
+\begin{proof}
+By~\eqref{eq:c3uv} it suffices to evaluate $U_B$ and $V_B$. By Proposition~\ref{prop:chain}, each is a
+prefactor times a sum~\eqref{eq:chainbailey}, for the following pairs (with $t=-q$ in the $V$ column):
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+$B$ & $U_B$ & $V_B$\\
+\midrule
+$(0,0,0)$ & (P1), $a=1$ & (P3) divided by $1-q$, $a=x$\\
+$(0,-1,2)$ & $\alpha^c$ above, $a=x$ & (P2$''$), $a=1$\\
+$(-1,1,0)$ & (P1$'$), $a=x$ & (P2), $a=1$\\
+$(1,-1,2)$ & (P1$''$), $a=x^2$ & (P2$'$), $a=x$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Table~\ref{tab:pairs} gives the sums of $\alpha$. For example, for $B=(1,-1,2)$,
+$U=q^2(-q;x)_\infty\Theta_1(x^2)/((1-x)(1-x^2)(x^3;x)_\infty)=q^2(-q;q^2)_\infty\Theta_1(q^4)/(q^2;q^2)_\infty$, and for $B=(0,0,0)$,
+$V=q(-x;x)_\infty\cdot\frac{\Theta_1(-q)}{(1+q)(1-q)}\cdot\frac{1-x}{(x;x)_\infty}=q(-q^2;q^2)_\infty\Theta_1(-q)/(q^2;q^2)_\infty$. The other
+six cases are the same. Multiplying by $\varphi=(-q;q^2)^2_\infty(q^2;q^2)_\infty$ and
+$\Psi=2(-q^2;q^2)^2_\infty(q^2;q^2)_\infty$ gives the formula for $(q;q)_\infty f^C_{B_a}$.
+
+It remains to combine the two terms for $a=3$, where
+$\Theta_3(q^4)=(q^{12};q^{12})_\infty$ and $\Theta_3(-q)=(q^6;q^6)_\infty(-q^3;q^6)_\infty$. Dividing by the claimed
+product, the identity reads $f_1+2f_2=3$ with
+\[
+  f_1=\frac{\eta(2\tau)^7\eta(12\tau)}{\eta(\tau)^2\eta(3\tau)^2\eta(4\tau)^3\eta(6\tau)},\qquad
+  f_2=\frac{\eta(\tau)\eta(4\tau)^3\eta(6\tau)^2}{\eta(2\tau)^2\eta(3\tau)^3\eta(12\tau)} .
+\]
+Both satisfy Newman's conditions for $\Gamma_0(12)$. By Ligozat's formula each has order $-1$ at the cusp
+$1/3$, a zero at $1/2$ (for $f_1$) or at $1/4$ (for $f_2$), and order $0$ at the other cusps. So
+$g=f_1+2f_2-3$ is a function on $X_0(12)$, which has genus $0$, with at most one simple pole. Its
+$q$-expansion vanishes to order at least $2$ at $\infty$ (in fact through $q^{59}$). A non-constant function
+with a single simple pole has a single simple zero, so $g\equiv0$.
+\end{proof}
+
+The three constant terms of $f^C_{(0,-1,2)}$ come from $n=(0,0,0),(0,1,0),(1,1,0)$. A scan of all linear terms
+$B\in[-3,7]^3$ to $q^{129}$, looking for single products of period at most $72$, found exactly this one,
+and none for $(B_3,T_1)$. It is dual to the $(T_1,C_3)$ linear term $(0,0,1)$, for which Sun and Wang conjecture
+a difference of two $N{=}1$ super-Virasoro characters \cite[(3.12)]{SunWang}.
+
+\begin{corollary}[proved here]\label{cor:C3T1}
+For $a=1,\dots,4$, $F_a:=q^{C_a}f^C_{B_a}$ is a modular function of weight $0$. In particular $q^{-1/9}f^C_0$ is
+modular, and the Sun--Wang conjecture holds for $(C_3,T_1)$.
+\end{corollary}
+
+\begin{proof}
+Write each factor as a power of $q$ times a modular form: $(q;q)_\infty=q^{-1/24}\eta(\tau)$,
+$(-q;q^2)_\infty=q^{1/24}\eta(2\tau)^2/(\eta(\tau)\eta(4\tau))$, $(-q^2;q^2)_\infty=q^{-1/12}\eta(4\tau)/\eta(2\tau)$, and
+$\Theta_c(P)=P^{-(9-2c)^2/72}\vartheta_c$ with $\vartheta_c$ a unary theta function of weight $\frac12$ (for $P=-q$, with a
+character of period $4$). In both terms of the formula of Theorem~\ref{thm:C3T1} the powers of $q$ add up to
+$-C_a$: after division by $(q;q)_\infty$, the first term carries $q^{s_a+\frac18+\frac1{24}-4(9-2a)^2/72}$ and the second
+$q^{s'_a-\frac14+\frac1{24}-(9-2a')^2/72}$, and both exponents equal $-C_a$ for each of the four rows of the table. Hence
+$q^{C_a}f^C_{B_a}$ is a sum of two weight-$0$ modular functions.
+\end{proof}
+
+In terms of the characters $\chi_c(\tau)=q^{((9-2c)^2-3)/72}\Theta_c(q)/(q;q)_\infty$ of the Virasoro minimal model
+$M(2,9)$, Theorem~\ref{thm:C3T1} reads
+\[
+  F_a(\tau)=\frac{\eta(2\tau)^6}{\eta(\tau)^4\eta(4\tau)^2}\,\chi_a(4\tau)
+  +2\epsilon_a\frac{\eta(4\tau)^2}{\eta(\tau)^2}\,\chi_{a'}(\tau+\tfrac12),
+\]
+with roots of unity $\epsilon_a$. The two eta quotients are exchanged by $\Gamma_0(4)\backslash\mathrm{SL}_2(\Z)$ (they
+belong to the cusps $\infty$ and $\frac12$), and the index map $a\mapsto2a$ is forced: conjugation by
+$\mathrm{diag}(4,1)$ acts on the level-$9$ part of the $M(2,9)$ representation as the inner automorphism by
+$\mathrm{diag}(2,\frac12)$, which permutes the characters by $a\mapsto 2a$.
+
+\subsection{The four \texorpdfstring{$(B_3,T_1)$}{(B3,T1)} functions}\label{sec:b3t1}
+
+\begin{theorem}[proved here]\label{thm:W}
+\[
+  W_{0,0}=\frac{(-p;p)_\infty\Theta_4(p)}{(p^4;p^4)_\infty},\quad
+  W_{2,2}=\frac{(-p;p)_\infty\Theta_1(p)}{(p^4;p^4)_\infty},\quad
+  W_{0,2}=\frac{(-p;p)_\infty\Theta_2(p)}{(p^4;p^4)_\infty},\]
+\[
+  W_{0,-2}=\frac{(-p;p)_\infty(\Theta_2(p)+\Theta_3(p))}{(p^4;p^4)_\infty}.
+\]
+\end{theorem}
+
+\begin{proof}
+By Proposition~\ref{prop:chain} with $t=p$: $W_{0,0}$ is $(-p;x)_\infty$ times~\eqref{eq:chainbailey} for (P2) with
+$a=1$; $W_{2,2}$ is $(-p^3;x)_\infty$ times~\eqref{eq:chainbailey} for (P3) with $a=x$; and $W_{0,2}$ is
+$(-p;x)_\infty$ times~\eqref{eq:chainbailey} for (P2$'$) with $a=x$. Table~\ref{tab:pairs} and
+$(-p;x)_\infty/(x;x)_\infty=(-p;p)_\infty/(p^4;p^4)_\infty$ give the first three formulas; for $W_{2,2}$, also
+$(-p^3;x)_\infty(1-x)/(1-p)=(-p;x)_\infty$. For $W_{0,-2}$, the chain form has the weight $x^{j^2-j}$, which is not of
+the form~\eqref{eq:chainbailey}. But $x^{-m}/(x;x)_m=1/(x;x)_m+x^{-m}/(x;x)_{m-1}$ gives, for every $k$,
+\[
+  \sum_{m\ge0}\frac{x^{(k+m)^2-(k+m)}}{(x;x)_m}-\sum_{m\ge0}\frac{x^{(k+m)^2+(k+m)}}{(x;x)_m}=x^{-k}\sum_{m\ge0}\frac{x^{(k+m)^2}}{(x;x)_m},
+\]
+so $W_{0,-2}-W_{0,2}$ is $(-p;x)_\infty$ times~\eqref{eq:chainbailey} for (P2$''$) with $a=1$, which is
+$(-p;p)_\infty\Theta_3(p)/(p^4;p^4)_\infty$.
+\end{proof}
+
+The case $W_{0,0}$ amounts to the double-sum identity
+\[
+  \sum_{i,k\ge0}\frac{(-1)^kp^{2i^2+4ik+5k^2}}{(p^2;p^2)_i(p^4;p^4)_k(-p;p^2)_k}=\frac{(p^4,p^5,p^9;p^9)_\infty}{(p^2;p^2)_\infty}.
+\]
+
+\begin{theorem}[proved here]\label{thm:B3T1}
+Let $g_c(p)=(-p;p^2)^3_\infty\Theta_c(p)/(p^4;p^4)_\infty$ for $c=1,2,3,4$, and put
+\[
+  N_4=f^B_{(0,0,0)},\quad N_1=f^B_{(0,0,1)},\quad N_2=f^B_{(2,-2,1)},\quad N_3=f^B_{(-2,2,-1)}-f^B_{(2,-2,1)}.
+\]
+Then $N_4(q)$ and $N_1(q)$ are the even parts of $g_4(p)$ and $g_1(p)$, and $N_2(q)$ and $N_3(q)$ are $p^{-1}$ times
+the odd parts of $g_2(p)$ and $g_3(p)$. In particular
+\[
+  f^B_0(q)=\tfrac12\bigl[g_4(q^{1/2})+g_4(-q^{1/2})\bigr].
+\]
+\end{theorem}
+
+\begin{proof}
+Apply~\eqref{eq:b3even} with $(t,B_3)=(0,0),(0,1),(2,1),(-2,-1)$, which involves $W_{0,0}$, $W_{2,2}$,
+$W_{0,2}$ and $W_{0,-2}$, and Theorem~\ref{thm:W}. Since $\varphi(p)=(-p;p^2)^2_\infty(p^2;p^2)_\infty$ and
+$(-p;p)_\infty=(-p;p^2)_\infty(p^4;p^4)_\infty/(p^2;p^2)_\infty$, we have
+$\varphi(p)(-p;p)_\infty\Theta_c(p)/(p^4;p^4)^2_\infty=g_c(p)$.
+\end{proof}
+
+\begin{corollary}[proved here]\label{cor:B3T1}
+With $\nu_c=\frac7{36},\frac{19}{36},\frac5{12},-\frac5{36}$ for $c=1,2,3,4$, $E_c:=q^{\nu_c}N_c$ is a modular function
+of weight $0$ on a congruence subgroup. In particular $q^{-5/36}f^B_0$ is modular, and the Sun--Wang conjecture
+holds for $(B_3,T_1)$.
+\end{corollary}
+
+\begin{proof}
+With $p=e^{2\pi i\tau'}$, $(-p;p^2)_\infty=p^{1/24}\eta(2\tau')^2/(\eta(\tau')\eta(4\tau'))$,
+$\Theta_c(p)=p^{-(9-2c)^2/72}\vartheta_c(\tau')$ and $1/(p^4;p^4)_\infty=p^{1/6}/\eta(4\tau')$, so
+$g_c(p)=p^{\lambda_c}Y_c(\tau')$ with $\lambda_c=\frac7{24}-\frac{(9-2c)^2}{72}$ and $Y_c$ modular of weight $0$. For $c=4$,
+$\lambda_4=\frac5{18}$, which is $C=-\frac5{36}$ in $q$, and
+$q^{-5/36}f^B_0(q)=\frac12[Y_4(\tau/2)+e^{2\pi i\cdot5/36}Y_4(\tau/2+\frac12)]$. The other three cases are the same, with
+$\nu_c=-\lambda_c/2$ for the even parts and $\nu_c=(1-\lambda_c)/2$ for the odd parts.
+\end{proof}
+
+The four $(B_3,T_1)$ functions correspond to the four theta functions $\Theta_1,\dots,\Theta_4$, as do the four
+$(C_3,T_1)$ functions. Of the eight halves of the $2$-dissections of $g_1,\dots,g_4$, three are single Nahm sums and a fourth is a
+difference of two; a search of $f^B_B$ with $B\in[-2,3]^3$ to $q^{49}$, up to constants and powers of $q$, found no
+other single Nahm sum among them. Section~\ref{sec:sl2} shows that the remaining four halves are not needed.
+
+\begin{remark}[a dictionary]
+The $V$-pieces of $(C_3,T_1)$ are the $(B_3,T_1)$ sums at $p=-q$: the base pairs (P2), (P2$'$), (P2$''$), (P3) serve
+both families, with $t=q^{1/2}$ for $(B_3,T_1)$ and $t=-q$ for $(C_3,T_1)$, and
+\begin{center}
+\begin{tabular}{@{}cll@{}}
+\toprule
+$\Theta_c$ & $(B_3,T_1)$, $t=q^{1/2}$ & $(C_3,T_1)$, $t=-q$\\
+\midrule
+$\Theta_4$ & $B=(0,0,0)$ & $V_{(-1,1,0)}$\\
+$\Theta_2$ & $B=(2,-2,1)$ & $V_{(1,-1,2)}$\\
+$\Theta_1$ & $B=(0,0,1)$ & $V_{(0,0,0)}$\\
+$\Theta_3$ & $N_3$ & $V_{(0,-1,2)}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The $U$-pieces of $(C_3,T_1)$ are the same four thetas at $P=q^4$, and all come from the single seed (P1). In
+$(C_3,T_1)$ the parity of the Durfee index is a structural split, in $(B_3,T_1)$ only a $2$-dissection;
+Section~\ref{sec:sl2} explains this through the cusps of $\Gamma_0(4)$.
+\end{remark}

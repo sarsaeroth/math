@@ -1,0 +1,149 @@
+%============================================================================
+\section{Background}\label{sec:background}
+%============================================================================
+
+\subsection{Notation}
+
+We work with formal power series in $q$, or in $p=q^{1/2}$, with integer coefficients; all
+identities can equally be read analytically for $|q|<1$. For $n\in\N\cup\{\infty\}$,
+\[
+  (a;x)_n=\prod_{j=0}^{n-1}(1-ax^j),\qquad (a_1,\dots,a_k;x)_n=(a_1;x)_n\cdots(a_k;x)_n ,
+\]
+and $1/(x;x)_n=0$ for $n<0$. The $x$-binomial coefficient is
+$\qbin{n}{k}_x=(x;x)_n/((x;x)_k(x;x)_{n-k})$; the base is omitted when it is $q$. Basic hypergeometric
+series follow Gasper and Rahman \cite{GR}:
+\[
+  {}_r\phi_s\!\left(\begin{matrix}a_1,\dots,a_r\\ b_1,\dots,b_s\end{matrix};x,z\right)
+  =\sum_{k\ge0}\frac{(a_1,\dots,a_r;x)_k}{(x,b_1,\dots,b_s;x)_k}
+  \bigl[(-1)^kx^{\binom k2}\bigr]^{1+s-r}z^k .
+\]
+The two basic theta functions are
+\[
+  \varphi(q)=\sum_{m\in\Z}q^{m^2}=(-q;q^2)^2_\infty(q^2;q^2)_\infty,\qquad
+  \Psi(q)=\sum_{m\in\Z}q^{m^2+m}=2\frac{(q^4;q^4)_\infty^2}{(q^2;q^2)_\infty},
+\]
+and we use Jacobi's triple product in the form
+$\sum_{n\in\Z}(-1)^nz^nx^{n(n-1)/2}=(z,x/z,x;x)_\infty$. Gauss's dissection
+$\varphi(p)=\varphi(p^4)+2p\,\psi(p^8)$, with $\psi(x)=\sum_{n\ge0}x^{n(n+1)/2}=\tfrac12\Psi(x^{1/2})$,
+splits $\varphi(p)$ by the parity of the exponent. For a power series $F(p)$, its \emph{even part}
+is $\frac12[F(p)+F(-p)]$ and its \emph{odd part} is $\frac12[F(p)-F(-p)]$; together they form the
+\emph{$2$-dissection} of $F$.
+
+Dedekind's eta function is $\eta(\tau)=q^{1/24}(q;q)_\infty$ with $q=e^{2\pi i\tau}$. An
+\emph{eta quotient} is a finite product $\prod_{\delta\mid N}\eta(\delta\tau)^{r_\delta}$. If
+$\sum r_\delta=0$, $\sum\delta r_\delta\equiv0$ and $\sum (N/\delta)r_\delta\equiv0\pmod{24}$, and
+$\prod\delta^{r_\delta}$ is a square, then it is a modular function on $\Gamma_0(N)$ (Newman's
+conditions \cite{Newman}), and its order at each cusp is given by Ligozat's formula
+\cite{Ligozat}. A \emph{generalized eta quotient} is a product of the functions
+$\eta_{\delta,g}(\tau)=q^{\frac{\delta}{2}B(g/\delta)}\prod_{n\equiv\pm g\ (\delta)}(1-q^n)$, with
+$B(x)=x^2-x+\frac16$. These are Siegel functions up to constants, so a generalized eta quotient
+of weight $0$ is a modular function on a congruence subgroup \cite{Robins,KubertLang}. For a
+product $\prod_g(p^g;p^N)_\infty^{-a_g}$ we write $\Pi_N[g^{a_g}\cdots]$.
+
+\subsection{Generalized Nahm sums of Dynkin type}\label{sec:nahm}
+
+Following Mizuno and Sun--Wang \cite{SunWang}, a \emph{generalized Nahm sum} is
+\[
+  f_{A,B,C,D}(q)=\sum_{n\in\N^r}
+  \frac{q^{\frac12n^{\mathsf T}ADn+B^{\mathsf T}n+C}}{\prod_{i=1}^r(q^{d_i};q^{d_i})_{n_i}},
+\]
+where $D=\mathrm{diag}(d_1,\dots,d_r)$ and $AD$ is symmetric positive definite. The quadruple is
+\emph{modular} if $f_{A,B,C,D}(e^{2\pi i\tau})$ is a modular function on some congruence subgroup.
+For a pair $(X,Y)$ of Dynkin diagrams, Sun and Wang take $A=C(X)\otimes C(Y)^{-1}$,
+$D=D(X)\otimes D(Y)$ and $C=-c(X,Y)/24$ with
+\[
+  c(X,Y)=\frac{\tr D(X,Y)\cdot h(X)}{h(X)+h(Y)},
+\]
+where $h$ denotes the Coxeter number (with $h(T_1)=3$), and conjecture that the quadruple with
+$B=0$ is modular \cite[Conj.~1.1]{SunWang}. We call $B$ the \emph{linear term}, and a modular
+quadruple with $B\ne0$ a \emph{companion}.
+
+The quadratic forms that occur do not depend on conventions for Cartan matrices. Indeed
+$AD=C(X)D(X)\otimes C(Y)^{-1}D(Y)$, and $G_X=C(X)D(X)$ is twice the Gram matrix of the simple
+roots, normalized so that the short roots have length~$1$. For $Y=A_1$ the second factor is
+$\frac12$, and for $Y=T_1$ it is $1$. The data for $X=C_3,B_3$ are:
+
+\begin{center}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+$X$ & $G_X=C(X)D(X)$ & $D(X)$ & $h(X)$ & $\tr D(X)$\\
+\midrule
+$C_3$ & $\begin{pmatrix}2&-1&0\\-1&2&-2\\0&-2&4\end{pmatrix}$ & $(1,1,2)$ & $6$ & $4$\\[3ex]
+$B_3$ & $\begin{pmatrix}4&-2&0\\-2&4&-2\\0&-2&2\end{pmatrix}$ & $(2,2,1)$ & $6$ & $5$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent Hence
+\[
+  c(C_3,A_1)=3,\quad c(B_3,A_1)=\tfrac{15}4,\quad c(C_3,T_1)=\tfrac83,\quad c(B_3,T_1)=\tfrac{10}3,
+\]
+so that $C=-\frac18,-\frac5{32},-\frac19,-\frac5{36}$ respectively. The four sums with $B=0$ are
+those displayed in Theorems~A--D. For the $A_1$ cases, whose exponents are half-integers, it is
+convenient to write the sum in $p=q^{1/2}$, where the exponent becomes $\frac12n^{\mathsf T}G_Xn$ and
+the denominators become $(p^{2d_i};p^{2d_i})_{n_i}$. A linear term $b$ in $p$-units is $B=b/2$ in
+$q$-units. Throughout, $B$ always denotes the Sun--Wang linear term in $q$-units.
+
+The shift relations
+\begin{equation}\label{eq:shift}
+  f_B-f_{B+d_ie_i}=q^{(AD)_{ii}/2+B_i}f_{B+ADe_i}\qquad(1\le i\le r)
+\end{equation}
+follow from $1/(x;x)_n-1/(x;x)_{n-1}=x^n/(x;x)_n$ with $x=q^{d_i}$, and connect the companions of
+a given quadratic form. All sums considered here have positive definite exponents, so all
+rearrangements below are rearrangements of formal power series and need no further justification.
+
+\subsection{Summation and transformation formulas}
+
+We use the following classical identities, all in Gasper--Rahman \cite{GR}.
+\begin{description}[font=\normalfont\itshape,leftmargin=1.5em]
+\item[(Eu)] Euler: $\sum_{n\ge0}z^nx^{\binom n2}/(x;x)_n=(-z;x)_\infty$, and its shifted forms
+\begin{gather*}
+  (-p^{1-2k};p^2)_\infty=p^{-k^2}(-p;p^2)_k(-p;p^2)_\infty,\\
+  (-p^{-2k};p^2)_\infty=2p^{-k(k+1)}(-p^2;p^2)_k(-p^2;p^2)_\infty,
+\end{gather*}
+and the same with $p$ replaced by $p^2$.
+\item[(Ba)] Andrews' $q$-analogue of Bailey's ${}_2F_1(\frac12)$ sum \cite{Andrews73}:
+\[
+  \sum_{n\ge0}\frac{(b;x)_n(x/b;x)_nc^nx^{\binom n2}}{(c;x)_n(x^2;x^2)_n}
+  =\frac{(cx/b;x^2)_\infty(bc;x^2)_\infty}{(c;x)_\infty}.
+\]
+\item[(Ga)] Andrews' $q$-analogue of Gauss's second theorem \cite{Andrews73}:
+\[
+  \sum_{n\ge0}\frac{(a;x)_n(b;x)_nx^{\binom{n+1}2}}{(x;x)_n(abx;x^2)_n}
+  =\frac{(ax;x^2)_\infty(bx;x^2)_\infty}{(x;x^2)_\infty(abx;x^2)_\infty}.
+\]
+\item[(CV)] $q$-Chu--Vandermonde:
+${}_2\phi_1(x^{-n},b;c;x,x)=(c/b;x)_nb^n/(c;x)_n$.
+\item[(6$\phi$5)] The terminating very-well-poised sum \cite[(II.21)]{GR}:
+\[
+  {}_6\phi_5\!\left(\begin{matrix}a,\ xa^{1/2},\ -xa^{1/2},\ b,\ c,\ x^{-n}\\
+  a^{1/2},\ -a^{1/2},\ ax/b,\ ax/c,\ ax^{n+1}\end{matrix};x,\frac{ax^{n+1}}{bc}\right)
+  =\frac{(ax,ax/(bc);x)_n}{(ax/b,ax/c;x)_n}.
+\]
+\end{description}
+(Eu), (Ba) and (Ga) are used for the $A_1$ cases; (CV), (Eu) and the ${}_6\phi_5$ sum, together with
+Bailey's lemma and Jacobi's triple product, are all that the tadpole cases need. We did not check the
+numbering of (Ba) and (Ga) in \cite{GR}; every specialization used below was also confirmed numerically.
+
+\subsection{Bailey pairs}
+
+A pair of sequences $(\alpha_n,\beta_n)_{n\ge0}$ is a \emph{Bailey pair relative to $a$} in base $x$
+if
+\[
+  \beta_n=\sum_{r=0}^n\frac{\alpha_r}{(x;x)_{n-r}(ax;x)_{n+r}}\qquad(n\ge0).
+\]
+\emph{Bailey's lemma} \cite{Bailey,Andrews84}, in the limit where both of its free parameters tend
+to infinity, says that then $(\alpha'_n,\beta'_n)$ with
+\[
+  \alpha'_n=a^nx^{n^2}\alpha_n,\qquad \beta'_n=\sum_{k=0}^n\frac{a^kx^{k^2}\beta_k}{(x;x)_{n-k}}
+\]
+is again a Bailey pair relative to $a$ (one step of the \emph{Bailey chain}), and that
+\begin{equation}\label{eq:bailey}
+  \sum_{n\ge0}a^nx^{n^2}\beta_n=\frac1{(ax;x)_\infty}\sum_{n\ge0}a^nx^{n^2}\alpha_n .
+\end{equation}
+Bailey pairs are determined by either sequence, by \emph{Bailey inversion}. To check that a given
+pair is a Bailey pair it suffices to check the finite identity
+$(x;x)_{2n}\beta_n=\sum_r\alpha_r\qbin{2n}{n+r}_x$ when $a=1$, and its analogue for general $a$.
+
+We shall also change the parameter $a$, and the relevant three lemmas, one of them due to Wang and
+Wang \cite[Lemma~2.4]{WangWang122}, are collected in Section~\ref{sec:pairs}.

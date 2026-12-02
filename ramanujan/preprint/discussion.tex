@@ -1,0 +1,44 @@
+%============================================================================
+\section{Open problems}\label{sec:discussion}
+%============================================================================
+
+With Theorems~A--D and the work of Shi--Wang and Xia, all seven cases of rank at most three that Sun and
+Wang left open are settled. The open questions now concern the picture of Section~\ref{sec:sl2}, in which
+the $C_3$ and $B_3$ families are two halves of one vector-valued modular object.
+
+\paragraph{Prove Observation~\ref{obs:sl2}.} The transformation laws are verified to $38$ digits and their
+structure is derived by hand; what is missing is, for each matrix entry, one finite identity between roots
+of unity (Section~\ref{sec:sl2}), or alternatively a valence-formula argument on $\Gamma(72)$. Given the closed
+formulas of Theorems~\ref{thm:C3T1} and~\ref{thm:B3T1}, this is a finite computation.
+
+\paragraph{All ranks.} Conjecture~\ref{conj:allrank} predicts that the $(C_r,Y)$ and $(B_r,Y)$ families close up
+into one another for every $r$, for $Y=A_1$ and $Y=T_1$. Its numerical consequence for growth rates is proved
+for $Y=A_1$ (Theorems~\ref{thm:ceffB} and~\ref{thm:ceffC}). Modularity of $(C_r,A_1)$ and $(B_r,A_1)$ for $r\ge4$ is
+itself open: the half-integral part of $(C_r,A_1)$ is a single eta quotient for $r=3,4,5$ but not for $r=6$. The
+conjecture suggests where to look: the vector, not $f$ alone, should have the clean description, so the
+companion linear terms at rank four, and the $S$-images of the rank-three formulas, are the natural first
+targets. A proof will need Bailey-lattice methods or a constant-term argument.
+
+\paragraph{The $A_1$ picture at rank three.} Prove Observation~\ref{obs:b3a1}, which should be a routine
+modular-form computation from Theorem~\ref{thm:B3A1}, identify the remaining piece of the $S$-image of the
+$(C_3,A_1)$ sum, and work out the full closure as in Section~\ref{sec:sl2}. Seven of the modular linear terms of
+Table~\ref{tab:companions} are verified to $p^{319}$ but not proved; their single sums are contiguous to
+Andrews' (Ga), and a contiguous-relation argument, or the deformation-and-uniqueness method of the Lean
+proof, should settle them.
+
+\paragraph{Which conformal field theory?} The representations of Observation~\ref{obs:sl2} are tensor products
+of a three-dimensional Ising-type factor with a Galois conjugate of the $M(2,9)$ representation. That suggests
+a coset or an orbifold whose characters are the twelve functions; we have not tried to identify it.
+
+\paragraph{Continued fractions.} Prove that $\deg R^5=2\deg x$ at every $\tau=i\sqrt r/2$, that is, that the
+Galois action on the $5$-isogeny is never $\pm1$-valued over $\Q(x)$. Turning the minimal polynomials of
+Section~\ref{sec:rrcf} into radicals is a class-field computation, and would give closed forms in
+Ramanujan's style for all $87$ arguments.
+
+\paragraph{Formalization.} The identities of Theorems~A--D are formally verified. What remains is the modular
+side: the valence argument that collapses $f^C_{(0,-1,2)}$ to a single product, the eta-quotient forms, and the
+modularity corollaries. These need modular forms of level $12$ and higher, Ligozat's formula, and Sturm-type
+bounds in Lean. The same tools would give a formal proof of Proposition~\ref{prop:irred} once
+Observation~\ref{obs:sl2} is proved, and the congruence $p(11n+6)\equiv0\pmod{11}$, which needs Winquist's identity
+or a Sturm bound. Existing Lean libraries for $q$-series \cite{LauLeeOno} cover part of the elementary
+machinery.

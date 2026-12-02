@@ -1,0 +1,104 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.6cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=green!35!black,urlcolor=blue!50!black]{hyperref}
+
+\setlist{itemsep=1pt,topsep=3pt}
+\setlength{\emergencystretch}{3em}
+\hbadness=6000
+\newcommand{\file}[1]{\path{#1}}
+\newcommand{\lean}[1]{\path{#1}}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\qbin}[2]{\genfrac{[}{]}{0pt}{}{#1}{#2}}
+\newcommand{\ceff}{c_{\mathrm{eff}}}
+\newcommand{\Li}{\mathrm{Li}_2}
+\DeclareMathOperator{\CT}{CT}
+\DeclareMathOperator{\tr}{tr}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem*{theoremA}{Theorem A}
+\newtheorem*{theoremB}{Theorem B}
+\newtheorem*{theoremC}{Theorem C}
+\newtheorem*{theoremD}{Theorem D}
+\newtheorem*{resultE}{Result E}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{observation}[theorem]{Observation}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Modularity of four generalized Nahm sums of types $C_3$ and $B_3$,\\
+and further notes on Ramanujan's $q$-series}
+\author{}
+\date{1 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Sun and Wang attach a generalized Nahm sum to every pair of Dynkin diagrams $(X,Y)$ and
+conjecture that it is modular. Of the cases of rank at most three, seven were left open; three
+have since been settled by others. We settle the remaining four, $(C_3,A_1)$, $(B_3,A_1)$,
+$(C_3,T_1)$ and $(B_3,T_1)$, each by an explicit formula, and for the tadpole pairs we prove product
+formulas for all four companions in each family. For $(C_3,T_1)$ these are the four linear terms
+predicted by Sun--Wang duality, among them
+$3(q^3;q^3)_\infty^2(q^6;q^6)_\infty/((q;q)_\infty^2(q^2;q^2)_\infty)$; for $(B_3,T_1)$ each function is one half of the
+$2$-dissection of a product in $q^{1/2}$ built from a theta function of modulus $9$. For the $A_1$ cases an
+Euler collapse reduces the sum to instances of Andrews' summations. For the tadpole cases a
+Durfee-rectangle reduction of the $A_2$ block, the $q$-Chu--Vandermonde sum and three evaluations of the
+very-well-poised ${}_6\phi_5$ sum, moved between Bailey pairs by three short lemmas, prove everything.
+
+The two families belong together. Numerically, to $38$ digits, the four $(C_3,T_1)$ functions and the
+dissection halves of the four $(B_3,T_1)$ functions at $\tau/2$ span an irreducible $12$-dimensional
+representation of $\mathrm{SL}_2(\Z)$ with $S=S_3\otimes S_9$ and $T=T_3\otimes T_9$, and the same holds with $B_3$ and $C_3$
+exchanged. This explains why the effective central charge of each family is half the central charge of
+the other. For $Y=A_1$ we prove this swap for every rank, through exact asymptotics derived from the
+dilogarithm identities of Kirillov and of Abel--Landen, and we conjecture the vector-valued picture
+for all ranks.
+
+We also prove Campbell's conjectured evaluation of the Rogers--Ramanujan continued fraction at
+$q=e^{-\pi\sqrt{16/15}}$, compute exact minimal polynomials of $R(e^{-\pi\sqrt r})$ for $87$ values of $r$ and explain
+their degrees. All the identities of the four Sun--Wang cases and their proved companions are formally
+verified in Lean~4 with Mathlib, except one single-product collapse and the modularity corollaries; so are
+Ramanujan's congruences $p(5n+4)\equiv0\pmod5$ and $p(7n+5)\equiv0\pmod7$.
+\end{abstract}
+
+\tableofcontents
+
+\input{intro}
+\input{background}
+\input{aone}
+\input{tone}
+\input{sl2}
+\input{asymptotics}
+\input{rrcf}
+\input{lean}
+\input{verification}
+\input{discussion}
+
+\appendix
+\input{other}
+
+\bibliographystyle{plain}
+\bibliography{refs}
+
+\end{document}

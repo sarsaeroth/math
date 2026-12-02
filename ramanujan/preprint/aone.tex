@@ -1,0 +1,214 @@
+%============================================================================
+\section{The cases \texorpdfstring{$(C_3,A_1)$}{(C3,A1)} and \texorpdfstring{$(B_3,A_1)$}{(B3,A1)}}\label{sec:aone}
+%============================================================================
+
+The $A_1$ cases are the short half of the paper, but they set the pattern for the rest: an exact
+reduction of the triple sum to a few lower-dimensional sums, then classical summation formulas, then
+bookkeeping with products. For $Y=A_1$ the two leaf nodes of $X$ carry sums of Euler type: the diagonal entry of the
+quadratic form at a leaf equals twice the base exponent of its denominator, so summing over the
+leaf with the other indices fixed is an instance of (Eu). After summing both leaves only the
+middle node is left, and the shifted Euler products make its parity the natural split. In this
+section $p=q^{1/2}$.
+
+\subsection{Theorem A}
+
+\begin{theorem}[proved here]\label{thm:C3A1}
+\[
+  \sum_{n\in\N^3}\frac{p^{n_1^2+n_2^2+2n_3^2-n_1n_2-2n_2n_3}}{(p^2;p^2)_{n_1}(p^2;p^2)_{n_2}(p^4;p^4)_{n_3}}
+  =\frac{(-p;p)_\infty^2}{(-p^8;p^8)_\infty}
+  +4p\,(-p^2;p^2)_\infty^3(-p^4;p^4)_\infty(-p^8;p^8)_\infty .
+\]
+Equivalently, with $F_0(q)=\dfrac{(q^4;q^4)_\infty^6}{(q;q)_\infty^3(q^8;q^8)_\infty^3}$ and
+$F_1(q)=\dfrac{(q^2;q^2)_\infty^2(q^8;q^8)_\infty}{(q;q)_\infty^3}$,
+\[
+  f_{C_3,A_1}(q)=F_0(q)+6q^{1/2}F_1(q),\qquad
+  q^{-1/8}f_{C_3,A_1}(q)=\frac{\eta(4\tau)^6}{\eta(\tau)^3\eta(8\tau)^3}
+  +6\,\frac{\eta(2\tau)^2\eta(8\tau)}{\eta(\tau)^3}.
+\]
+In particular the Sun--Wang conjecture holds for $(C_3,A_1)$.
+\end{theorem}
+
+\begin{proof}
+\emph{Euler collapse.} Write $m=n_2$. The $n_1$-sum is (Eu) in base $p^2$ with $z=p^{1-m}$, and
+the $n_3$-sum is (Eu) in base $p^4$ with $z=p^{2-2m}$. Hence
+\[
+  f=\sum_{m\ge0}\frac{p^{m^2}}{(p^2;p^2)_m}\,(-p^{1-m};p^2)_\infty(-p^{2-2m};p^4)_\infty .
+\]
+\emph{Parity split.} For $m=2k$ and $m=2k+1$ the shifted Euler products give $f=E+O$ with
+\begin{align*}
+  E&=(-p;p^2)_\infty(-p^2;p^4)_\infty\sum_{k\ge0}\frac{p^{k^2}(-p;p^2)_k(-p^2;p^4)_k}{(p^2;p^2)_{2k}},\\
+  O&=4p\,(-p^2;p^2)_\infty(-p^4;p^4)_\infty\sum_{k\ge0}\frac{p^{k^2+k}(-p^2;p^2)_k(-p^4;p^4)_k}{(p^2;p^2)_{2k+1}}.
+\end{align*}
+\emph{The even sum.} Since $(p^2;p^2)_{2k}=(p,-p,p^2,-p^2;p^2)_k$ and
+$(-p^2;p^4)_k=(ip,-ip;p^2)_k$, the sum in $E$ equals
+$\sum_kp^{k^2}(ip,-ip;p^2)_k/((p;p^2)_k(p^4;p^4)_k)$. This is (Ba) with $x=p^2$, $b=ip$, $c=p$, so it
+equals $(-p^4;p^8)_\infty/(p;p^2)_\infty$.
+
+\emph{The odd sum.} Put $x=p^2$ and use $(x;x)_{2k+1}=(x;x)_k(-x;x)_k(x;x^2)_{k+1}$ and
+$(-x^2;x^2)_k=(ix,-ix;x)_k$. The sum in $O$ becomes
+$(1-x)^{-1}\sum_kx^{\binom{k+1}2}(ix,-ix;x)_k/((x;x)_k(x^3;x^2)_k)$, which is (Ga) with $a=ix$,
+$b=-ix$, $abx=x^3$. It equals $(-x^4;x^4)_\infty/(x;x^2)_\infty^2$.
+
+\emph{Simplification.} Collecting the products,
+\[
+  E=\frac{(-p;p)_\infty^2}{(-p^8;p^8)_\infty},\qquad
+  O=4p\,(-q;q)_\infty^3(-q^2;q^2)_\infty(-q^4;q^4)_\infty=4p\,F_1(q),
+\]
+which is the first formula. For the second, write
+$(-p;p)_\infty^2=\varphi(p)(q^2;q^2)_\infty^2/(q;q)_\infty^3$ and apply Gauss's dissection
+$\varphi(p)=\varphi(q^2)+2p\,\psi(q^4)$ with
+$\varphi(q^2)=(q^4;q^4)^5_\infty/((q^2;q^2)^2_\infty(q^8;q^8)^2_\infty)$ and
+$\psi(q^4)=(q^8;q^8)^2_\infty/(q^4;q^4)_\infty$. This gives $E=F_0(q)+2pF_1(q)$, hence
+$f=F_0+6pF_1$. The two eta quotients have leading exponents $-\frac18$ and $-\frac18+\frac12$, so
+$q^{-1/8}f$ is a sum of two weight-$0$ eta quotients, each a modular function on a congruence
+subgroup.
+\end{proof}
+
+Modularity is already visible after the simplification step: the right-hand side of the first
+formula is a sum of two generalized eta quotients with the same normalizing exponent.
+
+\subsection{Theorem B}
+
+\begin{theorem}[proved here]\label{thm:B3A1}
+\begin{multline*}
+  \sum_{n\in\N^3}\frac{p^{2n_1^2+2n_2^2+n_3^2-2n_1n_2-2n_2n_3}}{(p^4;p^4)_{n_1}(p^4;p^4)_{n_2}(p^2;p^2)_{n_3}}\\
+  =\frac{(-p;p^2)_\infty(-p^2;p^4)_\infty(-p^3,-p^5;p^8)_\infty}{(p^2;p^4)_\infty}
+  +2p\,\frac{(-p;p^2)_\infty(-p^4;p^4)_\infty(-p,-p^7;p^8)_\infty}{(p^4;p^8)_\infty^2}.
+\end{multline*}
+Both terms are generalized eta quotients of level $16$ in $p$ whose normalizing exponent is
+$q^{-5/32}=q^C$. Hence $q^{-5/32}f_{B_3,A_1}$ is a modular function and the Sun--Wang conjecture
+holds for $(B_3,A_1)$.
+\end{theorem}
+
+\begin{proof}
+With $m=n_2$, sum $n_1$ by (Eu) in base $p^4$ with $z=p^{2-2m}$, and $n_3$ by (Eu) in base $p^2$ with
+$z=p^{1-2m}$. Splitting by the parity of $m$ gives an even part
+\[
+  (-p^2;p^4)_\infty(-p;p^2)_\infty\sum_{k\ge0}\frac{p^{2k^2}(-p^2;p^4)_k(-p;p^2)_{2k}}{(p^4;p^4)_{2k}}
+\]
+and an odd part
+\[
+  2(-p^4;p^4)_\infty(-p;p^2)_\infty\sum_{k\ge0}\frac{p^{2k^2+2k+1}(-p^4;p^4)_k(-p;p^2)_{2k+1}}{(p^4;p^4)_{2k+1}} .
+\]
+In the even sum, cancel $(-p^2;p^4)_k$ against $(p^4;p^8)_k=(p^2;p^4)_k(-p^2;p^4)_k$ and write
+$(-p;p^2)_{2k}=(-p,-p^3;p^4)_k$. The result,
+$\sum_kp^{2k^2}(-p,-p^3;p^4)_k/((p^2;p^4)_k(p^8;p^8)_k)$, is (Ba) with $x=p^4$, $b=-p$, $c=p^2$, and
+equals $(-p^3,-p^5;p^8)_\infty/(p^2;p^4)_\infty$, that is
+$1/(p^2,p^3,p^5,p^{11},p^{13},p^{14};p^{16})_\infty$. In the odd sum, cancel $(-p^4;p^4)_k$ against
+$(p^8;p^8)_k$ and pull out $(1+p)/(1-p^4)$; what remains is (Ga) in base $x=p^4$ with $a=-p^3$,
+$b=-p^5$, $abx=x^3$, and the odd part becomes the second term. The normalization is checked with
+the exponents $\frac\delta2B(g/\delta)$ of the generalized eta functions.
+\end{proof}
+
+\subsection{A second formula for \texorpdfstring{$(B_3,A_1)$}{(B3,A1)}}
+
+Theorem~\ref{thm:B3A1} writes $f_{B_3,A_1}$ as a sum of two products. There is also a one-product formula of
+the same ``dissection'' type as the $(B_3,T_1)$ formulas of Section~\ref{sec:tone}; it was found by looking at
+the modular transformation of Theorem~\ref{thm:C3A1} (Section~\ref{sec:swap}).
+
+\begin{observation}[numerically verified to $r^{198}$]\label{obs:b3a1}
+With $r=q^{1/4}$, $f_{B_3,A_1}(q)$ is the part with even $r$-exponents of
+\[
+  \frac{(r^2;r^2)^6_\infty}{(r;r)^3_\infty(r^8;r^8)^3_\infty}.
+\]
+\end{observation}
+
+The two sides agree through $r^{198}$, that is, through $q^{49.5}$. Since both sides are modular, a proof from
+Theorem~\ref{thm:B3A1} by a finite computation with modular forms (a Sturm-type bound) should be routine;
+we have not carried it out.
+
+\subsection{Companions}
+
+The same reduction applies with a linear term. We scanned all linear terms $b\in[-5,8]^3$ in
+$p$-units for which the exponent stays non-negative, to $p^{139}$, and kept those for which both
+the even and the odd half (in the middle index) are a constant times a monomial times a periodic
+product. In every hit, the two halves turned out to carry the same normalizing exponent, so the
+sum is modular by Robins' criterion. The scan over the smaller box $[-2,5]^3$ gave the same list.
+Table~\ref{tab:companions} lists the results; every entry was compared with the triple sum through
+$p^{319}$.
+
+\begin{table}[ht]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lllllc@{}}
+\toprule
+$X$ & $B$ ($q$-units) & even half & odd half & $C$ & status\\
+\midrule
+$C_3$ & $(0,0,0)$ & $\Pi_{16}[1^2 3^2 5^2 7^2 8^{-1} 9^2 11^2 13^2 15^2]$ & $4p\,\Pi_{16}[2^3 4^1 6^3 8^1 10^3 12^1 14^3]$ & $-\frac18$ & Thm.~\ref{thm:C3A1}\\
+$C_3$ & $(-\frac12,0,1)$ & $2\,\Pi_{16}[2^3 4^2 6^3 8^{-1} 10^3 12^2 14^3]$ & $\Pi_{16}[1^2 3^2 4^{-1} 5^2 7^2 8^1 9^2 11^2 12^{-1} 13^2 15^2]$ & $\frac18$ & Prop.~\ref{prop:companions}\\
+$C_3$ & $(-\frac12,0,0)$ & $4\,\Pi_{16}[2^4 6^3 8^1 10^3 14^4]$ & $2\,\Pi_{16}[\mathbf{v}]$ & $\frac1{16}$ & $p^{319}$\\
+$C_3$ & $(0,-\frac12,1)$ & $\Pi_{16}[\mathbf{v}]$ & $2\,\Pi_{16}[2^4 6^3 8^1 10^3 14^4]$ & $\frac1{16}$ & $p^{319}$\\
+$C_3$ & $(0,0,1)$ & $\Pi_{16}[\mathbf{w}]$ & $2p\,\Pi_{16}[2^3 6^4 8^1 10^4 14^3]$ & $\frac1{16}$ & $p^{319}$\\
+\midrule
+$B_3$ & $(0,0,0)$ & \multicolumn{2}{l}{Theorem~\ref{thm:B3A1}} & $-\frac5{32}$ & Thm.~\ref{thm:B3A1}\\
+$B_3$ & $(-1,0,\frac12)$ & $2(-q;q)_\infty^3$ & $2(-q;q)_\infty^3$ & $\frac18$ & Prop.~\ref{prop:companions}\\
+$B_3$ & $(0,0,-\frac12)$ & $4(-q;q)_\infty^3$ & $4(-q;q)_\infty^3$ & $\frac18$ & $p^{319}$\\
+$B_3$ & $(\frac12,0,-\frac12)$ & $2/(p,p^2,p^3;p^4)_\infty$ & $2/(p,p^2,p^3;p^4)_\infty$ & $\frac1{16}$ & $p^{319}$\\
+$B_3$ & $(-1,\frac12,\frac12)$ & $2\,\Pi_{24}[2^1 4^3 6^3 8^1 10^1 14^1 16^1 18^3 20^3 22^1]$ & $2p\,\Pi_{24}[2^3 4^{-1} 6^3 8^1 10^3 14^3 16^1 18^3 20^{-1} 22^3]$ & $\frac18$ & $p^{319}$\\
+$B_3$ & $(0,\frac12,-\frac12)$ & $2\,\Pi_{24}[2^3 6^3 8^1 10^3 12^{-2} 14^3 16^1 18^3 22^3]$ & $4p\,\Pi_{24}[2^2 4^2 6^1 8^1 10^2 12^2 14^2 16^1 18^1 20^2 22^2]$ & $-\frac1{24}$ & $p^{319}$\\
+\bottomrule
+\end{tabular}
+\caption{Modular linear terms for $(C_3,A_1)$ and $(B_3,A_1)$. Here
+$\Pi_N[g^{a}\cdots]=\prod_g(p^g;p^N)_\infty^{-a}$, the ``halves'' are the contributions of even
+and odd middle index $n_2$, and $q^{C}f_B$ is the modular function. The exponent vectors are
+$\mathbf v=1^3 2^{-2} 3^1 4^3 5^1 6^{-1} 7^3 8^{-1} 9^3 10^{-1} 11^1 12^3 13^1 14^{-2} 15^3$ and
+$\mathbf w=1^1 2^{-1} 3^3 4^3 5^3 6^{-2} 7^1 8^{-1} 9^1 10^{-2} 11^3 12^3 13^3 14^{-1} 15^1$. The
+$B_3$ terms $(-1,0,\frac12)$ and $(-1,\frac12,\frac12)$ give the same functions as $(1,0,-\frac12)$
+and $(1,\frac12,-\frac12)$ (compared to $p^{199}$), presumably through the shift
+$n_1\mapsto n_1+1$. ``$p^{319}$'' means numerically verified to that order, without proof.}
+\label{tab:companions}
+\end{table}
+
+For three $B_3$ rows the two halves coincide, and the sum is a single product:
+$f_{(-1,0,1/2)}=4(-q;q)^3_\infty$, $f_{(0,0,-1/2)}=8(-q;q)^3_\infty$ and
+$f_{(1/2,0,-1/2)}=4/(p,p^2,p^3;p^4)_\infty$.
+
+Two of the companions reduce to Andrews' sums. To find such reductions systematically, we
+computed the term ratio $T(m+2)/T(m)$ of the collapsed single sum as a rational function of
+$u=p^m$ and solved for parameters of (Ba) and (Ga) that reproduce it; a match proves the half,
+because the two sums then agree term by term.
+
+\begin{proposition}[proved here]\label{prop:companions}
+\begin{enumerate}
+\item For $(C_3,A_1)$ with $B=(-\frac12,0,1)$,
+\[
+  f_B=2\,\frac{(-p^2;p^2)_\infty(-p^4;p^4)_\infty(-p^4;p^8)_\infty}{(p^2;p^4)_\infty^2}
+  +\frac{(-p;p^2)_\infty(-p^2;p^4)_\infty(-p^8;p^8)_\infty}{(p;p^2)_\infty}.
+\]
+\item For $(B_3,A_1)$ with $B=(-1,0,\frac12)$, $f_B=4(-q;q)_\infty^3$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) The Euler collapse gives
+$f_B=\sum_mp^{m^2}(-p^{-m};p^2)_\infty(-p^{4-2m};p^4)_\infty/(p^2;p^2)_m$. With $x=p^2$, the even half is
+a multiple of $\sum_kx^{\binom{k+1}2}(i,-i;x)_k/((x;x)_k(x;x^2)_k)$, which is (Ga) with $a=i$,
+$b=-i$, $ab=1$, and equals $(-p^4;p^8)_\infty/(p^2;p^4)_\infty^2$. The odd half is a multiple of
+$(1-p)^{-1}\sum_kp^{k^2+2k}(ip,-ip;p^2)_k/((p^3;p^2)_k(p^4;p^4)_k)$, which is (Ba) with $x=p^2$, $b=ip$,
+$c=p^3$, and equals $(-p^8;p^8)_\infty/(p;p^2)_\infty$.
+
+(2) Here $f_B=\sum_mp^{2m^2}(-p^{-2m};p^4)_\infty(-p^{2-2m};p^2)_\infty/(p^4;p^4)_m$. The even half is (Ba)
+with $x=p^4$, $b=-1$, $c=p^2$, giving $(-p^2;p^4)_\infty/(p^2;p^4)_\infty$; the odd half is (Ga) with
+$x=p^4$, $a=-p^2$, $b=-p^6$, giving $(-p^2;p^4)_\infty/(p^4;p^8)_\infty^2$. Hence
+\[
+  f_B=2\frac{(-q;q)_\infty(-q^2;q^2)_\infty(-q;q^2)_\infty}{(q;q^2)_\infty}
+  +2\frac{(-q;q)_\infty(-q;q^2)^2_\infty}{(q^2;q^4)^2_\infty}=2(-q;q)^3_\infty+2(-q;q)^3_\infty. \qedhere
+\]
+\end{proof}
+
+The other seven companions in Table~\ref{tab:companions} are numerically verified to $p^{319}$ but
+not proved. Their single sums have term ratios such as $u(1+p^2u^2)/((1-p^2u^2)(1-p^2u))$, which are
+contiguous to (Ga) but not instances of it, and the naive two-parameter extension
+$\sum(a,b;q)_nq^{\binom n2}/((q;q)_n(ab;q^2)_n)$ is not a product for generic $a,b$. A proof will need
+contiguous relations or another summation formula. The deformation-and-uniqueness method used in
+the Lean proof of Theorem~\ref{thm:C3A1} (Section~\ref{sec:lean}) does not need a known summation
+formula, only a telescoping certificate, and is a natural candidate.
+
+Sun and Wang conjecture $r-1$ non-zero linear terms for their $(T_1,D_r)$ family, but make no
+conjecture about linear terms for $(C_3,A_1)$ or $(B_3,A_1)$. Within the box we searched there are
+four non-zero linear terms for $(C_3,A_1)$ and five distinct ones for $(B_3,A_1)$.
+
+For the tadpole pairs none of this applies: the Euler collapse disappears, and with it the reduction to
+single sums. The next section replaces it by a reduction to double sums, and replaces Andrews' two
+summations by Bailey pairs.
