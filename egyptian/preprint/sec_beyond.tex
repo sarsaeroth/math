@@ -1,0 +1,110 @@
+%============================================================================
+\section{Beyond the fraction: fusion categories and the Drinfeld double}\label{sec:beyond}
+%============================================================================
+
+Sections~\ref{sec:sylow}--\ref{sec:discrete} ask what the class equation remembers about a group. Here we place it between two
+neighbours: a categorical generalization that has more realizations than groups, and finer invariants of the Drinfeld double
+$D(G)$ that it does not determine. The first comparison shows which of the arguments of Section~\ref{sec:sylow} genuinely use
+group structure (Remark~\ref{rem:orbit}); the second gives the finest form of the negative answers in Table~\ref{tab:hierarchy}.
+
+\subsection{Formal codegrees}
+Let $\mathcal C$ be a fusion category with Grothendieck ring $K(\mathcal C)$. For each irreducible representation $E$ of $K(\mathcal C)\otimes\C$,
+Ostrik \cite{Ostrik2009} defines a \emph{formal codegree} $f_E$; for a one-dimensional $E$ given by a character $\chi$ of $K(\mathcal C)$,
+$f_E=\sum_{X\text{ simple}}|\chi(X)|^2$. Evaluating the canonical trace at $1$ gives
+\begin{equation}\label{eq:weighted}
+  \sum_E\frac{\dim E}{f_E}=1 .
+\end{equation}
+For $\mathcal C=\operatorname{Rep}(G)$ the characters of $K(\mathcal C)$ are the evaluations at classes, $f_x=\sum_\chi|\chi(x)|^2=|C_G(x)|$, and
+\eqref{eq:weighted} is the class equation \eqref{eq:egypt}; for $\mathcal C=\operatorname{Vec}_G$ the $E$ are the irreducible representations
+of $G$, $f_E=|G|/\chi(1)$, and \eqref{eq:weighted} is the degree equation $\sum\chi(1)^2=|G|$. For profinite $G$ the formula $c(x)=\sum_\chi|\chi(x)|^2$ of
+Proposition~\ref{prop:haar} is Ostrik's formula for the infinite-rank ring $K(\operatorname{Rep}G)$, and the Haar class equation is the
+Plancherel decomposition of the trace of $K(\operatorname{Rep}G)$: atoms are positive-measure classes and the deficit is the continuous part.
+(Status: known \cite{Ostrik2009}; the reformulation is immediate.) Bruillard and Rowell \cite{BruillardRowell2012} used Landau's argument on
+$1=\sum d_i^2/\dim\mathcal C$ to prove rank-finiteness of integral modular categories, and Bruillard, Ng, Rowell and Wang \cite{BNRW2016}
+replaced Landau by the $S$-unit theorem for all modular categories.
+
+So one can ask which properties of class equations survive for formal codegrees. The answer separates arguments that use only
+\eqref{eq:egypt} and divisibility (for instance $f_E\mid\dim\mathcal C$, the analogue of $|C_G(x)|$ dividing $|G|$, which is a theorem of
+Ostrik) from arguments that use $x\in C_G(x)$ and $Z(G)\le C_G(x)$.
+
+\begin{proposition}[Tambara--Yamagami]\label{prop:TY}
+For a finite abelian group $A$ of order $m$, the Tambara--Yamagami categories $\mathrm{TY}(A,\chi,\tau)$ \cite{TambaraYamagami1998} have
+commutative Grothendieck ring and formal codegrees $(2m,2m,m^{m-1})$, giving $1=\frac2{2m}+\frac{m-1}m$. This fraction is the class equation of
+a group if and only if $m=4^r$, and then it is realized by the extraspecial groups of order $2^{1+2r}$.
+\end{proposition}
+
+\begin{proof}
+The codegrees are a direct computation from the fusion rules. Suppose $|G|=2m$, $|Z(G)|=2$, and all non-central classes have size $2$. For
+an odd prime $q$, every class size is prime to $q$, so $S_q=G$ and the Sylow $q$-subgroup is central by Lemma~\ref{lem:union} and Jordan's
+lemma; as $|Z(G)|=2$, $G$ is a $2$-group $T$. It has breadth one and $|Z(T)|=2$, so $|T'|=2$ (Knoche) and $T'=Z(T)$; then $[x^2,y]=[x,y]^2=1$,
+so $T/Z(T)$ is elementary abelian and carries the non-degenerate alternating commutator form, whence $|T/Z(T)|=4^r$. Conversely
+$2^{1+2r}$ has $2$ central classes and $4^r-1$ classes of size $2$.
+\end{proof}
+
+The converse direction of Proposition~\ref{prop:TY} (order $2m$, $|Z(G)|=2$ and all non-central classes of size $2$ imply
+$m=4^r$) is formalised in Lean; there the last step uses a Gauss sum for the quadratic map $x\mapsto x^2\in Z(G)$ in place of the
+alternating form (Appendix~\ref{app:lean}).
+
+For $m$ odd the Tambara--Yamagami fraction violates only the condition ``$|Z(G)|$ divides every $c_i$'', which uses $Z(G)\le C_G(x)$; for
+$m$ even and not a power of $2$ it passes the elementary filters (all $c_i$ divide $\max c_i$, $|Z|$ divides all $c_i$, $G/Z$ not cyclic,
+non-central $c_i>|Z|$, inverse pairing for odd order) and is excluded only by the Sylow argument above.
+
+\begin{proposition}[Hall's congruence is not categorical]\label{prop:hall}
+P.~Hall's congruence \cite{Hall1940} states that a group of order $p^{2n+e}$ ($e\in\{0,1\}$) has $k=(p^2-1)n+p^e+(p^2-1)(p-1)a$ classes for
+some integer $a\ge0$. The category $\mathrm{TY}(\Z_2^3)$ has dimension $16=2^4$, rank $9$ and formal codegrees $(16,16,8^7)$; its codegree
+fraction $1=\frac2{16}+\frac78$ has all denominators powers of $2$ and the $p$-power ``Kraft'' structure of a $2$-group class equation, but
+$9\not\equiv7\pmod3$, so it violates Hall's congruence.
+\end{proposition}
+
+So Hall's congruence, the centrality conditions and the Sylow arguments of Section~\ref{sec:sylow} are properties of groups, not of their
+categorical shadow, while divisibility and the $p$-power tree structure of $p$-group class equations are categorical. The inverse problem
+splits into ``which fractions are codegree fractions of fusion categories with commutative Grothendieck ring'' and ``which of these come
+from $\operatorname{Rep}(G)$''. (Status: Proposition~\ref{prop:TY} and Proposition~\ref{prop:hall} appear to be new observations; their
+ingredients are classical.)
+
+\subsection{The Drinfeld double}
+The simple objects of $Z(\operatorname{Vec}_G)=\operatorname{Rep}D(G)$ are pairs $(x,\rho)$ with $x$ a class representative and $\rho\in\Irr C_G(x)$,
+of dimension $|x^G|\dim\rho$, and the first row of the $S$-matrix gives
+\[
+  1=\sum_{x}\sum_{\rho\in\Irr C_G(x)}\Bigl(\frac{\dim\rho}{|C_G(x)|}\Bigr)^2 .
+\]
+Summing over $\rho$ gives back \eqref{eq:egypt}, and the block $x=1$ is the degree equation of $G$. So the class equation is the coarsest member
+of a chain of invariants: $\CE(G)$; the pair (class equation, degree equation); the array $A(G)=\{(|C_G(x)|,\dim\rho)\}$; the modular data of
+$D(G)$ together with the Lagrangian subcategory $\operatorname{Rep}G$; and $G$. The rank of $D(G)$ is
+$r(G)=\sum_xk(C_G(x))=c_3(G)/|G|$, the number of commuting triples up to the action of $G$.
+
+\begin{remark}[the degree equation]\label{rem:degree}
+$\CE(G)$ does not determine the degree equation: $128\#36$ and $128\#734$ have the same class equation, with centralizer orders
+$16^{12}32^464^6128^4$, but degree multisets $1^{16}2^44^6$ and $1^82^{14}4^4$ (verified). For all groups of order at most $200$ other than
+$128$, the class equation determines the array $A(G)$ (verified). We have not found a reference, and expect this to be known.
+\end{remark}
+
+\begin{proposition}\label{prop:rank}
+$\CE(G)$ does not determine the rank of $D(G)$. The groups $G=\mathrm{SmallGroup}(256,326)$ and $H=\mathrm{SmallGroup}(256,469)$ have the same class
+equation, with centralizer orders $256^2128^364^432^916^{10}$, but $r(G)=688$ and $r(H)=604$ (verified). The same holds for $G\times K$ and
+$H\times K$ for every finite group $K$. For all orders below $256$ the class equation determines $r$ (verified).
+\end{proposition}
+
+\begin{proof}[Comments]
+The ranks were computed as $\sum_xk(C(x))$ and as $|G|^{-1}\sum_{a\in G}|C(a)|\,k(C(a))$. The difference comes from the centralizers of order $64$
+and $32$: in $G$ they have class numbers $28,40^3$ and $(20)^4,(32)^5$, in $H$ they have $28^4$ and $(20)^8,(32)^1$, and
+$688-604=4\cdot12+3\cdot12$. Both groups have $|Z|=2$ and $|G'|=16$; their central quotients are $128\#48$ and $128\#122$, so they are not
+isoclinic, as they must not be by Proposition~\ref{prop:isoclinism}(b). Multiplicativity of $\CE$ and of $c_3$ gives the infinite family.
+\end{proof}
+
+Proposition~\ref{prop:isoclinism} explains why small-order data suggest that the class equation determines the rank: within an isoclinism
+family of fixed order, every commuting-tuple count is constant, and at small orders a shared class equation mostly comes from one family.
+Since $k(C)\le|C|$ with equality exactly for abelian $C$, $r(G)\le|Z(G)|\,k(G)+\sum_{x\notin Z}|C_G(x)|$, with equality if and only if every
+non-central element has an abelian centralizer; so the class equation determines the rank among such groups.
+
+\begin{remark}[Naidu pairs]\label{rem:naidu}
+The class equation is not an invariant of the braided category $Z(\operatorname{Vec}_G)$. If $G=N\rtimes K$ with $N$ abelian, then $G'=\widehat
+N\rtimes K$ (contragredient action) has $Z(\operatorname{Vec}_G)\simeq Z(\operatorname{Vec}_{G'})$ as braided categories (Naidu \cite[Cor.~5.9]{Naidu2007}).
+For example $32\#27$ and $32\#49$ have the same modular data but different class equations, and $\Z_2^3\rtimes S_4$ with $S_4$ the stabilizer of a
+vector, respectively of a plane, in $\GL_3(2)$ ($192\#1493$ and $192\#955$) have centres of orders $2$ and $1$ (verified). So the class
+equation depends on the Lagrangian subcategory $\operatorname{Rep}G\subset Z(\operatorname{Vec}_G)$, not only on the modular category.
+\end{remark}
+
+So the class equation sits strictly between the categorical data it shares with fusion categories and the finer invariants of
+the Drinfeld double, and is determined by neither side. The questions left open along the way are collected in the next
+section.

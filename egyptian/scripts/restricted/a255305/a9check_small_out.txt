@@ -1,0 +1,17 @@
+a(1) OEIS 6: mode=r C=1018 items_in_file=560 phase1_items=25 c*=6 phase2_items=0 next_item=101 b=6 |R cap [0,b]|=4 time=0s
+a(2) OEIS 23: mode=r C=1069 items_in_file=1153 phase1_items=25 c*=23 phase2_items=0 next_item=87 b=23 |R cap [0,b]|=9 time=0s
+a(3) OEIS 299: mode=r C=1897 items_in_file=1331 phase1_items=18 c*=299 phase2_items=14 next_item=310 b=299 |R cap [0,b]|=140 time=0s
+a(4) OEIS 3439: mode=r C=11317 items_in_file=2792 phase1_items=20 c*=3769 phase2_items=86 next_item=3458 b=3439 |R cap [0,b]|=1451 time=0s
+a(5) OEIS 51637: mode=r C=155911 items_in_file=10206 phase1_items=50 c*=51727 phase2_items=300 next_item=51765 b=51637 |R cap [0,b]|=21049 time=0s
+a(6) OEIS 894211: mode=r C=2683633 items_in_file=35596 phase1_items=129 c*=914231 phase2_items=907 next_item=894894 b=894211 |R cap [0,b]|=342361 time=0s
+a(7) OEIS 19027139: mode=r C=57082417 items_in_file=122284 phase1_items=286 c*=19052519 phase2_items=2787 next_item=19028730 b=19027139 |R cap [0,b]|=7298442 time=0s
+b(1) expected 9: mode=r C=1027 items_in_file=564 phase1_items=24 c*=9 phase2_items=0 next_item=101 b=9 |R cap [0,b]|=5 time=0s
+b(2) expected 97: mode=r C=1291 items_in_file=1012 phase1_items=20 c*=97 phase2_items=0 next_item=129 b=97 |R cap [0,b]|=42 time=0s
+b(3) expected 1142: mode=r C=4426 items_in_file=1564 phase1_items=17 c*=1361 phase2_items=36 next_item=1173 b=1142 |R cap [0,b]|=430 time=0s
+b(4) expected 18311: mode=r C=55933 items_in_file=5684 phase1_items=37 c*=18356 phase2_items=163 next_item=18445 b=18311 |R cap [0,b]|=6753 time=0s
+b(5) expected 319478: mode=r C=959434 items_in_file=20599 phase1_items=77 c*=329488 phase2_items=517 next_item=319515 b=319478 |R cap [0,b]|=107188 time=0s
+b(6) expected 7088647: mode=r C=21266941 items_in_file=76297 phase1_items=189 c*=7117612 phase2_items=1680 next_item=7091805 b=7088647 |R cap [0,b]|=2435415 time=0s
+b(7) expected 179871623: mode=r C=539615869 items_in_file=258312 phase1_items=448 c*=216147863 phase2_items=4969 next_item=179901645 b=179871623 |R cap [0,b]|=62605277 time=7s
+b(7) single-thread: mode=r C=539615869 items_in_file=258312 phase1_items=448 c*=216147863 phase2_items=4969 next_item=179901645 b=179871623 |R cap [0,b]|=62605277 time=7s
+b(5) mirror mode: mode=m C=2555824 items_in_file=20599 phase1_items=77 c*=329488 phase2_items=517 next_item=319515 b=319478 |R cap [0,b]|=107188 time=1s
+a(8) direct: see a9check_a8_out.txt

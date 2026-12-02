@@ -1,0 +1,108 @@
+%============================================================================
+\section{Preliminaries}\label{sec:prelim}
+%============================================================================
+
+Before asking what the class equation remembers, we record what it trivially determines, what it provably forgets
+(isoclinism), and the basic dictionary between the fraction \eqref{eq:egypt} and Sylow subgroups that the next section
+builds on. Throughout this section and the next, $G$ is a finite group, $p$ a prime, $P\in\Syl_p(G)$, and $x^G$ the class of
+$x$.
+
+\subsection{The class equation as an invariant}
+The \emph{class equation} $\CE(G)$ is the multiset of centralizer orders $|C_G(x)|$, one for each class; we write it as the
+Egyptian fraction \eqref{eq:egypt}, and freely pass between $\CE(G)$, the multiset of class sizes $|G|/c$ ($c\in\CE(G)$), and
+the fraction. Note that $|G|=\max\CE(G)$, $k(G)=|\CE(G)|$, and $|Z(G)|$ is the multiplicity of $|G|$ in $\CE(G)$.
+
+\begin{remark}[every fraction is an orbit equation]\label{rem:orbit}
+Every solution of $1=\sum_{i\le k}1/s_i$ in positive integers is the orbit equation of \emph{some} action of a group $\Gamma$
+on a set of $|\Gamma|$ points: with $N=\lcm(s_i)$, let $C_N$ act on $X=\bigsqcup_iC_N/H_i$, where $|H_i|=s_i$. The orbits have
+sizes $N/s_i$, so $|X|=N$, and dividing the orbit equation by $N$ gives the fraction with stabilizer orders $s_i$. So all content of \eqref{eq:egypt} lies in the action being conjugation: the stabilizers are
+centralizers, $x\in C_G(x)$, the identity has stabilizer $G$, and the $|Z(G)|$ central elements are fixed points. Every
+argument in Section~\ref{sec:sylow} uses one of these features, and Section~\ref{sec:beyond} shows that some of them are not
+available in the categorical generalization.
+\end{remark}
+
+\begin{remark}[products and wreath products]\label{rem:products}
+Class equations multiply: $\CE(A\times B)=\{ab:a\in\CE(A),\,b\in\CE(B)\}$, so the set of class equations is a monoid under the
+product of fractions. The class equation of $G\wr S_n$ depends only on $\CE(G)$: the classes of $G\wr S_n$ correspond to
+functions $\lambda$ from the classes $\kappa$ of $G$ to partitions with $\sum_\kappa|\lambda(\kappa)|=n$, and the class
+with data $\lambda$ has centralizer order $\prod_\kappa\prod_jm_j(\kappa)!\,(j\,c_\kappa)^{m_j(\kappa)}$, where $m_j(\kappa)$
+is the number of parts of size $j$ in $\lambda(\kappa)$ and $c_\kappa=|C_G(x_\kappa)|$ \cite[\S4.2]{JamesKerber1981}. Hence
+the set of class equations is also closed under the wreath operations $\CE(G)\mapsto\CE(G\wr S_n)$. (Status: classical.)
+\end{remark}
+
+\begin{remark}[Chebotarev]
+If $L/K$ is a Galois extension of number fields with group $G$, the Frobenius classes have Dirichlet densities $1/|C_G(x)|$,
+so \eqref{eq:egypt} is the partition of the primes of $K$ by Frobenius class. This is the reason to study Galois groups in
+Section~\ref{sec:tame} and profinite groups in Section~\ref{sec:compact}.
+\end{remark}
+
+\subsection{Isoclinism}
+Recall that $G$ and $H$ are \emph{isoclinic} \cite{Hall1940} if there are isomorphisms $\varphi:G/Z(G)\to H/Z(H)$ and
+$\psi:G'\to H'$ compatible with the commutator maps.
+
+\begin{proposition}[isoclinism]\label{prop:isoclinism}
+Let $G$ and $H$ be isoclinic.
+\begin{enumerate}[label=(\alph*)]
+\item For every $m$ the proportion of elements with class size $m$ is the same in $G$ and $H$. If $|G|=|H|$ then
+$\CE(G)=\CE(H)$.
+\item For every $n\ge1$, $c_n(G)/|G|^n=c_n(H)/|H|^n$, where $c_n$ is the number of pairwise commuting $n$-tuples. If $|G|=|H|$
+then $c_n(G)=c_n(H)$; in particular $k(G)=c_2(G)/|G|$ and $r(G)=c_3(G)/|G|$ agree.
+\item $G$ has a normal Sylow $p$-subgroup if and only if $H$ has one.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) $x^G=\{x[x,g]:g\in G\}$, so $|x^G|=\#\{[x,g]:g\in G\}$, and this set depends only on $xZ(G)$ and the commutator map
+$G/Z\times G/Z\to G'$; $\psi$ maps it bijectively onto $\{[x',h]:h\in H\}$ for $x'Z(H)=\varphi(xZ(G))$. So the number
+$M_m$ of cosets of $Z$ consisting of elements of class size $m$ is the same for $G$ and $H$, and $G$ has $|Z(G)|M_m/m$ classes of
+size $m$. If $|G|=|H|$ then $|Z(G)|=|Z(H)|$.
+(b) Whether $(x_1,\dots,x_n)$ commute pairwise depends only on the cosets $x_iZ(G)$, so $c_n(G)=|Z(G)|^nN_n(G)$, where
+$N_n(G)$ counts commuting $n$-tuples of cosets; $\varphi$ and $\psi$ identify these for $G$ and $H$.
+(c) $P\nor G$ if and only if $PZ(G)/Z(G)$ is normal in $G/Z(G)$: if $PZ/Z$ is normal then $PZ=P\times Z_{p'}\nor G$, and $P$ is
+the set of $p$-elements of $PZ$, hence characteristic in it.
+\end{proof}
+
+\begin{remark}[status]
+(a) is due to P.~Hall; (b) for $n=2$ is Lescot's theorem \cite{Lescot1995}, and for general $n$ it has the same proof;
+(c) is a standard exercise. By (a) and (c), a negative answer to Question~\ref{q:intro-sylow} must come from non-isoclinic
+groups. Non-isoclinic groups with the same class equation exist from order $32$ on.
+\end{remark}
+
+\subsection{Elements of \texorpdfstring{$p'$}{p'} class size}
+\begin{definition}\label{def:Np}
+For $j\ge0$ put $N_{=p^j}=\#\{x\in G:|x^G|_p=p^j\}$, $N_p=N_{=1}$, and $S_p=\{x\in G:p\nmid|x^G|\}$, so that $N_p=|S_p|$. In the form
+\eqref{eq:egypt}, with $c_i=|C_G(x_i)|$,
+\[
+  \frac{N_p}{|G|}=\sum_{i:\ |G|_p\mid c_i}\frac1{c_i},\qquad \frac{N_{=p^j}}{|G|}=\sum_{i:\ |c_i|_p=|G|_p/p^j}\frac1{c_i}.
+\]
+These numbers are determined by $\CE(G)$.
+\end{definition}
+
+\begin{lemma}\label{lem:union}
+$p\nmid|x^G|$ if and only if $x\in C_G(S)$ for some $S\in\Syl_p(G)$. Hence $S_p=\bigcup_{S\in\Syl_p(G)}C_G(S)$.
+\end{lemma}
+\begin{proof}
+$p\nmid|G:C_G(x)|$ if and only if $C_G(x)$ contains a Sylow $p$-subgroup of $G$.
+\end{proof}
+Lemma~\ref{lem:union}, the identity \eqref{eq:egypt} and the formula for $N_p/|G|$ above are formalised in Lean
+(Appendix~\ref{app:lean}).
+
+We repeatedly use \emph{Jordan's lemma}: a finite group is not the union of the conjugates of a proper subgroup.
+
+\begin{lemma}[necessary conditions]\label{lem:normal}
+Suppose $P\nor G$, $|P|=p^a$.
+\begin{enumerate}[label=(\alph*)]
+\item $S_p=C_G(P)$; in particular $N_p$ divides $|G|$.
+\item For every $x\in G$, $|x^G|_p=|P:C_P(x)|$.
+\item Each set $\{x:|x^G|_p=p^j\}$ is a union of cosets of $C_G(P)$, so $N_p$ divides every $N_{=p^j}$.
+\item $D_1:=\sum_i1/|C_G(x_i)|_{p'}=|G|^{-1}\sum_jp^{a-j}N_{=p^j}$ is an integer, namely the number of $G$-classes contained in
+$P$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) All Sylow $p$-subgroups equal $P$; use Lemma~\ref{lem:union}.
+(b) The Sylow $p$-subgroups of $C_G(x)$ lie in $P\cap C_G(x)=C_P(x)$, which is a $p$-subgroup, so $|C_G(x)|_p=|C_P(x)|$.
+(c) $C_P(x)$ depends only on the automorphism of $P$ induced by $x$, i.e.\ on $xC_G(P)$.
+(d) By Burnside's orbit-counting lemma for $G$ acting on $P$ by conjugation, $\sum_{x\in G}|C_P(x)|=|G|\,k_G(P)$, and by (b)
+$\sum_{x\in G}|C_P(x)|=\sum_i|x_i^G|\,|C_G(x_i)|_p=|G|\sum_i1/|C_G(x_i)|_{p'}$.
+\end{proof}

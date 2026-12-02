@@ -1,0 +1,144 @@
+Syntax warning: Unbound global variable in dir2_char_fam.g:29
+      if not ForAny(combo,i->cand[i][4]) then continue; fi;
+                             ^^^^
+Syntax warning: Unbound global variable in dir2_char_fam.g:30
+      sz:=Product(combo,i->cand[i][1]^cand[i][3])*Size(Mp);
+                           ^^^^
+Syntax warning: Unbound global variable in dir2_char_fam.g:30
+      sz:=Product(combo,i->cand[i][1]^cand[i][3])*Size(Mp);
+                                      ^^^^
+Syntax warning: Unbound global variable in dir2_char_fam.g:35
+        mats:=List(pc,g->Image(rho,Image(epi,g)));
+                               ^^^
+Syntax warning: Unbound global variable in dir2_char_fam.g:35
+        mats:=List(pc,g->Image(rho,Image(epi,g)));
+                                         ^^^
+Syntax warning: Unbound global variable in dir2_char_fam.g:40
+          pr:=GroupHomomorphismByImages(G2,G,pc2,Concatenation(List(pc,x->x),L\
+ist([Length(pc)+1..Length(pc2)],x->One(G))));
+                                                                              \
+                                       ^
+Syntax warning: Unbound global variable in dir2_char_fam.g:54
+        AppendTo(out,"W",wi," |W|=",Size(W)," combo=",List(combo,i->[cand[i][1\
+],cand[i][3],cand[i][4]]),
+                                                                     ^^^^
+Syntax warning: Unbound global variable in dir2_char_fam.g:54
+        AppendTo(out,"W",wi," |W|=",Size(W)," combo=",List(combo,i->[cand[i][1\
+],cand[i][3],cand[i][4]]),
+                                                                              \
+  ^^^^
+Syntax warning: Unbound global variable in dir2_char_fam.g:54
+        AppendTo(out,"W",wi," |W|=",Size(W)," combo=",List(combo,i->[cand[i][1\
+],cand[i][3],cand[i][4]]),
+                                                                              \
+             ^^^^
+W 1 |W|=2 cands 77
+50 33282
+100 60516
+150 38088
+200 8712
+250 133128
+300 2088
+350 12168
+400 3096
+450 166410
+500 11250
+550 22050
+600 54450
+650 5850
+700 20286
+750 106722
+800 105966
+850 149058
+900 23958
+950 41382
+1000 39546
+1050 124722
+1100 124722
+1150 119646
+W 2 |W|=2 cands 89
+1200 72
+1250 666
+1300 30276
+1350 12168
+1400 2664
+1450 20808
+1500 3096
+1550 152352
+1600 1710
+1650 54450
+1700 2250
+1750 151290
+1800 13050
+1850 130050
+1900 43218
+1950 37926
+2000 32634
+2050 32634
+2100 172494
+2150 3654
+2200 36414
+2250 15246
+2300 21294
+2350 4662
+2400 121086
+2450 190278
+2500 93654
+2550 37026
+2600 67518
+2650 124722
+2700 39546
+2750 123786
+2800 7254
+2850 8658
+2900 84474
+2950 4446
+3000 9486
+3050 11322
+3100 123462
+3150 6498
+3200 12654
+3250 14022
+3300 12834
+3350 17298
+3400 20646
+3450 27306
+3500 33282
+W 3 |W|=4 cands 49
+3550 21312
+3600 112500
+W 4 |W|=4 cands 102
+3650 34596
+3700 60552
+3750 1872
+3800 197136
+3850 41616
+3900 9216
+3950 16704
+4000 151380
+4050 8820
+4100 52020
+4150 17100
+4200 11700
+4250 108900
+4300 6300
+4350 38700
+4400 75852
+4450 12348
+4500 42588
+4550 29988
+4600 40572
+4650 142956
+4700 100188
+4750 178596
+4800 74052
+4850 188604
+4900 135252
+4950 176436
+W 5 |W|=8 cands 62
+W 6 |W|=8 cands 71
+5000 1152
+5050 33408
+5100 26496
+W 7 |W|=8 cands 72
+W 8 |W|=16 cands 67

@@ -1,0 +1,2 @@
+RESULT_STRUCT (10000000,1000000000]: primes=50182955 elements=2037743010 (avg 40.61, max 115, max seed 103) D=19563506468639302760388 bound=D/2^96=2.469261668e-07
+27 sample certificates verified by omega2_rig_structcheck.py

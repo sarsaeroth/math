@@ -1,0 +1,2 @@
+trace formula vs modular symbols: 4500 cases, 0 mismatches
+n=1,k=2 term-by-term (A1=mu/12, A2_t=0 = -e2/4, A2_t=+-1 = -e3/6 each, A3=-c/2, A4=1), N<=1000: mismatches 0

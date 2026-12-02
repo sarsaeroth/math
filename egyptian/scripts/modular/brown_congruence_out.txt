@@ -1,0 +1,78 @@
+  sum_{(gamma) finite order}  chi(C_Gamma(gamma))  =  chi(Gamma\X)  (= 1 - b1(Gamma)).
+G0(1): SL2 classes(nonc) {4: 2, 6: 4}  LHS_SL2=1  PSL: mu=1 e2=1 e3=1 c=1 g=0  -1/6 + 1/2 + 2*1/3 = 1 = chi(Gamma\X) = 1
+G0(2): SL2 classes(nonc) {4: 2}  LHS_SL2=0  PSL: mu=3 e2=1 e3=0 c=2 g=0  -1/2 + 1/2 + 2*0/3 = 0 = chi(Gamma\X) = 0
+G0(3): SL2 classes(nonc) {6: 4}  LHS_SL2=0  PSL: mu=4 e2=0 e3=1 c=2 g=0  -2/3 + 0/2 + 2*1/3 = 0 = chi(Gamma\X) = 0
+G0(4): SL2 classes(nonc) {}  LHS_SL2=-1  PSL: mu=6 e2=0 e3=0 c=3 g=0  -1 + 0/2 + 2*0/3 = -1 = chi(Gamma\X) = -1
+G0(5): SL2 classes(nonc) {4: 4}  LHS_SL2=0  PSL: mu=6 e2=2 e3=0 c=2 g=0  -1 + 2/2 + 2*0/3 = 0 = chi(Gamma\X) = 0
+G0(6): SL2 classes(nonc) {}  LHS_SL2=-2  PSL: mu=12 e2=0 e3=0 c=4 g=0  -2 + 0/2 + 2*0/3 = -2 = chi(Gamma\X) = -2
+G0(7): SL2 classes(nonc) {6: 8}  LHS_SL2=0  PSL: mu=8 e2=0 e3=2 c=2 g=0  -4/3 + 0/2 + 2*2/3 = 0 = chi(Gamma\X) = 0
+G0(8): SL2 classes(nonc) {}  LHS_SL2=-2  PSL: mu=12 e2=0 e3=0 c=4 g=0  -2 + 0/2 + 2*0/3 = -2 = chi(Gamma\X) = -2
+G0(9): SL2 classes(nonc) {}  LHS_SL2=-2  PSL: mu=12 e2=0 e3=0 c=4 g=0  -2 + 0/2 + 2*0/3 = -2 = chi(Gamma\X) = -2
+G0(10): SL2 classes(nonc) {4: 4}  LHS_SL2=-2  PSL: mu=18 e2=2 e3=0 c=4 g=0  -3 + 2/2 + 2*0/3 = -2 = chi(Gamma\X) = -2
+G0(11): SL2 classes(nonc) {}  LHS_SL2=-2  PSL: mu=12 e2=0 e3=0 c=2 g=1  -2 + 0/2 + 2*0/3 = -2 = chi(Gamma\X) = -2
+G0(12): SL2 classes(nonc) {}  LHS_SL2=-4  PSL: mu=24 e2=0 e3=0 c=6 g=0  -4 + 0/2 + 2*0/3 = -4 = chi(Gamma\X) = -4
+G0(13): SL2 classes(nonc) {4: 4, 6: 8}  LHS_SL2=0  PSL: mu=14 e2=2 e3=2 c=2 g=0  -7/3 + 2/2 + 2*2/3 = 0 = chi(Gamma\X) = 0
+G0(24): SL2 classes(nonc) {}  LHS_SL2=-8  PSL: mu=48 e2=0 e3=0 c=8 g=1  -8 + 0/2 + 2*0/3 = -8 = chi(Gamma\X) = -8
+G0(25): SL2 classes(nonc) {4: 4}  LHS_SL2=-4  PSL: mu=30 e2=2 e3=0 c=6 g=0  -5 + 2/2 + 2*0/3 = -4 = chi(Gamma\X) = -4
+G0(27): SL2 classes(nonc) {}  LHS_SL2=-6  PSL: mu=36 e2=0 e3=0 c=6 g=1  -6 + 0/2 + 2*0/3 = -6 = chi(Gamma\X) = -6
+G0(36): SL2 classes(nonc) {}  LHS_SL2=-12  PSL: mu=72 e2=0 e3=0 c=12 g=1  -12 + 0/2 + 2*0/3 = -12 = chi(Gamma\X) = -12
+G0(37): SL2 classes(nonc) {4: 4, 6: 8}  LHS_SL2=-4  PSL: mu=38 e2=2 e3=2 c=2 g=2  -19/3 + 2/2 + 2*2/3 = -4 = chi(Gamma\X) = -4
+G0(49): SL2 classes(nonc) {6: 8}  LHS_SL2=-8  PSL: mu=56 e2=0 e3=2 c=8 g=1  -28/3 + 0/2 + 2*2/3 = -8 = chi(Gamma\X) = -8
+G0(50): SL2 classes(nonc) {4: 4}  LHS_SL2=-14  PSL: mu=90 e2=2 e3=0 c=12 g=2  -15 + 2/2 + 2*0/3 = -14 = chi(Gamma\X) = -14
+G0(60): SL2 classes(nonc) {}  LHS_SL2=-24  PSL: mu=144 e2=0 e3=0 c=12 g=7  -24 + 0/2 + 2*0/3 = -24 = chi(Gamma\X) = -24
+G0(64): SL2 classes(nonc) {}  LHS_SL2=-16  PSL: mu=96 e2=0 e3=0 c=12 g=3  -16 + 0/2 + 2*0/3 = -16 = chi(Gamma\X) = -16
+G0(97): SL2 classes(nonc) {4: 4, 6: 8}  LHS_SL2=-14  PSL: mu=98 e2=2 e3=2 c=2 g=7  -49/3 + 2/2 + 2*2/3 = -14 = chi(Gamma\X) = -14
+G0(100): SL2 classes(nonc) {}  LHS_SL2=-30  PSL: mu=180 e2=0 e3=0 c=18 g=7  -30 + 0/2 + 2*0/3 = -30 = chi(Gamma\X) = -30
+G0(389): SL2 classes(nonc) {4: 4}  LHS_SL2=-64  PSL: mu=390 e2=2 e3=0 c=2 g=32  -65 + 2/2 + 2*0/3 = -64 = chi(Gamma\X) = -64
+G0(500): SL2 classes(nonc) {}  LHS_SL2=-150  PSL: mu=900 e2=0 e3=0 c=30 g=61  -150 + 0/2 + 2*0/3 = -150 = chi(Gamma\X) = -150
+== G0: N=1..1000: 1000 groups, 0 mismatches
+G1(1): SL2 classes(nonc) {4: 2, 6: 4}  LHS_SL2=1  PSL: mu=1 e2=1 e3=1 c=1 g=0  -1/6 + 1/2 + 2*1/3 = 1 = chi(Gamma\X) = 1
+G1(2): SL2 classes(nonc) {4: 2}  LHS_SL2=0  PSL: mu=3 e2=1 e3=0 c=2 g=0  -1/2 + 1/2 + 2*0/3 = 0 = chi(Gamma\X) = 0
+G1(3): SL2 classes(nonc) {3: 2}  LHS_SL2=0  PSL: mu=4 e2=0 e3=1 c=2 g=0  -2/3 + 0/2 + 2*1/3 = 0 = chi(Gamma\X) = 0
+G1(4): SL2 classes(nonc) {}  LHS_SL2=-1  PSL: mu=6 e2=0 e3=0 c=3 g=0  -1 + 0/2 + 2*0/3 = -1 = chi(Gamma\X) = -1
+G1(5): SL2 classes(nonc) {}  LHS_SL2=-2  PSL: mu=12 e2=0 e3=0 c=4 g=0  -2 + 0/2 + 2*0/3 = -2 = chi(Gamma\X) = -2
+G1(6): SL2 classes(nonc) {}  LHS_SL2=-2  PSL: mu=12 e2=0 e3=0 c=4 g=0  -2 + 0/2 + 2*0/3 = -2 = chi(Gamma\X) = -2
+G1(7): SL2 classes(nonc) {}  LHS_SL2=-4  PSL: mu=24 e2=0 e3=0 c=6 g=0  -4 + 0/2 + 2*0/3 = -4 = chi(Gamma\X) = -4
+G1(8): SL2 classes(nonc) {}  LHS_SL2=-4  PSL: mu=24 e2=0 e3=0 c=6 g=0  -4 + 0/2 + 2*0/3 = -4 = chi(Gamma\X) = -4
+G1(9): SL2 classes(nonc) {}  LHS_SL2=-6  PSL: mu=36 e2=0 e3=0 c=8 g=0  -6 + 0/2 + 2*0/3 = -6 = chi(Gamma\X) = -6
+G1(10): SL2 classes(nonc) {}  LHS_SL2=-6  PSL: mu=36 e2=0 e3=0 c=8 g=0  -6 + 0/2 + 2*0/3 = -6 = chi(Gamma\X) = -6
+G1(11): SL2 classes(nonc) {}  LHS_SL2=-10  PSL: mu=60 e2=0 e3=0 c=10 g=1  -10 + 0/2 + 2*0/3 = -10 = chi(Gamma\X) = -10
+G1(12): SL2 classes(nonc) {}  LHS_SL2=-8  PSL: mu=48 e2=0 e3=0 c=10 g=0  -8 + 0/2 + 2*0/3 = -8 = chi(Gamma\X) = -8
+G1(13): SL2 classes(nonc) {}  LHS_SL2=-14  PSL: mu=84 e2=0 e3=0 c=12 g=2  -14 + 0/2 + 2*0/3 = -14 = chi(Gamma\X) = -14
+G1(24): SL2 classes(nonc) {}  LHS_SL2=-32  PSL: mu=192 e2=0 e3=0 c=24 g=5  -32 + 0/2 + 2*0/3 = -32 = chi(Gamma\X) = -32
+G1(25): SL2 classes(nonc) {}  LHS_SL2=-50  PSL: mu=300 e2=0 e3=0 c=28 g=12  -50 + 0/2 + 2*0/3 = -50 = chi(Gamma\X) = -50
+G1(27): SL2 classes(nonc) {}  LHS_SL2=-54  PSL: mu=324 e2=0 e3=0 c=30 g=13  -54 + 0/2 + 2*0/3 = -54 = chi(Gamma\X) = -54
+G1(36): SL2 classes(nonc) {}  LHS_SL2=-72  PSL: mu=432 e2=0 e3=0 c=40 g=17  -72 + 0/2 + 2*0/3 = -72 = chi(Gamma\X) = -72
+G1(37): SL2 classes(nonc) {}  LHS_SL2=-114  PSL: mu=684 e2=0 e3=0 c=36 g=40  -114 + 0/2 + 2*0/3 = -114 = chi(Gamma\X) = -114
+G1(49): SL2 classes(nonc) {}  LHS_SL2=-196  PSL: mu=1176 e2=0 e3=0 c=60 g=69  -196 + 0/2 + 2*0/3 = -196 = chi(Gamma\X) = -196
+G1(50): SL2 classes(nonc) {}  LHS_SL2=-150  PSL: mu=900 e2=0 e3=0 c=56 g=48  -150 + 0/2 + 2*0/3 = -150 = chi(Gamma\X) = -150
+G1(60): SL2 classes(nonc) {}  LHS_SL2=-192  PSL: mu=1152 e2=0 e3=0 c=80 g=57  -192 + 0/2 + 2*0/3 = -192 = chi(Gamma\X) = -192
+G1(64): SL2 classes(nonc) {}  LHS_SL2=-256  PSL: mu=1536 e2=0 e3=0 c=72 g=93  -256 + 0/2 + 2*0/3 = -256 = chi(Gamma\X) = -256
+G1(97): SL2 classes(nonc) {}  LHS_SL2=-784  PSL: mu=4704 e2=0 e3=0 c=96 g=345  -784 + 0/2 + 2*0/3 = -784 = chi(Gamma\X) = -784
+G1(100): SL2 classes(nonc) {}  LHS_SL2=-600  PSL: mu=3600 e2=0 e3=0 c=140 g=231  -600 + 0/2 + 2*0/3 = -600 = chi(Gamma\X) = -600
+G1(389): SL2 classes(nonc) {}  LHS_SL2=-12610  PSL: mu=75660 e2=0 e3=0 c=388 g=6112  -12610 + 0/2 + 2*0/3 = -12610 = chi(Gamma\X) = -12610
+G1(500): SL2 classes(nonc) {}  LHS_SL2=-15000  PSL: mu=90000 e2=0 e3=0 c=900 g=7051  -15000 + 0/2 + 2*0/3 = -15000 = chi(Gamma\X) = -15000
+== G1: N=1..500: 500 groups, 0 mismatches
+G(1): SL2 classes(nonc) {4: 2, 6: 4}  LHS_SL2=1  PSL: mu=1 e2=1 e3=1 c=1 g=0  -1/6 + 1/2 + 2*1/3 = 1 = chi(Gamma\X) = 1
+G(2): SL2 classes(nonc) {}  LHS_SL2=-1  PSL: mu=6 e2=0 e3=0 c=3 g=0  -1 + 0/2 + 2*0/3 = -1 = chi(Gamma\X) = -1
+G(3): SL2 classes(nonc) {}  LHS_SL2=-2  PSL: mu=12 e2=0 e3=0 c=4 g=0  -2 + 0/2 + 2*0/3 = -2 = chi(Gamma\X) = -2
+G(4): SL2 classes(nonc) {}  LHS_SL2=-4  PSL: mu=24 e2=0 e3=0 c=6 g=0  -4 + 0/2 + 2*0/3 = -4 = chi(Gamma\X) = -4
+G(5): SL2 classes(nonc) {}  LHS_SL2=-10  PSL: mu=60 e2=0 e3=0 c=12 g=0  -10 + 0/2 + 2*0/3 = -10 = chi(Gamma\X) = -10
+G(6): SL2 classes(nonc) {}  LHS_SL2=-12  PSL: mu=72 e2=0 e3=0 c=12 g=1  -12 + 0/2 + 2*0/3 = -12 = chi(Gamma\X) = -12
+G(7): SL2 classes(nonc) {}  LHS_SL2=-28  PSL: mu=168 e2=0 e3=0 c=24 g=3  -28 + 0/2 + 2*0/3 = -28 = chi(Gamma\X) = -28
+G(8): SL2 classes(nonc) {}  LHS_SL2=-32  PSL: mu=192 e2=0 e3=0 c=24 g=5  -32 + 0/2 + 2*0/3 = -32 = chi(Gamma\X) = -32
+G(9): SL2 classes(nonc) {}  LHS_SL2=-54  PSL: mu=324 e2=0 e3=0 c=36 g=10  -54 + 0/2 + 2*0/3 = -54 = chi(Gamma\X) = -54
+G(10): SL2 classes(nonc) {}  LHS_SL2=-60  PSL: mu=360 e2=0 e3=0 c=36 g=13  -60 + 0/2 + 2*0/3 = -60 = chi(Gamma\X) = -60
+G(11): SL2 classes(nonc) {}  LHS_SL2=-110  PSL: mu=660 e2=0 e3=0 c=60 g=26  -110 + 0/2 + 2*0/3 = -110 = chi(Gamma\X) = -110
+G(12): SL2 classes(nonc) {}  LHS_SL2=-96  PSL: mu=576 e2=0 e3=0 c=48 g=25  -96 + 0/2 + 2*0/3 = -96 = chi(Gamma\X) = -96
+G(13): SL2 classes(nonc) {}  LHS_SL2=-182  PSL: mu=1092 e2=0 e3=0 c=84 g=50  -182 + 0/2 + 2*0/3 = -182 = chi(Gamma\X) = -182
+G(24): SL2 classes(nonc) {}  LHS_SL2=-768  PSL: mu=4608 e2=0 e3=0 c=192 g=289  -768 + 0/2 + 2*0/3 = -768 = chi(Gamma\X) = -768
+G(25): SL2 classes(nonc) {}  LHS_SL2=-1250  PSL: mu=7500 e2=0 e3=0 c=300 g=476  -1250 + 0/2 + 2*0/3 = -1250 = chi(Gamma\X) = -1250
+G(27): SL2 classes(nonc) {}  LHS_SL2=-1458  PSL: mu=8748 e2=0 e3=0 c=324 g=568  -1458 + 0/2 + 2*0/3 = -1458 = chi(Gamma\X) = -1458
+G(36): SL2 classes(nonc) {}  LHS_SL2=-2592  PSL: mu=15552 e2=0 e3=0 c=432 g=1081  -2592 + 0/2 + 2*0/3 = -2592 = chi(Gamma\X) = -2592
+G(37): SL2 classes(nonc) {}  LHS_SL2=-4218  PSL: mu=25308 e2=0 e3=0 c=684 g=1768  -4218 + 0/2 + 2*0/3 = -4218 = chi(Gamma\X) = -4218
+== G: N=1..48: 48 groups, 0 mismatches
+
+real	1m31.743s
+user	1m30.532s
+sys	0m1.120s

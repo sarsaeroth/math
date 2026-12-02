@@ -1,0 +1,9 @@
+finite-order elements of SL3(Z) with entries in [-1,1] by lattice type: {'R3': 248, 'C2': 78, 'P3': 60, 'I4': 120, 'P2': 3, 'P4': 54, 'P6': 228}
+  C2: rep [[0, 1, 0], [1, 0, 0], [0, 0, -1]]  centralizer -> subgroup of GL2(Z) with image of order 2 in GL2(F2); index 3, chi = -1/8  (#small elements 236)
+  I4: rep [[0, 0, 1], [1, 0, -1], [0, 1, 1]]  |C| = 4  -> 1/4
+  P2: rep [[1, 0, 0], [0, -1, 0], [0, 0, -1]]  centralizer -> subgroup of GL2(Z) with image of order 6 in GL2(F2); index 1, chi = -1/24  (#small elements 360)
+  P3: rep [[1, 0, 0], [0, 0, -1], [0, 1, -1]]  |C| = 6  -> 1/6
+  P4: rep [[1, 0, 0], [0, 0, -1], [0, 1, 0]]  |C| = 4  -> 1/4
+  P6: rep [[1, 0, 0], [0, 0, -1], [0, 1, 1]]  |C| = 6  -> 1/6
+  R3: rep [[0, 0, 1], [1, 0, 0], [0, 1, 0]]  |C| = 3  -> 1/3
+Brown: chi(SL3Z)=0 + sum = -1/8 + 1/4 + -1/24 + 1/6 + 1/4 + 1/6 + 1/3 = 1   (chibar(SL3 Z) = 1)

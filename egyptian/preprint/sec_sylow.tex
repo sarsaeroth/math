@@ -1,0 +1,393 @@
+%============================================================================
+\section{Finite groups: does the fraction know which Sylow subgroups are normal?}\label{sec:sylow}
+%============================================================================
+
+Cossey, Hawkes and Mann \cite{CHM1992} proved that $\CE(G)$ determines whether $G$ is nilpotent; their argument shows that it
+determines $|Z_\infty(G)|_p$ and hence whether $P$ is a direct factor of $G$. Question~\ref{q:intro-sylow} asks for the weaker
+property $P\nor G$, one prime at a time. In this section we answer it in several cases. All proofs rest on one counting
+identity (Lemma~\ref{lem:L1}), which compares $|G|/N_p$ with $t=|N_G(P):C_G(P)|$ and shows that, in the cases we can treat,
+the number $N_p=|S_p|$ violates Lagrange's theorem when $P$ is not normal. The section ends (\S\ref{sec:sylow-remains}) with the
+case where this fails and with the evidence for a conjecture.
+
+\subsection{The set \texorpdfstring{$S_p$}{S\_p}}\label{sec:S}
+By Lemma~\ref{lem:union}, $S_p$ is a union of classes containing $1$, and $S_p=C_G(P)$ is a subgroup if $P\nor G$.
+
+\begin{proposition}\label{prop:S}
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+\item If $S_p$ is a subgroup, then $S_p\nor G$, its Sylow $p$-subgroup $R$ is central in $S_p$ and normal in $G$, and
+$Z(P)\le R\le P$.
+\item $P\nor G$ if and only if $S_p$ is a subgroup and $G/S_p$ has a normal Sylow $p$-subgroup.
+\item If $P$ is abelian, then $P\nor G$ if and only if $S_p$ is a subgroup. More generally, $S_p$ is a subgroup of $p'$-index if
+and only if $P$ is normal and abelian.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) A subgroup that is a union of classes is normal. Let $x\in S_p$, so $x$ centralizes some $Q\in\Syl_p(G)$. Then $Q\cap S_p$ is a
+Sylow $p$-subgroup of $S_p$, so $Q\cap S_p=R^v$ with $v\in S_p$, and $x\in C_{S_p}(R)^v$. So $S_p$ is the union of the $S_p$-conjugates of
+$C_{S_p}(R)$, and $C_{S_p}(R)=S_p$ by Jordan's lemma. Then $R$ is a central, hence unique and characteristic, Sylow subgroup of $S_p$, so
+$R\nor G$ and $R\le P$. Also $Z(P)\le C_G(P)\subseteq S_p$ is a $p$-subgroup of $S_p$, so $Z(P)\le R$.
+
+(b) If $P\nor G$ then $S_p=C_G(P)$ and $PS_p/S_p$ is normal. Conversely suppose $S_p$ is a subgroup and $PS_p\nor G$. Let $K'$ be the set of
+$p'$-elements of $S_p$; by (a), $S_p=R\times K'$ and $K'=O_{p'}(S_p)\nor G$, and $PS_p=PK'$. Let $k\in K'$. Then $k$ centralizes some
+$Q\in\Syl_p(G)$, and $Q\le PK'$, so $Q=P^v$ with $v\in K'$, and $k\in C_{K'}(P)^v$. By Jordan's lemma $C_{K'}(P)=K'$, so
+$PK'=P\times K'$, in which $P$ is characteristic. Hence $P\nor G$.
+
+(c) If $P$ is abelian then $P\le C_G(P)\subseteq S_p$, so $PS_p=S_p$; apply (b). If $S_p$ is a subgroup of $p'$-index then $R\in\Syl_p(G)$ is
+normal, so $P=R$, which is central in $S_p$ and hence abelian; the converse is clear.
+\end{proof}
+
+So for abelian $P$, Question~\ref{q:intro-sylow} asks whether $\CE(G)$ detects that $S_p$ is a subgroup. If it is, then $N_p=|S_p|$
+divides $|G|$; the test ``$N_p\mid|G|$'' used throughout this section is Lagrange's theorem for $S_p$. Example~\ref{ex:362700}
+shows that $N_p$ can divide $|G|$ when $S_p$ is not a subgroup. For non-abelian $P$, ``$S_p$ is a subgroup'' is strictly weaker
+than $P\nor G$: for $p=2$, $S_4$ has $S_2=V_4$, and $\GL_2(3)$ and $\SL_2(5)$ have $S_2=Z(G)$.
+
+\begin{remark}[spectral form]\label{rem:spectral}
+Write $1_{S_p}=\sum_{\chi\in\Irr(G)}a_\chi\chi$. Then $\sum|a_\chi|^2=N_p/|G|$ and $\sum a_\chi\chi(1)=1$, so Cauchy--Schwarz gives the
+uncertainty-type bound $\sum_{a_\chi\ne0}\chi(1)^2\ge|G|/N_p$, with equality if and only if $S_p$ is a subgroup (equality forces
+$1_{S_p}*1_{S_p}=N_p1_{S_p}$). The right side is readable from $\CE(G)$, the support of $1_{S_p}$ is not, and by Burnside's
+formula the class multiplication coefficients that decide whether $1_{S_p}*1_{S_p}$ vanishes off $S_p$ are not in $\CE(G)$
+either.
+\end{remark}
+
+\subsection{A counting identity for abelian Sylow subgroups}
+Assume in this subsection that $P$ is abelian of order $p^a$. Let $t=|N_G(P):C_G(P)|$ and $n_p=|G:N_G(P)|$. For $S\in\Syl_p(G)$
+let $K_S$ be the \emph{set} of $p'$-elements of $C_G(S)$ and $K=K_P$. Since $S$ is abelian, $S$ is a central, hence normal,
+Sylow subgroup of $C_G(S)$; so every $x\in C_G(S)$ is uniquely $x=yu$ with $y\in S$ (its $p$-part) and $u\in K_S$ (its $p'$-part),
+and every such product lies in $C_G(S)$. Thus $|C_G(S)|=p^a|K_S|$, $|K_S|=|K|$, and
+\[
+  |G|=n_p\,p^a\,|K|\,t ,
+\]
+with $p\nmid t$ because $P\le C_G(P)$ and $P\in\Syl_p(N_G(P))$. For a $p$-element $y$ put $H_y=C_G(y)$.
+
+\begin{lemma}\label{lem:L1}
+For a $p$-element $y$ put $\rho_y=\bigl|\bigcup_{S\in\Syl_p(H_y)}K_S\bigr|/(n_p(H_y)|K|)$. Then $0<\rho_y\le1$, and $\rho_y=1$ if
+and only if $H_y$ has a normal Sylow $p$-subgroup. Moreover
+\[
+  N_p=n_p\,|K|\sum_{y\in P}\rho_y,\qquad\text{so}\qquad\frac{|G|}{N_p}=\frac{p^a\,t}{\sum_{y\in P}\rho_y}.
+\]
+If $P\nor G$ then $|G|/N_p=t$. If $P$ is not normal then $\rho_1<1$, and
+\begin{equation}\label{eq:squeeze}
+  t<\frac{|G|}{N_p}<\frac{p^a\,t}{g},\qquad g=\#\{y\in P:\ P\nor C_G(y)\}
+\end{equation}
+(the upper bound is vacuous if $g=0$).
+\end{lemma}
+
+\begin{proof}
+\emph{Step 1.} Let $y$ be a $p$-element. It lies in some Sylow subgroup $S'$, which is abelian, so $S'\le H_y$ and
+$\Syl_p(H_y)\subseteq\Syl_p(G)$. Every Sylow $p$-subgroup of $H_y$ contains the central $p$-subgroup $\langle y\rangle$ of $H_y$,
+and every Sylow subgroup of $G$ containing $y$ lies in $H_y$. Hence $\{S\in\Syl_p(G):y\in S\}=\Syl_p(H_y)$.
+
+\emph{Step 2.} By Lemma~\ref{lem:union}, $p\nmid|x^G|$ if and only if $x\in C_G(S)$ for some $S$, and then $x_p\in S$ and
+$x_{p'}\in K_S$. Conversely $yu\in C_G(S)$ for $y\in S$, $u\in K_S$. So the elements of $S_p$ with $p$-part $y$ are the products $yu$
+with $u\in\bigcup_{S\ni y}K_S=\bigcup_{S\in\Syl_p(H_y)}K_S$; there are $n_p(H_y)|K|\rho_y$ of them.
+
+\emph{Step 3.} The $n_p(H_y)$ sets $K_S$ have $|K|$ elements each and all contain $1$, so $0<\rho_y\le1$ with equality if and
+only if $n_p(H_y)=1$.
+
+\emph{Step 4.} $\rho_y$ is constant on classes. Summing Step~2 over $p$-elements and using Step~1,
+$N_p=|K|\sum_y\#\{S:y\in S\}\rho_y=|K|\sum_{S}\sum_{y\in S}\rho_y=n_p|K|\sum_{y\in P}\rho_y$.
+
+\emph{Step 5.} For $y\in P$, $P\le H_y$, so $H_y$ has a normal Sylow subgroup if and only if $P\nor H_y$. If $P\nor G$ all
+$\rho_y=1$. If not, $\rho_1<1$ since $H_1=G$, so $\sum_y\rho_y<p^a$; and $\sum_y\rho_y>g$ because the $g$ terms equal to $1$ are
+joined by the positive term $\rho_1$.
+\end{proof}
+
+\begin{remark}[Burnside-free]\label{rem:burnside-free}
+The usual proof writes $C_G(P)=P\times K$ with $K=O_{p'}(C_G(P))$, which needs Burnside's normal $p$-complement theorem.
+The proof above uses $K_S$ only as a set, so Lemma~\ref{lem:L1} and everything in \S\ref{sec:mainS} needs only Sylow's
+theorems and Jordan's lemma. This matters for formalisation (Appendix~\ref{app:lean}).
+\end{remark}
+
+\subsection{The main theorem}\label{sec:mainS}
+\begin{theorem}\label{thm:mainS}
+Let $P$ be abelian, put $Z_0=P\cap Z(G)$, and suppose that $P/Z_0$ is cyclic. Then $P\nor G$ if and only if $N_p$ divides
+$|G|$. If $P$ is not normal, then $t$ divides $p-1$ and
+\[
+  t<\frac{|G|}{N_p}<\frac{pt}{p-1}\le t+1 .
+\]
+\end{theorem}
+
+\begin{proof}
+If $P\nor G$ then $N_p=|C_G(P)|$ divides $|G|$ (Lemma~\ref{lem:normal}). Suppose $P$ is not normal; then $P\ne Z_0$, so
+$|P:Z_0|=p^b$ with $b\ge1$. If $yZ_0$ generates $P/Z_0$ then $P=\langle y\rangle Z_0$ with $Z_0$ central, so
+$C_G(y)=C_G(P)$, in which $P$ is a central Sylow subgroup and hence normal. A proportion $1-1/p$ of the elements of $P$ are such $y$,
+so $g\ge p^a(1-1/p)$ in \eqref{eq:squeeze}. Next, $T=N_G(P)/C_G(P)$ is a $p'$-group of automorphisms of $P$, trivial on $Z_0$. If
+$\tau\in T$ is also trivial on $P/Z_0$, then $\delta(x)=x^{-1}x^\tau\in Z_0$ is fixed by $\tau$, so $x^{\tau^k}=x\,\delta(x)^k$; with
+$k=\ord(\tau)$, prime to $p$, this gives $\delta(x)=1$. So $T$ acts faithfully on the cyclic $p$-group $P/Z_0$, whose
+automorphism group is abelian of order $p^{b-1}(p-1)$, and $t\mid p-1$. Now \eqref{eq:squeeze} gives
+$t<|G|/N_p<p^at/g\le pt/(p-1)=t+t/(p-1)\le t+1$.
+\end{proof}
+
+The hypothesis ``$P$ abelian and $P/Z_0$ cyclic'' is not readable from $\CE(G)$, but the following special case is.
+
+\begin{corollary}\label{cor:readable}
+Suppose $|G|_p\le p\,|Z(G)|_p$. Then $P\nor G$ if and only if $N_p$ divides $|G|$. Both the hypothesis and the criterion are
+determined by $\CE(G)$; so if $G$ and $H$ have the same class equation and satisfy the hypothesis, then $P\nor G$ if and only if
+the Sylow $p$-subgroup of $H$ is normal.
+\end{corollary}
+
+\begin{proof}
+$Z_0=P\cap Z(G)$ is the Sylow $p$-subgroup of $Z(G)$, a normal $p$-subgroup, so $|P:Z_0|\le p$; hence $P/Z_0$ is cyclic and,
+$Z_0$ being central, $P$ is abelian. Apply Theorem~\ref{thm:mainS}. The hypothesis is readable because $|G|=\max\CE(G)$ and
+$|Z(G)|$ is the multiplicity of $|G|$.
+\end{proof}
+
+\begin{corollary}[prime order]\label{cor:prime}
+Suppose $|G|_p=p$. The following are equivalent: (a) $P\nor G$; (b) $N_p$ divides $|G|$; (c) $|G|$ divides $(p-1)N_p$, that is,
+$(p-1)\sum_{p\mid c_i}1/c_i\in\Z$.
+\end{corollary}
+
+\begin{proof}
+(a)$\Leftrightarrow$(b) is Corollary~\ref{cor:readable}. If $P\nor G$, then $(p-1)N_p/|G|=(p-1)/t\in\Z$. If not, then for $1\ne
+y\in P$ we have $\rho_y=1$, so with $\rho=\rho_1\in(0,1)$ and $m=(p-1)/t\in\Z_{\ge1}$, Lemma~\ref{lem:L1} gives
+$(p-1)N_p/|G|=m(p-1+\rho)/p\in(m-m/p,\,m)\subseteq(m-1,m)$, using $m\le p-1$.
+\end{proof}
+
+Corollary~\ref{cor:prime}, together with the bounds of Theorem~\ref{thm:mainS} for $|P|=p$, is formalised in Lean by a
+Burnside-free argument (Appendix~\ref{app:lean}).
+
+\begin{corollary}[cyclic Sylow subgroups]\label{cor:cyclic}
+If $P$ is cyclic, then $P\nor G$ if and only if $N_p$ divides $|G|$.
+\end{corollary}
+
+Cyclicity of $P$ is not determined by $\CE(G)$: $C_3\rtimes C_4$ and $D_{12}$ both have class sizes $1,1,2,2,3,3$.
+Nevertheless Corollary~\ref{cor:cyclic} settles Question~\ref{q:intro-sylow} for every pair $(G,H)$ in which the Sylow
+$p$-subgroup of $G$ is cyclic and not normal: then $N_p(G)\nmid|G|$, whereas $N_p(H)\mid|H|$ if $H$ has a normal Sylow
+$p$-subgroup.
+
+\begin{proposition}[TI case]\label{prop:TI}
+Let $P$ be abelian of order $p^a$ with $P\cap P^g\in\{1,P\}$ for all $g$, and $t\le p^a-1$. Then $P\nor G$ if and only if $N_p\mid|G|$.
+\end{proposition}
+\begin{proof}
+For $1\ne y\in P$, $P$ is the only Sylow subgroup containing $y$, so $n_p(H_y)=1$ by Step~1 of Lemma~\ref{lem:L1}, and $g\ge
+p^a-1$. If $P$ is not normal, \eqref{eq:squeeze} gives $t<|G|/N_p<t+t/(p^a-1)\le t+1$.
+\end{proof}
+
+\begin{remark}[status]\label{rem:S-status}
+Theorem~\ref{thm:mainS} contains the cases $|P|=p$, $P$ cyclic, and $|P:P\cap Z(G)|=p$, and it is invariant under multiplying
+$G$ by central factors, as Proposition~\ref{prop:isoclinism} requires. We found no source for these statements; the proofs
+are short and a referee may regard them as easy. All of them say that $|S_p|$ violates Lagrange's theorem when $P$ is not normal.
+\end{remark}
+
+\subsection{A prime dividing \texorpdfstring{$|G|$}{|G|} exactly once, and groups of order \texorpdfstring{$p^aq$}{p\^{}a q}}
+\label{sec:paq}
+The next results are short consequences of Burnside's transfer theorem, and we regard them as folklore; closely related density
+criteria are Tong-Viet \cite[Thm.~D]{TongViet2020} (classes of $p$-elements) and Schroeder \cite[Cor.~5.2]{Schroeder2026}
+($p'$-degree characters).
+
+\begin{lemma}\label{lem:H}
+Let $Q\in\Syl_q(G)$. Then $N_q\le|G|/|N_G(Q):C_G(Q)|$. Hence: (a) if $N_q>|G|/2$ then $N_G(Q)=C_G(Q)$, $Q$ is abelian and $G$
+has a normal $q$-complement; (b) if $Q$ is cyclic, $G$ has a normal $q$-complement if and only if $N_q>|G|/2$, and then
+$N_q>(1-1/q)|G|$.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:union}, $N_q\le|G:N_G(Q)|\,|C_G(Q)|$. (a) Then $|N_G(Q):C_G(Q)|<2$; apply Burnside's theorem. (b) If $M$ is a
+normal $q$-complement and $xM$ generates the cyclic group $G/M$, then $C_G(x)M=G$, so $|x^G|=|M:C_M(x)|$ is prime to $q$; there are
+$(1-1/q)|G|$ such $x$, and $1$ is not among them.
+\end{proof}
+
+\begin{proposition}\label{prop:qcomp}
+If $|G|_q=q$, then $G$ has a normal $q$-complement if and only if $N_q>(1-1/q)|G|$, i.e.\ $\sum_{q\mid c_i}1/c_i>1-1/q$;
+otherwise $N_q\le|G|/2$.
+\end{proposition}
+
+\begin{corollary}\label{cor:paq}
+If $|G|=p^aq$, then $\CE(G)$ determines whether each Sylow subgroup is normal: $Q\nor G$ by Corollary~\ref{cor:prime}, and
+$P\nor G$ if and only if $N_q>(1-1/q)|G|$.
+\end{corollary}
+
+In particular Question~\ref{q:intro-sylow} has a positive answer for $|G|\in\{192,384,640,768,896\}$, the orders below $1000$
+with the most groups. (The cyclic hypothesis in Lemma~\ref{lem:H}(b) is needed: $S_3\times S_3$ has a normal $2$-complement
+but $N_2=16<18$.) For $|G|=p^2q$ the test $N_p\mid|G|$ alone decides normality of $P$: if $P\cong C_p^2$ is not normal, then
+$Q\nor G$ and a subgroup $\ell_0$ of order $p$ acts trivially on $Q$, so $G=\ell_0\times(Q\rtimes\ell)$ and
+$|G|/N_p(G)=|Q\ell|/N_p(Q\ell)\notin\Z$ by Corollary~\ref{cor:prime}.
+
+\subsection{The case \texorpdfstring{$|G|_2=4$}{|G|\_2=4}}\label{sec:Q2}
+We use two facts about a normal $p'$-subgroup $K\nor G$ with $G/K$ a $p$-group.
+\begin{enumerate}[label=(F\arabic*)]
+\item For $u\in K$, $|C_G(u)|_p=|\Stab_{G/K}(u^K)|$, since $h$ fixes $u^K$ if and only if $h\in C_G(u)K$.
+\item If $d\in G$ has order $p$ and fixes $u^K$, then $u^K$ contains an element centralized by $d$ (the $\langle d\rangle$-orbits on
+$u^K$ have size $1$ or $p$, and $p\nmid|u^K|$).
+\end{enumerate}
+
+\begin{theorem}\label{thm:Q}
+Suppose $|G|_2=4$. Then $P\nor G$ if and only if either $N_2=|G|$, or $N_2=|G|/3$ and $N_{=2}=0$ (no class size is $\equiv2\pmod4$).
+Hence $\CE(G)$ determines whether $P\nor G$.
+\end{theorem}
+
+\begin{proof}
+($\Rightarrow$) $P$ is abelian and $T=G/C_G(P)$ is an odd-order subgroup of $\Aut(P)$. If $T=1$, $P$ is central and $N_2=|G|$.
+Otherwise $P\cong C_2^2$ and $T\cong C_3$ permutes the involutions of $P$ cyclically, so $N_2=|G|/3$ and $C_P(x)\in\{1,P\}$ for all
+$x$, whence $N_{=2}=0$ by Lemma~\ref{lem:normal}(b).
+
+($\Leftarrow$) Suppose $P$ is not normal. By \eqref{eq:squeeze}, $|G|/N_2>t\ge1$. Suppose $N_2=|G|/3$. Then $t<3$, and $t$ is odd,
+so $t=1$ and $G=K\rtimes P$ with $|K|$ odd by Burnside's theorem. If $P$ were cyclic, Corollary~\ref{cor:cyclic} would give
+$|G|/N_2\notin\Z$; so $P=\{1,a,b,c\}\cong C_2^2$. Since $P$ is not normal, $F:=C_K(P)\ne K$. As $K=\langle C_K(d):1\ne d\in
+P\rangle$ for a coprime action of a noncyclic abelian group \cite[Ch.~6]{Gorenstein1968}, we may assume $K_a:=C_K(a)\supsetneq F$.
+Then $C_G(a)=K_aP$ and $C_{K_a}(b)=C_{K_a}(c)=F$. By Jordan's lemma there is $u\in K_a$ with $u^{K_a}\cap F=\emptyset$. Put $x=au$;
+then $C_G(x)=C_{K_aP}(u)$, and by (F1) $|C_G(x)|_2=|\Stab_P(u^{K_a})|$. This stabilizer contains $a$, and by (F2) and the choice of
+$u$ it contains neither $b$ nor $c$. So $|x^G|_2=2$ and $N_{=2}>0$.
+\end{proof}
+
+\begin{remark}
+The converse uses $N_2=|G|/3$ only to obtain $t=1$. What it proves is: if $|G|_2=4$, $P$ is not normal and $N_G(P)=C_G(P)$, then
+$P$ is cyclic or some class size is $\equiv2\pmod 4$. The test ``$N_p\mid|G|$ and $v_p(N_p)=2$'' alone is not enough for $p=2$:
+$D_{10}\times D_{18}$ (order $180$) passes it with $P$ not normal, and is excluded only by $N_{=2}=88\ne0$.
+\end{remark}
+
+\subsection{A Frattini-type count and an order-\texorpdfstring{$192$}{192} class equation}\label{sec:192}
+\begin{lemma}\label{lem:F}
+If $P\nor G$ and $P\ne G$, then fewer than $|P|$ elements $x$ have $|G:P|$ dividing $|x^G|$.
+\end{lemma}
+\begin{proof}
+$|x^G|=|G:PC_G(x)|\cdot|P:C_P(x)|$; the first factor divides the $p'$-number $|G:P|$ and the second is a power of $p$. So
+$|G:P|\mid|x^G|$ forces $C_G(x)\le P$, hence $x\in P\smallsetminus\{1\}$ (formalised in Lean, Appendix~\ref{app:lean}).
+\end{proof}
+
+\begin{example}\label{ex:192}
+Exactly $36$ groups of order $192$ have class-size multiset $1^4\,2^6\,4^8\,8^6\,12^4\,24^2$ (verified). In all of them the
+Sylow $3$-subgroup is normal and the Sylow $2$-subgroup $P$ is not. Their $2$-adic data $(N_{=2^j})_{j=0}^3=(4,12,80,96)$ pass every
+$2$-local test we tried: $N_2=4$ divides $|G|$ and each $N_{=2^j}$, and $D_1=14\in\Z$ (Lemma~\ref{lem:normal}). Yet the fraction
+excludes a normal Sylow $2$-subgroup in two ways: the six classes of size divisible by $3$ contain $96\ge64=|P|$ elements
+(Lemma~\ref{lem:F}); and $N_3=96\le\frac23|G|$, so there is no normal $3$-complement (Proposition~\ref{prop:qcomp}). The decisive
+information is $3$-adic. For each of the $36$ groups $O_2(G)$ has order $32$, $G/O_2(G)\cong S_3$, $Z(G)\cong C_2^2$ and $|G'|=24$.
+\end{example}
+
+\subsection{Sylow subgroups of order \texorpdfstring{$p^2$}{p\^{}2}}\label{sec:p2}
+For $|P|=p^2$ Theorem~\ref{thm:mainS} covers the cyclic case and the case $p\mid|Z(G)|$. We now compare $G$ with a hypothetical
+group having the same class equation and a normal Sylow subgroup.
+
+\begin{lemma}\label{lem:aut}
+Let $|P|=p^2$ and $\tau\ne1$ an automorphism of $P$ of order prime to $p$. (a) If $P$ is cyclic, $\tau$ fixes no element of
+$P\smallsetminus\{1\}$. (b) If $P\cong C_p^2$, $\tau$ is diagonalizable over $\F_{p^2}$, $|C_P(\tau)|\in\{1,p\}$, and
+$C_P(\tau)=1$ if $\det\tau=1$.
+\end{lemma}
+\begin{proof}
+(a) $\tau$ is multiplication by a unit $u$ of $\Z/p^2$ of order prime to $p$; if $u\equiv1\pmod p$ then $u=1$. (b) The minimal
+polynomial divides $X^m-1$ with $p\nmid m$; if one eigenvalue is $1$ and $\det\tau=1$ then $\tau=1$.
+\end{proof}
+
+Call $\tau\ne1$ a \emph{reflection} if $|C_P(\tau)|=p$ and \emph{fixed-point-free} if $C_P(\tau)=1$.
+
+\begin{definition}[coincidence setting]\label{def:setting}
+Let $|G|_p=p^2$, and let $H$ have the same class equation as $G$ and a normal Sylow $p$-subgroup $P_H$. Let $T_H=H/C_H(P_H)$,
+$s=|T_H|$, and let $r$ and $f$ be the numbers of reflections and fixed-point-free elements of $T_H$, so $s=1+r+f$. By
+Lemma~\ref{lem:normal} applied to $H$,
+\[
+  N_p(G)=|G|/s,\qquad N_{=p}(G)=r\,N_p(G),\qquad N_{=p^2}(G)=f\,N_p(G).
+\]
+Moreover $Z(H)\cap P_H=C_{P_H}(T_H)$, so $p\mid|Z(G)|$ if and only if $C_{P_H}(T_H)\ne1$.
+\end{definition}
+
+\begin{theorem}\label{thm:Z}
+In the setting of Definition~\ref{def:setting}, if no class size of $G$ is divisible by $p^2$, then $P\nor G$.
+\end{theorem}
+\begin{proof}
+Here $f=0$. If $P_H$ is cyclic then $T_H=1$ by Lemma~\ref{lem:aut}(a), so $N_p(G)=|G|$, $C_G(P)=G$ by Jordan's lemma, and $P\nor G$.
+If $P_H\cong C_p^2$, then $T_H\cap\SL_2(p)=1$ by Lemma~\ref{lem:aut}(b), so $\det$ embeds $T_H$ in $\F_p^\times$ and $T_H=\langle\tau_0\rangle$
+is cyclic; $\tau_0$, not being fixed-point-free, fixes a line, which is then fixed by $T_H$. So $p\mid|Z(G)|$, and $N_p(G)\mid|G|$;
+Theorem~\ref{thm:mainS} gives $P\nor G$.
+\end{proof}
+
+\begin{corollary}[the $p$-nilpotent case]\label{cor:pnil}
+If $|G|_p=p^2$, $G$ is $p$-nilpotent and $P$ is not normal, then no group with a normal Sylow $p$-subgroup has the same class
+equation as $G$.
+\end{corollary}
+\begin{proof}
+Let $K=O_{p'}(G)$, so $G=K\rtimes P$, and suppose $H$ is as in Definition~\ref{def:setting}. By Dedekind's law $N_G(P)=PN_K(P)$
+and $[N_K(P),P]\le K\cap P=1$, so $t=1$, and $s=|G|/N_p>1$ by \eqref{eq:squeeze}. An element with $|C_G(x)|_p=1$ is a
+$p'$-element, so lies in $K\smallsetminus\{1\}$; hence $f|G|/s<|K|=|G|/p^2$, i.e.\ $f<s/p^2$. If $P_H$ is cyclic, $f=s-1\ge s/2$, a
+contradiction. Otherwise let $T_0=T_H\cap\SL_2(p)$; its non-identity elements are fixed-point-free, so $f\ge|T_0|-1$, while
+$s\le(p-1)|T_0|$. Then $|T_0|-1<|T_0|/p$, so $T_0=1$, $s\le p-1$ and $f<1$. So $N_{=p^2}(G)=0$ and Theorem~\ref{thm:Z} gives
+$P\nor G$, a contradiction.
+\end{proof}
+
+\begin{lemma}\label{lem:R0}
+Let $P$ be abelian of order $p^2$ and not normal, and suppose $N_{=p}(G)=0$. Then $t\mid p^2-1$ and
+$t<|G|/N_p<p^2t/(p^2-1)\le t+1$; in particular $N_p\nmid|G|$.
+\end{lemma}
+\begin{proof}
+Let $1\ne y\in P$ and $X=C_G(y)$. For $x\in X$, $y\in C_G(x)$, so $p\mid|C_G(x)|$, hence $|C_G(x)|_p=p^2$. A Sylow subgroup $Q$ of
+$C_G(x)$ containing $y$ is abelian of order $p^2$, so $Q\le X$ and $x\in C_X(Q)$. By Jordan's lemma $C_X(P)=X$, i.e.\
+$C_G(y)=C_G(P)$, in which $P$ is normal. So $g=p^2-1$. An element of $N_G(P)$ fixing $y$ lies in $C_G(P)$, so
+$N_G(P)/C_G(P)$ acts semiregularly on $P\smallsetminus\{1\}$ and $t\mid p^2-1$. Apply \eqref{eq:squeeze}.
+\end{proof}
+
+\begin{corollary}\label{cor:R0}
+In the setting of Definition~\ref{def:setting}, if $T_H$ contains no reflection, then $P\nor G$. In particular this holds if
+$P_H$ is cyclic.
+\end{corollary}
+
+\begin{remark}[what a counterexample with $|P|=p^2$ must look like]\label{rem:p2-remaining}
+Combining Theorem~\ref{thm:Q}, Theorem~\ref{thm:mainS}, Theorem~\ref{thm:Z}, Corollaries~\ref{cor:pnil} and~\ref{cor:R0}: a
+counterexample to Question~\ref{q:intro-sylow} with $|G|_p=p^2$ has $p$ odd, $P\cong P_H\cong C_p^2$, $r\ge1$, $f\ge1$,
+$p\nmid|Z(G)|$, and $G$ not $p$-nilpotent. For $p$-solvable $G$, Theorem~\ref{thm:PS} in Appendix~\ref{app:PS} imposes an
+explicit inequality on the pair $(T_G,T_H)$ of $p'$-subgroups of $\GL_2(p)$, which leaves $1,8,20,32,70$ pairs for
+$p=3,5,7,11,13$ (verified). The non-$p$-solvable case is open. For instance, in $G=\PSL_2(p^2)$ ($p$ odd) the non-trivial
+unipotent elements have centralizer $P$ and all other non-identity elements have centralizers of order prime to $p$, so
+$N_{=p}=0$, $N_p=p^4$, $t=(p^2-1)/2$, and $|G|/N_p=t(1+p^{-2})\notin\Z$, as Lemma~\ref{lem:R0} predicts.
+\end{remark}
+
+\begin{lemma}[folklore]\label{lem:reg}
+Let $C=K\rtimes P$ with $K$ a $p'$-group and $P\cong C_p^2$, and suppose $K$ has a $P$-invariant normal subgroup $M$ with $K/M$
+nilpotent and $P$ faithful on $K/M$. Then some $u\in K$ has $\Stab_P(u^K)=1$; hence $N_{=p^2}(C)>0$.
+\end{lemma}
+\begin{proof}
+A coprime automorphism of a nilpotent group trivial on the Frattini quotient is trivial, so $P$ acts faithfully on
+$V=(K/M)/\Phi(K/M)$. Decompose $V=\bigoplus V_i$ into irreducible $P$-modules over prime fields. For nontrivial $V_i$ the image of
+$P$ is cyclic of order $p$ (Schur), with kernel a line $\ell_i$, and its generator fixes no nonzero vector; so $\Stab_P(v_i)=\ell_i$
+for $0\ne v_i\in V_i$. For $v=\sum v_i$ over the nontrivial $V_i$, $\Stab_P(v)=\bigcap\ell_i=1$. Lift $v$ to $u\in K$; conjugation by
+$K$ is trivial on $V$, so $\Stab_P(u^K)\le\Stab_P(v)=1$, and (F1) gives $|C_C(u)|_p=1$.
+\end{proof}
+
+The nilpotent-section hypothesis cannot be dropped: for $K=\mathrm{SmallGroup}(392,38)\cong(C_7\times C_7)\rtimes Q_8$ and a faithful
+$E\cong C_3^2\le\Aut(K)$, the group $K\rtimes E$ (order $3528$) has $N_{=9}=0$ (verified); here $|G|/N_3=196/107$, so it is not a
+counterexample.
+
+\begin{example}[the base test fails for odd $p$]\label{ex:362700}
+Let $P=\langle a,b\rangle\cong C_3^2$ act on $A=C_{13}\times C_5^2\times(C_2^2\times C_{31})$, on the three factors with kernels
+$\langle b\rangle$, $\langle ab\rangle$, $\langle ab^2\rangle$ respectively, and fixed-point-freely modulo the kernel. Then $G=A\rtimes P$
+has order $362{,}700$ and $(N_3,N_{=3},N_{=9})=(90675,231885,40140)$ (verified), so $|G|/N_3=4$ and $v_3(N_3)=2$ although $P$ is
+not normal: $|S_3|$ divides $|G|$ but $S_3$ is not a subgroup. Here $D_1=17243/4030\notin\Z$ and $N_{=3}/N_3\notin\Z$
+(Lemma~\ref{lem:normal}), and $G$ is $3$-nilpotent, so Corollary~\ref{cor:pnil} applies.
+\end{example}
+
+\subsection{What remains}\label{sec:sylow-remains}
+The evidence is computational. No two groups of order at most $1000$ with the same class equation differ in the normality of a
+Sylow subgroup, and the same holds for the orders $1001$--$10000$ present in the SmallGroups library and for $559{,}132$
+coincidences between direct products (Appendix~\ref{app:comp}). This evidence is thinner than it looks: by
+Corollary~\ref{cor:paq} the question is settled for all orders $p^aq$, where most groups of order at most $1000$ live. The
+genuinely tested territory is three or more prime divisors, or $q^2\mid|G|$ with non-abelian Sylow subgroups, and there the
+group counts are small. We therefore state a conjecture only for abelian $P$.
+
+\begin{conjecture}\label{conj:abelian}
+Let $P$ be abelian. Then $\CE(G)$ determines whether $S_p$ is a subgroup, equivalently whether $P\nor G$.
+\end{conjecture}
+
+\begin{question}\label{q:general}
+Does $\CE(G)$ determine whether $P\nor G$ for arbitrary $P$? Does it determine whether $G$ is $p$-nilpotent?
+\end{question}
+
+The proved cases of Conjecture~\ref{conj:abelian} all show that $|S_p|$ fails Lagrange's theorem. The first case where Lagrange
+is not enough is $P\cong C_p\times C_p$ with $p\nmid|Z(G)|$, where Example~\ref{ex:362700} shows that $|S_p|$ can divide $|G|$.
+The next test is Remark~\ref{rem:spectral}: $S_p$ is a subgroup if and only if $1_{S_p}*1_{S_p}=|S_p|\,1_{S_p}$, which involves
+class multiplication constants not recorded by $\CE(G)$. A counterexample search should therefore look for pairs whose class
+algebras differ while their class equations agree, with $P\cong C_p^2$, $p$ odd and $G$ not $p$-solvable: groups with abelian
+Sylow subgroups of rank $2$ such as $\PSL_2(p^2)$, $\PSL_3(q)$, $\mathrm{PSU}_3(q)$, $A_6$, $A_7$, and their extensions. This
+region is not covered by the SmallGroups evidence.
+
+\begin{remark}[related work]
+Navarro and Tiep \cite{NavarroTiep2014} proved, for $p\ne3,5$, that $P$ is abelian if and only if the class sizes of all
+$p$-elements are prime to $p$; for $p\in\{3,5\}$ the correct statement needs an additional condition on the principal block
+\cite{NavarroSolomonTiep2015}. Both use the classification; Step~1 of Lemma~\ref{lem:L1} is the easy half read
+backwards. The character-degree analogue of Cossey--Hawkes--Mann is Isaacs' theorem that the degree multiset determines
+nilpotency \cite{Isaacs1986}. The \emph{set} of class sizes does not determine nilpotency \cite{CaminaCamina2011}. Beltr\'an
+\cite{Beltran2024} and Sotomayor \cite{Sotomayor2024} give relative and $\pi$-versions of Cossey--Hawkes--Mann; the latter use class
+sizes of $\pi$-elements, which the class equation does not record.
+\end{remark}
+
+Thus for a general finite group even a single bit, the normality of one Sylow subgroup, is extracted from $\CE(G)$ only with
+case-specific group theory, and the general case is open. The next section shows that the picture changes completely in a
+structured family, where one can say exactly what the class equation remembers.

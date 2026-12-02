@@ -1,0 +1,5 @@
+L=10000000000 F=4849082521 run=5150917479 min_gen=111546435 certified=yes
+
+real	20m34.087s
+user	12m18.300s
+sys	0m12.750s

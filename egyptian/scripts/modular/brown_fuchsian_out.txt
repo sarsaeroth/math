@@ -1,0 +1,24 @@
+Delta[ 2, 3, 7 ]: 14 subgroups of index <= 14, mismatches: 0
+Delta[ 2, 3, 8 ]: 33 subgroups of index <= 14, mismatches: 0
+Delta[ 2, 4, 5 ]: 37 subgroups of index <= 14, mismatches: 0
+Delta[ 2, 3, 6 ]: 28 subgroups of index <= 14, mismatches: 0
+Delta[ 2, 4, 4 ]: 57 subgroups of index <= 14, mismatches: 0
+Delta[ 3, 3, 3 ]: 22 subgroups of index <= 14, mismatches: 0
+Delta[ 3, 3, 4 ]: 50 subgroups of index <= 14, mismatches: 0
+Delta[ 2, 5, 5 ]: 28 subgroups of index <= 14, mismatches: 0
+Delta[ 4, 4, 4 ]: 17713 subgroups of index <= 14, mismatches: 0
+Hecke3: 69 subgroups of index <= 10, mismatches: 0
+Hecke4: 425 subgroups of index <= 10, mismatches: 0
+Hecke5: 239 subgroups of index <= 10, mismatches: 0
+Hecke6: 1226 subgroups of index <= 10, mismatches: 0
+Hecke7: 240 subgroups of index <= 10, mismatches: 0
+Hecke8: 1549 subgroups of index <= 10, mismatches: 0
+Hecke10: 1483 subgroups of index <= 10, mismatches: 0
+Hecke12: 2449 subgroups of index <= 10, mismatches: 0
+Sig(1;3): 827 subgroups of index <= 7, mismatches: 0
+C2*C2*C2: 1987 subgroups of index <= 7, mismatches: 0
+Sig(0;2,2,2,3): 488 subgroups of index <= 9, mismatches: 0
+
+real	0m27.272s
+user	0m26.860s
+sys	0m0.381s

@@ -1,0 +1,246 @@
+%============================================================================
+\section{Introduction}\label{sec:intro}
+%============================================================================
+
+\subsection{The question}\label{sec:intro-question}
+Let $G$ be a finite group with conjugacy classes $x_1^G,\dots,x_k^G$. Dividing the class equation $|G|=\sum_i|x_i^G|$ by
+$|G|$ gives
+\begin{equation}\label{eq:egypt}
+  1=\sum_{i=1}^{k}\frac{1}{|C_G(x_i)|},
+\end{equation}
+a representation of $1$ as a sum of unit fractions. We call the multiset $\CE(G)=\{|C_G(x_i)|\}$ of denominators the
+\emph{class equation} of $G$; it carries the same information as the multiset of class sizes. This paper asks a single
+question:
+\begin{center}
+\emph{What does the Egyptian fraction \eqref{eq:egypt} remember about $G$?}
+\end{center}
+
+The prototype of an answer is Landau's theorem of 1903 \cite{Landau1903}. For fixed $k$ the equation $1=\sum_{i\le k}1/c_i$
+has only finitely many solutions in positive integers, because the largest term is at least $1/k$, and induction bounds the
+others. Hence only finitely many groups have $k$ conjugacy classes, and $|G|$ is bounded doubly exponentially in $k$. Landau's
+argument uses nothing about groups beyond \eqref{eq:egypt}, and it says that the fraction remembers \emph{finitely much}: the
+group up to finitely many choices. Some things it remembers exactly: the order $|G|=\max\CE(G)$, the number of classes
+$k(G)=|\CE(G)|$, the order of the centre (the multiplicity of $|G|$), and the commuting probability $k(G)/|G|$. Cossey, Hawkes and
+Mann proved that it remembers whether $G$ is nilpotent \cite{CHM1992}. Many things it forgets: isoclinic groups of the same
+order have the same class equation (P.~Hall \cite{Hall1940}), so $D_8$ and $Q_8$ are not distinguished; whether the class
+equation determines solvability is open \cite{CaminaCamina2011}.
+
+The answers in this paper form an arc, and each one raises the question that the next section takes up. We first ask the
+question for finite groups one prime at a time: does the fraction know which Sylow subgroups are normal
+(Section~\ref{sec:sylow})? It often does, but in general the answer turns on a delicate property of the set of elements of
+$p'$ class size, and a complete answer seems out of reach. In a structured family one can do better, and for the Galois groups
+of tamely ramified extensions of $\Q_p$ we determine exactly what the fraction remembers (Section~\ref{sec:tame}). Galois groups
+are profinite, and Chebotarev's theorem reads \eqref{eq:egypt} as a statement about densities; this leads to compact groups,
+where the class equation becomes the decomposition of Haar measure into atoms and a remainder, the \emph{deficit}
+(Section~\ref{sec:compact}). For an infinite discrete group the Haar equation of its profinite completion is often empty, and a
+different class equation, Brown's formula for the Euler characteristic, takes its place; for it, Landau's finiteness fails
+(Section~\ref{sec:discrete}). Finally we ask which of the properties found are properties of groups at all, by placing the class
+equation between the fusion category $\operatorname{Rep}(G)$ and the Drinfeld double $D(G)$ (Section~\ref{sec:beyond}).
+Sections~\ref{sec:intro-sylow}--\ref{sec:intro-beyond} describe the main results along this arc.
+
+\subsection{Finite groups: Sylow subgroups}\label{sec:intro-sylow}
+Cossey, Hawkes and Mann's theorem says that the fraction knows whether \emph{all} Sylow subgroups are normal. The natural
+refinement asks about one prime at a time.
+
+\begin{question}\label{q:intro-sylow}
+If $G$ and $H$ have the same class equation and $G$ has a normal Sylow $p$-subgroup, must $H$ have one?
+\end{question}
+
+We could not find this question in the literature. Write $N_p$ for the number of elements whose class size is prime to $p$,
+read off from \eqref{eq:egypt} as $N_p/|G|=\sum_{|G|_p\mid c_i}1/c_i$. Section~\ref{sec:sylow} proves the following.
+
+\begin{named}{Theorem S (Theorem~\ref{thm:mainS}, Corollary~\ref{cor:readable})}
+Let $P$ be a Sylow $p$-subgroup of $G$ and suppose $|G|_p\le p\,|Z(G)|_p$. Then $P\nor G$ if and only if $N_p$ divides
+$|G|$. If $P$ is not normal, then $|G|/N_p$ lies strictly between $t$ and $t+1$, where $t=|N_G(P):C_G(P)|$ divides $p-1$.
+\end{named}
+
+The hypothesis and the criterion are both readable from the fraction, so Theorem~S answers Question~\ref{q:intro-sylow} for
+all such $G$, in particular whenever $|G|_p=p$. The same squeeze also settles cyclic Sylow subgroups (for the non-normal member
+of a pair), groups of order $p^aq$, the case $|G|_2=4$, and several cases with $|P|=p^2$; for $p$-solvable groups with
+$|P|=p^2$ the remaining cases reduce to an arithmetic condition on two linear groups (Appendix~\ref{app:PS}). Behind all of
+this is the set $S_p=\{x:p\nmid|x^G|\}$. For abelian $P$, $P$ is normal if and only if $S_p$ is a subgroup, and the proved
+cases are those in which the fraction shows that $|S_p|$ violates Lagrange's theorem. Whether the fraction always detects
+whether $S_p$ is a subgroup is open; the first open case is $P\cong C_p^2$ with $p$ odd. Several of the finite arguments,
+including Theorem~S for $|G|_p=p$, are formalised in Lean (Appendix~\ref{app:lean}).
+
+\subsection{A family where the inverse problem is solved}\label{sec:intro-tame}
+Sylow theory gives partial answers in general, and one bit of information costs a good deal of group theory. In a structured
+family one can hope for a complete answer. The
+Galois groups of tamely ramified extensions of $\Q_p$ are the groups $C_e\rtimes_rC_f$ with $r\equiv p\pmod e$ (with an
+extension class that turns out not to matter). Let $d=\ord_e(r)$ and $f=dm$.
+
+\begin{named}{Theorem T (Theorem~\ref{thm:tame-main}, Theorem~\ref{thm:coinc})}
+The class equation of a tame Galois group over $\Q_p$ depends only on $d$ and on the function $\delta\mapsto
+m\cdot\gcd(r^\delta-1,e)$ on divisors of $d$, and conversely it determines $d$, $em$ and this function. For fixed $(e,f)$
+two such groups have the same class equation if and only if $\ord_t(r)=\ord_t(r')$ for every $t\mid e$. Coincidences with
+different $(e,f)$ are generated by two explicit local moves.
+\end{named}
+
+So within this family the fraction remembers exactly the ``order profile'' of $p$ modulo divisors of $e$ and nothing else;
+for example $C_{91}\rtimes_{16}C_3$ and $C_{91}\rtimes_9C_3$ are non-isoclinic and share the fraction
+$1=\tfrac1{273}+30\cdot\tfrac1{91}+2\cdot\tfrac13$.
+
+\subsection{Compact groups: Haar measure}\label{sec:intro-compact}
+The tame Galois groups are finite quotients of a profinite group, and \eqref{eq:egypt} has a literal meaning there: by Chebotarev, $1/|C_G(x)|$ is the density of
+primes with Frobenius in the class of $x$. This suggests asking the question for infinite compact groups $G$. With normalized
+Haar measure $\mu$ the class equation becomes the decomposition of $\mu$ over the classes,
+\[
+  \sum_{\text{classes}}\mu(x^G)=1-\defi(G),
+\]
+where $\defi(G)$, the \emph{deficit}, is the measure of the union of the null classes. A class has positive measure if and only
+if it is open \cite{Wesolek2016}, and then $\mu(x^G)=1/c(x)$ with $c(x)=\sup_N|C_{G/N}(xN)|$ over open normal $N$.
+
+The atoms have a uniform shape. If $C_G(x)$ is finite and $U\nor G$ is an open subgroup meeting $C_G(x)$ trivially, then
+$c(x)=|C_G(x)|\cdot\iota(x)$, where $\iota(x)$ is the stable number of fixed points of $x$ on the finite quotients of $U$
+(Proposition~\ref{prop:ghost}). For Lie groups $\iota$ is a determinant, at every place.
+
+\begin{named}{Theorem W (Theorem~\ref{thm:W})}
+Let $G$ be a compact $p$-adic analytic group or a compact real Lie group, with Lie algebra $\fg$, and $x\in G$. If
+$\det(1-\Ad x\,|\,\fg)=0$ then $\mu(x^G)=0$. Otherwise $C_G(x)$ is finite and
+\[
+  \mu(x^G)=\frac{|\det(1-\Ad x\,|\,\fg)|_v}{|C_G(x)|},\qquad v=p\text{ or }v=\infty .
+\]
+\end{named}
+
+At a finite place $|\det|_p\le1$ and the atom is smaller than $1/|C_G(x)|$; at the real place $|\det|_\infty=|C_{G_0}(x)|$ is
+an honest count of fixed points (Remark~\ref{rem:two-places}). For a split crystallographic group $\Gamma=\Z^n\rtimes H$ the
+atoms of its profinite completion and of the compact Lie group $(\R^n/\Z^n)\rtimes H$ are the two sides of the product
+formula (Corollary~\ref{cor:product}). The deficit is computed by the same determinant: for $p$-adic analytic groups and
+compact Lie groups it is the proportion of cosets of a suitable open subgroup on which $\det(1-\Ad)$ vanishes identically, and
+for profinite completions of crystallographic groups with point group $H$ it is the proportion of $h\in H$ with eigenvalue~$1$.
+When $H$ is a reflection group with degrees $d_1,\dots,d_n$ the atoms have total mass $\prod_i(1-1/d_i)$
+(Corollary~\ref{cor:reflection}). The deficit is never zero.
+
+\begin{named}{Theorem A (Theorem~\ref{thm:A})}
+Every infinite compact group has positive deficit: its Haar measure is not carried by countably many conjugacy classes.
+\end{named}
+
+This is a measure-theoretic form of the theorem of Jaikin-Zapirain and Nikolov \cite{JaikinNikolov2019} that an infinite
+compact group has uncountably many conjugacy classes, which it implies at once (Remark~\ref{rem:JZN}). Its proof for profinite
+groups uses the classification of finite simple groups through a theorem of Guralnick and Navarro \cite{GuralnickNavarro2016},
+and a recent result of Khukhro \cite{Khukhro2025} on finite groups with a small centralizer; we state these dependencies in the theorem. The infimum of
+the deficit over infinite compact groups is $0$ and is not attained.
+
+\subsection{Discrete groups: Brown's equation}\label{sec:intro-discrete}
+For an infinite discrete group the Haar class equation lives on the profinite completion, and it is often empty: for
+$\PSL_2(\Z)$ every class of $\widehat\Gamma$ is null. A different class equation survives. If $\Gamma$ acts properly and
+cocompactly on a suitable contractible complex $X$, Brown's formula \cite{Brown1982JPAA}
+\begin{equation}\label{eq:brown-intro}
+  \sum_{(\gamma)\text{ torsion}}\chi(C_\Gamma(\gamma))=\chi(\Gamma\backslash X)
+\end{equation}
+is a sum over conjugacy classes, with the rational Euler characteristic of the centralizer in place of $1/|C_G(x)|$; for
+finite $\Gamma$ it is \eqref{eq:egypt}. Its proof is literally the alternating sum of the class equations of the cell
+stabilizers. For crystallographic groups both equations exist, and they are two values of one function
+(Proposition~\ref{prop:dirichlet}): with $L(x)=\det(1-h_x)$ the Lefschetz number,
+\[
+  Z_\Gamma(s)=\sum_{x\text{ elliptic}}\frac{L(x)^{s-1}}{|C_\Gamma(x)|},\qquad Z_\Gamma(0)=1-\defi(\widehat\Gamma),\qquad
+  Z_\Gamma(1)=\chi(\R^n/\Gamma).
+\]
+Landau's theorem has an obvious analogue for \eqref{eq:brown-intro}: are there only finitely many groups with a given number
+of torsion classes? For virtually free groups with $b_1=0$ this holds for at most three classes (Proposition~\ref{prop:smallk}),
+and it fails in general.
+
+\begin{named}{Theorem L (Theorem~\ref{thm:landau})}
+For every prime $p\ge5$ the virtually free group $\Gamma_p=\F_p^2\rtimes(C_3*C_3)$, with $C_3*C_3$ acting through
+$\SL_2(\F_p)$, has $b_1=0$ and exactly six conjugacy classes of torsion elements, and the $\Gamma_p$ are pairwise
+non-isomorphic.
+\end{named}
+
+\subsection{Beyond the fraction}\label{sec:intro-beyond}
+The answers so far use special features of groups: that $x\in C_G(x)$, that centralizers contain the centre, Sylow theory. The
+fraction \eqref{eq:egypt} is the formal-codegree identity of the fusion category $\operatorname{Rep}(G)$ (Ostrik
+\cite{Ostrik2009}), and Landau's method is already used for modular categories (Bruillard and Rowell \cite{BruillardRowell2012}).
+Section~\ref{sec:beyond} asks which properties of class equations are properties of groups rather than of the categorical
+shadow. A Tambara--Yamagami fraction $1=2/(2m)+(m-1)/m$ is a class equation if and only if $m=4^r$
+(Proposition~\ref{prop:TY}), and P.~Hall's congruence for $p$-groups fails for fusion categories
+(Proposition~\ref{prop:hall}). In the other direction, the class equation is the coarsest member of a chain of
+invariants of the Drinfeld double, and it determines neither the degree equation nor the rank of $D(G)$; the smallest
+witness for the rank has order $256$. Table~\ref{tab:hierarchy} summarizes what the class equation does and does not
+determine.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}p{0.47\textwidth}p{0.47\textwidth}@{}}
+\toprule
+determined by the class equation & not determined by the class equation\\
+\midrule
+$|G|$, $k(G)$, $|Z(G)|$, commuting probability; $N_p$ for each $p$ &
+the isomorphism type ($D_8$, $Q_8$); the isoclinism family (order $32$)\\
+nilpotency, $|Z_\infty(G)|_p$ \cite{CHM1992} &
+cyclicity of a Sylow subgroup ($C_3\rtimes C_4$, $D_{12}$)\\
+normality of $P$ if $|G|_p\le p|Z(G)|_p$, $|G|=p^aq$, $|G|_2=4$, \dots{} (\S\ref{sec:sylow}) &
+the degree equation ($128\#36$, $128\#734$; Remark~\ref{rem:degree})\\
+order profile of $p$ mod $e$ for tame Galois groups (\S\ref{sec:tame}) &
+the rank of $D(G)$ ($256\#326$, $256\#469$; Proposition~\ref{prop:rank})\\
+all commuting-tuple counts within an isoclinism family (Proposition~\ref{prop:isoclinism}) &
+the class equation is not determined by the modular data of $D(G)$ (Naidu pairs; Remark~\ref{rem:naidu})\\
+\bottomrule
+\end{tabular}
+\caption{What the class equation \eqref{eq:egypt} remembers. Pairs $n\#i$ are SmallGroups identifiers.}
+\label{tab:hierarchy}
+\end{table}
+
+\subsection{Part II: Egyptian fractions with restricted denominators}\label{sec:intro-partII}
+Part~II is an independent companion to Part~I. Its subject is additive number theory rather than group theory: it studies
+representations of rationals as sums of \emph{distinct} unit fractions whose denominators are squarefree with a prescribed
+number of prime factors. The two parts share their object, Egyptian fractions, but no result of one part is used in the
+other and we do not claim a mathematical link between them. A reader interested in only one
+part can skip the other; Part~II has its own introduction (Section~\ref{II:sec:intro}).
+
+Butler, Erd\H{o}s and Graham \cite{II:BEG15} proved that every positive integer is a sum of distinct $1/(pqr)$ with $p,q,r$
+distinct primes, and Erd\H{o}s and Graham asked whether every positive rational with squarefree denominator is a sum of distinct
+$1/(pq)$ (Erd\H{o}s Problem \#306). That question was recently settled by Tang \cite{II:Tang26} and by Li \cite{II:Li2609}. Li
+\cite{II:Li2606} had earlier reduced it to a conjecture on the \emph{gap-free floor} $\gamma_N$, the least $\gamma$ such that
+every rational in $[\gamma,\,e_2(N)-\gamma]$ with denominator dividing $p_1\cdots p_N$ is a sum of distinct $1/(p_ip_j)$, $i<j\le N$;
+here $e_2(N)=\sum_{i<j\le N}1/(p_ip_j)$. This conjecture is a uniformity statement that does not follow from the solution of
+\#306.
+
+\begin{named}{Theorem G (Theorem~\ref{II:thm:gapfree})}
+$\gamma_N\ll p_N^{-1/8}\log\log p_N$. In particular Li's gap-free floor conjecture $\gamma_N\to0$ holds.
+\end{named}
+
+The proof uses a window form of Li's Fourier lemma (Lemma~\ref{II:lem:L}), for which we give a complete proof; it has not
+been checked independently, so Theorem~G is \emph{proved, pending independent verification}. Part~II also proves that the least
+number of terms in a representation of $1$ as a sum of reciprocals of distinct products of three distinct primes lies between
+$4{,}544$ and $4{,}799$ (Theorem~\ref{II:thm:sphenic}, computer-assisted), and, for the largest integer $a(k)$ that is not a sum
+of distinct squarefree numbers with $k$ prime factors (OEIS A255305), it proves a formula for the Frobenius number of the
+corresponding semigroup and a sandwich for $a(k)$, and computes $a(9)=12{,}965{,}534{,}147$ (Theorems~\ref{II:thm:frob}
+and~\ref{II:thm:a9}).
+
+\subsection{Nature of the results}\label{sec:status}
+Statements called Theorem, Proposition, Lemma or Corollary are proved here, unless they carry a citation, in which case they
+are quoted. We mark known and folklore results as such, with references, in a \emph{Status} remark after the statement.
+Proofs depending on cited results that we did not re-derive are marked \emph{conditional}, with the dependency stated. In
+particular Theorem~A depends on \cite{GuralnickNavarro2016} (which uses the classification of finite simple groups) and on
+Proposition~3.1(a) of \cite{Khukhro2025} (numbered as in arXiv:2505.20999v2). Statements described as \emph{verified} were
+checked by computer only (Appendix~\ref{app:comp} for Part~I; the computations of Part~II are described where they are used),
+and \emph{computer-assisted} means that a proof reduces the statement to a finite computation which was carried out.
+Statements formalised in Lean~4 are listed in Appendix~\ref{app:lean}. Nothing here has been refereed. The parts of Part~I that
+we regard as new are: the Sylow results of Section~\ref{sec:sylow} other than those marked folklore; the inverse theorem for
+tame Galois groups (Section~\ref{sec:tame}); the ghost-centralizer formula, the reflection-group formula and the Brown--Haar
+comparison (Section~\ref{sec:compact} and \S\ref{sec:brown-haar}), and Theorem~A as a measure-theoretic statement; Theorem~L
+and the small-$k$ classification; and the results of Section~\ref{sec:beyond} that are not marked known. Theorem~W is very
+probably folklore in another language (Remark~\ref{rem:W-status}). The status of each result of Part~II is stated after it.
+
+\subsection{Related work}\label{sec:related}
+The inverse problem for class equations is implicit in the classification of groups with few classes (Miller, Burnside,
+Poland, Vera-L\'opez and Vera-L\'opez), which enumerates Landau's solutions and eliminates the fakes by group theory, and in
+Brauer's problem of bounding $k(G)$ below in terms of $|G|$. Questions of the form ``what does the multiset of class sizes
+determine'' are surveyed by Camina and Camina \cite{CaminaCamina2011}; the closest results to Section~\ref{sec:sylow} are
+those of Cossey--Hawkes--Mann \cite{CHM1992}, Beltr\'an \cite{Beltran2024} and Sotomayor \cite{Sotomayor2024} on hypercentral
+Sylow and Hall subgroups, and the density criteria of Tong-Viet \cite{TongViet2020} and Schroeder \cite{Schroeder2026}. For
+compact groups the starting point is Wesolek's study of open conjugacy classes \cite{Wesolek2016}, and the closest result is
+\cite{JaikinNikolov2019}. Brown's formula is from \cite{Brown1982JPAA}; all of its arithmetic instances in
+\S\ref{sec:modular-examples} are classical. The categorical side uses Ostrik \cite{Ostrik2009}, Bruillard--Rowell
+\cite{BruillardRowell2012}, Bruillard--Ng--Rowell--Wang \cite{BNRW2016} and Naidu \cite{Naidu2007}. More specific
+references are given where they are used.
+
+\subsection{Organisation}
+Section~\ref{sec:prelim} fixes notation and records the elementary invariance properties of the class equation.
+Sections~\ref{sec:sylow}--\ref{sec:beyond} follow the arc described in \S\ref{sec:intro-question}: Sylow normality, tame Galois
+groups, compact groups, Brown's equation and virtually free groups, and the comparison with fusion categories and the Drinfeld
+double. Section~\ref{sec:open} collects the open problems of Part~I in the same order. Part~II occupies
+Sections~\ref{II:sec:intro}--\ref{II:sec:a255305}. Appendix~\ref{app:PS} contains the $p$-solvable reduction for Sylow
+subgroups of order $p^2$, Appendix~\ref{app:comp} the computational evidence for Part~I, and Appendix~\ref{app:lean} the Lean
+formalisation for both parts.

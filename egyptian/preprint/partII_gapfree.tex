@@ -1,0 +1,535 @@
+% Part II -- Section: gap-free floors
+\section{Gap-free floors of semiprime subset sums}
+\label{II:sec:gapfree}
+
+This section proves the gap-free floor conjecture of Li (Theorem~\ref{II:thm:gapfree}). After the statement and its
+consequence for uniformity, we collect two tools (a density lemma and a one-sided BEG step), prove the window form of Li's
+Fourier lemma, and assemble the proof: Li's lemma provides a base interval at one fixed scale, and the BEG steps carry it to all
+larger primes.
+
+\subsection{Statement}
+Let $K_N$ be the set of all edges among the first $N$ primes. Put
+$e_2(N)=\sigma(K_N)=\sum_{i<j\le N}1/(p_ip_j)$; then
+$e_2(N)\sim\frac12(\log\log p_N)^2$. Li~\cite{II:Li2606} works with the
+integer set
+\[
+  L_2(N)=\Sigma\bigl(\{P_N/(p_ip_j):1\le i<j\le N\}\bigr)=P_N\,\Sigma(K_N),
+\]
+whose maximum is $\sigma_2(N)=P_Ne_2(N)$. Since $b\mid P_N$ for every
+squarefree $b$ whose prime factors are among $p_1,\dots,p_N$, a rational $a/b$
+of this kind is a sum of distinct $1/(p_ip_j)$ with $i<j\le N$ exactly when
+$aP_N/b\in L_2(N)$. The set $L_2(N)$ is symmetric under
+$x\mapsto\sigma_2(N)-x$.
+
+\begin{definition}[{Li~\cite[\S9.2]{II:Li2606}}]\label{II:def:gamma}
+The \emph{gap-free floor} of $L_2(N)$ is
+\[
+  \gamma_N=\inf\bigl\{\gamma:\ [\gamma P_N,\ \sigma_2(N)-\gamma P_N]\cap\mathbb{Z}
+  \subseteq L_2(N)\bigr\}.
+\]
+Equivalently, $\gamma_N$ is the least $\gamma$ with
+$\Sigma(K_N)\supseteq\Lambda(p_N)\cap[\gamma,e_2(N)-\gamma]$.
+\end{definition}
+
+We copied this definition from~\cite[\S9.2]{II:Li2606} (version~2); the same
+quantity appears in~\cite[\S7.1]{II:Li2606}. Li computed
+$\gamma_{10}=0.11439\ldots$ and proved $\gamma_N\le0.181$ for all $N\ge10$.
+
+\begin{conjecture}[Gap-free floor conjecture, {\cite[Conj.~9.1]{II:Li2606}}]
+\label{II:conj:GFF}
+$\gamma_N\to0$ as $N\to\infty$.
+\end{conjecture}
+
+\begin{theorem}\label{II:thm:gapfree}
+There are effective absolute constants $C$ and $N_0$ such that for all
+$N\ge N_0$
+\[
+  \Sigma(K_N)\supseteq\Lambda(p_N)\cap[\ell_N,\ e_2(N)-\ell_N],\qquad
+  \ell_N\le C\,p_N^{-1/8}\log\log p_N .
+\]
+In particular $\gamma_N\le C\,p_N^{-1/8}\log\log p_N$, and
+Conjecture~\ref{II:conj:GFF} holds.
+\end{theorem}
+
+\IIstatus{Proved here, by hand, from cited results (Chebyshev--Ramanujan
+bounds, Mertens' theorem, and the Dias da Silva--Hamidoune theorem), together
+with Lemma~\ref{II:lem:L}. Lemma~\ref{II:lem:L} is a modification of the main
+proposition of~\cite{II:Li2609}. We prove it in full in
+\S\ref{II:ssec:lemL}, following Li's argument step by step. The modified
+statement is not covered by the existing Lean formalisations; see
+Remark~\ref{II:rem:leanstatus}. Until the lemma has been checked
+independently, by a second reader or by patching the Lean development, the
+theorem should be regarded as \emph{proved, pending independent
+verification}.}
+
+\begin{corollary}[uniformity]\label{II:cor:unif}
+For all $0<\varepsilon\le Q$ there is $C(\varepsilon,Q)$ with the following
+property. Every rational $q\in[\varepsilon,Q]$ whose reduced denominator $b$ is
+squarefree is a sum of distinct $1/(pq')$, $p<q'$, using only primes
+\[
+  p,q'\le\max\bigl(C(\varepsilon,Q),\ \max\{p:p\mid b\}\bigr).
+\]
+\end{corollary}
+
+\begin{proof}
+By Theorem~\ref{II:thm:gapfree} and $e_2(N)\to\infty$, there is
+$C(\varepsilon,Q)$ such that $\ell_N\le\varepsilon$ and
+$e_2(N)-\ell_N\ge Q$ whenever $p_N\ge C(\varepsilon,Q)$. Let $N$ be the
+largest index with $p_N\le\max(C(\varepsilon,Q),\max\{p\mid b\})$. If $N$ is
+not large enough for this, enlarge $C(\varepsilon,Q)$. Then $b\mid P_N$, so
+$q\in\Lambda(p_N)\cap[\ell_N,e_2(N)-\ell_N]\subseteq\Sigma(K_N)$.
+\end{proof}
+
+\begin{remark}\label{II:rem:unifQ}
+The dependence on $Q$ cannot be removed. A representation using only primes
+$\le x$ has sum at most $\sigma(K_{\pi(x)})\approx\frac12(\log\log x)^2$, so no
+bound of the form $C(\varepsilon)+\max\{p\mid b\}$, independent of the size of
+$q$, can hold.
+
+Corollary~\ref{II:cor:unif} is the content of Conjecture~\ref{II:conj:GFF}
+beyond Problem~\#306. The proofs of~\cite{II:Tang26,II:Li2609} first split
+$a/b$ into $q$ equal parts for a large auxiliary prime $q$, and then use
+primes of size about $y^9$, where $y$ is large in terms of $bq$. So they give
+no bound of this form.
+\end{remark}
+
+\subsection{Tools}
+
+\begin{lemma}[density]\label{II:lem:density}
+Let $0<x_1\le x_2\le\dots\le x_n$ and $g>0$, and suppose
+$x_k\le g+\sum_{j<k}x_j$ for every $k$. Put $X=\{x_1,\dots,x_n\}$, counted
+with multiplicity. Then for every $t\in[0,\sum_jx_j]$ there is
+$s\in\Sigma(X)$ with $t-g\le s\le t$.
+\end{lemma}
+
+\begin{proof}
+Induction on $n$; the case $n=0$ is trivial. Put $s_{n-1}=\sum_{j<n}x_j$.
+\begin{itemize}
+\item If $t\le s_{n-1}$, use the induction hypothesis.
+\item If $s_{n-1}<t$ and $t\ge x_n$, apply the induction hypothesis to
+  $t-x_n\in[0,s_{n-1}]$ and add $x_n$.
+\item If $s_{n-1}<t<x_n$, then $t-s_{n-1}<x_n-s_{n-1}\le g$, so $s=s_{n-1}$
+  works.\qedhere
+\end{itemize}
+\end{proof}
+
+\begin{lemma}[one-sided BEG step]\label{II:lem:step}
+Let $p$ be a prime such that the $K_p:=\lceil\sqrt{4p-3}\rceil$ largest primes
+below $p$ all lie in $(p/2,p)$. Let $W_p$ be the set of these primes, and put
+\[
+  u_p=\sum_{s\in W_p}\frac1{sp}.
+\]
+Let $E$ be a finite set of edges containing no edge $(s,p)$ with $s\in W_p$.
+If $\Sigma(E)\supseteq\Lambda(p-1)\cap[a,c]$, then
+\[
+  \Sigma\bigl(E\cup\{(s,p):s\in W_p\}\bigr)\supseteq\Lambda(p)\cap[a+u_p,\,c].
+\]
+\end{lemma}
+
+\begin{proof}
+Let $x=X/P(p)\in[a+u_p,c]$ with $X\in\mathbb{Z}$, and put $P'=P(p-1)$, so
+that $P(p)=pP'$ and $1/(sp)=(P'/s)/P(p)$. We need $Y\subseteq W_p$ with
+\[
+  \sum_{s\in Y}P'/s\equiv X\pmod p .
+\]
+The residues $P'/s\equiv P's^{-1}\pmod p$, $s\in W_p$, are $K_p$ distinct
+nonzero classes. By the theorem of Dias da Silva and
+Hamidoune~\cite{II:DdSH94} (see also~\cite{II:ANR96}), a set
+$A\subseteq\mathbb{Z}/p$ of $K$ distinct elements satisfies, for $1\le h\le K$,
+\[
+  |h^\wedge A|\ge\min(p,\ hK-h^2+1),
+\]
+where $h^\wedge A$ denotes the set of sums of $h$ distinct elements of $A$.
+Take $h=\lfloor K/2\rfloor$. Then $hK-h^2+1$ equals $K^2/4+1$ for $K$ even and
+$(K^2+3)/4$ for $K$ odd. Both are $\ge p$ once $K^2\ge4p-3$.
+
+So such a $Y$ exists. Then $x'=x-\sum_{s\in Y}1/(sp)$ lies in $\Lambda(p-1)$
+and in $[x-u_p,x]\subseteq[a,c]$. Hence $x'\in\Sigma(E)$, and since the edges
+$(s,p)$ are not in $E$, we get $x\in\Sigma(E\cup\{(s,p)\})$.
+\end{proof}
+
+Unlike the two-sided step of~\cite{II:BEG15,II:Li2606}, Lemma~\ref{II:lem:step}
+needs no ``overlap'' hypothesis. Each step raises the floor by $u_p$ and
+keeps the top end fixed.
+
+The hypothesis $W_p\subseteq(p/2,p)$ holds for all large $p$. Ramanujan's
+inequality $\theta(x)-\theta(x/2)>x/6-3\sqrt x$ for
+$x>300$~\cite{II:Ramanujan19} gives $\pi(p)-\pi(p/2)\ge p/(7\log p)$ for large
+$p$, which is far more than $\sqrt{4p-3}+2$. (Numerically the hypothesis
+holds for every prime $p\ge647$. This was checked to $10^8$ and follows from
+Dusart's bounds~\cite{II:Dusart10} beyond that; script
+\path{scripts/restricted/omega2/omega2_rig_halfwin.py}. We do not need
+this.)
+
+For such $p$ we have $u_p\le2K_p/p^2\le4p^{-3/2}+2p^{-2}$. Partial summation
+with $\pi(x)<1.25506\,x/\log x$ for $x>1$~\cite[(3.6)]{II:RS62} gives, for
+$z\ge z_0$ (where $z_0$ is the threshold for $W_p\subseteq(p/2,p)$),
+\begin{equation}\label{II:eq:T}
+  T(z):=\sum_{p>z}u_p\le1.25506\Bigl(\frac{12}{\sqrt z}+\frac4z\Bigr)\frac1{\log z}.
+\end{equation}
+
+\subsection{Li's lemma in window form}\label{II:ssec:lemL}
+The following is a variant of~\cite[Prop.~4.2 with
+Lemma~4.1]{II:Li2609}. The differences are listed in
+Remark~\ref{II:rem:Ldiff}.
+
+\begin{lemma}\label{II:lem:L}
+There is an effective absolute constant $y_1$ such that the following holds
+for every integer $y\ge y_1$. Let
+\begin{itemize}
+\item $W$ be the set of primes in $(y^2,2y^2]$;
+\item $B$ be any set of primes $\le2y^2$, and $b=\prod_{p\in B}p$;
+\item $V=\{2\}\cup B\cup W$ (as a set);
+\item $U$ be any set of primes in $(y^8,y^9]$ with
+  \begin{equation}\label{II:eq:Ucount}
+    |U|\ge64y^4\bigl(\log(8b)+y^2\log16\bigr).
+  \end{equation}
+\end{itemize}
+Let $A=V\times U$ (edges $(v,u)$), $L=\prod_{p\in V\cup U}p$, and
+$\mu=\frac12\sigma(A)$, and assume $\mu\le\frac14$. Then every
+$\tau\in\frac1L\mathbb{Z}$ with $|\tau-\mu|\le1/(8y^7)$ satisfies
+$\tau\in\Sigma(A)$.
+\end{lemma}
+
+\begin{proof}
+We follow~\cite[\S\S5--9]{II:Li2609} and indicate at each step which
+properties of $V$, $U$ and $\tau$ are used. Since $V\subseteq[2,2y^2]$ and
+$U\subseteq(y^8,y^9]$ are disjoint, an edge $vu$ determines $(v,u)$.
+
+\emph{Step 0: a congruence suffices.} Every $S\subseteq A$ has
+$0\le\sigma(S)\le2\mu\le\frac12$. Also $\tau\ge\mu-1/(8y^7)>-1$ and
+$\tau\le\mu+1/(8y^7)<1$. If $\sigma(S)\equiv\tau\pmod 1$, then
+$\sigma(S)-\tau\in(-1,1)$ is an integer, hence $0$. So it is enough to show
+that the number $\mathcal{N}$ of $S\subseteq A$ with $\sigma(S)\equiv\tau\pmod1$
+is positive.
+
+\emph{Step 1: Fourier expansion.} All $1/(uv)$ and $\tau$ lie in
+$\frac1L\mathbb{Z}$. Let $h$ run over $-L/2<h\le L/2$ and put
+\[
+  \varphi(h)=\prod_{(v,u)\in A}\frac{1+\IIe(h/(uv))}2 .
+\]
+Then
+\begin{equation}\label{II:eq:four}
+  \frac{\mathcal{N}}{2^{|A|}}=\frac1L\sum_h\IIe(-h\tau)\varphi(h).
+\end{equation}
+By the Chinese remainder theorem, $h\leftrightarrow(\xi,\zeta)$ with
+$\xi=(h\bmod v)_{v\in V}\in G_V:=\prod_V\mathbb{Z}/v$ and
+$\zeta=(h\bmod u)_{u\in U}\in G_U:=\prod_U\mathbb{Z}/u$. The phase $h/(uv)$
+modulo $1$ depends only on $(\xi_v,\zeta_u)$; write $\phi_{vu}(\xi,\zeta_u)$
+for it. Then $|\varphi(h)|=\prod_A|\cos\pi\phi_{vu}|$. Put
+\[
+  F_u(\xi,\zeta_u)=\prod_{v\in V}|\cos\pi\phi_{vu}|,\qquad
+  S_u(\xi)=\sum_{\zeta_u}F_u(\xi,\zeta_u),
+\]
+so that $\sum_h|\varphi(h)|=\sum_{\xi}\prod_uS_u(\xi)$.
+
+\emph{Coherence.} Call $\xi$ \emph{coherent} if $\xi_v\equiv M\pmod v$ for
+all $v\in V$, for some integer $M$ with $|M|\le y^7$. Such an $M$ is unique,
+because $\prod_{w\in W}w>(y^2)^{|W|}>2y^7+1$. The frequencies come in three
+cases.
+\begin{itemize}
+\item[(I)] $\xi\equiv M$ and $\zeta_u\equiv M$ for all $u$. Then $h=M$, since
+  $|M|<L/2$. Conversely every $|h|\le y^7$ is of type~(I).
+\item[(II)] $\xi\equiv M$, and some $\zeta_u\not\equiv M$.
+\item[(III)] $\xi$ incoherent.
+\end{itemize}
+
+\emph{Step 2: major arcs.} For $|M|\le y^7$, write $\beta=\mu-\tau$, so
+$|\beta|\le1/(8y^7)$. Then $\IIe(-M\tau)\varphi(M)=\IIe(M\beta)P(M)$ with
+$P(M)=\prod_A\cos(\pi M/(uv))$. Here $P(M)>0$, because
+$|M|/(uv)\le y^7/(2y^8)<\frac12$. Also $P(-M)=P(M)$ and $P(0)=1$. Since
+$|2\pi M\beta|\le\pi/4$,
+\[
+  \Sigma_{\mathrm{maj}}:=\frac1L\sum_{|M|\le y^7}\IIe(-M\tau)\varphi(M)
+  =\frac1L\Bigl(1+2\sum_{M=1}^{y^7}\cos(2\pi M\beta)P(M)\Bigr)\ge\frac1L .
+\]
+This step uses only $u>y^8$, $v\ge2$ and the window $|\tau-\mu|\le1/(8y^7)$.
+In~\cite{II:Li2609} the window comes from the tuning lemma, and the bound
+needed there is $|\beta|<1/(4y^7)$.
+
+\emph{Step 3: two lemmas about a column.} Write $\|x\|$ for the distance from
+$x$ to $\mathbb{Z}$. We use $|\cos\pi x|\le\exp(-2\|x\|^2)$
+\cite[Lemma~8.1]{II:Li2609}. Put
+\[
+  \delta=\frac1{400\log y},\qquad
+  \varepsilon=\exp\Bigl(-\frac{|W|\delta^2}8\Bigr),\qquad
+  \delta_a=\frac1{8y^2}.
+\]
+Ramanujan's inequality gives $|W|\ge y^2/(8\log y)$ for large $y$.
+\begin{itemize}
+\item \emph{Separation} \cite[Lemmas~8.2, 8.3]{II:Li2609}. Let $u\in U$ and
+  $s\not\equiv0\pmod u$. Then at most $5(4\delta y^2+2)\le|W|/2$ primes
+  $w\in W$ have $\|s\bar w/u\|\le\delta$. The reason: such $w$ divide one of at
+  most $4\delta y^2+2$ nonzero integers $s+u\ell$ of size $\le y^{11}$, and
+  each of these has at most five prime factors exceeding $y^2$.
+
+  Consequently, for $\zeta_u\ne\zeta'_u$ we have
+  $F_u(\xi,\zeta_u)F_u(\xi,\zeta'_u)\le\varepsilon^2$. Moreover, if
+  $\|\phi_{wu}(\xi,\zeta'_u)\|\le\delta/2$ for all $w\in W$, then
+  $F_u(\xi,\zeta_u)\le\varepsilon$ for all $\zeta_u\ne\zeta'_u$.
+
+  This uses only $W$, $w\le2y^2$ and $u\le y^9$.
+\item \emph{No wrap-around} \cite[Lemma~8.4]{II:Li2609}. If
+  $\|\phi_{vu}(\xi,\zeta_u)\|\le\delta_a$ for all $v\in V$, then $\xi$ is
+  coherent. The proof: the balanced representatives $J_v$ modulo $uv$ satisfy
+  $|J_v|\le\delta_auv\le u/4$, because $v\le2y^2$. They are pairwise
+  congruent modulo $u$, hence all equal to one integer $M$, and $v=2$ gives
+  $|M|\le2\delta_au\le y^7/4$.
+
+  This uses only $2\in V$, $V\subseteq[2,2y^2]$ and $u\le y^9$. In
+  particular it uses $B\subseteq[2,2y^2]$, and not Li's assumption
+  $\max B<y$.
+\end{itemize}
+
+\emph{Step 4: case~(III).} Fix an incoherent $\xi$ and $u\in U$. By no
+wrap-around, every label has an entry with phase $>\delta_a$, so
+$F_u\le\IIe^{-2\delta_a^2}$. By separation, all labels but one have
+$F_u\le\varepsilon$. Hence
+\[
+  S_u(\xi)\le\IIe^{-2\delta_a^2}+y^9\varepsilon\le\IIe^{-\delta_a^2}
+\]
+for $y$ large. The number of $\xi$ is
+$|G_V|=\prod_{v\in V}v\le2b\prod_{w\in W}w\le2b\cdot16^{y^2}$, by Erd\H{o}s'
+bound $P(x)\le4^x$~\cite{II:Erdos32}. So case~(III) contributes at most
+\[
+  2b\cdot16^{y^2}\exp\Bigl(-\frac{|U|}{64y^4}\Bigr)\le\frac14
+\]
+by~\eqref{II:eq:Ucount}. This is the only place where $|U|$ is used. In Li's
+proof the corresponding bound $|U|\ge\tau y^8/H_V$ comes from the tuning
+lemma.
+
+\emph{Step 5: case~(II).} Fix $\xi\equiv M$. The matching label $M\bmod u$
+has $\|\phi_{wu}\|\le|M|/(uw)\le y^{-3}\le\delta/2$. So by separation every
+mismatched label has $F_u\le\varepsilon$, and $S_u(\xi)=F_u(\xi,M)+R_u$ with
+$R_u\le y^9\varepsilon$. Expanding $\prod_u(F_u+R_u)$ and discarding the term
+$h=M$, case~(II) contributes at most
+\[
+  3y^7\cdot|U|y^9\varepsilon\,\IIe^{|U|y^9\varepsilon}
+  \le3y^{25}\varepsilon\,\IIe^{y^{18}\varepsilon}\le\frac14,
+\]
+using $|U|\le y^9$.
+
+\emph{Conclusion.} Taking real parts in~\eqref{II:eq:four} gives
+$\mathcal{N}/2^{|A|}\ge1/L-1/(2L)>0$.
+
+Every condition ``$y$ large'' above (the bound on $|W|$, the inequality in
+the separation lemma, Steps~4 and~5, and $y^7<y^8/2$) involves $y$ only, not
+$B$, $U$ or $\tau$. So $y_1$ is absolute, and it is effective because
+Ramanujan's inequality is explicit.
+\end{proof}
+
+\begin{remark}[Differences from~\cite{II:Li2609}]\label{II:rem:Ldiff}
+In~\cite{II:Li2609}, $B$ is the set of primes of the target's denominator, with $\max B<y$; $U$ is an initial segment of the
+primes in $(y^8,y^9]$, tuned (Lemma~4.1 there) so that $0\le\tau-\mu\le H_V/(2y^8)$, where $H_V=\sum_V1/v$; and $y$ is large in
+terms of $b$. Our reading of~\cite[\S\S6--9]{II:Li2609} is that the target enters only through (i) $\tau\in\frac1L\mathbb{Z}$,
+(ii) the bound $|\beta|<1/(4y^7)$ in Step~4 of Li's Proposition~7.1, and (iii) the lower bound for $|U|$ in Case~III; and that
+$U$ enters only through $U\subseteq(y^8,y^9]$, $|U|\le y^9$ and that lower bound. Moreover Li's bound $\prod_Vv\le2b\cdot16^{y^2}$
+does not use $B\cap W=\emptyset$, so it remains valid when $B$ and $W$ overlap, and the uniqueness of the coherent label uses
+only $W$. The proof above checks each of these points.
+\end{remark}
+
+\begin{remark}[Status of Lemma~\ref{II:lem:L}]\label{II:rem:leanstatus}
+Li's proof~\cite{II:Li2609} is formalised in Lean~4 apart from Ramanujan's
+inequality. Tang's development~\cite{II:Tang26} formalises a different
+argument. Neither formalisation covers Lemma~\ref{II:lem:L} as stated: the
+changes affect Step~4 of Li's Proposition~7.1, the Case~III count and the
+hypotheses on $B$ and $U$.
+
+We have not adapted the Lean development to Lemma~\ref{II:lem:L}. Until that is
+done, or an independent human check is available, Lemma~\ref{II:lem:L}, and with
+it Theorem~\ref{II:thm:gapfree}, should be treated as proved by hand but not
+independently verified.
+\end{remark}
+
+\subsection{Proof of Theorem~\ref{II:thm:gapfree}}
+Let $y$ be a large integer. ``For $y$ large'' below means $y\ge y_*$, for an
+absolute effective $y_*\ge y_1$. Put $y_0=2y^2$, and let
+\[
+  V=B=\{p\le2y^2\},\qquad W=\{p\in(y^2,2y^2]\},\qquad b=P(2y^2)\le16^{y^2}.
+\]
+
+\emph{The large side.} Let $U_1$ be the shortest initial segment of the
+primes in $(y^8,2y^8]$ with $\sum_{U_1}1/u\ge1/y$. Let $U_2$ be the shortest
+initial segment of the primes in $(4y^8,8y^8]$ with $\sum_{U_2}1/u\ge1/y$.
+Both exist for $y$ large. Indeed,
+\[
+  \sum_{x/2<p\le x}\frac1p\ge\frac{\pi(x)-\pi(x/2)}x\ge\frac1{7\log x}
+\]
+by Ramanujan's inequality, applied with $x=2y^8$ and $x=8y^8$; this is
+$\ge1/y$ for $y$ large.
+
+Since each $1/u<y^{-8}$, we get $m_i:=\sum_{U_i}1/u\in[1/y,\,1/y+y^{-8})$ and
+$|U_i|>y^7$. Put $U=U_1\cup U_2\subseteq(y^8,8y^8]\subseteq(y^8,y^9]$ (for
+$y\ge8$) and $m=m_1+m_2$. Then
+\[
+  |U|>2y^7\ge64y^4\bigl(\log(8b)+y^2\log16\bigr)
+\]
+for $y$ large, because $\log(8b)\le3+y^2\log16$.
+
+Let $A=V\times U$. By Mertens' theorem (in the explicit form
+of~\cite{II:RS62}), $H_V=\sum_{p\le2y^2}1/p\le\log\log y+2$ for $y$
+large. Hence
+\begin{equation}\label{II:eq:mu}
+  \mu=\tfrac12\sigma(A)=\tfrac12H_Vm\le\frac{\log\log y+3}y\le\frac14 .
+\end{equation}
+So Lemma~\ref{II:lem:L} applies to $(B,U)$.
+
+\emph{Shift edges.} Let $F=(U_1\times U_2)\cup\{(2,w):w\in W\}$. Then $F$ is
+disjoint from $A$: the edges of $U_1\times U_2$ have both ends in $U$, and the
+edges $(2,w)$ have both ends in $V$. All elements of $\Sigma(F)$ lie in
+$\frac1L\mathbb{Z}$, where $L=\prod_{V\cup U}p$.
+
+List the elements of $F$ with those of $U_1\times U_2$ first:
+\begin{itemize}
+\item each element of $U_1\times U_2$ is $1/(u_1u_2)<1/(4y^{16})$, and their
+  total is $m_1m_2\ge y^{-2}$;
+\item each $1/(2w)$ is $<1/(2y^2)<m_1m_2$.
+\end{itemize}
+So Lemma~\ref{II:lem:density} applies with $g=y^{-16}$. Moreover
+\[
+  \sigma_F:=\sigma(F)\ge\sum_{w\in W}\frac1{2w}\ge\frac{|W|}{4y^2}\ge\frac1{32\log y}.
+\]
+
+\emph{Base.} We claim
+$\Sigma(A\cup F)\supseteq\frac1L\mathbb{Z}\cap[\mu,\mu+\sigma_F]$. Let $t$ lie
+in the right-hand side. By Lemma~\ref{II:lem:density} there is
+$f\in\Sigma(F)$ with $t-\mu-y^{-16}\le f\le t-\mu$. Then
+$\tau:=t-f\in\frac1L\mathbb{Z}$ and $0\le\tau-\mu\le y^{-16}<1/(8y^7)$. So
+$\tau\in\Sigma(A)$ by Lemma~\ref{II:lem:L}, and $t=\tau+f\in\Sigma(A\cup F)$
+since $A\cap F=\emptyset$. Since $\Lambda(y_0)\subseteq\frac1L\mathbb{Z}$, in
+particular
+\[
+  \Sigma(E_0)\supseteq\Lambda(y_0)\cap[\mu,\mu+\sigma_F],\qquad E_0:=A\cup F.
+\]
+
+\emph{Ratio property.} Every edge $(p,q)$ of $E_0$ has $q>2p$:
+\begin{itemize}
+\item for $A$: $v\le2y^2<y^8/2<u/2$;
+\item for $U_1\times U_2$: $u_2>4y^8\ge2u_1$;
+\item for $(2,w)$: $w>4$.
+\end{itemize}
+By contrast, the edges $(s,p)$ added by Lemma~\ref{II:lem:step} have
+$p/2<s<p$, and the window edge sets of different primes $p$ are disjoint. So
+no window edge lies in $E_0$ or in an earlier window.
+
+\emph{Tail.} Let $N$ satisfy $p_N\ge8y^8$, so that every prime used so far is
+among the first $N$. For $y$ large, every $p>y_0$ satisfies the hypothesis of
+Lemma~\ref{II:lem:step}. Apply that lemma for the primes $y_0<p\le p_N$ in
+increasing order, starting from $E_0$. At each stage the current lattice is
+$\Lambda(p-1)$, and the edges added are new. We obtain
+\begin{equation}\label{II:eq:afterTail}
+  \Sigma(E_N)\supseteq\Lambda(p_N)\cap[\ell,\ \mu+\sigma_F],\qquad
+  \ell:=\mu+T(y_0),
+\end{equation}
+where $E_N$ is $E_0$ together with all window edges. By~\eqref{II:eq:T},
+$T(y_0)\ll1/(y\log y)$. So
+\[
+  g_*:=\sigma_F-T(y_0)\ge\frac1{33\log y}
+\]
+for $y$ large. In particular the interval in~\eqref{II:eq:afterTail} is
+nonempty.
+
+\emph{Completion.} The completion has to use edges with a small prime:
+edges between primes above $4y^8$ alone give nothing in the range
+$p_N\approx y^8$ that the rate requires.
+
+Let $X'_N=K_N\setminus E_N$ be the set of all remaining edges among the first
+$N$ primes. We have
+\[
+  \sigma(E_N)\le2\mu+\sigma_F+T(y_0)<1
+\]
+for $y$ large, by~\eqref{II:eq:mu},
+$\sigma_F\le m_1m_2+\frac12\sum_W1/w=o(1)$ and $T(y_0)=o(1)$. Moreover
+$e_2(N)\ge2$ for $y$ large, since $p_N\ge8y^8$. Hence
+\[
+  \sigma(X'_N)\ge e_2(N)-1\ge e_2(N)/2 .
+\]
+
+We check the hypothesis of Lemma~\ref{II:lem:density} for $X'_N$ with
+$g=g_*$, listing its elements in increasing order. Only elements
+$1/(pq)>g_*$ need checking. For these $pq<33\log y$, and each is at most
+$1/6$. The elements smaller than $1/(pq)$ include every $1/(2q')$ with
+$2q'>33\log y$, $q'\le p_N$ and $q'\notin W\cup U$. Such an edge is not in
+$A$ ($q'\notin U$), not in $F$ ($q'\notin W$, and $2\notin U$), and not a
+window edge ($2<q'/2$). Their sum is at least
+\begin{multline*}
+  \frac12\Bigl(\sum_{16.5\log y<q'\le p_N}\frac1{q'}-\sum_{W}\frac1w
+  -\sum_U\frac1u\Bigr)\\
+  \ge\frac12\bigl(\log\log p_N-\log\log(16.5\log y)\bigr)-O(1)
+\end{multline*}
+by Mertens' theorem. Since $\log\log p_N\ge\log\log y$, this tends to
+infinity with $y$, uniformly in $N$, and so exceeds $1/6$ for $y$ large.
+Therefore, for every $t\in[0,\sigma(X'_N)]$ there is $e\in\Sigma(X'_N)$ with
+$t-g_*\le e\le t$.
+
+Now let $x\in\Lambda(p_N)\cap[\ell,e_2(N)/2]$.
+\begin{itemize}
+\item If $x\le\mu+\sigma_F$, then $x\in\Sigma(E_N)$
+  by~\eqref{II:eq:afterTail}.
+\item Otherwise $t=x-\ell\in[0,\sigma(X'_N)]$, so there is $e\in\Sigma(X'_N)$
+  with $x-\ell-g_*\le e\le x-\ell$. Since $\ell+g_*=\mu+\sigma_F$, we get
+  $x-e\in[\ell,\mu+\sigma_F]$. Also $x-e\in\Lambda(p_N)$, because
+  $e\in\Lambda(p_N)$. By~\eqref{II:eq:afterTail}, $x-e\in\Sigma(E_N)$, and
+  since $E_N\cap X'_N=\emptyset$, $x\in\Sigma(K_N)$.
+\end{itemize}
+Finally, $\Sigma(K_N)$ is symmetric under $x\mapsto e_2(N)-x$. Hence
+\[
+  \Sigma(K_N)\supseteq\Lambda(p_N)\cap[\ell,e_2(N)-\ell]\qquad
+  \text{for every }N\text{ with }p_N\ge8y^8 .
+\]
+
+\emph{Rate.} By~\eqref{II:eq:mu} and~\eqref{II:eq:T},
+\[
+  \ell=\mu+T(2y^2)\le\frac{\log\log y+3}y+O\Bigl(\frac1{y\log y}\Bigr)
+  \ll\frac{\log\log y}y .
+\]
+Given $N$ with $p_N\ge8y_*^8$, choose $y=\lfloor(p_N/8)^{1/8}\rfloor\ge y_*$.
+Then $p_N\ge8y^8$ and $y\asymp p_N^{1/8}$, so
+$\ell_N:=\ell\ll p_N^{-1/8}\log\log p_N$. \qed
+
+\begin{remark}[primes in short intervals]\label{II:rem:short}
+A more economical choice would take $U_1$ to be the first primes after $y^8$
+and $U_2$ the first primes after $3y^8$, each of reciprocal mass about $1/y$,
+so that $U\subseteq(y^8,4y^8]$. That choice needs about $y^7$ primes in
+$(x,x+Cx^{7/8}\log x]$ with $x=y^8$: the prime number theorem in intervals of
+length $x^{7/8}\log x$. That holds by Huxley's theorem, which gives
+$\pi(x+h)-\pi(x)\sim h/\log x$ for $x^{7/12+\epsilon}\le h\le
+x$~\cite{II:Huxley72}. It is not a Chebyshev-level fact. (Baker, Harman and
+Pintz~\cite{II:BHP01} give primes in $[x,x+x^{0.525}]$, but not their
+asymptotic number.)
+
+The dyadic choice above, $U_1\subseteq(y^8,2y^8]$ and
+$U_2\subseteq(4y^8,8y^8]$, needs only Ramanujan's inequality and changes only
+the constant: $p_N\ge8y^8$ instead of $p_N\ge4y^8$. So
+Theorem~\ref{II:thm:gapfree} uses no information on primes in short
+intervals.
+\end{remark}
+
+\begin{remark}[further remarks]\label{II:rem:Lfurther}
+\leavevmode
+\begin{itemize}
+\item[(a)] Li notes that his argument works with large side
+  $(y^{2k},y^{2k+2\lambda}]$ for any fixed $k>3$ and $0<\lambda<1$, after
+  adjusting constants~\cite[\S1]{II:Li2609}. If Lemma~\ref{II:lem:L} is
+  re-derived in that form, the same proof gives
+  $\gamma_N\ll_k p_N^{-1/(2k)}\log\log p_N$, so any exponent below $1/6$. We
+  have not checked this.
+\item[(b)] The computer-assisted bounds
+  $\limsup\gamma_N\le1.4\cdot10^{-4}$ and $\le5\cdot10^{-6}$ mentioned in
+  Section~\ref{II:sec:intro} are now only explicit constants. In those arguments, $\gamma_N\to0$ was reduced to the
+  statement that the floors of ``star bases'' on the primes $\le y$ tend to
+  $0$. That statement remains unproved; it is verified up to $y=61$, where
+  the floor is $4.6\cdot10^{-21}$. Theorem~\ref{II:thm:gapfree} does not
+  imply it. Li's base $A=V\times U$ is a union of stars with centres in $U$,
+  but the individual stars do not lie on the coarse lattice $\Lambda(y_0)$;
+  only the selected subgraph sums do.
+\item[(c)] The constants $C$ and $N_0$ are effective but have not been
+  computed. They are certainly far beyond the range of the explicit
+  computations ($\gamma_{10}=0.114$ in~\cite{II:Li2606}).
+\end{itemize}
+\end{remark}
+
+Theorem~\ref{II:thm:gapfree} is an asymptotic statement about sums of distinct
+$1/(pq)$. The next two sections turn to explicit questions about the
+neighbouring families of products of three primes and of $k$ primes, where the
+answers are numbers rather than rates.

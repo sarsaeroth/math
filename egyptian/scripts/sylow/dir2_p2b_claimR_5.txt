@@ -1,0 +1,10 @@
+242 3 Esub-classes 1
+242 4 Esub-classes 1
+352 194 Esub-classes 1
+484 5 Esub-classes 1
+484 6 Esub-classes 1
+484 9 Esub-classes 1
+484 10 Esub-classes 1
+484 11 Esub-classes 1
+528 166 Esub-classes 1
+done p=5 NMAX=600 actions checked 9 failures 0

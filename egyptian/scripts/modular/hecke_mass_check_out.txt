@@ -1,0 +1,28 @@
+(a) per-t: 8328 (N,p,t) cases, 0 mismatches
+(b) mass formula: mismatches 0;  (c) k=4,6 moments: mismatches 0
+N values: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25]  primes: [5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61]
+N=11 p=5: mass=3, C_p=2, tr T_p=1, #X0(N)(F_p)=5
+N=11 p=7: mass=8, C_p=2, tr T_p=-2, #X0(N)(F_p)=10
+N=11 p=13: mass=8, C_p=2, tr T_p=4, #X0(N)(F_p)=10
+N=11 p=61: mass=48, C_p=2, tr T_p=12, #X0(N)(F_p)=50
+N=13 p=5: mass=4, C_p=2, tr T_p=0, #X0(N)(F_p)=6
+N=13 p=7: mass=6, C_p=2, tr T_p=0, #X0(N)(F_p)=8
+N=13 p=11: mass=10, C_p=2, tr T_p=0, #X0(N)(F_p)=12
+N=13 p=61: mass=60, C_p=2, tr T_p=0, #X0(N)(F_p)=62
+N=14 p=5: mass=2, C_p=4, tr T_p=0, #X0(N)(F_p)=6
+N=14 p=11: mass=8, C_p=4, tr T_p=0, #X0(N)(F_p)=12
+N=14 p=13: mass=14, C_p=4, tr T_p=-4, #X0(N)(F_p)=18
+N=14 p=61: mass=50, C_p=4, tr T_p=8, #X0(N)(F_p)=54
+N=15 p=7: mass=4, C_p=4, tr T_p=0, #X0(N)(F_p)=8
+N=15 p=11: mass=12, C_p=4, tr T_p=-4, #X0(N)(F_p)=16
+N=15 p=13: mass=12, C_p=4, tr T_p=-2, #X0(N)(F_p)=16
+N=15 p=61: mass=60, C_p=4, tr T_p=-2, #X0(N)(F_p)=64
+N=23 p=5: mass=6, C_p=2, tr T_p=-2, #X0(N)(F_p)=8
+N=23 p=7: mass=4, C_p=2, tr T_p=2, #X0(N)(F_p)=6
+N=23 p=11: mass=16, C_p=2, tr T_p=-6, #X0(N)(F_p)=18
+N=23 p=13: mass=6, C_p=2, tr T_p=6, #X0(N)(F_p)=8
+N=23 p=61: mass=56, C_p=2, tr T_p=4, #X0(N)(F_p)=58
+N=25 p=7: mass=6, C_p=2, tr T_p=0, #X0(N)(F_p)=8
+N=25 p=11: mass=6, C_p=6, tr T_p=0, #X0(N)(F_p)=12
+N=25 p=13: mass=12, C_p=2, tr T_p=0, #X0(N)(F_p)=14
+N=25 p=61: mass=56, C_p=6, tr T_p=0, #X0(N)(F_p)=62

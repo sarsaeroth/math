@@ -1,0 +1,5 @@
+GAP check of 272 groups, bad = 0
+
+real	0m4.259s
+user	0m4.003s
+sys	0m0.228s

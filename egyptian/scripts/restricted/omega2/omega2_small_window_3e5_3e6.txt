@@ -1,0 +1,1 @@
+primes in (300000,3000000]: 190819;  sum u_p <= 5.309192e-06;  max window 30; lowest window prime 299711;  92s

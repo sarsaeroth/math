@@ -1,0 +1,316 @@
+p=3 classes 9
+DATA 3 8 4 3 4 2 1
+  TH=D8 (s,r,f)=[ 8, 4, 3 ]  TG=C2 x C2 (t,r,f,fix)=[ 4, 2, 1, false ] sC=2
+p=3 survivors 1  of which rG=0 & sC integer: 0
+p=5 classes 30
+DATA 5 4 1 2 2 0 1
+  TH=C4 (s,r,f)=[ 4, 1, 2 ]  TG=C2 (t,r,f,fix)=[ 2, 0, 1, false ] sC=2
+DATA 5 6 3 2 4 2 1
+  TH=S3 (s,r,f)=[ 6, 3, 2 ]  TG=C2 x C2 (t,r,f,fix)=[ 4, 2, 1, false ] sC=3/2
+DATA 5 8 4 3 6 3 2
+  TH=D8 (s,r,f)=[ 8, 4, 3 ]  TG=S3 (t,r,f,fix)=[ 6, 3, 2, false ] sC=4/3
+DATA 5 8 4 3 6 3 2
+  TH=C4 x C2 (s,r,f)=[ 8, 4, 3 ]  TG=S3 (t,r,f,fix)=[ 6, 3, 2, false ] sC=4/3
+DATA 5 12 6 5 6 3 2
+  TH=D12 (s,r,f)=[ 12, 6, 5 ]  TG=S3 (t,r,f,fix)=[ 6, 3, 2, false ] sC=2
+DATA 5 12 6 5 8 4 3
+  TH=D12 (s,r,f)=[ 12, 6, 5 ]  TG=D8 (t,r,f,fix)=[ 8, 4, 3, false ] sC=3/2
+DATA 5 12 6 5 8 4 3
+  TH=D12 (s,r,f)=[ 12, 6, 5 ]  TG=C4 x C2 (t,r,f,fix)=[ 8, 4, 3, false ] sC=3/
+2
+DATA 5 32 10 21 8 2 5
+  TH=(C4 x C4) : C2 (s,r,f)=[ 32, 10, 21 ]  TG=C4 x C2 (t,r,f,fix)=
+[ 8, 2, 5, false ] sC=4
+p=5 survivors 8  of which rG=0 & sC integer: 1
+p=7 classes 50
+DATA 7 6 1 4 3 0 2
+  TH=C6 (s,r,f)=[ 6, 1, 4 ]  TG=C3 (t,r,f,fix)=[ 3, 0, 2, false ] sC=2
+DATA 7 6 1 4 3 0 2
+  TH=C6 (s,r,f)=[ 6, 1, 4 ]  TG=C3 (t,r,f,fix)=[ 3, 0, 2, false ] sC=2
+DATA 7 6 2 3 2 0 1
+  TH=C6 (s,r,f)=[ 6, 2, 3 ]  TG=C2 (t,r,f,fix)=[ 2, 0, 1, false ] sC=3
+DATA 7 6 1 4 3 0 2
+  TH=C6 (s,r,f)=[ 6, 1, 4 ]  TG=C3 (t,r,f,fix)=[ 3, 0, 2, false ] sC=2
+DATA 7 6 1 4 3 0 2
+  TH=C6 (s,r,f)=[ 6, 1, 4 ]  TG=C3 (t,r,f,fix)=[ 3, 0, 2, false ] sC=2
+DATA 7 8 4 3 6 3 2
+  TH=D8 (s,r,f)=[ 8, 4, 3 ]  TG=S3 (t,r,f,fix)=[ 6, 3, 2, false ] sC=4/3
+DATA 7 8 4 3 6 3 2
+  TH=D8 (s,r,f)=[ 8, 4, 3 ]  TG=C6 (t,r,f,fix)=[ 6, 3, 2, false ] sC=4/3
+DATA 7 9 4 4 8 4 3
+  TH=C3 x C3 (s,r,f)=[ 9, 4, 4 ]  TG=D8 (t,r,f,fix)=[ 8, 4, 3, false ] sC=9/8
+DATA 7 12 6 5 8 4 3
+  TH=D12 (s,r,f)=[ 12, 6, 5 ]  TG=D8 (t,r,f,fix)=[ 8, 4, 3, false ] sC=3/2
+DATA 7 12 2 9 4 0 3
+  TH=C6 x C2 (s,r,f)=[ 12, 2, 9 ]  TG=C4 (t,r,f,fix)=[ 4, 0, 3, false ] sC=3
+DATA 7 12 2 9 4 0 3
+  TH=C6 x C2 (s,r,f)=[ 12, 2, 9 ]  TG=C4 (t,r,f,fix)=[ 4, 0, 3, false ] sC=3
+DATA 7 12 6 5 8 4 3
+  TH=C6 x C2 (s,r,f)=[ 12, 6, 5 ]  TG=D8 (t,r,f,fix)=[ 8, 4, 3, false ] sC=3/2
+DATA 7 16 8 7 8 4 3
+  TH=D16 (s,r,f)=[ 16, 8, 7 ]  TG=D8 (t,r,f,fix)=[ 8, 4, 3, false ] sC=2
+DATA 7 16 8 7 12 6 5
+  TH=D16 (s,r,f)=[ 16, 8, 7 ]  TG=D12 (t,r,f,fix)=[ 12, 6, 5, false ] sC=4/3
+DATA 7 16 8 7 12 6 5
+  TH=D16 (s,r,f)=[ 16, 8, 7 ]  TG=C6 x C2 (t,r,f,fix)=[ 12, 6, 5, false ] sC=
+4/3
+DATA 7 48 8 39 24 4 19
+  TH=C3 x D16 (s,r,f)=[ 48, 8, 39 ]  TG=C3 x D8 (t,r,f,fix)=
+[ 24, 4, 19, false ] sC=2
+DATA 7 72 16 55 12 2 9
+  TH=C3 x SL(2,3) (s,r,f)=[ 72, 16, 55 ]  TG=C6 x C2 (t,r,f,fix)=
+[ 12, 2, 9, false ] sC=6
+DATA 7 72 16 55 12 2 9
+  TH=C3 x SL(2,3) (s,r,f)=[ 72, 16, 55 ]  TG=C6 x C2 (t,r,f,fix)=
+[ 12, 2, 9, false ] sC=6
+DATA 7 72 16 55 12 2 9
+  TH=C3 x ((C6 x C2) : C2) (s,r,f)=[ 72, 16, 55 ]  TG=C6 x C2 (t,r,f,fix)=
+[ 12, 2, 9, false ] sC=6
+DATA 7 72 16 55 12 2 9
+  TH=C3 x ((C6 x C2) : C2) (s,r,f)=[ 72, 16, 55 ]  TG=C6 x C2 (t,r,f,fix)=
+[ 12, 2, 9, false ] sC=6
+p=7 survivors 20  of which rG=0 & sC integer: 7
+p=11 classes 70
+DATA 11 8 4 3 6 3 2
+  TH=D8 (s,r,f)=[ 8, 4, 3 ]  TG=S3 (t,r,f,fix)=[ 6, 3, 2, false ] sC=4/3
+DATA 11 10 1 8 5 0 4
+  TH=C10 (s,r,f)=[ 10, 1, 8 ]  TG=C5 (t,r,f,fix)=[ 5, 0, 4, false ] sC=2
+DATA 11 10 1 8 5 0 4
+  TH=C10 (s,r,f)=[ 10, 1, 8 ]  TG=C5 (t,r,f,fix)=[ 5, 0, 4, false ] sC=2
+DATA 11 10 1 8 5 0 4
+  TH=C10 (s,r,f)=[ 10, 1, 8 ]  TG=C5 (t,r,f,fix)=[ 5, 0, 4, false ] sC=2
+DATA 11 10 1 8 5 0 4
+  TH=C10 (s,r,f)=[ 10, 1, 8 ]  TG=C5 (t,r,f,fix)=[ 5, 0, 4, false ] sC=2
+DATA 11 10 1 8 5 0 4
+  TH=C10 (s,r,f)=[ 10, 1, 8 ]  TG=C5 (t,r,f,fix)=[ 5, 0, 4, false ] sC=2
+DATA 11 10 1 8 5 0 4
+  TH=C10 (s,r,f)=[ 10, 1, 8 ]  TG=C5 (t,r,f,fix)=[ 5, 0, 4, false ] sC=2
+DATA 11 10 1 8 5 0 4
+  TH=C10 (s,r,f)=[ 10, 1, 8 ]  TG=C5 (t,r,f,fix)=[ 5, 0, 4, false ] sC=2
+DATA 11 10 1 8 5 0 4
+  TH=C10 (s,r,f)=[ 10, 1, 8 ]  TG=C5 (t,r,f,fix)=[ 5, 0, 4, false ] sC=2
+DATA 11 10 1 8 5 0 4
+  TH=C10 (s,r,f)=[ 10, 1, 8 ]  TG=C5 (t,r,f,fix)=[ 5, 0, 4, false ] sC=2
+DATA 11 10 5 4 8 4 3
+  TH=C10 (s,r,f)=[ 10, 5, 4 ]  TG=D8 (t,r,f,fix)=[ 8, 4, 3, false ] sC=5/4
+DATA 11 10 5 4 8 4 3
+  TH=D10 (s,r,f)=[ 10, 5, 4 ]  TG=D8 (t,r,f,fix)=[ 8, 4, 3, false ] sC=5/4
+DATA 11 10 1 8 5 0 4
+  TH=C10 (s,r,f)=[ 10, 1, 8 ]  TG=C5 (t,r,f,fix)=[ 5, 0, 4, false ] sC=2
+DATA 11 10 1 8 5 0 4
+  TH=C10 (s,r,f)=[ 10, 1, 8 ]  TG=C5 (t,r,f,fix)=[ 5, 0, 4, false ] sC=2
+DATA 11 10 1 8 5 0 4
+  TH=C10 (s,r,f)=[ 10, 1, 8 ]  TG=C5 (t,r,f,fix)=[ 5, 0, 4, false ] sC=2
+DATA 11 10 4 5 2 0 1
+  TH=C10 (s,r,f)=[ 10, 4, 5 ]  TG=C2 (t,r,f,fix)=[ 2, 0, 1, false ] sC=5
+DATA 11 12 6 5 8 4 3
+  TH=D12 (s,r,f)=[ 12, 6, 5 ]  TG=D8 (t,r,f,fix)=[ 8, 4, 3, false ] sC=3/2
+DATA 11 12 6 5 10 5 4
+  TH=D12 (s,r,f)=[ 12, 6, 5 ]  TG=C10 (t,r,f,fix)=[ 10, 5, 4, false ] sC=6/5
+DATA 11 12 6 5 10 5 4
+  TH=D12 (s,r,f)=[ 12, 6, 5 ]  TG=D10 (t,r,f,fix)=[ 10, 5, 4, false ] sC=6/5
+DATA 11 20 10 9 12 6 5
+  TH=D20 (s,r,f)=[ 20, 10, 9 ]  TG=D12 (t,r,f,fix)=[ 12, 6, 5, false ] sC=5/3
+DATA 11 20 10 9 12 6 5
+  TH=C10 x C2 (s,r,f)=[ 20, 10, 9 ]  TG=D12 (t,r,f,fix)=[ 12, 6, 5, false 
+ ] sC=5/3
+DATA 11 24 12 11 12 6 5
+  TH=D24 (s,r,f)=[ 24, 12, 11 ]  TG=D12 (t,r,f,fix)=[ 12, 6, 5, false ] sC=2
+DATA 11 24 12 11 20 10 9
+  TH=D24 (s,r,f)=[ 24, 12, 11 ]  TG=D20 (t,r,f,fix)=[ 20, 10, 9, false ] sC=6/
+5
+DATA 11 24 12 11 20 10 9
+  TH=D24 (s,r,f)=[ 24, 12, 11 ]  TG=C10 x C2 (t,r,f,fix)=[ 20, 10, 9, false 
+ ] sC=6/5
+DATA 11 40 4 35 8 0 7
+  TH=C5 x D8 (s,r,f)=[ 40, 4, 35 ]  TG=C8 (t,r,f,fix)=[ 8, 0, 7, false ] sC=5
+DATA 11 40 4 35 8 0 7
+  TH=C5 x D8 (s,r,f)=[ 40, 4, 35 ]  TG=Q8 (t,r,f,fix)=[ 8, 0, 7, false ] sC=5
+DATA 11 40 4 35 30 3 26
+  TH=C5 x D8 (s,r,f)=[ 40, 4, 35 ]  TG=C5 x S3 (t,r,f,fix)=[ 30, 3, 26, false 
+ ] sC=4/3
+DATA 11 60 6 53 40 4 35
+  TH=C10 x S3 (s,r,f)=[ 60, 6, 53 ]  TG=C5 x D8 (t,r,f,fix)=
+[ 40, 4, 35, false ] sC=3/2
+DATA 11 120 12 107 60 6 53
+  TH=C5 x D24 (s,r,f)=[ 120, 12, 107 ]  TG=C10 x S3 (t,r,f,fix)=
+[ 60, 6, 53, false ] sC=2
+DATA 11 200 28 171 20 2 17
+  TH=C5 x ((C10 x C2) : C2) (s,r,f)=[ 200, 28, 171 ]  TG=C10 x C2 (t,r,f,fix)=
+[ 20, 2, 17, false ] sC=10
+DATA 11 200 28 171 20 2 17
+  TH=C5 x ((C10 x C2) : C2) (s,r,f)=[ 200, 28, 171 ]  TG=C10 x C2 (t,r,f,fix)=
+[ 20, 2, 17, false ] sC=10
+DATA 11 200 28 171 20 2 17
+  TH=C5 x ((C10 x C2) : C2) (s,r,f)=[ 200, 28, 171 ]  TG=C10 x C2 (t,r,f,fix)=
+[ 20, 2, 17, false ] sC=10
+p=11 survivors 32  of which rG=0 & sC integer: 15
+p=13 classes 121
+DATA 13 4 1 2 2 0 1
+  TH=C4 (s,r,f)=[ 4, 1, 2 ]  TG=C2 (t,r,f,fix)=[ 2, 0, 1, false ] sC=2
+DATA 13 6 1 4 3 0 2
+  TH=C6 (s,r,f)=[ 6, 1, 4 ]  TG=C3 (t,r,f,fix)=[ 3, 0, 2, false ] sC=2
+DATA 13 6 1 4 3 0 2
+  TH=C6 (s,r,f)=[ 6, 1, 4 ]  TG=C3 (t,r,f,fix)=[ 3, 0, 2, false ] sC=2
+DATA 13 6 2 3 2 0 1
+  TH=C6 (s,r,f)=[ 6, 2, 3 ]  TG=C2 (t,r,f,fix)=[ 2, 0, 1, false ] sC=3
+DATA 13 6 2 3 4 1 2
+  TH=C6 (s,r,f)=[ 6, 2, 3 ]  TG=C4 (t,r,f,fix)=[ 4, 1, 2, false ] sC=3/2
+DATA 13 6 1 4 3 0 2
+  TH=C6 (s,r,f)=[ 6, 1, 4 ]  TG=C3 (t,r,f,fix)=[ 3, 0, 2, false ] sC=2
+DATA 13 6 1 4 3 0 2
+  TH=C6 (s,r,f)=[ 6, 1, 4 ]  TG=C3 (t,r,f,fix)=[ 3, 0, 2, false ] sC=2
+DATA 13 12 2 9 4 0 3
+  TH=C6 x C2 (s,r,f)=[ 12, 2, 9 ]  TG=C4 (t,r,f,fix)=[ 4, 0, 3, false ] sC=3
+DATA 13 12 2 9 4 0 3
+  TH=C6 x C2 (s,r,f)=[ 12, 2, 9 ]  TG=C4 (t,r,f,fix)=[ 4, 0, 3, false ] sC=3
+DATA 13 12 2 9 4 0 3
+  TH=C6 x C2 (s,r,f)=[ 12, 2, 9 ]  TG=C4 (t,r,f,fix)=[ 4, 0, 3, false ] sC=3
+DATA 13 12 2 9 4 0 3
+  TH=C6 x C2 (s,r,f)=[ 12, 2, 9 ]  TG=C4 (t,r,f,fix)=[ 4, 0, 3, false ] sC=3
+DATA 13 12 5 6 2 0 1
+  TH=C12 (s,r,f)=[ 12, 5, 6 ]  TG=C2 (t,r,f,fix)=[ 2, 0, 1, false ] sC=6
+DATA 13 12 5 6 4 1 2
+  TH=C12 (s,r,f)=[ 12, 5, 6 ]  TG=C4 (t,r,f,fix)=[ 4, 1, 2, false ] sC=3
+DATA 13 12 5 6 6 2 3
+  TH=C12 (s,r,f)=[ 12, 5, 6 ]  TG=C6 (t,r,f,fix)=[ 6, 2, 3, false ] sC=2
+DATA 13 12 1 10 6 0 5
+  TH=C12 (s,r,f)=[ 12, 1, 10 ]  TG=C6 (t,r,f,fix)=[ 6, 0, 5, false ] sC=2
+DATA 13 12 1 10 6 0 5
+  TH=C12 (s,r,f)=[ 12, 1, 10 ]  TG=C6 (t,r,f,fix)=[ 6, 0, 5, false ] sC=2
+DATA 13 12 3 8 3 0 2
+  TH=C12 (s,r,f)=[ 12, 3, 8 ]  TG=C3 (t,r,f,fix)=[ 3, 0, 2, false ] sC=4
+DATA 13 12 3 8 3 0 2
+  TH=C12 (s,r,f)=[ 12, 3, 8 ]  TG=C3 (t,r,f,fix)=[ 3, 0, 2, false ] sC=4
+DATA 13 12 3 8 6 1 4
+  TH=C12 (s,r,f)=[ 12, 3, 8 ]  TG=C6 (t,r,f,fix)=[ 6, 1, 4, false ] sC=2
+DATA 13 12 3 8 6 1 4
+  TH=C12 (s,r,f)=[ 12, 3, 8 ]  TG=C6 (t,r,f,fix)=[ 6, 1, 4, false ] sC=2
+DATA 13 12 1 10 6 0 5
+  TH=C12 (s,r,f)=[ 12, 1, 10 ]  TG=C6 (t,r,f,fix)=[ 6, 0, 5, false ] sC=2
+DATA 13 12 1 10 6 0 5
+  TH=C12 (s,r,f)=[ 12, 1, 10 ]  TG=C6 (t,r,f,fix)=[ 6, 0, 5, false ] sC=2
+DATA 13 12 3 8 3 0 2
+  TH=C12 (s,r,f)=[ 12, 3, 8 ]  TG=C3 (t,r,f,fix)=[ 3, 0, 2, false ] sC=4
+DATA 13 12 3 8 3 0 2
+  TH=C12 (s,r,f)=[ 12, 3, 8 ]  TG=C3 (t,r,f,fix)=[ 3, 0, 2, false ] sC=4
+DATA 13 12 3 8 6 1 4
+  TH=C12 (s,r,f)=[ 12, 3, 8 ]  TG=C6 (t,r,f,fix)=[ 6, 1, 4, false ] sC=2
+DATA 13 12 3 8 6 1 4
+  TH=C12 (s,r,f)=[ 12, 3, 8 ]  TG=C6 (t,r,f,fix)=[ 6, 1, 4, false ] sC=2
+DATA 13 12 3 8 3 0 2
+  TH=C12 (s,r,f)=[ 12, 3, 8 ]  TG=C3 (t,r,f,fix)=[ 3, 0, 2, false ] sC=4
+DATA 13 12 3 8 3 0 2
+  TH=C12 (s,r,f)=[ 12, 3, 8 ]  TG=C3 (t,r,f,fix)=[ 3, 0, 2, false ] sC=4
+DATA 13 12 3 8 6 1 4
+  TH=C12 (s,r,f)=[ 12, 3, 8 ]  TG=C6 (t,r,f,fix)=[ 6, 1, 4, false ] sC=2
+DATA 13 12 3 8 6 1 4
+  TH=C12 (s,r,f)=[ 12, 3, 8 ]  TG=C6 (t,r,f,fix)=[ 6, 1, 4, false ] sC=2
+DATA 13 12 5 6 2 0 1
+  TH=C12 (s,r,f)=[ 12, 5, 6 ]  TG=C2 (t,r,f,fix)=[ 2, 0, 1, false ] sC=6
+DATA 13 12 5 6 4 1 2
+  TH=C12 (s,r,f)=[ 12, 5, 6 ]  TG=C4 (t,r,f,fix)=[ 4, 1, 2, false ] sC=3
+DATA 13 12 5 6 6 2 3
+  TH=C12 (s,r,f)=[ 12, 5, 6 ]  TG=C6 (t,r,f,fix)=[ 6, 2, 3, false ] sC=2
+DATA 13 12 2 9 4 0 3
+  TH=C12 (s,r,f)=[ 12, 2, 9 ]  TG=C4 (t,r,f,fix)=[ 4, 0, 3, false ] sC=3
+DATA 13 12 2 9 4 0 3
+  TH=C12 (s,r,f)=[ 12, 2, 9 ]  TG=C4 (t,r,f,fix)=[ 4, 0, 3, false ] sC=3
+DATA 13 12 2 9 4 0 3
+  TH=C12 (s,r,f)=[ 12, 2, 9 ]  TG=C4 (t,r,f,fix)=[ 4, 0, 3, false ] sC=3
+DATA 13 12 2 9 4 0 3
+  TH=C12 (s,r,f)=[ 12, 2, 9 ]  TG=C4 (t,r,f,fix)=[ 4, 0, 3, false ] sC=3
+DATA 13 14 7 6 12 6 5
+  TH=D14 (s,r,f)=[ 14, 7, 6 ]  TG=C6 x C2 (t,r,f,fix)=[ 12, 6, 5, false ] sC=
+7/6
+DATA 13 14 7 6 12 6 5
+  TH=D14 (s,r,f)=[ 14, 7, 6 ]  TG=D12 (t,r,f,fix)=[ 12, 6, 5, false ] sC=7/6
+DATA 13 24 2 21 8 0 7
+  TH=C12 x C2 (s,r,f)=[ 24, 2, 21 ]  TG=C8 (t,r,f,fix)=[ 8, 0, 7, false ] sC=3
+DATA 13 24 2 21 8 0 7
+  TH=C12 x C2 (s,r,f)=[ 24, 2, 21 ]  TG=Q8 (t,r,f,fix)=[ 8, 0, 7, false ] sC=3
+DATA 13 24 2 21 8 0 7
+  TH=C12 x C2 (s,r,f)=[ 24, 2, 21 ]  TG=C8 (t,r,f,fix)=[ 8, 0, 7, false ] sC=3
+DATA 13 24 2 21 8 0 7
+  TH=C12 x C2 (s,r,f)=[ 24, 2, 21 ]  TG=Q8 (t,r,f,fix)=[ 8, 0, 7, false ] sC=3
+DATA 13 24 12 11 9 4 4
+  TH=D24 (s,r,f)=[ 24, 12, 11 ]  TG=C3 x C3 (t,r,f,fix)=[ 9, 4, 4, false ] sC=
+8/3
+DATA 13 24 12 11 14 7 6
+  TH=D24 (s,r,f)=[ 24, 12, 11 ]  TG=D14 (t,r,f,fix)=[ 14, 7, 6, false ] sC=12/
+7
+DATA 13 24 12 11 9 4 4
+  TH=C12 x C2 (s,r,f)=[ 24, 12, 11 ]  TG=C3 x C3 (t,r,f,fix)=[ 9, 4, 4, false 
+ ] sC=8/3
+DATA 13 24 12 11 14 7 6
+  TH=C12 x C2 (s,r,f)=[ 24, 12, 11 ]  TG=D14 (t,r,f,fix)=[ 14, 7, 6, false 
+ ] sC=12/7
+DATA 13 24 8 15 8 2 5
+  TH=C12 x C2 (s,r,f)=[ 24, 8, 15 ]  TG=C4 x C2 (t,r,f,fix)=[ 8, 2, 5, false 
+ ] sC=3
+DATA 13 24 8 15 8 2 5
+  TH=(C6 x C2) : C2 (s,r,f)=[ 24, 8, 15 ]  TG=C4 x C2 (t,r,f,fix)=
+[ 8, 2, 5, false ] sC=3
+DATA 13 24 8 15 8 2 5
+  TH=SL(2,3) (s,r,f)=[ 24, 8, 15 ]  TG=C4 x C2 (t,r,f,fix)=[ 8, 2, 5, false 
+ ] sC=3
+DATA 13 28 14 13 9 4 4
+  TH=D28 (s,r,f)=[ 28, 14, 13 ]  TG=C3 x C3 (t,r,f,fix)=[ 9, 4, 4, false ] sC=
+28/9
+DATA 13 28 14 13 14 7 6
+  TH=D28 (s,r,f)=[ 28, 14, 13 ]  TG=D14 (t,r,f,fix)=[ 14, 7, 6, false ] sC=2
+DATA 13 28 14 13 24 12 11
+  TH=D28 (s,r,f)=[ 28, 14, 13 ]  TG=D24 (t,r,f,fix)=[ 24, 12, 11, false ] sC=
+7/6
+DATA 13 28 14 13 24 12 11
+  TH=D28 (s,r,f)=[ 28, 14, 13 ]  TG=C12 x C2 (t,r,f,fix)=[ 24, 12, 11, false 
+ ] sC=7/6
+DATA 13 56 14 41 18 4 13
+  TH=C4 x D14 (s,r,f)=[ 56, 14, 41 ]  TG=C6 x C3 (t,r,f,fix)=
+[ 18, 4, 13, false ] sC=28/9
+DATA 13 84 14 69 16 2 13
+  TH=C6 x D14 (s,r,f)=[ 84, 14, 69 ]  TG=C8 : C2 (t,r,f,fix)=
+[ 16, 2, 13, false ] sC=21/4
+DATA 13 84 14 69 42 7 34
+  TH=C6 x D14 (s,r,f)=[ 84, 14, 69 ]  TG=C3 x D14 (t,r,f,fix)=
+[ 42, 7, 34, false ] sC=2
+DATA 13 96 18 77 24 4 19
+  TH=C3 : ((C4 x C4) : C2) (s,r,f)=[ 96, 18, 77 ]  TG=C12 x C2 (t,r,f,fix)=
+[ 24, 4, 19, false ] sC=4
+DATA 13 96 18 77 24 4 19
+  TH=C3 : ((C4 x C4) : C2) (s,r,f)=[ 96, 18, 77 ]  TG=C12 x C2 (t,r,f,fix)=
+[ 24, 4, 19, false ] sC=4
+DATA 13 96 18 77 24 4 19
+  TH=C3 : ((C4 x C4) : C2) (s,r,f)=[ 96, 18, 77 ]  TG=C3 x D8 (t,r,f,fix)=
+[ 24, 4, 19, false ] sC=4
+DATA 13 96 18 77 24 4 19
+  TH=SL(2,3) : C4 (s,r,f)=[ 96, 18, 77 ]  TG=C12 x C2 (t,r,f,fix)=
+[ 24, 4, 19, false ] sC=4
+DATA 13 96 18 77 24 4 19
+  TH=SL(2,3) : C4 (s,r,f)=[ 96, 18, 77 ]  TG=C12 x C2 (t,r,f,fix)=
+[ 24, 4, 19, false ] sC=4
+DATA 13 96 18 77 24 4 19
+  TH=SL(2,3) : C4 (s,r,f)=[ 96, 18, 77 ]  TG=C3 x D8 (t,r,f,fix)=
+[ 24, 4, 19, false ] sC=4
+DATA 13 112 14 97 36 4 31
+  TH=C7 : (C8 : C2) (s,r,f)=[ 112, 14, 97 ]  TG=C12 x C3 (t,r,f,fix)=
+[ 36, 4, 31, false ] sC=28/9
+DATA 13 112 14 97 36 4 31
+  TH=C7 : (C8 : C2) (s,r,f)=[ 112, 14, 97 ]  TG=C12 x C3 (t,r,f,fix)=
+[ 36, 4, 31, false ] sC=28/9
+DATA 13 112 14 97 36 4 31
+  TH=C7 : (C8 : C2) (s,r,f)=[ 112, 14, 97 ]  TG=C3 x (C3 : C4) (t,r,f,fix)=
+[ 36, 4, 31, false ] sC=28/9
+DATA 13 288 34 253 24 2 21
+  TH=C3 x (C3 : ((C4 x C4) : C2)) (s,r,f)=
+[ 288, 34, 253 ]  TG=C12 x C2 (t,r,f,fix)=[ 24, 2, 21, false ] sC=12
+DATA 13 288 34 253 24 2 21
+  TH=C3 x (C3 : ((C4 x C4) : C2)) (s,r,f)=
+[ 288, 34, 253 ]  TG=C12 x C2 (t,r,f,fix)=[ 24, 2, 21, false ] sC=12
+DATA 13 288 34 253 24 2 21
+  TH=C3 x (SL(2,3) : C4) (s,r,f)=[ 288, 34, 253 ]  TG=C12 x C2 (t,r,f,fix)=
+[ 24, 2, 21, false ] sC=12
+DATA 13 288 34 253 24 2 21
+  TH=C3 x (SL(2,3) : C4) (s,r,f)=[ 288, 34, 253 ]  TG=C12 x C2 (t,r,f,fix)=
+[ 24, 2, 21, false ] sC=12
+p=13 survivors 70  of which rG=0 & sC integer: 30

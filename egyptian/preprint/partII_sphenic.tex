@@ -1,0 +1,236 @@
+% Part II -- Section: one as a sum of sphenic reciprocals
+\section{One as a sum of sphenic reciprocals}
+\label{II:sec:sphenic}
+
+The theorem of Butler, Erd\H{o}s and Graham shows that $1$ is a sum of distinct reciprocals of products of three distinct
+primes. This section asks how short such a representation can be, and answers the question to within about five per cent. A
+\emph{sphenic} number is a product of three distinct primes. Let
+\[
+  \kappa_3=\min\Bigl\{|S|:\ S\text{ a finite set of sphenic numbers},\
+  \sum_{n\in S}\frac1n=1\Bigr\}.
+\]
+By~\cite{II:BEG15}, $\kappa_3<\infty$. Butler, Erd\H{o}s and Graham thought an
+explicit example ``unlikely ever to be found''. Their estimate was more than
+$10^8$ terms. Explicit representations were then found:
+\begin{itemize}
+\item Vantieghem, with $73{,}082$ and then $73{,}035$
+  terms~\cite{II:PP897,II:PP899};
+\item Watanabe~\cite{II:WatanabeRepo}, October 2026, with $4{,}922$ terms. He
+  also proved the lower bound $\kappa_3\ge4{,}402$. This is the harmonic
+  bound: the reciprocals of the $4{,}401$ smallest sphenic numbers sum to less
+  than $1$.
+\end{itemize}
+For products of two primes the corresponding minimum is $47$
+(Watanabe~\cite{II:Watanabe20}; minimality in~\cite{II:WatanabeRepo}).
+
+\begin{theorem}\label{II:thm:sphenic}
+$4{,}544\le\kappa_3\le4{,}799$.
+\end{theorem}
+
+\IIstatus{The upper bound is verified: an explicit set, checked in exact
+rational arithmetic. The lower bound is computer-assisted: the reduction to a
+finite computation is proved below, and the computation is done in exact
+rational arithmetic and re-checked by an independent program. Both bounds
+improve the best public values known to us as of 1~December~2026, which are
+$4{,}402$ and $4{,}922$~\cite{II:WatanabeRepo,II:PP899}.}
+
+\subsection{A local constraint}
+
+\begin{lemma}\label{II:lem:padic}
+Let $S$ be a finite set of squarefree integers with $\sum_{n\in S}1/n=1$. Then
+for every prime $r$
+\[
+  \sum_{n\in S,\ r\mid n}\Bigl(\frac nr\Bigr)^{-1}\equiv0\pmod r .
+\]
+In particular, no prime divides exactly one element of $S$.
+\end{lemma}
+
+\begin{proof}
+The terms with $r\nmid n$ sum to a rational number with denominator prime to
+$r$. Hence
+\[
+  \frac1r\sum_{r\mid n}\frac1{n/r}=1-\sum_{r\nmid n}\frac1n
+\]
+is $r$-integral. Each $n/r$ is prime to $r$, because $n$ is squarefree. So the
+$r$-integral number $\sum_{r\mid n}1/(n/r)$ is $\equiv0\pmod r$. A single term
+$1/(n/r)$ is a unit modulo $r$, which gives the last claim.
+\end{proof}
+
+This is the standard local criterion (compare the star gadgets in
+Section~\ref{II:sec:intro}); it is formalised in Lean, as is the Lagrangian
+step below (Appendix~\ref{app:lean}). It explains why greedy sets are far from optimal. For a prime
+$r\in(X/10,X/6]$, the set of sphenic numbers $\le X$ contains exactly one
+multiple of $r$, namely $6r$. More generally, for $r>\sqrt X$ the multiples of
+$r$ among the sphenic numbers $\le X$ are $abr$ with few choices of $ab$, and
+the congruence of Lemma~\ref{II:lem:padic} has to be repaired at a cost.
+
+\subsection{The upper bound: construction}
+The construction has three parameters: $D=25{,}420$, $B=19$ and
+$\Lambda_0=25{,}547.1$.
+\begin{enumerate}
+\item \emph{Start set.} Take all sphenic $n=abr\le D$ whose largest prime
+  $r$ exceeds $B$.
+\item \emph{Elimination.} Process the primes $r>B$ from the largest down.
+  When $r$ is reached, the residual $\rho=1-\sum_{n\in S}1/n$ has no prime
+  $>r$ in its denominator. Modifying only terms whose largest prime is $r$
+  keeps this true for the larger primes. We make $\rho$ $r$-integral, i.e.\
+  we impose the congruence of Lemma~\ref{II:lem:padic} at $r$, by an exact
+  minimum-cost $0/1$ knapsack over $\mathbb{Z}/r$. There are two kinds of
+  move:
+  \begin{itemize}
+  \item drop a term $abr\le D$, at cost $\Lambda_0/(abr)-1$;
+  \item add a term $abr$ with $D<abr\le40D$, at cost $1-\Lambda_0/(abr)$.
+  \end{itemize}
+  Here $|1-\Lambda_0/n|$ is the marginal price of the move measured in
+  terms: near the boundary a term weighs about $1/\Lambda_0$.
+\item \emph{Finish.} The residual now has only primes $\le19$ in its
+  denominator. It is written as a sum over the $56$ sphenic numbers composed
+  of primes $\le19$ by an exact minimum-cardinality subset-sum search.
+\end{enumerate}
+
+The output consists of $4{,}799$ distinct sphenic numbers. The largest is
+$1{,}012{,}741$, and the largest prime used is $2{,}129$. The program
+\path{sph_verify.py} checks in exact rational arithmetic that every element
+is a product of three distinct primes, that the elements are distinct, and
+that their reciprocals sum to $1$. A scan over $D\in[25000,26800]$ and
+$\Lambda_0/D\in[0.97,1.1]$ found nothing better.
+
+The cost function matters: adding instead the \emph{lightest} pair that fixes
+a congruence pays a whole term for almost no weight, and gives $4{,}986$ terms.
+
+Files (in \path{scripts/restricted/sphenic/}): \path{sph_opt.py}
+(construction; arguments \texttt{25420 19 25547.1}), \path{sph_verify.py},
+\path{one_as_sphenic_dense_4799.txt}.
+
+\subsection{The lower bound}\label{II:ssec:sphLB}
+Let $S$ be feasible, i.e.\ a set of distinct sphenic numbers with
+$\sum_S1/n=1$, and put $k=|S|$. For $\lambda>0$ define the ``value in terms''
+\[
+  w(n)=\frac\lambda n-1 .
+\]
+
+\emph{Lagrangian step.} For every feasible $S$,
+\[
+  \sum_{n\in S}w(n)=\lambda\sum_{n\in S}\frac1n-k=\lambda-k .
+\]
+Let $\mathcal{A}\supseteq\{\text{feasible }S\}$ be any family of finite sets
+of sphenic numbers. Then for every $W\ge\sup_{T\in\mathcal{A}}\sum_Tw$ we get
+$k\ge\lambda-W$. No duality theory is involved, only ``a supremum over a
+superset is at least the value at $S$''. The parameter $\lambda$ only tunes
+the strength of the bound. We take for $\mathcal{A}$ the sets satisfying the
+congruences of Lemma~\ref{II:lem:padic} at the large primes defined next; the
+condition $\sum1/n=1$ itself is dropped.
+
+\begin{lemma}\label{II:lem:sphLB}
+Let $s_0$ be a prime, and let $q_1<q_2<q_3$ be the next three primes. Assume
+$2q_1q_2>\lambda$, and call a prime $r>s_0$ \emph{large}. For a large prime $r$
+let $o_1<o_2$ be the two smallest large primes different from $r$, and put
+\begin{align*}
+  U_r&=\sum_{a<b\le s_0}\max\bigl(0,w(abr)\bigr),\\
+  Z_r&=\max\Bigl\{\sum_{ab\in J}w(abr):\ J\subseteq\{ab:a<b\le s_0\},\
+       \sum_{ab\in J}\frac1{ab}\equiv0\ (\mathrm{mod}\ r)\Bigr\},\\
+  \mathrm{pen}_r&=\min\Bigl(\tfrac12\bigl(1-\tfrac\lambda{2ro_1}\bigr),
+       \tfrac13\bigl(1-\tfrac\lambda{ro_1o_2}\bigr)\Bigr),\\
+  W_{\mathrm{small}}&=\sum_{\substack{a<b<c\le s_0\\ abc<\lambda}}w(abc).
+\end{align*}
+Here $a,b,c$ are primes, and $J=\emptyset$ is allowed, so $Z_r\ge0$. Then
+\[
+  \sup_{T\in\mathcal{A}}\sum_{n\in T}w(n)\le W:=W_{\mathrm{small}}
+  +\sum_{s_0<r<\lambda/6}\max\bigl(Z_r,\ U_r-\mathrm{pen}_r\bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+Let $T\in\mathcal{A}$. Every $n\in T$ is of one of three types:
+\begin{itemize}
+\item[(i)] all three primes $\le s_0$;
+\item[(ii)] exactly one large prime $r$, so $n=abr$ with $a<b\le s_0$;
+\item[(iii)] a \emph{helper}, with at least two large primes.
+\end{itemize}
+A helper satisfies $n\ge2q_1q_2>\lambda$, so $w(n)<0$. Split the value of
+each helper equally among its $m\in\{2,3\}$ large primes. Then
+$\sum_Tw=\sum_{(i)}w+\sum_{r\text{ large}}G_r$, where $G_r$ is the sum of
+$w$ over the type~(ii) terms with prime $r$ plus the shares of the helpers
+containing $r$.
+
+Type~(i) terms contribute at most $W_{\mathrm{small}}$, since terms with
+$n\ge\lambda$ have $w\le0$. Fix a large $r$; there are two cases.
+\begin{itemize}
+\item \emph{No helper contains $r$.} Then the elements of $T$ divisible by
+  $r$ are exactly the type~(ii) terms $abr$. Lemma~\ref{II:lem:padic} at $r$
+  gives $\sum(ab)^{-1}\equiv0\pmod r$, so $G_r\le Z_r$.
+\item \emph{Some helper $h$ contains $r$.} If $m=2$ then $h=c\,r\,o$ with
+  $c\ge2$ and $o\ge o_1$. If $m=3$ then $h=r\,o\,o'$ with $o\ge o_1$ and
+  $o'\ge o_2$. In both cases the share $w(h)/m$ is at most $-\mathrm{pen}_r$.
+  Here $\mathrm{pen}_r>0$, because $2ro_1\ge2q_1q_2>\lambda$ and
+  $ro_1o_2\ge q_1q_2q_3>\lambda$. All other shares are negative, and the
+  type~(ii) terms contribute at most $U_r$. So $G_r\le U_r-\mathrm{pen}_r$.
+\end{itemize}
+Finally, if $6r\ge\lambda$, then every type~(ii) term has $n\ge6r\ge\lambda$,
+so $G_r\le0$; such $r$ may be omitted. Distinctness is used because each
+$abr$ occurs at most once, so $Z_r$ is a $0/1$ knapsack. Terms with
+$w(abr)<0$ are allowed in $Z_r$, since they may be needed to fix a residue.
+\end{proof}
+
+\emph{The computation.} Take $\lambda=24{,}000$. Then $s_0=107$, since
+$2\cdot109\cdot113=24{,}634>\lambda$ while $2\cdot107\cdot109<\lambda$. There
+are $28$ small primes, $378$ pairs $ab$, and $522$ large primes $r$ in
+$(107,4000)$.
+
+For each $r$, all values $w(abr)$ are scaled by the common denominator
+$r\prod_{p\le107}p$, so they become exact integers. $Z_r$ is then computed by
+an exact max-plus dynamic program over $\mathbb{Z}/r$. The quantities $U_r$,
+$\mathrm{pen}_r$, $W_{\mathrm{small}}$ and $W$ are exact rationals. The result
+is
+\[
+  \lambda-W=4543.672174982\ldots
+\]
+an exact rational with a $1186$-digit denominator. Hence $k\ge4{,}544$.
+
+Without the congruences, the same Lagrangian gives only the harmonic bound
+$4{,}402$. Other values of $\lambda$ in $[23600,24200]$ also give $4{,}544$,
+and $\lambda=24{,}400$ gives $4{,}543$. So this method stops at $4{,}544$.
+
+\emph{Certificate and independent check.} The program \path{sph_lb_exact.py}
+writes the certificate file
+\begin{center}\path{sph_lb_exact_cert_24000.txt}\end{center}
+with SHA-256 hash beginning \texttt{c709e894} and ending
+\texttt{aaf766d}. It contains, as exact fractions, the value
+$W_{\mathrm{small}}$ and $522$ rows
+$(r,U_r,Z_r,\mathrm{pen}_r,\text{bound}_r)$.
+
+A separately written checker, \path{sph_lb_exact_check.py}, verifies it.
+The checker is pure Python, with its own sieve and Fermat inverses, a
+``push''-style dynamic program, and no shared code. It checks that:
+\begin{enumerate}
+\item[(a)] $s_0$ is prime and $2q_1q_2>\lambda$;
+\item[(b)] the rows are exactly the primes in $(s_0,\lambda/6)$;
+\item[(c)] every row, and $W_{\mathrm{small}}$, agrees with its own
+  recomputation;
+\item[(d)] $W=W_{\mathrm{small}}+\sum\text{bound}_r$, and
+  $\lceil\lambda-W\rceil=4544$.
+\end{enumerate}
+As a consistency check it also verifies, on the $4{,}799$-term solution, the
+congruences of Lemma~\ref{II:lem:padic} at every prime and the inequality
+$\lambda-k\le W$. All files are in \path{scripts/restricted/sphenic/}.
+
+\begin{remark}\label{II:rem:sphgap}
+Most of the gap between $4{,}544$ and $4{,}799$ comes from the helper penalty.
+In the bound, $\mathrm{pen}_r\approx1/3$ of a term per large prime. In the
+construction, the actual cost of repairing a congruence averages about $0.65$
+terms per prime: about $370$ terms over the roughly $570$ primes in
+$(19,D/6]$. A sharper lower bound would have to show that one helper $bcr$
+cannot repair three congruences at once. That is plausible, since a helper
+must satisfy three residue conditions simultaneously, but we have not proved
+it.
+
+The ingredients of the lower bound, the local constraint and a
+Lagrangian-relaxation knapsack, are standard in spirit. We have not found
+this bound in the literature.
+\end{remark}
+
+The local constraint of Lemma~\ref{II:lem:padic} concerns sums equal to $1$.
+The next section asks instead which \emph{integers} are sums of distinct
+squarefree numbers with $k$ prime factors, where the obstruction is
+arithmetic of a different kind: parity, and the structure of numerical
+semigroups.
