@@ -1,0 +1,74 @@
+%============================================================================
+\section{Computational evidence and scripts}\label{app:comp}
+%============================================================================
+
+All computations used GAP~4.16.1 with the SmallGroups library, Python~3 with exact rational arithmetic, and PARI/gp. The code is in
+\file{scripts/}, grouped by topic; \file{scripts/README.md} lists every claim with its script, output file, command line and runtime.
+``Same class equation'' always means equal sorted lists of class sizes. Statements labelled \emph{verified} in Part~I rest on the
+following runs; the computations of Part~II are described in Sections~\ref{II:sec:sphenic} and~\ref{II:sec:a255305}.
+
+\subsection{Sylow normality (Section~\ref{sec:sylow}; \texttt{scripts/sylow/})}
+The file names in this subsection are given without the common prefix \texttt{dir2\_} that all of them carry in
+\file{scripts/sylow/}.
+\begin{enumerate}[label=(S\arabic*)]
+\item \emph{Orders at most $1000$.} For every $n\le1000$ except $256,512,768$, all groups of order $n$ were bucketed by class equation
+and the vectors of Sylow normality (over all $p\mid n$, via \texttt{IsNormal(G,SylowSubgroup(G,p))}) compared within buckets. No bucket
+contains two groups that differ in the normality of a Sylow subgroup (\file{gap_search.g}, outputs \file{gap_results*.txt}).
+Orders $256$, $512$ are prime powers, and $768=2^8\cdot3$ is covered by Corollary~\ref{cor:paq}.
+\item \emph{Collisions are common.} Among the $13{,}435$ groups of non-prime-power order at most $500$ (excluding $384$), $10{,}780$ share
+their class equation with another group. In this range no bucket mixes $p$-nilpotent and non-$p$-nilpotent groups, or abelian and
+non-abelian Sylow $p$-subgroups; cyclicity of Sylow subgroups and the exponent do vary (\file{gap_compare.g}).
+\item \emph{Orders $1001$--$10000$} present in the installed library ($11{,}162$ groups, mostly of cube-free order): no mixed bucket
+(\file{p2b_big.g}).
+\item \emph{Direct products.} Encoding a class equation as $M_G=\sum_{\text{classes}}\prod_qx_q^{v_q(|x^G|)}$, one has $M_{A\times B}=M_AM_B$;
+over the $2{,}652$ distinct class equations of order at most $500$ (excluding $256,384,448,480$) there are $559{,}132$ products with two
+essentially different factorizations, none mixed (\file{p2b_products.py}).
+\item \emph{Checks of the theorems.} Proposition~\ref{prop:qcomp}: $115{,}774$ cases; Lemma~\ref{lem:F}: $251{,}994$ pairs
+(\file{qcomp.g}). Corollary~\ref{cor:prime}: all $10{,}282$ cases with $|G|_p=p$, $|G|\le500$ (\file{orderp.g}).
+Corollary~\ref{cor:cyclic}: $4{,}039$ cases with cyclic $|P|\ge p^2$; Theorem~\ref{thm:Q}: all $3{,}155$ cases with $4\,\|\,|G|\le1000$
+(\file{p2b_cyc.g}). Theorem~\ref{thm:mainS} with $|P|=p^2$, $p\mid|Z(G)|$: $4{,}433$ cases (\file{char_Zcheck.g}).
+Proposition~\ref{prop:S} and the $3{,}915$ pairs with $S_p$ a subgroup and $P$ non-normal non-abelian (\file{char_Ssub.g}).
+\item \emph{Order $192$} (Example~\ref{ex:192}): \file{order192.g}. \emph{Sylow subgroups of order $p^2$}: all $18{,}334$ cases with
+$|G|_p=p^2$ and non-prime-power order at most $1000$ satisfy the criterion ``$N_p\mid|G|$, $v_p(N_p)=2$, $D_1\in\Z$'' exactly
+(\file{p2.g}, \file{p2data.py}); about $1.6$ million configurations $A\rtimes(C_p^2\rtimes W)$ in the remaining case were searched
+without a counterexample (\file{char_modexp*.g}, \file{char_famsearch.py}); the $K\rtimes E$ example after Lemma~\ref{lem:reg}
+and Example~\ref{ex:362700} come from the \file{p2b_*} searches listed in \file{scripts/README.md}; the surviving pairs of
+Theorem~\ref{thm:PS} from \file{p2c_pairs.g}.
+\end{enumerate}
+
+\subsection{Tame Galois groups (Section~\ref{sec:tame}; \texttt{scripts/tame/})}
+Proposition~\ref{prop:formula} was compared with GAP for all $503$ groups $\Gamma(e,f,h)$ with $p\in\{2,3,5,7\}$, $e<40$, $|\Gamma|\le600$ and
+every admissible $h$ (\file{tame_formula.py}, \file{gap_check.g}). Injectivity of $g\mapsto\CE$ for fixed $(e,d)$ was checked over
+$10{,}680{,}644$ admissible $(e,d,g)$ with $ed\le10^6$ (\file{converse4.py}, \file{converse5.py}); ``$\CE$ determines $H$'' over $4{,}180{,}963$
+tuples with $edm\le10^5$ (\file{ed_check.py}); the canonical form over $141{,}560$ classes with $edm\le2\cdot10^4$ (\file{ed_canon.py}); the
+ratio-based reconstruction of \S\ref{sec:recon} over all $183{,}145$ distinct $(e,m,g)$ with $edm\le8000$ (\file{recH.py}); and
+Proposition~\ref{prop:goursat} for all odd $e<4000$ (\file{goursat.py}). Example~\ref{ex:273}: \file{c91.g}.
+
+\subsection{Compact groups (Section~\ref{sec:compact}; \texttt{scripts/infinite/})}
+\begin{itemize}
+\item Theorem~\ref{thm:cryst}: for all $17$ wallpaper and $230$ space groups (\file{cryst_data.py}, built from hand-coded generators and the
+spglib Hall database), the class equations of $\Gamma/m\Z^n$ were computed by brute force ($m\le24$ in dimension $2$, $m\le12$ in dimension
+$3$ and $m\le24$ for eight test groups) and by a fast coset-wise method ($m\le24$), and compared with the predicted atoms
+(\file{cryst_verify.py}). The atoms agree exactly once $E\mid m$, the first such $m$ is always $E$, and the null mass at $m=24$ equals the
+deficit. An independent GAP computation agrees in $90$ of $90$ cases (\file{cryst_gap_check.py}). The full table is
+\file{cryst_table.md}; the cyclotomic examples are \file{cryst_cyclotomic.py}.
+\item Theorem~\ref{thm:W}: three Heisenberg-type pro-$3$ examples (with $\det(1-\Ad x)$ of absolute value $1/27$, $1/3$, $1/3$), brute force
+in $G/G_k$ for $k=1,2$ (\file{padic_weyl_check.py}); for example $H_3(\Z_3[\omega])\rtimes\langle s\rangle$ has deficit $1/3$.
+\item Rosendal's example and $\Z/p^k\rtimes C_{p-1}$: \file{deficit_check.py}. Wreath products (Remark~\ref{rem:products}):
+\file{appr_wreath.py}. Tambara--Yamagami codegrees (Proposition~\ref{prop:TY}): \file{appr_fusion.py}.
+\end{itemize}
+
+\subsection{Discrete groups and the double (Sections~\ref{sec:discrete}--\ref{sec:beyond}; \texttt{scripts/modular/})}
+\begin{itemize}
+\item Theorem~\ref{thm:brown}: $\Gamma_0(N)$ ($N\le1000$), $\Gamma_1(N)$ ($N\le500$), $\Gamma(N)$ ($N\le48$), with $b_1$ cross-checked in GAP for
+$272$ groups (\file{brown_congruence.py}, \file{brown_gap_check.g}); about $29{,}000$ subgroups of triangle and Hecke groups
+(\file{brown_fuchsian.g}); $\SL_2(\Z[1/p])$, $p\le1000$ (\file{brown_sl2zp.py}); Bianchi groups (\file{brown_bianchi.py}); $\SL_3(\Z)$
+(\file{brown_sl3.py}). Kronecker--Hurwitz: \file{ell_hurwitz_check.py}; means of $\eps_2,\eps_3$: \file{ell_means.py}.
+\item Virtually free groups: \file{vf_lib.g} (class graph and Brown data of a graph of finite groups), \file{vf_psl2z.g},
+\file{vf_frobenius.g}, \file{vf_landau.g} (Theorem~\ref{thm:landau} for $p=5,7,11,13$), and the amalgam and HNN enumerations
+\file{vf_amalgams.g}, \file{vf_hnn.g} with \file{vf_analyze.py}.
+\item Drinfeld double: the arrays $A(G)$ for all $6{,}065$ groups of order at most $200$ (\file{sm_array.g}, \file{sm_analyze.py}); Naidu pairs
+and modular data (\file{sm_dual.g}, \file{sm_smat.g}, \file{sm_modiso.py}); the rank counterexample of Proposition~\ref{prop:rank}
+(\file{rank/rkv.g}, with an independent element-wise count in \file{rank/ex.g}) and the scan by order (\file{rank/rk.g}), which covered all
+orders up to $255$ (orders up to $200$, $243$ and part of $729$ in \file{sm_array.g}), with no split below $256$.
+\end{itemize}

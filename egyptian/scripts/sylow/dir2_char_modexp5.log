@@ -1,0 +1,83 @@
+Syntax warning: Unbound global variable in dir2_char_modexp.g:15
+  cinfo:=List(cls,c->[Size(c),Filtered([1..Length(lines)],i->IsSubset(Centrali\
+zer(M,Representative(c)),lines[i])),
+                                                  ^^^^^
+Syntax warning: Unbound global variable in dir2_char_modexp.g:15
+  cinfo:=List(cls,c->[Size(c),Filtered([1..Length(lines)],i->IsSubset(Centrali\
+zer(M,Representative(c)),lines[i])),
+                                                                              \
+    ^
+Syntax warning: Unbound global variable in dir2_char_modexp.g:15
+  cinfo:=List(cls,c->[Size(c),Filtered([1..Length(lines)],i->IsSubset(Centrali\
+zer(M,Representative(c)),lines[i])),
+                                                                              \
+                         ^^^^^
+Syntax warning: Unbound global variable in dir2_char_modexp.g:16
+                      IsSubset(Centralizer(M,Representative(c)),P)]);
+                                           ^
+Syntax warning: Unbound global variable in dir2_char_modexp.g:16
+                      IsSubset(Centralizer(M,Representative(c)),P)]);
+                                                                ^
+Syntax warning: Unbound global variable in dir2_char_modexp.g:18
+  for q in Filtered(Primes,q->q<=QMAX and (p*Size(W)) mod q<>0) do
+                                                  ^
+Syntax warning: Unbound global variable in dir2_char_modexp.g:23
+      fixdim:=function(H) local mats; mats:=List(GeneratorsOfGroup(H),h->Image\
+(rho,h)-One(Image(rho,h)));
+                                                                              \
+ ^^^
+Syntax warning: Unbound global variable in dir2_char_modexp.g:23
+      fixdim:=function(H) local mats; mats:=List(GeneratorsOfGroup(H),h->Image\
+(rho,h)-One(Image(rho,h)));
+                                                                              \
+                  ^^^
+Syntax warning: Unbound global variable in dir2_char_modexp.g:27
+      dd:=List(cls,c->[fixdim(Group(Representative(c))),
+                       ^^^^^^
+Syntax warning: Unbound global variable in dir2_char_modexp.g:28
+           List(lines,L->fixdim(ClosureGroup(L,Representative(c)))), fixdim(Cl\
+osureGroup(P,Representative(c)))]);
+                ^^^^^
+Syntax warning: Unbound global variable in dir2_char_modexp.g:28
+           List(lines,L->fixdim(ClosureGroup(L,Representative(c)))), fixdim(Cl\
+osureGroup(P,Representative(c)))]);
+                         ^^^^^^
+Syntax warning: Unbound global variable in dir2_char_modexp.g:28
+           List(lines,L->fixdim(ClosureGroup(L,Representative(c)))), fixdim(Cl\
+osureGroup(P,Representative(c)))]);
+                                                                     ^^^^^^
+Syntax warning: Unbound global variable in dir2_char_modexp.g:28
+           List(lines,L->fixdim(ClosureGroup(L,Representative(c)))), fixdim(Cl\
+osureGroup(P,Representative(c)))]);
+                                                                              \
+           ^
+1 1 112
+2 2 90
+3 2 84
+4 3 40
+5 4 66
+6 4 52
+7 4 94
+8 4 96
+9 4 64
+10 6 40
+11 6 40
+12 8 48
+13 8 53
+14 8 86
+15 8 66
+16 8 112
+17 12 43
+18 12 69
+19 12 48
+20 16 88
+21 16 72
+22 16 142
+23 24 46
+24 24 70
+25 24 119
+26 24 79
+27 32 100
+28 48 77
+29 48 102
+30 96 88

@@ -1,0 +1,1 @@
+done 2..1000 cyclic cases 4039 failures 0; |P|=4 cases 3155 failures 0 skipped orders [ 384, 576, 640, 864, 896, 960 ]

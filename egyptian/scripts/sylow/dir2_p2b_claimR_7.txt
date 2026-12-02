@@ -1,0 +1,2 @@
+464 50 Esub-classes 1
+done p=7 NMAX=600 actions checked 1 failures 0

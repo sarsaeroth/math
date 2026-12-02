@@ -1,0 +1,7 @@
+certified after 813 items (x_n=1152646495): last zero 4865343766, next item 1153293141
+stop: next item 4865488485 > last zero 4865343766
+L=10000000000 items=45718 b=4865343766 certified=yes cert_n=813 cert_g=4865343766
+
+real	29m53.858s
+user	17m1.919s
+sys	0m23.358s

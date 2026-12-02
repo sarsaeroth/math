@@ -1,0 +1,247 @@
+2 1 p1 |H|= 1 atoms:  sigma= 0 E= 1 stab@ 1 brute ok maxnull(m=24)=1/576
+2 2 p2 |H|= 2 atoms: 8^4 sigma= 1/2 E= 2 stab@ 2 brute ok maxnull(m=24)=1/576
+2 3 pm |H|= 2 atoms:  sigma= 0 E= 1 stab@ 1 brute ok maxnull(m=24)=1/96
+2 4 pg |H|= 2 atoms:  sigma= 0 E= 1 stab@ 1 brute ok maxnull(m=24)=1/96
+2 5 cm |H|= 2 atoms:  sigma= 0 E= 1 stab@ 1 brute ok maxnull(m=24)=1/48
+2 6 pmm |H|= 4 atoms: 16^4 sigma= 1/4 E= 2 stab@ 2 brute ok maxnull(m=24)=1/96
+2 7 pmg |H|= 4 atoms: 8^2 sigma= 1/4 E= 2 stab@ 2 brute ok maxnull(m=24)=1/96
+2 8 pgg |H|= 4 atoms: 8^2 sigma= 1/4 E= 2 stab@ 2 brute ok maxnull(m=24)=1/96
+2 9 cmm |H|= 4 atoms: 8 16^2 sigma= 1/4 E= 2 stab@ 2 brute ok maxnull(m=24)=1/48
+2 10 p4 |H|= 4 atoms: 8^5 16^2 sigma= 3/4 E= 2 stab@ 2 brute ok maxnull(m=24)=1/576
+2 11 p4m |H|= 8 atoms: 8^2 16 32^2 sigma= 3/8 E= 2 stab@ 2 brute ok maxnull(m=24)=1/48
+2 12 p4g |H|= 8 atoms: 8^2 16^2 sigma= 3/8 E= 2 stab@ 2 brute ok maxnull(m=24)=1/48
+2 13 p3 |H|= 3 atoms: 9^6 sigma= 2/3 E= 3 stab@ 3 brute ok maxnull(m=24)=1/576
+2 14 p3m1 |H|= 6 atoms: 9^3 sigma= 1/3 E= 3 stab@ 3 brute ok maxnull(m=24)=1/48
+2 15 p31m |H|= 6 atoms: 9^3 sigma= 1/3 E= 3 stab@ 3 brute ok maxnull(m=24)=1/48
+2 16 p6 |H|= 6 atoms: 6^2 8 9^2 18^2 24 sigma= 5/6 E= 6 stab@ 6 brute ok maxnull(m=24)=1/576
+2 17 p6m |H|= 12 atoms: 6 9 16 18 48 sigma= 5/12 E= 6 stab@ 6 brute ok maxnull(m=24)=1/48
+3 1 P1 |H|= 1 atoms:  sigma= 0 E= 1 stab@ 1 brute ok maxnull(m=24)=1/13824
+3 2 P-1 |H|= 2 atoms: 16^8 sigma= 1/2 E= 2 stab@ 2 brute ok maxnull(m=24)=1/13824
+3 3 P2 |H|= 2 atoms:  sigma= 0 E= 1 stab@ 1 brute ok maxnull(m=24)=1/192
+3 4 P2_1 |H|= 2 atoms:  sigma= 0 E= 1 stab@ 1 brute ok maxnull(m=24)=1/192
+3 5 C2 |H|= 2 atoms:  sigma= 0 E= 1 stab@ 1 brute ok maxnull(m=24)=1/96
+3 6 Pm |H|= 2 atoms:  sigma= 0 E= 1 stab@ 1 brute ok maxnull(m=24)=1/2304
+3 7 Pc |H|= 2 atoms:  sigma= 0 E= 1 stab@ 1 brute ok maxnull(m=24)=1/2304
+3 8 Cm |H|= 2 atoms:  sigma= 0 E= 1 stab@ 1 brute ok maxnull(m=24)=1/1152
+3 9 Cc |H|= 2 atoms:  sigma= 0 E= 1 stab@ 1 brute ok maxnull(m=24)=1/1152
+3 10 P2/m |H|= 4 atoms: 32^8 sigma= 1/4 E= 2 stab@ 2 brute ok maxnull(m=24)=1/192
+3 11 P2_1/m |H|= 4 atoms: 16^4 sigma= 1/4 E= 2 stab@ 2 brute ok maxnull(m=24)=1/192
+3 12 C2/m |H|= 4 atoms: 16^2 32^4 sigma= 1/4 E= 2 stab@ 2 brute ok maxnull(m=24)=1/96
+3 13 P2/c |H|= 4 atoms: 16^4 sigma= 1/4 E= 2 stab@ 2 brute ok maxnull(m=24)=1/192
+3 14 P2_1/c |H|= 4 atoms: 16^4 sigma= 1/4 E= 2 stab@ 2 brute ok maxnull(m=24)=1/192
+3 15 C2/c |H|= 4 atoms: 16^4 sigma= 1/4 E= 2 stab@ 2 brute ok maxnull(m=24)=1/96
+3 16 P222 |H|= 4 atoms:  sigma= 0 E= 1 stab@ 1 brute ok maxnull(m=24)=1/192
+3 17 P222_1 |H|= 4 atoms:  sigma= 0 E= 1 stab@ 1 brute ok maxnull(m=24)=1/192
+3 18 P2_12_12 |H|= 4 atoms:  sigma= 0 E= 1 stab@ 1 brute ok maxnull(m=24)=1/192
+3 19 P2_12_12_1 |H|= 4 atoms:  sigma= 0 E= 1 stab@ 1 brute ok maxnull(m=24)=1/192
+3 20 C222_1 |H|= 4 atoms:  sigma= 0 E= 1 stab@ 1 brute ok maxnull(m=24)=1/96
+3 21 C222 |H|= 4 atoms:  sigma= 0 E= 1 stab@ 1 brute ok maxnull(m=24)=1/96
+3 22 F222 |H|= 4 atoms:  sigma= 0 E= 1 stab@ 1 brute ok maxnull(m=24)=1/96
+3 23 I222 |H|= 4 atoms:  sigma= 0 E= 1 stab@ 1 brute ok maxnull(m=24)=1/96
+3 24 I2_12_12_1 |H|= 4 atoms:  sigma= 0 E= 1 stab@ 1 brute ok maxnull(m=24)=1/96
+3 25 Pmm2 |H|= 4 atoms:  sigma= 0 E= 1 stab@ 1 brute ok maxnull(m=24)=1/384
+3 26 Pmc2_1 |H|= 4 atoms:  sigma= 0 E= 1 stab@ 1 brute ok maxnull(m=24)=1/384
+3 27 Pcc2 |H|= 4 atoms:  sigma= 0 E= 1 stab@ 1 brute ok maxnull(m=24)=1/384
+3 28 Pma2 |H|= 4 atoms:  sigma= 0 E= 1 stab@ 1 brute ok maxnull(m=24)=1/192
+3 29 Pca2_1 |H|= 4 atoms:  sigma= 0 E= 1 stab@ 1 brute ok maxnull(m=24)=1/192
+3 30 Pnc2 |H|= 4 atoms:  sigma= 0 E= 1 stab@ 1 brute ok maxnull(m=24)=1/192
+3 31 Pmn2_1 |H|= 4 atoms:  sigma= 0 E= 1 stab@ 1 brute ok maxnull(m=24)=1/192
+3 32 Pba2 |H|= 4 atoms:  sigma= 0 E= 1 stab@ 1 brute ok maxnull(m=24)=1/192
+3 33 Pna2_1 |H|= 4 atoms:  sigma= 0 E= 1 stab@ 1 brute ok maxnull(m=24)=1/192
+3 34 Pnn2 |H|= 4 atoms:  sigma= 0 E= 1 stab@ 1 brute ok maxnull(m=24)=1/192
+3 35 Cmm2 |H|= 4 atoms:  sigma= 0 E= 1 stab@ 1 brute ok maxnull(m=24)=1/192
+3 36 Cmc2_1 |H|= 4 atoms:  sigma= 0 E= 1 stab@ 1 brute ok maxnull(m=24)=1/192
+3 37 Ccc2 |H|= 4 atoms:  sigma= 0 E= 1 stab@ 1 brute ok maxnull(m=24)=1/192
+3 38 Amm2 |H|= 4 atoms:  sigma= 0 E= 1 stab@ 1 brute ok maxnull(m=24)=1/192
+3 39 Aem2 |H|= 4 atoms:  sigma= 0 E= 1 stab@ 1 brute ok maxnull(m=24)=1/192
+3 40 Ama2 |H|= 4 atoms:  sigma= 0 E= 1 stab@ 1 brute ok maxnull(m=24)=1/96
+3 41 Aea2 |H|= 4 atoms:  sigma= 0 E= 1 stab@ 1 brute ok maxnull(m=24)=1/96
+3 42 Fmm2 |H|= 4 atoms:  sigma= 0 E= 1 stab@ 1 brute ok maxnull(m=24)=1/192
+3 43 Fdd2 |H|= 4 atoms:  sigma= 0 E= 1 stab@ 1 brute ok maxnull(m=24)=1/96
+3 44 Imm2 |H|= 4 atoms:  sigma= 0 E= 1 stab@ 1 brute ok maxnull(m=24)=1/96
+3 45 Iba2 |H|= 4 atoms:  sigma= 0 E= 1 stab@ 1 brute ok maxnull(m=24)=1/96
+3 46 Ima2 |H|= 4 atoms:  sigma= 0 E= 1 stab@ 1 brute ok maxnull(m=24)=1/96
+3 47 Pmmm |H|= 8 atoms: 64^8 sigma= 1/8 E= 2 stab@ 2 brute ok maxnull(m=24)=1/384
+3 48 Pnnn |H|= 8 atoms: 16^2 sigma= 1/8 E= 2 stab@ 2 brute ok maxnull(m=24)=1/192
+3 49 Pccm |H|= 8 atoms: 32^4 sigma= 1/8 E= 2 stab@ 2 brute ok maxnull(m=24)=1/192
+3 50 Pban |H|= 8 atoms: 16^2 sigma= 1/8 E= 2 stab@ 2 brute ok maxnull(m=24)=1/192
+3 51 Pmma |H|= 8 atoms: 32^4 sigma= 1/8 E= 2 stab@ 2 brute ok maxnull(m=24)=1/192
+3 52 Pnna |H|= 8 atoms: 16^2 sigma= 1/8 E= 2 stab@ 2 brute ok maxnull(m=24)=1/192
+3 53 Pmna |H|= 8 atoms: 32^4 sigma= 1/8 E= 2 stab@ 2 brute ok maxnull(m=24)=1/192
+3 54 Pcca |H|= 8 atoms: 16^2 sigma= 1/8 E= 2 stab@ 2 brute ok maxnull(m=24)=1/192
+3 55 Pbam |H|= 8 atoms: 32^4 sigma= 1/8 E= 2 stab@ 2 brute ok maxnull(m=24)=1/192
+3 56 Pccn |H|= 8 atoms: 16^2 sigma= 1/8 E= 2 stab@ 2 brute ok maxnull(m=24)=1/192
+3 57 Pbcm |H|= 8 atoms: 16^2 sigma= 1/8 E= 2 stab@ 2 brute ok maxnull(m=24)=1/192
+3 58 Pnnm |H|= 8 atoms: 32^4 sigma= 1/8 E= 2 stab@ 2 brute ok maxnull(m=24)=1/192
+3 59 Pmmn |H|= 8 atoms: 16^2 sigma= 1/8 E= 2 stab@ 2 brute ok maxnull(m=24)=1/192
+3 60 Pbcn |H|= 8 atoms: 16^2 sigma= 1/8 E= 2 stab@ 2 brute ok maxnull(m=24)=1/192
+3 61 Pbca |H|= 8 atoms: 16^2 sigma= 1/8 E= 2 stab@ 2 brute ok maxnull(m=24)=1/192
+3 62 Pnma |H|= 8 atoms: 16^2 sigma= 1/8 E= 2 stab@ 2 brute ok maxnull(m=24)=1/192
+3 63 Cmcm |H|= 8 atoms: 16 32^2 sigma= 1/8 E= 2 stab@ 2 brute ok maxnull(m=24)=1/96
+3 64 Cmce |H|= 8 atoms: 16 32^2 sigma= 1/8 E= 2 stab@ 2 brute ok maxnull(m=24)=1/96
+3 65 Cmmm |H|= 8 atoms: 32^2 64^4 sigma= 1/8 E= 2 stab@ 2 brute ok maxnull(m=24)=1/192
+3 66 Cccm |H|= 8 atoms: 32^4 sigma= 1/8 E= 2 stab@ 2 brute ok maxnull(m=24)=1/96
+3 67 Cmme |H|= 8 atoms: 32^4 sigma= 1/8 E= 2 stab@ 2 brute ok maxnull(m=24)=1/192
+3 68 Ccce |H|= 8 atoms: 16^2 sigma= 1/8 E= 2 stab@ 2 brute ok maxnull(m=24)=1/96
+3 69 Fmmm |H|= 8 atoms: 32^3 64^2 sigma= 1/8 E= 2 stab@ 2 brute ok maxnull(m=24)=1/192
+3 70 Fddd |H|= 8 atoms: 16^2 sigma= 1/8 E= 2 stab@ 2 brute ok maxnull(m=24)=1/96
+3 71 Immm |H|= 8 atoms: 16 64^4 sigma= 1/8 E= 2 stab@ 2 brute ok maxnull(m=24)=1/96
+3 72 Ibam |H|= 8 atoms: 16 32^2 sigma= 1/8 E= 2 stab@ 2 brute ok maxnull(m=24)=1/96
+3 73 Ibca |H|= 8 atoms: 16^2 sigma= 1/8 E= 2 stab@ 2 brute ok maxnull(m=24)=1/96
+3 74 Imma |H|= 8 atoms: 32^4 sigma= 1/8 E= 2 stab@ 2 brute ok maxnull(m=24)=1/96
+3 75 P4 |H|= 4 atoms:  sigma= 0 E= 1 stab@ 1 brute ok maxnull(m=24)=1/192
+3 76 P4_1 |H|= 4 atoms:  sigma= 0 E= 1 stab@ 1 brute ok maxnull(m=24)=1/192
+3 77 P4_2 |H|= 4 atoms:  sigma= 0 E= 1 stab@ 1 brute ok maxnull(m=24)=1/192
+3 78 P4_3 |H|= 4 atoms:  sigma= 0 E= 1 stab@ 1 brute ok maxnull(m=24)=1/192
+3 79 I4 |H|= 4 atoms:  sigma= 0 E= 1 stab@ 1 brute ok maxnull(m=24)=1/96
+3 80 I4_1 |H|= 4 atoms:  sigma= 0 E= 1 stab@ 1 brute ok maxnull(m=24)=1/96
+3 81 P-4 |H|= 4 atoms: 16^8 sigma= 1/2 E= 2 stab@ 2 brute ok maxnull(m=24)=1/192
+3 82 I-4 |H|= 4 atoms: 16^8 sigma= 1/2 E= 4 stab@ 4 brute ok maxnull(m=24)=1/96
+3 83 P4/m |H|= 8 atoms: 32^10 64^4 sigma= 3/8 E= 2 stab@ 2 brute ok maxnull(m=24)=1/192
+3 84 P4_2/m |H|= 8 atoms: 16^4 32^4 sigma= 3/8 E= 2 stab@ 2 brute ok maxnull(m=24)=1/192
+3 85 P4/n |H|= 8 atoms: 16^6 sigma= 3/8 E= 2 stab@ 2 brute ok maxnull(m=24)=1/192
+3 86 P4_2/n |H|= 8 atoms: 16^6 sigma= 3/8 E= 2 stab@ 2 brute ok maxnull(m=24)=1/192
+3 87 I4/m |H|= 8 atoms: 16^3 32^5 64^2 sigma= 3/8 E= 4 stab@ 4 brute ok maxnull(m=24)=1/96
+3 88 I4_1/a |H|= 8 atoms: 16^6 sigma= 3/8 E= 4 stab@ 4 brute ok maxnull(m=24)=1/96
+3 89 P422 |H|= 8 atoms:  sigma= 0 E= 1 stab@ 1 brute ok maxnull(m=24)=1/96
+3 90 P42_12 |H|= 8 atoms:  sigma= 0 E= 1 stab@ 1 brute ok maxnull(m=24)=1/96
+3 91 P4_122 |H|= 8 atoms:  sigma= 0 E= 1 stab@ 1 brute ok maxnull(m=24)=1/96
+3 92 P4_12_12 |H|= 8 atoms:  sigma= 0 E= 1 stab@ 1 brute ok maxnull(m=24)=1/96
+3 93 P4_222 |H|= 8 atoms:  sigma= 0 E= 1 stab@ 1 brute ok maxnull(m=24)=1/96
+3 94 P4_22_12 |H|= 8 atoms:  sigma= 0 E= 1 stab@ 1 brute ok maxnull(m=24)=1/96
+3 95 P4_322 |H|= 8 atoms:  sigma= 0 E= 1 stab@ 1 brute ok maxnull(m=24)=1/96
+3 96 P4_32_12 |H|= 8 atoms:  sigma= 0 E= 1 stab@ 1 brute ok maxnull(m=24)=1/96
+3 97 I422 |H|= 8 atoms:  sigma= 0 E= 1 stab@ 1 brute ok maxnull(m=24)=1/96
+3 98 I4_122 |H|= 8 atoms:  sigma= 0 E= 1 stab@ 1 brute ok maxnull(m=24)=1/96
+3 99 P4mm |H|= 8 atoms:  sigma= 0 E= 1 stab@ 1 brute ok maxnull(m=24)=1/192
+3 100 P4bm |H|= 8 atoms:  sigma= 0 E= 1 stab@ 1 brute ok maxnull(m=24)=1/192
+3 101 P4_2cm |H|= 8 atoms:  sigma= 0 E= 1 stab@ 1 brute ok maxnull(m=24)=1/192
+3 102 P4_2nm |H|= 8 atoms:  sigma= 0 E= 1 stab@ 1 brute ok maxnull(m=24)=1/192
+3 103 P4cc |H|= 8 atoms:  sigma= 0 E= 1 stab@ 1 brute ok maxnull(m=24)=1/192
+3 104 P4nc |H|= 8 atoms:  sigma= 0 E= 1 stab@ 1 brute ok maxnull(m=24)=1/192
+3 105 P4_2mc |H|= 8 atoms:  sigma= 0 E= 1 stab@ 1 brute ok maxnull(m=24)=1/192
+3 106 P4_2bc |H|= 8 atoms:  sigma= 0 E= 1 stab@ 1 brute ok maxnull(m=24)=1/192
+3 107 I4mm |H|= 8 atoms:  sigma= 0 E= 1 stab@ 1 brute ok maxnull(m=24)=1/96
+3 108 I4cm |H|= 8 atoms:  sigma= 0 E= 1 stab@ 1 brute ok maxnull(m=24)=1/96
+3 109 I4_1md |H|= 8 atoms:  sigma= 0 E= 1 stab@ 1 brute ok maxnull(m=24)=1/96
+3 110 I4_1cd |H|= 8 atoms:  sigma= 0 E= 1 stab@ 1 brute ok maxnull(m=24)=1/96
+3 111 P-42m |H|= 8 atoms: 16^4 sigma= 1/4 E= 2 stab@ 2 brute ok maxnull(m=24)=1/192
+3 112 P-42c |H|= 8 atoms: 16^4 sigma= 1/4 E= 2 stab@ 2 brute ok maxnull(m=24)=1/192
+3 113 P-42_1m |H|= 8 atoms: 16^4 sigma= 1/4 E= 2 stab@ 2 brute ok maxnull(m=24)=1/192
+3 114 P-42_1c |H|= 8 atoms: 16^4 sigma= 1/4 E= 2 stab@ 2 brute ok maxnull(m=24)=1/192
+3 115 P-4m2 |H|= 8 atoms: 16^4 sigma= 1/4 E= 2 stab@ 2 brute ok maxnull(m=24)=1/96
+3 116 P-4c2 |H|= 8 atoms: 16^4 sigma= 1/4 E= 2 stab@ 2 brute ok maxnull(m=24)=1/96
+3 117 P-4b2 |H|= 8 atoms: 16^4 sigma= 1/4 E= 2 stab@ 2 brute ok maxnull(m=24)=1/96
+3 118 P-4n2 |H|= 8 atoms: 16^4 sigma= 1/4 E= 2 stab@ 2 brute ok maxnull(m=24)=1/96
+3 119 I-4m2 |H|= 8 atoms: 16^4 sigma= 1/4 E= 4 stab@ 4 brute ok maxnull(m=24)=1/96
+3 120 I-4c2 |H|= 8 atoms: 16^4 sigma= 1/4 E= 4 stab@ 4 brute ok maxnull(m=24)=1/96
+3 121 I-42m |H|= 8 atoms: 16^4 sigma= 1/4 E= 4 stab@ 4 brute ok maxnull(m=24)=1/96
+3 122 I-42d |H|= 8 atoms: 16^4 sigma= 1/4 E= 4 stab@ 4 brute ok maxnull(m=24)=1/96
+3 123 P4/mmm |H|= 16 atoms: 32^4 64^2 128^4 sigma= 3/16 E= 2 stab@ 2 brute ok maxnull(m=24)=1/192
+3 124 P4/mcc |H|= 16 atoms: 32^5 64^2 sigma= 3/16 E= 2 stab@ 2 brute ok maxnull(m=24)=1/96
+3 125 P4/nbm |H|= 16 atoms: 16^2 32^2 sigma= 3/16 E= 2 stab@ 2 brute ok maxnull(m=24)=1/192
+3 126 P4/nnc |H|= 16 atoms: 16^3 sigma= 3/16 E= 2 stab@ 2 brute ok maxnull(m=24)=1/96
+3 127 P4/mbm |H|= 16 atoms: 32^4 64^4 sigma= 3/16 E= 2 stab@ 2 brute ok maxnull(m=24)=1/192
+3 128 P4/mnc |H|= 16 atoms: 32^5 64^2 sigma= 3/16 E= 2 stab@ 2 brute ok maxnull(m=24)=1/96
+3 129 P4/nmm |H|= 16 atoms: 16^2 32^2 sigma= 3/16 E= 2 stab@ 2 brute ok maxnull(m=24)=1/192
+3 130 P4/ncc |H|= 16 atoms: 16^3 sigma= 3/16 E= 2 stab@ 2 brute ok maxnull(m=24)=1/96
+3 131 P4_2/mmc |H|= 16 atoms: 16^2 64^4 sigma= 3/16 E= 2 stab@ 2 brute ok maxnull(m=24)=1/96
+3 132 P4_2/mcm |H|= 16 atoms: 16^2 32 64^2 sigma= 3/16 E= 2 stab@ 2 brute ok maxnull(m=24)=1/192
+3 133 P4_2/nbc |H|= 16 atoms: 16^3 sigma= 3/16 E= 2 stab@ 2 brute ok maxnull(m=24)=1/96
+3 134 P4_2/nnm |H|= 16 atoms: 16^2 32^2 sigma= 3/16 E= 2 stab@ 2 brute ok maxnull(m=24)=1/192
+3 135 P4_2/mbc |H|= 16 atoms: 16^2 32^2 sigma= 3/16 E= 2 stab@ 2 brute ok maxnull(m=24)=1/96
+3 136 P4_2/mnm |H|= 16 atoms: 16^2 32 64^2 sigma= 3/16 E= 2 stab@ 2 brute ok maxnull(m=24)=1/192
+3 137 P4_2/nmc |H|= 16 atoms: 16^3 sigma= 3/16 E= 2 stab@ 2 brute ok maxnull(m=24)=1/96
+3 138 P4_2/ncm |H|= 16 atoms: 16^2 32^2 sigma= 3/16 E= 2 stab@ 2 brute ok maxnull(m=24)=1/192
+3 139 I4/mmm |H|= 16 atoms: 16 32^3 64 128^2 sigma= 3/16 E= 4 stab@ 4 brute ok maxnull(m=24)=1/96
+3 140 I4/mcm |H|= 16 atoms: 16 32^3 64^2 sigma= 3/16 E= 4 stab@ 4 brute ok maxnull(m=24)=1/96
+3 141 I4_1/amd |H|= 16 atoms: 16^2 32^2 sigma= 3/16 E= 4 stab@ 4 brute ok maxnull(m=24)=1/96
+3 142 I4_1/acd |H|= 16 atoms: 16^3 sigma= 3/16 E= 4 stab@ 4 brute ok maxnull(m=24)=1/96
+3 143 P3 |H|= 3 atoms:  sigma= 0 E= 1 stab@ 1 brute ok maxnull(m=24)=1/216
+3 144 P3_1 |H|= 3 atoms:  sigma= 0 E= 1 stab@ 1 brute ok maxnull(m=24)=1/216
+3 145 P3_2 |H|= 3 atoms:  sigma= 0 E= 1 stab@ 1 brute ok maxnull(m=24)=1/216
+3 146 R3 |H|= 3 atoms:  sigma= 0 E= 1 stab@ 1 brute ok maxnull(m=24)=1/72
+3 147 P-3 |H|= 6 atoms: 12^4 16^2 48^2 sigma= 1/2 E= 2 stab@ 2 brute ok maxnull(m=24)=1/216
+3 148 R-3 |H|= 6 atoms: 12^4 16^2 48^2 sigma= 1/2 E= 2 stab@ 2 brute ok maxnull(m=24)=1/72
+3 149 P312 |H|= 6 atoms:  sigma= 0 E= 1 stab@ 1 brute ok maxnull(m=24)=1/96
+3 150 P321 |H|= 6 atoms:  sigma= 0 E= 1 stab@ 1 brute ok maxnull(m=24)=1/96
+3 151 P3_112 |H|= 6 atoms:  sigma= 0 E= 1 stab@ 1 brute ok maxnull(m=24)=1/96
+3 152 P3_121 |H|= 6 atoms:  sigma= 0 E= 1 stab@ 1 brute ok maxnull(m=24)=1/96
+3 153 P3_212 |H|= 6 atoms:  sigma= 0 E= 1 stab@ 1 brute ok maxnull(m=24)=1/96
+3 154 P3_221 |H|= 6 atoms:  sigma= 0 E= 1 stab@ 1 brute ok maxnull(m=24)=1/96
+3 155 R32 |H|= 6 atoms:  sigma= 0 E= 1 stab@ 1 brute ok maxnull(m=24)=1/72
+3 156 P3m1 |H|= 6 atoms:  sigma= 0 E= 1 stab@ 1 brute ok maxnull(m=24)=1/216
+3 157 P31m |H|= 6 atoms:  sigma= 0 E= 1 stab@ 1 brute ok maxnull(m=24)=1/216
+3 158 P3c1 |H|= 6 atoms:  sigma= 0 E= 1 stab@ 1 brute ok maxnull(m=24)=1/216
+3 159 P31c |H|= 6 atoms:  sigma= 0 E= 1 stab@ 1 brute ok maxnull(m=24)=1/216
+3 160 R3m |H|= 6 atoms:  sigma= 0 E= 1 stab@ 1 brute ok maxnull(m=24)=1/72
+3 161 R3c |H|= 6 atoms:  sigma= 0 E= 1 stab@ 1 brute ok maxnull(m=24)=1/72
+3 162 P-31m |H|= 12 atoms: 12^2 32^2 96^2 sigma= 1/4 E= 2 stab@ 2 brute ok maxnull(m=24)=1/96
+3 163 P-31c |H|= 12 atoms: 12^2 16 48 sigma= 1/4 E= 2 stab@ 2 brute ok maxnull(m=24)=1/96
+3 164 P-3m1 |H|= 12 atoms: 12^2 32^2 96^2 sigma= 1/4 E= 2 stab@ 2 brute ok maxnull(m=24)=1/96
+3 165 P-3c1 |H|= 12 atoms: 12^2 16 48 sigma= 1/4 E= 2 stab@ 2 brute ok maxnull(m=24)=1/96
+3 166 R-3m |H|= 12 atoms: 12^2 32^2 96^2 sigma= 1/4 E= 2 stab@ 2 brute ok maxnull(m=24)=1/72
+3 167 R-3c |H|= 12 atoms: 12^2 16 48 sigma= 1/4 E= 2 stab@ 2 brute ok maxnull(m=24)=1/72
+3 168 P6 |H|= 6 atoms:  sigma= 0 E= 1 stab@ 1 brute ok maxnull(m=24)=1/144
+3 169 P6_1 |H|= 6 atoms:  sigma= 0 E= 1 stab@ 1 brute ok maxnull(m=24)=1/144
+3 170 P6_5 |H|= 6 atoms:  sigma= 0 E= 1 stab@ 1 brute ok maxnull(m=24)=1/144
+3 171 P6_2 |H|= 6 atoms:  sigma= 0 E= 1 stab@ 1 brute ok maxnull(m=24)=1/144
+3 172 P6_4 |H|= 6 atoms:  sigma= 0 E= 1 stab@ 1 brute ok maxnull(m=24)=1/144
+3 173 P6_3 |H|= 6 atoms:  sigma= 0 E= 1 stab@ 1 brute ok maxnull(m=24)=1/144
+3 174 P-6 |H|= 6 atoms: 36^12 sigma= 1/3 E= 6 stab@ 6 brute ok maxnull(m=24)=1/216
+3 175 P6/m |H|= 12 atoms: 24^4 32^2 36^4 72^4 96^2 sigma= 5/12 E= 6 stab@ 6 brute ok maxnull(m=24)=1/144
+3 176 P6_3/m |H|= 12 atoms: 12^2 16 36^6 48 sigma= 5/12 E= 6 stab@ 6 brute ok maxnull(m=24)=1/144
+3 177 P622 |H|= 12 atoms:  sigma= 0 E= 1 stab@ 1 brute ok maxnull(m=24)=1/96
+3 178 P6_122 |H|= 12 atoms:  sigma= 0 E= 1 stab@ 1 brute ok maxnull(m=24)=1/96
+3 179 P6_522 |H|= 12 atoms:  sigma= 0 E= 1 stab@ 1 brute ok maxnull(m=24)=1/96
+3 180 P6_222 |H|= 12 atoms:  sigma= 0 E= 1 stab@ 1 brute ok maxnull(m=24)=1/96
+3 181 P6_422 |H|= 12 atoms:  sigma= 0 E= 1 stab@ 1 brute ok maxnull(m=24)=1/96
+3 182 P6_322 |H|= 12 atoms:  sigma= 0 E= 1 stab@ 1 brute ok maxnull(m=24)=1/96
+3 183 P6mm |H|= 12 atoms:  sigma= 0 E= 1 stab@ 1 brute ok maxnull(m=24)=1/144
+3 184 P6cc |H|= 12 atoms:  sigma= 0 E= 1 stab@ 1 brute ok maxnull(m=24)=1/144
+3 185 P6_3cm |H|= 12 atoms:  sigma= 0 E= 1 stab@ 1 brute ok maxnull(m=24)=1/144
+3 186 P6_3mc |H|= 12 atoms:  sigma= 0 E= 1 stab@ 1 brute ok maxnull(m=24)=1/144
+3 187 P-6m2 |H|= 12 atoms: 36^6 sigma= 1/6 E= 6 stab@ 6 brute ok maxnull(m=24)=1/192
+3 188 P-6c2 |H|= 12 atoms: 36^6 sigma= 1/6 E= 6 stab@ 6 brute ok maxnull(m=24)=1/96
+3 189 P-62m |H|= 12 atoms: 36^6 sigma= 1/6 E= 6 stab@ 6 brute ok maxnull(m=24)=1/192
+3 190 P-62c |H|= 12 atoms: 36^6 sigma= 1/6 E= 6 stab@ 6 brute ok maxnull(m=24)=1/96
+3 191 P6/mmm |H|= 24 atoms: 24^2 36^2 64^2 72^2 192^2 sigma= 5/24 E= 6 stab@ 6 brute ok maxnull(m=24)=1/144
+3 192 P6/mcc |H|= 24 atoms: 24^2 32 36^2 72^2 96 sigma= 5/24 E= 6 stab@ 6 brute ok maxnull(m=24)=1/96
+3 193 P6_3/mcm |H|= 24 atoms: 12 32 36^3 96 sigma= 5/24 E= 6 stab@ 6 brute ok maxnull(m=24)=1/96
+3 194 P6_3/mmc |H|= 24 atoms: 12 32 36^3 96 sigma= 5/24 E= 6 stab@ 6 brute ok maxnull(m=24)=1/96
+3 195 P23 |H|= 12 atoms:  sigma= 0 E= 1 stab@ 1 brute ok maxnull(m=24)=1/72
+3 196 F23 |H|= 12 atoms:  sigma= 0 E= 1 stab@ 1 brute ok maxnull(m=24)=1/72
+3 197 I23 |H|= 12 atoms:  sigma= 0 E= 1 stab@ 1 brute ok maxnull(m=24)=1/72
+3 198 P2_13 |H|= 12 atoms:  sigma= 0 E= 1 stab@ 1 brute ok maxnull(m=24)=1/72
+3 199 I2_13 |H|= 12 atoms:  sigma= 0 E= 1 stab@ 1 brute ok maxnull(m=24)=1/72
+3 200 Pm-3 |H|= 24 atoms: 12^4 64^2 192^2 sigma= 3/8 E= 2 stab@ 2 brute ok maxnull(m=24)=1/72
+3 201 Pn-3 |H|= 24 atoms: 12^4 48^2 sigma= 3/8 E= 2 stab@ 2 brute ok maxnull(m=24)=1/72
+3 202 Fm-3 |H|= 24 atoms: 12^4 32 192^2 sigma= 3/8 E= 2 stab@ 2 brute ok maxnull(m=24)=1/72
+3 203 Fd-3 |H|= 24 atoms: 12^4 48^2 sigma= 3/8 E= 2 stab@ 2 brute ok maxnull(m=24)=1/72
+3 204 Im-3 |H|= 24 atoms: 12^4 48 64 192 sigma= 3/8 E= 2 stab@ 2 brute ok maxnull(m=24)=1/72
+3 205 Pa-3 |H|= 24 atoms: 12^4 48^2 sigma= 3/8 E= 2 stab@ 2 brute ok maxnull(m=24)=1/72
+3 206 Ia-3 |H|= 24 atoms: 12^4 48^2 sigma= 3/8 E= 2 stab@ 2 brute ok maxnull(m=24)=1/72
+3 207 P432 |H|= 24 atoms:  sigma= 0 E= 1 stab@ 1 brute ok maxnull(m=24)=1/72
+3 208 P4_232 |H|= 24 atoms:  sigma= 0 E= 1 stab@ 1 brute ok maxnull(m=24)=1/72
+3 209 F432 |H|= 24 atoms:  sigma= 0 E= 1 stab@ 1 brute ok maxnull(m=24)=1/72
+3 210 F4_132 |H|= 24 atoms:  sigma= 0 E= 1 stab@ 1 brute ok maxnull(m=24)=1/72
+3 211 I432 |H|= 24 atoms:  sigma= 0 E= 1 stab@ 1 brute ok maxnull(m=24)=1/72
+3 212 P4_332 |H|= 24 atoms:  sigma= 0 E= 1 stab@ 1 brute ok maxnull(m=24)=1/72
+3 213 P4_132 |H|= 24 atoms:  sigma= 0 E= 1 stab@ 1 brute ok maxnull(m=24)=1/72
+3 214 I4_132 |H|= 24 atoms:  sigma= 0 E= 1 stab@ 1 brute ok maxnull(m=24)=1/72
+3 215 P-43m |H|= 24 atoms: 16^4 sigma= 1/4 E= 2 stab@ 2 brute ok maxnull(m=24)=1/72
+3 216 F-43m |H|= 24 atoms: 16^4 sigma= 1/4 E= 4 stab@ 4 brute ok maxnull(m=24)=1/72
+3 217 I-43m |H|= 24 atoms: 16^4 sigma= 1/4 E= 4 stab@ 4 brute ok maxnull(m=24)=1/72
+3 218 P-43n |H|= 24 atoms: 16^4 sigma= 1/4 E= 2 stab@ 2 brute ok maxnull(m=24)=1/72
+3 219 F-43c |H|= 24 atoms: 16^4 sigma= 1/4 E= 4 stab@ 4 brute ok maxnull(m=24)=1/72
+3 220 I-43d |H|= 24 atoms: 16^4 sigma= 1/4 E= 4 stab@ 4 brute ok maxnull(m=24)=1/72
+3 221 Pm-3m |H|= 48 atoms: 12^2 32^4 128^2 384^2 sigma= 5/16 E= 2 stab@ 2 brute ok maxnull(m=24)=1/72
+3 222 Pn-3n |H|= 48 atoms: 12^2 16^2 48 sigma= 5/16 E= 2 stab@ 2 brute ok maxnull(m=24)=1/72
+3 223 Pm-3n |H|= 48 atoms: 12^2 16^2 64 192 sigma= 5/16 E= 2 stab@ 2 brute ok maxnull(m=24)=1/72
+3 224 Pn-3m |H|= 48 atoms: 12^2 16^2 96^2 sigma= 5/16 E= 2 stab@ 2 brute ok maxnull(m=24)=1/72
+3 225 Fm-3m |H|= 48 atoms: 12^2 16 32^2 64 384^2 sigma= 5/16 E= 4 stab@ 4 brute ok maxnull(m=24)=1/72
+3 226 Fm-3c |H|= 48 atoms: 12^2 16 32^2 64 192 sigma= 5/16 E= 4 stab@ 4 brute ok maxnull(m=24)=1/72
+3 227 Fd-3m |H|= 48 atoms: 12^2 16^2 96^2 sigma= 5/16 E= 4 stab@ 4 brute ok maxnull(m=24)=1/72
+3 228 Fd-3c |H|= 48 atoms: 12^2 16^2 48 sigma= 5/16 E= 4 stab@ 4 brute ok maxnull(m=24)=1/72
+3 229 Im-3m |H|= 48 atoms: 12^2 16 32^2 96 128 384 sigma= 5/16 E= 4 stab@ 4 brute ok maxnull(m=24)=1/72
+3 230 Ia-3d |H|= 48 atoms: 12^2 16^2 48 sigma= 5/16 E= 4 stab@ 4 brute ok maxnull(m=24)=1/72

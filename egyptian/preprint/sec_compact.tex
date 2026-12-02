@@ -1,0 +1,446 @@
+%============================================================================
+\section{Compact groups: Haar measure, atoms and the deficit}\label{sec:compact}
+%============================================================================
+
+The tame Galois groups are finite quotients of a profinite group, and Chebotarev's theorem reads \eqref{eq:egypt} as a
+statement about densities. This section asks the question for infinite compact groups, where the class equation becomes a
+statement about Haar measure: the classes of positive measure contribute ``unit fractions'' $\mu(x^G)$, and the rest of the
+mass is the deficit. We answer three questions. What is the shape of an atom (\S\S\ref{sec:ghost}--\ref{sec:cryst})? How large
+is the deficit (\S\ref{sec:cryst})? Can it vanish (\S\ref{sec:thmA})?
+
+\subsection{The Haar class equation}
+Let $G$ be a compact group with normalized Haar measure $\mu$. Conjugacy classes are compact, hence measurable. At most countably
+many classes have positive measure, and we define the \emph{deficit} as the measure of the union of the null classes:
+\[
+  \sum_{\text{classes}}\mu(x^G)=1-\defi(G).
+\]
+For profinite $G$ let $N$ run over the open normal subgroups and put $c(x)=\sup_N|C_{G/N}(xN)|\in\Z_{\ge1}\cup\{\infty\}$.
+
+\begin{proposition}\label{prop:haar}
+Let $G$ be profinite and $x\in G$.
+\begin{enumerate}[label=(\alph*)]
+\item $\mu(x^G)=1/c(x)$, and $c(x)=\sum_{\chi\in\Irr(G)}|\chi(x)|^2$, the sum over continuous irreducible characters.
+\item $\mu(x^G)>0$ if and only if $x^G$ is open; then $x^G$ is the preimage of the class of $xN$ for some open normal $N$, and
+$|C_{G/M}(xM)|=c(x)$ for all open normal $M\le N$.
+\item If $\mu(x^G)>0$ then $C_G(x)$ is finite, $|C_G(x)|\le c(x)$, and $x$ has finite order.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) Let $P_N$ be the preimage of the class of $xN$ in $G/N$. It is clopen of measure $1/|C_{G/N}(xN)|$, and $x^G=\bigcap_NP_N$ (as $x^G$ is
+closed and $P_N=x^GN$), so $\mu(x^G)=\inf_N1/|C_{G/N}(xN)|$. The character formula is
+column orthogonality in $G/N$, since every continuous irreducible character factors through some $G/N$.
+(b) If $\mu(x^G)>0$, the measures of the $P_N$ stabilize; for $M\le N$ beyond that point $P_M\subseteq P_N$ are clopen of equal
+measure, hence equal, and so $x^G=P_N$. The converse is clear.
+(c) $C_G(x)N/N\le C_{G/N}(xN)$, and a closed infinite subgroup has finite images of unbounded order.
+\end{proof}
+
+\begin{remark}[status]
+(b) and (c) are due to Wesolek \cite[Lemma~3.1, Thm.~1.1]{Wesolek2016}, who also proved that no class has measure $1$ in an
+infinite profinite group; the proof above needs no countability assumption. For $G$ profinite, the class equations of the finite
+quotients refine each other: $1/|C_{G/N}(xN)|=\sum_i1/|C_{G/M}(x_iM)|$ over the classes of $G/M$ above $xN$, and the Haar class
+equation is the limit of this \emph{refinement tree}. The deficit is the mass of the branches that shrink to zero.
+\end{remark}
+
+We record the inheritance properties used below.
+
+\begin{lemma}\label{lem:inherit}
+Let $G$ be compact.
+\begin{enumerate}[label=(\alph*)]
+\item If $M\nor G$ is closed, then $\defi(G/M)\le\defi(G)$.
+\item If $G$ is profinite and $U\le G$ is open, then $c_U(x)\le c_G(x)$ for $x\in U$, and $\defi(U)\le\defi(G)/\mu(U)$. In particular
+$\defi(G)=0$ implies $\defi(U)=0$; the same holds for open normal subgroups of compact groups.
+\item If $G$ is profinite and $G/\overline{[G,G]}$ is infinite, then $\defi(G)=1$.
+\item If $G=\prod_{i\in I}S_i$ with infinitely many $S_i\ne1$, then $\defi(G)=1$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) If $\pi(x)$ lies in a null class of $G/M$ then $x^G\subseteq\pi^{-1}(\pi(x)^{G/M})$ is null, and $\pi$ pushes $\mu$ to Haar measure.
+(b) The subgroups $U\cap N$ are cofinal among the open normal subgroups of $U$, and $C_{U/(U\cap N)}(x(U\cap N))$ embeds in
+$C_{G/N}(xN)$. So elements of $U$ in null $U$-classes lie in null $G$-classes. For $U\nor G$ compact, $x^G$ is a finite union of
+$G$-conjugates of $x^U$, all of the same measure.
+(c) Each class lies in a coset of $\overline{[G,G]}$, which is null.
+(d) For each $i$ some finite quotient of $S_i$ gives $|C(x_i)|\ge2$ (it contains $x_i$, or is everything if $x_i=1$), so
+$c(x)\ge2^{|F|}$ for every finite $F\subseteq I$.
+\end{proof}
+
+\subsection{Ghost centralizers}\label{sec:ghost}
+The general shape of an atom is as follows.
+
+\begin{proposition}\label{prop:ghost}
+Let $G$ be profinite, $x\in G$ with $C_G(x)$ finite, and $U\nor G$ open with $U\cap C_G(x)=1$. Let $O_U(x)=\{uxu^{-1}:u\in U\}$. Then
+\[
+  c(x)=|C_G(x)|\cdot\iota(x),\qquad \iota(x):=\frac{\mu(U)}{\mu(O_U(x))}=\sup_{N}\,\bigl|\Fix\bigl(x\text{ on }U/N\bigr)\bigr|,
+\]
+where $N$ runs over the open normal subgroups of $G$ contained in $U$ and $x$ acts on $U/N$ by conjugation. In particular $x^G$ has
+positive measure if and only if $\iota(x)<\infty$.
+\end{proposition}
+
+\begin{proof}
+$G$ permutes the $U$-orbits in $x^G$ transitively, with stabilizer $U\,C_G(x)$ of index $[G:U]/|C_G(x)|$; so $x^G$ is a union of
+$[G:U]/|C_G(x)|$ translates of $O_U(x)$, all of the same measure, and $\mu(x^G)=\mu(O_U(x))/(\mu(U)|C_G(x)|)$. For the second
+expression: $O_U(x)N/N$ is the $U/N$-orbit of $xN$, of size $|U/N|/|\Fix(x\text{ on }U/N)|$, since $uN$ stabilizes $xN$ if and only
+if $x^{-1}uxN=uN$. So $\mu(O_U(x)N)=\mu(U)/|\Fix(x\text{ on }U/N)|$, and these measures decrease to $\mu(O_U(x))=\mu(\bigcap_NO_U(x)N)$.
+\end{proof}
+
+So every denominator of an infinite profinite class equation factors as the true centralizer times the stable number of fixed
+points of $x$ on the finite quotients of $U$; we call $\iota(x)$ the \emph{ghost centralizer}. The finite quotients see
+fixed points that $G$ does not have. Three computations of $\iota$:
+\begin{itemize}
+\item $U$ abelian: $\iota(x)=|\coker(1-x\,|\,U)|=|\Fix(x\text{ on }\widehat U)|$ by Pontryagin duality. For $U=\Zhat^n$ and $x$ acting by
+$h\in\GL_n(\Z)$ this is $|\det(1-h)|$ (Theorem~\ref{thm:cryst}).
+\item $U$ uniform pro-$p$: $\iota(x)=|\det(1-\Ad x)|_p^{-1}$ (Theorem~\ref{thm:W}).
+\item $U$ with no open prosoluble subgroup (for instance free profinite of rank $\ge2$): $\iota(x)=\infty$ for all $x$ (Lemma~\ref{lem:prosoluble}).
+\end{itemize}
+
+\subsection{Theorem W: atoms of Lie groups at every place}
+For a compact $p$-adic analytic group $G$ with $\Q_p$-Lie algebra $\fg$, $\Ad x$ is a $\Q_p$-linear automorphism of $\fg$; for a compact
+real Lie group it is $\R$-linear. In both cases $\det(1-\Ad x\,|\,\fg)$ is basis-free. (If $G$ is analytic over a finite extension
+$K/\Q_p$, take the determinant over $\Q_p$.)
+
+\begin{theorem}\label{thm:W}
+Let $G$ be a compact $p$-adic analytic group (put $v=p$) or a compact real Lie group (put $v=\infty$), and $x\in G$.
+\begin{enumerate}[label=(\alph*)]
+\item If $\det(1-\Ad x\,|\,\fg)=0$, then $\mu(x^G)=0$.
+\item If $\det(1-\Ad x\,|\,\fg)\ne0$, then $C_G(x)$ is finite and
+\[
+  \mu(x^G)=\frac{|\det(1-\Ad x\,|\,\fg)|_v}{|C_G(x)|}.
+\]
+\item (Real place.) If $v=\infty$ and the determinant is nonzero, then the coset $G_0x$ is a single $G_0$-orbit under conjugation
+and $|C_{G_0}(x)|=|\det(1-\Ad x\,|\,\fg)|$.
+\item ($p$-adic place.) If $v=p$, $U\nor G$ is open and uniform, and the determinant is nonzero, then $C_U(x)=1$ and
+$\mu(O_U(x))=|\det(1-\Ad x)|_p\,\mu(U)$.
+\end{enumerate}
+\end{theorem}
+
+Both cases rest on the map $\psi(g)=gxg^{-1}x^{-1}$ and the identity
+\begin{equation}\label{eq:equivariance}
+  \psi(gv)=g\,\psi(v)\,g^{-1}\cdot\psi(g),
+\end{equation}
+which says $\psi\circ L_g=R_{\psi(g)}\circ c_g\circ\psi$. Since Haar measure is invariant under left and right translations and
+under conjugation, \eqref{eq:equivariance} shows that the Jacobian of $\psi$ is constant along $G$; at $g=1$ it is
+$|\det(d\psi_1)|_v=|\det(1-\Ad x)|_v$.
+
+\begin{proof}[Proof for $v=p$]
+Let $U\nor G$ be an open normal uniform subgroup \cite[Cor.~8.34]{DDMS1999} and $L=\log U\subset\fg$ its Lie lattice. Conjugation by
+$y\in G$ is an automorphism of $U$, which $\log$ turns into $\Ad(y)|_L$ \cite[\S4.5, Thm.~9.10]{DDMS1999}. Hence $C_U(y)=\exp(L\cap\ker(1-\Ad
+y))$, which is trivial if $\det(1-\Ad y)\ne0$ and infinite otherwise. In the second case $\mu(x^G)=0$ by
+Proposition~\ref{prop:haar}(c); this is (a). In the first case $C_G(x)$ is finite because $[G:U]<\infty$.
+
+A nonzero left-invariant analytic top form $\omega$ on $G$ gives a Haar measure $|\omega|$; as $G$ is compact, $|\det\Ad g|_p=1$ for all
+$g$, so $|\omega|$ is also right- and conjugation-invariant. For an analytic map $f$ write $J_f=|f^*\omega/\omega|$. By
+\eqref{eq:equivariance}, $J_\psi(gv)=J_\psi(v)$, so $J_\psi\equiv J_\psi(1)=|\det(1-\Ad x)|_p\ne0$. By the $p$-adic inverse function
+theorem $\psi$ is a local analytic isomorphism, and the change of variables formula with multiplicity
+\cite[\S7.4]{Igusa2000} gives
+\[
+  \int_{G}\#\psi^{-1}(y)\,d\mu(y)=\int_GJ_\psi\,d\mu=|\det(1-\Ad x)|_p .
+\]
+Since $\psi(g)=\psi(h)$ if and only if $h^{-1}g\in C_G(x)$, $\psi$ is $|C_G(x)|$-to-one onto $\psi(G)=x^Gx^{-1}$, so
+$|C_G(x)|\,\mu(x^G)=|\det(1-\Ad x)|_p$. For (d) restrict $\psi$ to $U$, where it is injective since $C_U(x)=1$.
+\end{proof}
+
+\begin{proof}[Proof for $v=\infty$]
+Let $\psi:G_0\to G_0$ be as above; it lands in $G_0$ since $\psi(G_0)$ is connected and contains $1$. By \eqref{eq:equivariance} with
+$g,v\in G_0$ its Jacobian with respect to Haar measure on $G_0$ is the constant $|\det(1-\Ad x)|$. If the determinant is $0$, $\psi$ has
+rank $<\dim G$ everywhere, so $\psi(G_0)$, a translate of the $G_0$-orbit of $x$, is null by Sard's theorem; and $x^G$ is a finite
+union of $G$-conjugates of this orbit. If the determinant is nonzero, $\psi$ is a local diffeomorphism, so $\psi(G_0)$ is open and
+compact, hence equal to $G_0$; that is, $G_0x$ is one $G_0$-orbit. The fibres of $\psi$ are the cosets of $C_{G_0}(x)$, which is
+therefore finite, and $\psi$ is a covering of degree $|C_{G_0}(x)|$; integrating the Jacobian gives $|C_{G_0}(x)|=|\det(1-\Ad x)|$.
+Finally $x^G$ is a union of $[G:G_0C_G(x)]$ cosets of $G_0$, so $\mu(x^G)=1/[G_0C_G(x):G_0]=|C_{G_0}(x)|/|C_G(x)|$.
+\end{proof}
+
+\begin{remark}[the two places]\label{rem:two-places}
+The absolute values behave oppositely. At a finite place $|\det|_p\le1$ (since $\Ad x$ preserves a $\Z_p$-lattice): the atom is
+smaller than $1/|C_G(x)|$ because finite quotients acquire fixed points that $G$ does not have, $\iota(x)=|\det|_p^{-1}$. Explicitly
+$|\det(1-\Ad x)|_p=p^{-N(x)}$, where $N(x)$ is the number of irreducible factors $\Phi_{p^a}$ ($a\ge1$) in the characteristic polynomial
+of $\Ad x$; in particular $\mu(x^G)=1/|C_G(x)|$ if $\ord(x)$ is prime to $p$. At the real place $|\det|_\infty=|C_{G_0}(x)|\ge1$ is an
+honest count of fixed points of $x$ on $G_0$ (a Lefschetz number). Example: in $O(2)$ a reflection $s$ has $\Ad s=-1$ on
+$\mathfrak{so}(2)$, $\det(1-\Ad s)=2=|\{\pm1\}|$, $|C_{O(2)}(s)|=4$, and the reflections form one class of measure $1/2$.
+\end{remark}
+
+\begin{corollary}[the deficit]\label{cor:D}
+(a) ($v=p$.) Let $U\nor G$ be open and uniform. Then $\defi(G)$ is the proportion of cosets $Uy$ on which $y\mapsto\det(1-\Ad y)$
+vanishes identically; on every other coset it vanishes only on a null set. In particular $\defi(G)\ge1/[G:U]$.
+(b) ($v=\infty$.) $\defi(G)$ is the proportion of components $G_0y$ on which $\det(1-\Ad y)$ vanishes identically; on every other
+component it vanishes nowhere. In particular $\defi(G)\ge1/|G:G_0|$ if $G_0\ne1$.
+\end{corollary}
+
+\begin{proof}
+(a) By Theorem~\ref{thm:W}, $y$ lies in a positive-measure class if and only if $\det(1-\Ad y)\ne0$. Use coordinates of the second kind
+$\lambda\in\Z_p^d\mapsto a_1^{\lambda_1}\cdots a_d^{\lambda_d}\in U$ \cite[Thm.~4.9]{DDMS1999}, which carry Haar measure to Haar measure.
+Since $U$ acts trivially on $U/U^p\cong L/pL$ (on $U/U^4$ if $p=2$), $\Ad(a_i)\equiv1$ modulo $p$ (modulo $4$), so
+$\Ad(a_i)^{\lambda_i}=\sum_n\binom{\lambda_i}{n}(\Ad a_i-1)^n$ has entries in the Tate algebra $\Z_p\langle\lambda_i\rangle$, and so does
+$f(\lambda)=\det(1-\Ad(a_1^{\lambda_1}\cdots a_d^{\lambda_d})\Ad y)$. A nonzero strictly convergent series has a null zero set
+(Strassmann's theorem in one variable and Fubini). On $U$ itself $\Ad u=\exp(\operatorname{ad}\log u)$ fixes $\log u$.
+(b) If $\det(1-\Ad x)\ne0$ then every element of $G_0x$ is conjugate to $x$ (Theorem~\ref{thm:W}(c)); on $G_0$ itself $\Ad 1=1$.
+\end{proof}
+
+\begin{corollary}\label{cor:solvable}
+If $G$ (compact $p$-adic analytic or compact real Lie) has a class of positive measure, then $\fg$ is solvable. In particular, if $G$ is
+open in a semisimple group, every class is null and $\defi(G)=1$; and a compact real Lie group has an atom only if $G_0$ is a torus.
+\end{corollary}
+\begin{proof}
+$\Ad x$ is then a finite-order automorphism of $\fg$ without nonzero fixed vectors, and a Lie algebra of characteristic $0$ with such
+an automorphism is solvable (Borel--Mostow \cite{BorelMostow1955}). A compact connected Lie group with solvable Lie algebra is a
+torus.
+\end{proof}
+
+\begin{remark}[status]\label{rem:W-status}
+We have not found Theorem~\ref{thm:W} in print, but its content is surely known in other language. The number of $U$-orbits in a
+coset $Ux$ is the Reidemeister number of the automorphism $c_x|_U$, and formulas of the form $R(\varphi)=|\det(1-\varphi_*)|$ for
+automorphisms of tori, nilmanifolds and compact $p$-adic groups go back to the theory of Reidemeister numbers and their zeta
+functions (see \cite{FelshtynTroitsky2021,FelshtynKlopsch2022} and the references there). The real formula is the degenerate case of the Weyl integration
+formula, whose density $|\det(1-\Ad t)|_{\fg/\mathfrak t}|$ becomes the atom when the torus $\mathfrak t$ is $0$; Harish-Chandra's $p$-adic
+Weyl integration formula plays the same role at finite places. What may be new is the reading as the Haar measure of a conjugacy class,
+uniformly over all places, and the deficit formulas.
+\end{remark}
+
+\begin{remark}[growth of null branches]\label{rem:growth}
+For an arbitrary $x$ in a compact $p$-adic analytic group, let $r=\dim C_G(x)=\dim\ker(1-\Ad x)$ and $c_k(x)=|C_{G/U_k}(xU_k)|$ with
+$U_k=U^{p^k}$. Then $c_k(x)\asymp p^{kr}$ (proof sketch: $\psi$ has constant rank $d-r$ by \eqref{eq:equivariance}, so it induces an
+injective immersion of $G/C_G(x)$ whose image is a closed submanifold through $1$, and $\mu(\psi^{-1}(U_k))\asymp p^{-k(d-r)}$). So the mass
+of the branch of the refinement tree through $x$ decays like $p^{-k\dim C_G(x)}$, and the branch stabilizes exactly when $r=0$. This is
+an instance of point counting on $p$-adic analytic sets \cite{Oesterle1982}.
+\end{remark}
+
+\subsection{Crystallographic groups and the product formula}\label{sec:cryst}
+Let $\Gamma\le\mathrm{Aff}(\R^n)$ be a crystallographic group with translation lattice $\Z^n$ and point group $H\le\GL_n(\Z)$. Write
+elements as $(v,h)$ with $(v,h)(w,k)=(v+hw,hk)$; the extension need not split. Every finite-index subgroup of $\Z^n$ contains some
+$m\Z^n$, which is normal in $\Gamma$, so $\widehat\Gamma=\varprojlim\Gamma/m\Z^n$ contains $A=\Zhat^n$ as an open normal subgroup and each coset
+of $A$ has measure $1/|H|$.
+
+\begin{theorem}\label{thm:cryst}
+Let $x=(v,h)\in\widehat\Gamma$.
+\begin{enumerate}[label=(\alph*)]
+\item If $\det(1-h)=0$, then $\mu(x^{\widehat\Gamma})=0$.
+\item If $\det(1-h)\ne0$, then $C_{\widehat\Gamma}(x)$ is finite and $\mu(x^{\widehat\Gamma})=1/(|\det(1-h)|\cdot|C_{\widehat\Gamma}(x)|)$.
+For $x\in\Gamma$, $C_{\widehat\Gamma}(x)=C_\Gamma(x)$, which lies in the stabilizer of the unique fixed point of $x$ in $\R^n$.
+\item $\sum_{\text{classes}}\mu(x^{\widehat\Gamma})=\#\{h\in H:\det(1-h)\ne0\}/|H|$, so $\defi(\widehat\Gamma)$ is the proportion of elements
+of $H$ with eigenvalue $1$, and $\defi(\widehat\Gamma)\ge1/|H|$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For $a\in A$, $axa^{-1}=(v+(1-h)a,h)$, so $O_A(x)=x+(1-h)\Zhat^n$. If $\det(1-h)\ne0$ then $[\Zhat^n:(1-h)\Zhat^n]=|\det(1-h)|$ by
+the Smith normal form, so the coset $Ax$ splits into $|\det(1-h)|$ $A$-orbits of measure $1/(|H||\det(1-h)|)$; they correspond to
+$\Z^n/(1-h)\Z^n$, so each meets $\Gamma$. Since $C_A(x)=\ker(1-h)=0$, Proposition~\ref{prop:ghost} applies with $U=A$ and
+$\iota(x)=|\det(1-h)|$. For $x\in\Gamma$, $(1-h)\Zhat^n\cap\Z^n=(1-h)\Z^n$ gives $C_{\widehat\Gamma}(x)=C_\Gamma(x)$, and anything commuting with
+$x$ fixes its unique fixed point. If $\det(1-h)=0$, $x^{\widehat\Gamma}$ is a union of at most $|H|$ conjugates of $x+(1-h)\Zhat^n$, which has
+infinite index. (c) follows by summing over cosets.
+\end{proof}
+
+\begin{remark}[status]
+The deficit formula is a count of point-group elements without eigenvalue $1$, which for reflection groups is classical
+(Corollary~\ref{cor:reflection}). The per-class formula and the relation to Lefschetz numbers are elementary; the number of
+$A$-orbits in $Ax$ is the Reidemeister number of $c_x|_{\Z^n}$, and the averaging formulas for Reidemeister numbers on
+flat manifolds and infra-nilmanifolds \cite{KimLeeLee2005} are closely related.
+\end{remark}
+
+Theorem~\ref{thm:cryst} was verified for all $17$ wallpaper groups and all $230$ space groups against brute-force class equations of
+$\Gamma/m\Z^n$ (Appendix~\ref{app:comp}). The profinite atoms are attained at level $m$ exactly when $m$ is divisible by
+$E=\lcm_h\exp\coker(1-h)\in\{1,2,3,4,6\}$. Table~\ref{tab:wallpaper} lists the wallpaper groups.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}lccccl@{}}
+\toprule
+group & $|H|$ & atoms $\{c(x)\}$ & $\sum\mu$ & $\defi$ & degrees of $H$\\
+\midrule
+p1, pm, pg, cm & $1,2,2,2$ & $\emptyset$ & $0$ & $1$ & --\\
+p2 & $2$ & $8^4$ & $1/2$ & $1/2$ & $2$ ($-1$ on $\Z^2$)\\
+pmm & $4$ & $16^4$ & $1/4$ & $3/4$ & $A_1\times A_1$: $2,2$\\
+pmg, pgg & $4$ & $8^2$ & $1/4$ & $3/4$ & $A_1\times A_1$: $2,2$\\
+cmm & $4$ & $8\ 16^2$ & $1/4$ & $3/4$ & $A_1\times A_1$: $2,2$\\
+p4 & $4$ & $8^5\ 16^2$ & $3/4$ & $1/4$ & $4$ (rank $1$ over $\Q(i)$)\\
+p4m & $8$ & $8^2\ 16\ 32^2$ & $3/8$ & $5/8$ & $B_2$: $2,4$\\
+p4g & $8$ & $8^2\ 16^2$ & $3/8$ & $5/8$ & $B_2$: $2,4$\\
+p3 & $3$ & $9^6$ & $2/3$ & $1/3$ & $3$ (rank $1$ over $\Q(\omega)$)\\
+p3m1, p31m & $6$ & $9^3$ & $1/3$ & $2/3$ & $A_2$: $2,3$\\
+p6 & $6$ & $6^2\ 8\ 9^2\ 18^2\ 24$ & $5/6$ & $1/6$ & $6$ (rank $1$ over $\Q(\omega)$)\\
+p6m & $12$ & $6\ 9\ 16\ 18\ 48$ & $5/12$ & $7/12$ & $G_2$: $2,6$\\
+\bottomrule
+\end{tabular}
+\caption{Haar class equations of the profinite completions of the wallpaper groups (verified). Exponents are multiplicities; a
+dash means that Corollary~\ref{cor:reflection} does not apply (the point group fixes a line). For instance the profinite p6
+class equation is $1=\tfrac26+\tfrac18+\tfrac29+\tfrac2{18}+\tfrac1{24}+\tfrac16$, the last term being the deficit.}
+\label{tab:wallpaper}
+\end{table}
+
+\begin{corollary}[reflection point groups]\label{cor:reflection}
+Suppose that $H\cong W$ for a finite complex reflection group $W$ whose reflection representation $V$ has no trivial summand, and
+that $H\otimes\C$ is a direct sum of Galois conjugates of $V$ (with multiplicities); for instance $V\otimes\C$ itself, or the sum of
+the Galois conjugates of $V$ when $W$ is defined over a number field $K$ and $\Z^n$ is an $\mathcal O_K$-lattice. Let
+$d_1,\dots,d_\ell$ be the degrees of $W$. Then
+\[
+  \sum_{\text{classes}}\mu(x^{\widehat\Gamma})=\prod_{i=1}^{\ell}\Bigl(1-\frac1{d_i}\Bigr),\qquad\defi(\widehat\Gamma)=1-\prod_{i=1}^\ell\Bigl(1-\frac1{d_i}\Bigr).
+\]
+\end{corollary}
+\begin{proof}
+By Shephard--Todd and Solomon \cite{ShephardTodd1954,Solomon1963}, $\sum_{w\in W}t^{\dim\Fix w}=\prod_i(t+d_i-1)$ and $|W|=\prod_id_i$. Put
+$t=0$. Having eigenvalue $1$ is invariant under Galois conjugation, so $w$ has eigenvalue $1$ on $\Z^n$ if and only if it has one in
+the reflection representation. Apply Theorem~\ref{thm:cryst}(c).
+\end{proof}
+
+This reproduces Table~\ref{tab:wallpaper} without computation: $A_2$ gives $\frac12\cdot\frac23=\frac13$, $B_2$ gives $\frac38$, $G_2$ gives
+$\frac5{12}$, and the cyclic groups of order $3,4,6$ acting on $\Z[\omega]$ or $\Z[i]$ give $1-1/d$. In dimension $3$, $P\bar43m$ ($A_3$)
+gives $\frac14$, the cubic groups $Pm\bar3m$, $Fm\bar3m$, $Im\bar3m$, $Fd\bar3m$, $Ia\bar3d$ ($B_3$; degrees $2,4,6$) give $\frac5{16}$, and
+$P6/mmm$ ($G_2\times A_1$) gives $\frac5{24}$, all as verified. The affine Weyl group of type $A_{n-1}$ has atomic mass $1/n$ (the
+$n$-cycles). The cyclotomic groups $\Z[\zeta_p]\rtimes C_p$ (a rank-one complex reflection group of degree $p$) have deficit $1/p$, with atoms
+$p^2$ of multiplicity $p(p-1)$: $1=p(p-1)\cdot p^{-2}+p^{-1}$. So the infimum of the deficit over infinite compact groups is $0$, and by
+Theorem~\ref{thm:A} it is not attained. More generally $\prod_i(t+d_i-1)/|W|$ is the distribution of $r=\dim C(x)$, which governs the
+decay rates of the null branches (Remark~\ref{rem:growth}).
+
+Further phenomena (verified for all $230$ space groups): in odd dimension $\det h=1$ forces eigenvalue $1$, so only improper elements
+contribute and $\defi\ge1/2$; $113$ space groups (all $65$ Sohncke groups among them, and all $13$ Bieberbach groups) have only null
+classes; non-symmorphic groups have fewer, larger atoms ($P2/m$ has $32^8$, $P2_1/c$ has $16^4$, with the same mass $1/4$).
+
+The real place gives a companion formula. For a split group $\Gamma=\Z^n\rtimes H$ put $G_\infty=(\R^n/\Z^n)\rtimes H$, a compact Lie group
+whose atoms are given by Theorem~\ref{thm:W}(b) with $\fg=\R^n$ and $\Ad(v,h)=h$.
+
+\begin{corollary}[product formula]\label{cor:product}
+For $x=(v,h)\in\Gamma$ with $\det(1-h)\ne0$,
+\[
+  \mu_{\widehat\Gamma}(x^{\widehat\Gamma})=\frac{\prod_p|\det(1-h)|_p}{|C_\Gamma(x)|},\qquad
+  \mu_{G_\infty}(\bar x^{G_\infty})=\frac{|\det(1-h)|_\infty}{|C_{G_\infty}(\bar x)|},
+\]
+so that $\mu_{\widehat\Gamma}(x^{\widehat\Gamma})\cdot\mu_{G_\infty}(\bar x^{G_\infty})=1/(|C_\Gamma(x)|\,|C_{G_\infty}(\bar x)|)$ by the product
+formula $\prod_v|\det(1-h)|_v=1$.
+\end{corollary}
+\begin{proof}
+Theorem~\ref{thm:cryst}(b), with $|\det(1-h)|^{-1}=\prod_p|\det(1-h)|_p$, and Theorem~\ref{thm:W}(b) at $v=\infty$.
+\end{proof}
+
+For $D_\infty=\Z\rtimes C_2$ and $O(2)$ this reads $\frac14\cdot\frac12=1/(2\cdot4)$. In the non-split case one replaces $G_\infty$ by
+$(\Gamma\cdot\R^n)/\Z^n$. So the crystallographic formula, Theorem~\ref{thm:W} and the Weyl integration formula are one computation, done
+one place at a time; the adelic product is trivial.
+
+\subsection{Theorem A: the deficit is never zero}\label{sec:thmA}
+The examples so far all have positive deficit. We now show that this is forced. We use the following inputs.
+\begin{enumerate}[label=(K\arabic*)]
+\item\label{K:GN} (Guralnick--Navarro \cite[Thm.~B]{GuralnickNavarro2016}; uses the classification of finite simple groups.) If $N$ is a
+normal subgroup of a finite group $G$ and the coset $xN$ is contained in a single conjugacy class of $G$, then $N$ is solvable.
+\item\label{K:Kh} (Khukhro \cite[Prop.~3.1(a)]{Khukhro2025}, numbered as in arXiv:2505.20999v2.) If a finite solvable group admits an automorphism of
+order $n$ with $m$ fixed points, its Fitting height is bounded by a function $f(m,n)$.
+\item\label{K:Sh} (Shalev \cite{Shalev1993}, Khukhro \cite{Khukhro1993}.) If a finite $p$-group admits an automorphism of order $p^n$ with
+$p^m$ fixed points, its derived length is bounded in terms of $p,n,m$.
+\end{enumerate}
+
+\begin{lemma}\label{lem:prosoluble}
+Let $G$ be profinite and $\mu(x^G)>0$. Then there is an open normal subgroup $N$ with $xN\subseteq x^G$; $N$ is prosoluble (by
+\ref{K:GN}), and every finite quotient $N/K$ ($K\le N$ open normal in $G$) has Fitting height at most $f^*(c(x))$ (by \ref{K:Kh}). In
+particular, if $G$ has no open prosoluble subgroup, every class of $G$ is null.
+\end{lemma}
+\begin{proof}
+$x^G$ is open (Proposition~\ref{prop:haar}), so it contains $xN$ for some open normal $N$, and then $xK\cdot N/K$ lies in one class of
+$G/K$ for every open normal $K\le N$. By \ref{K:GN} each $N/K$ is solvable. Conjugation by $xK$ is an automorphism of $N/K$ of order
+dividing $o(x)\le c(x)$ with at most $|C_{G/K}(xK)|\le c(x)$ fixed points; put $f^*(c)=\max\{f(m,n):m,n\le c\}$.
+\end{proof}
+
+\begin{lemma}\label{lem:pronilpotent}
+A pronilpotent group of deficit $0$ is finite. A profinite group of deficit $0$ whose finite quotients are solvable of bounded
+Fitting height is finite.
+\end{lemma}
+\begin{proof}
+Let $G=\prod_pG_p$ be pronilpotent with $\defi(G)=0$. By Lemma~\ref{lem:inherit}(d) only finitely many $G_p$ are nontrivial, and each has
+deficit $0$ by Lemma~\ref{lem:inherit}(a). Let $P=G_p$ and pick $x$ with $c(x)<\infty$, of order $p^k$. On each $P/N$ conjugation by $xN$
+has order dividing $p^k$ and at most $c(x)$ fixed points, so by \ref{K:Sh} the derived length of $P/N$ is bounded independently of $N$,
+and $P$ is soluble. A soluble profinite group of deficit $0$ is finite: by Lemma~\ref{lem:inherit}(c) its abelianization is finite, so
+$\overline{[P,P]}$ is open, of deficit $0$ (Lemma~\ref{lem:inherit}(b)) and of smaller derived length.
+
+For the second statement induct on the bound $h$ for the Fitting height, the case $h\le1$ being the first statement. Let $S^{\mathfrak
+N}=\bigcap\{L\nor_oS:S/L\text{ nilpotent}\}$. Then $S/S^{\mathfrak N}$ is pronilpotent of deficit $0$, hence finite, so $S^{\mathfrak N}$ is open
+and of deficit $0$. For $L\nor_oS$ we have $S^{\mathfrak N}L/L=(S/L)^{\mathfrak N}$, since $S/S^{\mathfrak N}$ is finite nilpotent; so every finite
+quotient $S^{\mathfrak N}/M$ (a quotient of $S^{\mathfrak N}/(S^{\mathfrak N}\cap\operatorname{core}_S M)$) has Fitting height at most $h-1$. By
+induction $S^{\mathfrak N}$ is finite, hence so is $S$.
+\end{proof}
+
+\begin{theorem}\label{thm:A}
+Every infinite compact group $G$ has $\defi(G)>0$; equivalently, Haar measure is not carried by countably many conjugacy classes.
+For profinite $G$ the proof is conditional on \ref{K:GN}, \ref{K:Kh} and \ref{K:Sh}; for compact $G$ that is not profinite it uses none
+of them.
+\end{theorem}
+
+\begin{proof}
+\emph{Profinite case.} Suppose $G$ is infinite with $\defi(G)=0$. Some class has positive measure; let $N$ be as in
+Lemma~\ref{lem:prosoluble}. By Lemma~\ref{lem:inherit}(b), $\defi(N)=0$, and the finite quotients of $N$ are solvable of bounded Fitting
+height, so $N$ is finite by Lemma~\ref{lem:pronilpotent}. But $N$ is open in the infinite group $G$.
+
+\emph{Compact case.} If $G$ is not profinite then $G_0\ne1$, and by the Peter--Weyl theorem some quotient $L=G/M$ is a Lie group with
+$L_0\ne1$ (otherwise $G$ would be an inverse limit of finite groups). By Corollary~\ref{cor:D}(b), $\defi(L)\ge1/|L:L_0|>0$, and
+$\defi(G)\ge\defi(L)$ by Lemma~\ref{lem:inherit}(a).
+\end{proof}
+
+\begin{remark}[relation to Jaikin-Zapirain--Nikolov]\label{rem:JZN}
+Theorem~\ref{thm:A} implies the theorem of Jaikin-Zapirain and Nikolov \cite{JaikinNikolov2019} that an infinite compact Hausdorff group
+has uncountably many conjugacy classes: if there were countably many, the null classes would form a countable union of null sets, so
+the deficit would be $0$. The converse implication is not formal, since deficit $0$ allows uncountably many null classes filling a null
+set. Their proof has a similar skeleton but different inputs: the Baire category theorem gives a class with non-empty interior,
+hence an element with bounded centralizers in all finite quotients (cf.\ Proposition~\ref{prop:haar}); Hartley's theorem (and so the
+classification) makes the prosoluble radical open; Thompson's theorem on fixed-point-free automorphisms bounds the Fitting height on a
+Hall subgroup; Wilson's theorem gives finite $p$-length; and Shalev's theorem settles the pro-$p$ case. They do not use Khukhro's
+results, and their only measure-theoretic step is the connected case. Our route replaces Hartley by \ref{K:GN}, which is
+applied to a whole coset $xN$ inside one class (available because a positive-measure class is open), and Thompson and Wilson by
+the Fitting-height bound \ref{K:Kh}. Theorem~\ref{thm:A} replaces ``countably many classes'' by ``countably many classes carry full measure''; we regard it as a measure-theoretic form of their theorem
+rather than an independent result. It also extends Wesolek's theorem that no class of an infinite profinite group has measure $1$
+\cite[Cor.~4.3]{Wesolek2016}.
+\end{remark}
+
+The dependency on \ref{K:Kh} is the weakest link. Two partial results avoid it.
+
+\begin{proposition}\label{prop:A-partial}
+(a) Theorem~\ref{thm:A} holds without \ref{K:GN} and \ref{K:Kh} for compact $p$-adic analytic groups and for compact real Lie groups
+(Corollary~\ref{cor:D}).
+(b) An infinite profinite group of deficit $0$ has no class of positive measure consisting of elements of prime order. The proof uses
+Kegel's theorem \cite{Kegel1961} and \ref{K:Sh}, but neither \ref{K:GN} nor \ref{K:Kh}, nor the classification.
+\end{proposition}
+
+\begin{proof}
+(b) Let $x^G$ have positive measure with $o(x)=q$ prime, and $N$ open normal with $xN\subseteq x^G$. For $v\in N$, $xv$ is conjugate to $x$, so
+$1=(xv)^q=v^\varphi v^{\varphi^2}\cdots v^{\varphi^q}$ with $\varphi$ conjugation by $x$; so $\varphi$ induces on each finite quotient $N/K$ an
+automorphism of order $1$ or $q$ with $w\,w^\varphi\cdots w^{\varphi^{q-1}}=1$ for all $w$ (a splitting automorphism). If it has order $q$, $N/K$ is
+nilpotent by Kegel's theorem; if it is trivial, $N/K$ has exponent $q$ and is a $q$-group. So $N$ is pronilpotent of deficit $0$, hence
+finite by Lemma~\ref{lem:pronilpotent}, and $G$ is finite.
+\end{proof}
+
+A single atom already forces structure.
+
+\begin{theorem}[structure from one atom]\label{thm:structure}
+Let $G$ be profinite and $\mu(x^G)=1/m>0$. Then $G$ has an open prosoluble subgroup of $m$-bounded index whose finite quotients have
+Fitting height at most $h(m)$. This is conditional on Khukhro's theorem \cite[Cor.~1.2]{Khukhro2025} that a finite group with an
+element whose centralizer has order $m$ has a solvable subgroup of $m$-bounded index and $m$-bounded Fitting height (which uses the
+classification via Hartley \cite{Hartley1992}).
+\end{theorem}
+\begin{proof}
+For each open normal $N$ let $\mathcal S_N$ be the finite set of subgroups of $G/N$ of index at most $F(m)$ that are solvable of Fitting
+height at most $h(m)$, where $F,h$ are the maxima of Khukhro's bounds over $m'\le m$. It is non-empty, since $|C_{G/N}(xN)|\le m$, and
+images of members of $\mathcal S_M$ in $G/N$ lie in $\mathcal S_N$ for $M\le N$. An inverse limit of non-empty finite sets is non-empty; a
+compatible family $(S_N)$ defines a closed subgroup $S$ of index at most $F(m)$ with the required quotients.
+\end{proof}
+
+Hartley's theorem alone gives an open prosoluble subgroup; the Fitting height bound is what needs \cite{Khukhro2025}. Whether $G$ must be
+virtually soluble is Wesolek's question \cite{Wesolek2016}; it is true for $p$-adic analytic and compact Lie groups by
+Corollary~\ref{cor:solvable}.
+
+\begin{corollary}[Frobenius towers]\label{cor:towers}
+Let $G_{n+1}=V_{n+1}\rtimes G_n$, where $V_{n+1}$ is an elementary abelian $G_n$-module, infinitely many $V_n\ne0$, and let
+$\eps_n=\Pr_{x\in G_n}(C_{V_{n+1}}(x)\ne0)$. Then $\sum_n\eps_n=\infty$ (conditional on the inputs of Theorem~\ref{thm:A}).
+\end{corollary}
+\begin{proof}
+If $x_n\in G_n$ acts on $V_{n+1}$ without fixed points, the coset $V_{n+1}x_n$ is a single $V_{n+1}$-orbit and
+$|C_{G_{n+1}}(vx_n)|=|C_{G_n}(x_n)|$. If $\sum\eps_n<\infty$, by Borel--Cantelli almost every $x\in\varprojlim G_n$ has $c(x)<\infty$, so the
+deficit is $0$, contradicting Theorem~\ref{thm:A}.
+\end{proof}
+
+\begin{example}
+Rosendal's example (see \cite[\S3.1]{Wesolek2016}), the subgroup of $D_6^{\mathbb N}$ of sequences that are all reflections or all
+rotations, has one open class (the reflections) of measure $1/2$ and deficit $1/2$. Iterated wreath products of finite $p$-groups and other
+pro-$p$ groups that are not soluble have deficit $1$, by Lemma~\ref{lem:pronilpotent} and \ref{K:Sh}. So do $\SL_2(\Z_p)$
+(Corollary~\ref{cor:solvable}) and infinite products of nontrivial finite groups (Lemma~\ref{lem:inherit}(d)).
+\end{example}
+
+The Haar class equation is thus a good invariant of a compact group with many atoms, such as the profinite completion of a
+crystallographic group, but it is empty for many groups of interest: for $\SL_2(\Z_p)$, and, as we shall see, for the profinite
+completion of $\PSL_2(\Z)$, every class is null and the deficit is $1$. For discrete groups one therefore needs a class equation
+that does not pass through the profinite completion. The next section shows that such an equation exists, and that for
+crystallographic groups it is a second value of the same function that gives the Haar equation.

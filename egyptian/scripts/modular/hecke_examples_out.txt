@@ -1,0 +1,42 @@
+--- (E,C)/F_5, N=11: terms c_N(E)/|Aut E| grouped by t;  (1/2)W(t) from trace formula
+  t=-3: 1/2 = 1/2   (W/2 = 1/2)
+  t=-1: 1 = 1   (W/2 = 1)
+  t=+1: 1 = 1   (W/2 = 1)
+  t=+3: 1/2 = 1/2   (W/2 = 1/2)
+  total mass = 3
+--- (E,C)/F_7, N=4: terms c_N(E)/|Aut E| grouped by t;  (1/2)W(t) from trace formula
+  t=-4: 1 = 1   (W/2 = 1)
+  t=+0: 1 + 2 = 3   (W/2 = 3)
+  t=+4: 1 = 1   (W/2 = 1)
+  total mass = 5
+--- (E,C)/F_13, N=9: terms c_N(E)/|Aut E| grouped by t;  (1/2)W(t) from trace formula
+  t=-5: 1/2 + 3/2 = 2   (W/2 = 2)
+  t=-4: 3/2 + 3/2 = 3   (W/2 = 3)
+  t=+4: 3/2 + 3/2 = 3   (W/2 = 3)
+  t=+5: 1/2 + 3/2 = 2   (W/2 = 2)
+  total mass = 10
+
+--- level-N Kronecker-Hurwitz: sum_{t^2<4n} W(t;N) = 2A1 + 2A3 + 2A4 - 2 tr(T_n|S_2(Gamma0(N)))   [Lefschetz for T_n on X0(N)]
+  N=1 n=1: sum_t W = 7/6,  2A1=1/6, 2A3=-1, 2A4=2, -2tr=0
+  N=1 n=2: sum_t W = 4,  2A1=0, 2A3=-2, 2A4=6, -2tr=0
+  N=1 n=3: sum_t W = 6,  2A1=0, 2A3=-2, 2A4=8, -2tr=0
+  N=1 n=4: sum_t W = 61/6,  2A1=1/6, 2A3=-4, 2A4=14, -2tr=0
+  N=1 n=6: sum_t W = 18,  2A1=0, 2A3=-6, 2A4=24, -2tr=0
+  N=1 n=9: sum_t W = 127/6,  2A1=1/6, 2A3=-5, 2A4=26, -2tr=0
+  N=11 n=1: sum_t W = 0,  2A1=2, 2A3=-2, 2A4=2, -2tr=-2
+  N=11 n=2: sum_t W = 6,  2A1=0, 2A3=-4, 2A4=6, -2tr=4
+  N=11 n=3: sum_t W = 6,  2A1=0, 2A3=-4, 2A4=8, -2tr=2
+  N=11 n=4: sum_t W = 4,  2A1=2, 2A3=-8, 2A4=14, -2tr=-4
+  N=11 n=6: sum_t W = 8,  2A1=0, 2A3=-12, 2A4=24, -2tr=-4
+  N=11 n=9: sum_t W = 22,  2A1=2, 2A3=-10, 2A4=26, -2tr=4
+  N=37 n=1: sum_t W = 7/3,  2A1=19/3, 2A3=-2, 2A4=2, -2tr=-4
+  N=37 n=2: sum_t W = 6,  2A1=0, 2A3=-4, 2A4=6, -2tr=4
+  N=37 n=3: sum_t W = 8,  2A1=0, 2A3=-4, 2A4=8, -2tr=4
+  N=37 n=4: sum_t W = 37/3,  2A1=19/3, 2A3=-8, 2A4=14, -2tr=0
+  N=37 n=6: sum_t W = 0,  2A1=0, 2A3=-12, 2A4=24, -2tr=-12
+  N=37 n=9: sum_t W = 43/3,  2A1=19/3, 2A3=-10, 2A4=26, -2tr=-8
+
+--- asymptotics: sum_t W(t;N) / 2 sigma(n) for gcd(n,N)=1 (main term independent of N)
+  N=11: n=101: 0.9608, n=401: 0.9900, n=1009: 1.0079, n=2003: 0.9970, n=4001: 0.9740
+  N=23: n=101: 0.9804, n=401: 1.0100, n=1009: 0.9980, n=2003: 0.9750, n=4001: 1.0110
+  N=35: n=101: 1.0588, n=401: 0.8806, n=1009: 1.0634, n=2003: 1.0559, n=4001: 0.9850

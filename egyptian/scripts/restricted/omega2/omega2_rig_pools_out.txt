@@ -1,0 +1,13 @@
+loaded 2982 G centres
+RESULT_POOLS (37,5800000]: primes=399981 stars=20388329 kmax=115 max_c_p=1.8817e-11 at p=3237413 D=5238742053964038717916 bound=D/2^96=6.612222078e-08
+loaded 2982 G centres
+RESULT_POOLS (5800000,8200000]: primes=152326 stars=8445854 kmax=114 max_c_p=2.4914e-11 at p=6773537 D=2496609815661245536858 bound=D/2^96=3.151164607e-08
+loaded 2982 G centres
+RESULT_POOLS (8200000,10000000]: primes=112260 stars=6304069 kmax=117 max_c_p=2.4161e-11 at p=8250607 D=2076121009801885802957 bound=D/2^96=2.620433119e-08
+fix: p=9860143 recomputed (duplicate centre 44621692996723 with p=2659763)
+G(37): 2982 stars verified (centres distinct primes > 37, r | N_U, weights exact)
+  <workdir>/pools_37_5800000.bin: checked
+  <workdir>/pools_5800000_8200000.bin: checked
+  <workdir>/pools_8200000_10000000_fixed.bin: checked
+pools: 664567 primes in (37,9999991], 35138253 p-stars: all valid, centres distinct primes > 100000000000, none a G centre;  D = 9811485804889758266409  (= 1.238383612e-07)
+coverage of Z/p re-checked: all 9580 primes <= 100000 (big-int), 278 random larger p (numpy)

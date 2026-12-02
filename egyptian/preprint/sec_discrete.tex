@@ -1,0 +1,253 @@
+%============================================================================
+\section{Discrete groups: Brown's class equation}\label{sec:discrete}
+%============================================================================
+
+For an infinite discrete group the Haar class equation of Section~\ref{sec:compact} lives on the profinite completion, and it is
+often empty. This section describes the class equation that survives, due to K.~S.~Brown, compares it with the Haar equation for
+crystallographic groups (\S\ref{sec:brown-haar}), and asks whether Landau's theorem, the prototype answer of
+\S\ref{sec:intro-question}, has an analogue (\S\S\ref{sec:virtfree}--\ref{sec:landau}). It does not.
+
+\subsection{Brown's formula}\label{sec:brown}
+Let $\Gamma$ be a group that admits a finite proper $\Gamma$-CW complex $X$ which is a model for $\underline E\Gamma$: cell stabilizers are finite
+and fix their cells pointwise, there are finitely many orbits of cells, and $X^K$ is contractible for every finite $K\le\Gamma$. This
+holds for virtually free groups (the Bass--Serre tree), Fuchsian groups, crystallographic groups ($\R^n$), and arithmetic and
+$S$-arithmetic groups (Borel--Serre). Let $\chi$ denote Wall's rational Euler characteristic \cite{Wall1961}, so
+$\chi(\Gamma)=\sum_{\sigma\in\Gamma\backslash X}(-1)^{\dim\sigma}/|\Gamma_\sigma|$, and $\chi(\Gamma)=1/|\Gamma|$ for finite $\Gamma$.
+
+\begin{theorem}[Brown \cite{Brown1982JPAA}]\label{thm:brown}
+Under these hypotheses there are finitely many conjugacy classes of torsion elements, and
+\[
+  \sum_{(\gamma)\text{ of finite order}}\chi\bigl(C_\Gamma(\gamma)\bigr)=\chi(\Gamma\backslash X)=\sum_i(-1)^i\dim H^i(\Gamma;\Q).
+\]
+\end{theorem}
+
+\begin{proof}[Proof sketch (the class-equation proof)]
+Let $\Gamma$ act diagonally on the set of pairs $(\sigma,g)$ with $\sigma$ a cell of $X$ and $g\in\Gamma_\sigma$, and count orbits with weight
+$(-1)^{\dim\sigma}/|\mathrm{stabilizer}|$ in two ways. Fibred over the orbit of $\sigma$, the orbits are the classes of $\Gamma_\sigma$ with stabilizers
+$C_{\Gamma_\sigma}(g)$, and the class equation of $\Gamma_\sigma$ gives weight $(-1)^{\dim\sigma}$; the total is $\chi(\Gamma\backslash X)$. Fibred over
+the $\Gamma$-class of $g$, the orbits over $(\gamma)$ are the $C_\Gamma(\gamma)$-orbits of cells of $X^\gamma$, with the same stabilizers; their
+weighted count is the equivariant Euler characteristic of the proper cocompact $C_\Gamma(\gamma)$-complex $X^\gamma$, which is $\chi(C_\Gamma(\gamma))$
+because $X^\gamma$ is contractible.
+\end{proof}
+
+\begin{remark}[status]
+Theorem~\ref{thm:brown} is Brown's \cite{Brown1982JPAA} (see also \cite{Brown1982book,Brown1974}); its reading as a class equation is
+folklore, and the proof above \emph{is} ``sum the class equations of the cell stabilizers''. For finite $\Gamma$ (with $X$ a point) it is
+\eqref{eq:egypt}. A class with finite centralizer contributes the unit fraction $1/|C_\Gamma(\gamma)|$; virtually cyclic centralizers
+contribute $0$; larger ones contribute negative or other rational terms.
+\end{remark}
+
+Examples: $\PSL_2(\Z)=C_2*C_3$ gives $1=-\tfrac16+\tfrac12+\tfrac13+\tfrac13$, and $\SL_2(\Z)=C_4*_{C_2}C_6$ gives
+$1=2(-\tfrac1{12})+2\cdot\tfrac14+4\cdot\tfrac16$. For $\SL_3(\Z)$ one gets $1=0-\tfrac1{24}-\tfrac18+\tfrac16+\tfrac13+\tfrac14+\tfrac14+\tfrac16$,
+with negative terms from involutions whose centralizers contain $\GL_2(\Z)$ (Horozov \cite{Horozov2005} for $\GL_3(\Z)$). We verified
+Theorem~\ref{thm:brown} on $\Gamma_0(N)$, $\Gamma_1(N)$, $\Gamma(N)$, about $29{,}000$ finite-index subgroups of triangle and Hecke groups,
+$\SL_2(\Z[1/p])$ for $p\le1000$, the Bianchi groups $\PSL_2(\Z[i])$ and $\PSL_2(\Z[\omega])$, and $\SL_3(\Z)$ (Appendix~\ref{app:comp}).
+
+\subsection{Brown versus Haar}\label{sec:brown-haar}
+Crystallographic groups have both a Haar class equation (on $\widehat\Gamma$, Theorem~\ref{thm:cryst}) and a Brown class equation (on
+$X=\R^n$). They are two values of one function. Call a torsion element \emph{elliptic} if it has an isolated fixed point in $\R^n$, i.e.\
+$\det(1-h_x)\ne0$, and let $L(x)=\det(1-h_x)$, its Lefschetz number on the torus.
+
+\begin{proposition}\label{prop:dirichlet}
+Let $\Gamma$ be crystallographic with point group $H$. For $s\in\C$ put
+\[
+  Z_\Gamma(s)=\sum_{(x)\text{ elliptic}}\frac{L(x)^{s-1}}{|C_\Gamma(x)|}.
+\]
+Then $L(x)>0$ for every elliptic $x$, $Z_\Gamma(s)=\frac1{|H|}\sum_{h\in H,\ \det(1-h)\ne0}\det(1-h)^s$, and
+\[
+  Z_\Gamma(0)=\sum_{\text{classes}}\mu(x^{\widehat\Gamma})=1-\defi(\widehat\Gamma),\qquad
+  Z_\Gamma(1)=\sum_{(\gamma)\text{ torsion}}\chi(C_\Gamma(\gamma))=\chi(\R^n/\Gamma).
+\]
+\end{proposition}
+
+\begin{proof}
+A real matrix of finite order has $\det(1-h)\ge0$: non-real eigenvalues come in conjugate pairs contributing $|1-\lambda|^2$, and $-1$
+contributes $2$. By the proof of Theorem~\ref{thm:cryst}, for $\det(1-h)\ne0$ the coset of $h$ contains $\det(1-h)$ orbits of
+$A=\Zhat^n$, each meeting $\Gamma$; $\widehat\Gamma$-conjugacy and $\Gamma$-conjugacy agree on these elements (as $\widehat\Gamma=A\Gamma$ and
+$(1-h)\Zhat^n\cap\Z^n=(1-h)\Z^n$), and the class of $x$ is a union of $|H|/|C_\Gamma(x)|$ $A$-orbits. Hence for every class function $\phi$ on
+$H$, $\sum_{(x)\text{ elliptic}}\phi(h_x)/|C_\Gamma(x)|=|H|^{-1}\sum_h\det(1-h)\phi(h)$; take $\phi=\det(1-h)^{s-1}$. At $s=0$ the terms are
+$1/(L(x)|C_\Gamma(x)|)=\mu(x^{\widehat\Gamma})$. At $s=1$: a torsion element with $\det(1-h)=0$ has a centralizer containing a free abelian
+group of positive rank with finite index, so $\chi(C_\Gamma(\gamma))=0$, and $\chi(\Gamma)=0$; so Brown's left side is $Z_\Gamma(1)$.
+Independently, $|H|^{-1}\sum_h\det(1-h)=|H|^{-1}\sum_h\chi((\R^n/\Z^n)^h)=\chi(\R^n/\Gamma)$, since the fixed set of $h$ on the torus is
+empty, a union of positive-dimensional subtori, or $\det(1-h)$ points.
+\end{proof}
+
+For p6, $Z(1)=\frac16(1+3+4+3+1)=2=\chi(S^2)$ and $Z(0)=\frac56$; for p4, $Z(1)=\frac14(2+4+2)=2$ and $Z(0)=\frac34$. So for these groups
+``Brown versus Haar'' has a precise answer: the same index set, the same centralizers, and weights differing by the Lefschetz number.
+Brown counts each elliptic class with its true centralizer and pays with a topological right-hand side; Haar divides further by the
+ghost fixed points and pays with the deficit. (Status: new as stated, to our knowledge; the sums
+$|H|^{-1}\sum_h|\det(1-h)|$ are averaging formulas of the kind in \cite{KimLeeLee2005}.)
+
+When the torsion-free part of $\Gamma$ is not abelian, the Haar side is typically empty.
+
+\begin{lemma}\label{lem:allnull}
+Let $\Gamma$ be residually finite, and suppose that for every element $x$ of finite order and every finite-index normal subgroup $K$, the
+coset $xK$ contains an element of infinite order. Then every conjugacy class of $\widehat\Gamma$ is null.
+\end{lemma}
+\begin{proof}
+An element of infinite order in $\Gamma$ has infinite order in $\widehat\Gamma$ (if its images had bounded order $M$, then $g^{M!}$ would lie in
+every finite-index normal subgroup). If $x^{\widehat\Gamma}$ is open it meets $\Gamma$, so we may take $x\in\Gamma$, and it contains $xN$ for an
+open normal $N$; then every element of $x(N\cap\Gamma)$ is conjugate to $x$ and so has finite order.
+\end{proof}
+
+The hypothesis holds for every finitely generated non-elementary Fuchsian group $\Gamma\le\PSL_2(\R)$ (which is residually finite).
+Indeed, let $x$ be elliptic, $K$ of finite index, and $h\in K$ hyperbolic, $h=\mathrm{diag}(\lambda,\lambda^{-1})$ in a suitable basis with
+$\lambda>1$. If $x=\bigl(\begin{smallmatrix}\alpha&\beta\\\gamma&\delta\end{smallmatrix}\bigr)$ in this basis, then
+$\operatorname{tr}(xh^m)=\alpha\lambda^m+\delta\lambda^{-m}$, so $xh^m$ is hyperbolic for $m\to+\infty$ or $m\to-\infty$ unless
+$\alpha=\delta=0$, i.e.\ unless $x$ interchanges the two fixed points of $h$; since $K$ is non-elementary, some hyperbolic $h\in K$ avoids
+this. In particular every class of $\widehat{\PSL_2(\Z)}$ is
+null. (Alternatively, Lemma~\ref{lem:prosoluble} gives the same conclusion for any $\Gamma$ whose profinite completion has no open prosoluble
+subgroup, conditionally on \ref{K:GN}.) Brown's equation survives, with signed terms. This contrast is the bridge between
+Sections~\ref{sec:compact} and~\ref{sec:discrete}.
+
+\subsection{Virtually free groups}\label{sec:virtfree}
+Let $\Gamma=\pi_1(Y,G_\bullet)$ for a finite connected graph of finite groups, with Bass--Serre tree $T$, and $b_1=b_1(Y)$, which is the rank
+of $\Gamma/\langle\langle\text{torsion}\rangle\rangle$. The \emph{class graph} $\cC$ has a node $(v,\kappa)$ for each vertex $v$ and class $\kappa$ of $G_v$,
+and an edge $(e,\lambda)$ for each geometric edge $e$ and class $\lambda$ of $G_e$, joining the classes of the two images of $\lambda$.
+
+\begin{proposition}\label{prop:classgraph}
+The torsion classes of $\Gamma$ correspond bijectively to the components of $\cC$, and $C_\Gamma(\gamma)$ is the fundamental group of the
+component $K(\gamma)$ with vertex groups $C_{G_v}(x)$ and edge groups $C_{G_e}(c)$. Hence
+$\chi(C_\Gamma(\gamma))=\sum_{\text{nodes of }K}1/|C_{G_v}(x)|-\sum_{\text{edges of }K}1/|C_{G_e}(c)|$, and Brown's equation reads
+\[
+  \sum_v\textstyle\sum\CE(G_v)-\sum_e\sum\CE(G_e)=V-E=1-b_1,
+\]
+regrouped by the components of $\cC$.
+\end{proposition}
+
+\begin{proof}
+Every finite subgroup fixes a vertex of $T$ and $\Fix(\gamma)$ is a non-empty subtree. The orbits of $\Gamma$ on pairs (vertex $x$ of $T$, $\gamma\in\Gamma_x$)
+over a given class $(\gamma)$ are the $C_\Gamma(\gamma)$-orbits of vertices of $\Fix(\gamma)$, i.e.\ the nodes of $\cC$ over $(\gamma)$; likewise for
+edges. Two nodes lie in one component if and only if their classes are $\Gamma$-conjugate, by following a path inside the subtree $\Fix(h)$.
+So $C_\Gamma(\gamma)\backslash\Fix(\gamma)\cong K(\gamma)$ as graphs of groups.
+\end{proof}
+
+So the virtually free class equation is a signed sum of finite class equations, glued along the class graph. Write $M(\Gamma)$ for the
+multiset $\{\chi(C_\Gamma(\gamma))\}$ over torsion classes and $k(\Gamma)=|M(\Gamma)|$ (the identity included). Elementary facts: the terms of
+$M(\Gamma)$ are all positive if and only if $\Gamma$ is finite; every term other than the identity term is at most $1/2$; and
+$M(\Gamma_1*\Gamma_2)=(M(\Gamma_1)\smallsetminus\{\chi_1\})\sqcup(M(\Gamma_2)\smallsetminus\{\chi_2\})\sqcup\{\chi_1+\chi_2-1\}$.
+
+\begin{proposition}[small $k$]\label{prop:smallk}
+Let $\Gamma$ be virtually free with $b_1=0$. If $k(\Gamma)=1$ then $\Gamma=1$; if $k(\Gamma)=2$ then $\Gamma=C_2$; if $k(\Gamma)=3$ then
+$\Gamma\in\{C_3,S_3,D_\infty\}$. For $b_1\ge1$ there are infinitely many groups with $k=2$, for instance $(C_p\rtimes\Z)*F_{r-1}$.
+\end{proposition}
+
+\begin{proof}
+Since $b_1=0$, $Y$ is a tree; take it reduced. \emph{Leaf lemma:} if $v$ is a leaf with edge $e$, then $G_e<G_v$ is proper, so by Jordan's
+lemma some class of $G_v$ avoids all conjugates of $G_e$; its node is isolated in $\cC$, hence a torsion class by itself, and distinct
+leaves give distinct classes. So $k\ge1+\#\text{leaves}$, and a tree with at least two vertices has $k\ge3$. If $Y$ is a single vertex,
+$\Gamma$ is finite with $k$ classes. If $k=3$ and $Y$ has at least two vertices, it is a path whose two leaf classes exhaust the
+non-trivial classes; then every non-trivial class of every vertex group is one of the two isolated nodes, so the edge groups and the
+internal vertex groups are trivial, reducedness leaves $\Gamma=A*B$, and $A$, $B$ have one non-trivial class each: $\Gamma=C_2*C_2$.
+\end{proof}
+
+The Brown equation of a virtually free group does not determine the group, even with extra labels.
+
+\begin{proposition}[Frobenius unfolding]\label{prop:frobenius}
+Let $F=A\rtimes H$ be a Frobenius group with kernel $A$ and complement $H$ of order $n$. Then $\Gamma_1=H*A$ and
+$\Gamma_2=F*_HF*_H\cdots*_HF$ ($n$ copies) are non-isomorphic and have the same multisets of pairs (element order, isomorphism type of the
+centralizer) over the non-trivial torsion classes, and the same $\chi=1/|A|+1/|H|-1$.
+\end{proposition}
+\begin{proof}
+A non-trivial $x\in A$ is not conjugate into $H$, so its node in $\cC(\Gamma_2)$ is isolated with centralizer $C_A(x)$; $H$ acts semiregularly on
+the non-trivial classes of $A$, so the $n$ copies of $F$ together contribute exactly the $k(A)-1$ classes of $A^\#$. For $1\ne h\in H$,
+$F$-conjugacy on $H$ is $H$-conjugacy and $C_F(h)=C_H(h)$; the component of $h$ is a star with $n$ nodes and $n-1$ edges, all carrying
+$C_H(h)$. The maximal finite subgroups are $\{H,A\}$ and $\{F\}$.
+\end{proof}
+
+For example $C_2*C_3=\PSL_2(\Z)$ and $S_3*_{C_2}S_3$ share $M=\{-\frac16,\frac12,\frac13,\frac13\}$; a search over trees of groups with
+vertex groups in $\{C_2,C_3,S_3\}$, justified by an elementary bound on the tree, shows that these are the only two virtually free groups with
+this Brown equation (computer-assisted; they are the two isomorphism types of index-$2$ subgroups of $\PGL_2(\Z)$). Among $10{,}171$ amalgams
+of groups of order $\le24$ there are $2{,}537$ distinct $M$, and coincidences survive labelling by element orders and normalizer indices
+(verified).
+
+\subsection{Landau's theorem fails for virtually free groups}\label{sec:landau}
+For fixed $\chi$ there are infinitely many virtually free groups (take $\Delta*(H\times D_\infty)$ with $H$ finite), and for $b_1\ge1$
+infinitely many with $k=2$. The natural analogue of Landau's theorem is therefore: \emph{for each $k$, only finitely many virtually free
+groups with $b_1=0$ have $k$ torsion classes.} By Proposition~\ref{prop:smallk} this holds for $k\le3$. It fails at $k=6$.
+
+\begin{lemma}\label{lem:splitext}
+Let $\Delta$ be finitely generated virtually free with $b_1=0$, $V$ a finite $\F_p\Delta$-module, and suppose every non-trivial torsion
+element of $\Delta$ acts on $V$ without nonzero fixed vectors. Then $\Gamma=V\rtimes\Delta$ is finitely generated virtually free with $b_1=0$, and
+$k(\Gamma)=k(\Delta)+\#(\Delta\text{-orbits on }V\smallsetminus0)$.
+\end{lemma}
+\begin{proof}
+Write $(e,s)(f,t)=(e+sf,st)$. A free subgroup $F$ of finite index in $\Delta$ acting trivially on $V$ has finite index in $\Gamma$, and $V$ is
+torsion, so $\Gamma$ is virtually free with $b_1=0$. $(e,s)$ has finite order if and only if $s$ does. For $s\ne1$ of finite order,
+$(f,1)(e,s)(-f,1)=(e+(1-s)f,s)$ and $1-s$ is invertible, so the coset $Vs$ is one $V$-orbit; conjugation by $(0,t)$ maps $(0,s)$ to
+$(0,tst^{-1})$. So the torsion classes outside $V$ correspond to the non-trivial torsion classes of $\Delta$, and the classes inside $V$ are
+$\{0\}$ and the $\Delta$-orbits on $V\smallsetminus0$.
+\end{proof}
+
+For finite $\Delta$ and finite abelian $V$ the class count of Lemma~\ref{lem:splitext} is formalised in Lean, as are the matrix
+identities used in the next proof (Appendix~\ref{app:lean}).
+
+\begin{theorem}\label{thm:landau}
+For a prime $p\ge5$ let $\Delta=C_3*C_3=\langle a\rangle*\langle b\rangle$ act on $V=\F_p^2$ by
+\[
+  a\mapsto A=\begin{pmatrix}0&-1\\1&-1\end{pmatrix},\qquad b\mapsto B=\begin{pmatrix}1&-3\\1&-2\end{pmatrix},
+\]
+and $\Gamma_p=V\rtimes\Delta$. Then $\Gamma_p$ is virtually free with $b_1=0$, its reduced graph of groups is $(V\rtimes C_3)*_V(V\rtimes C_3)$,
+$k(\Gamma_p)=6$, and $M(\Gamma_p)=\{-\frac1{3p^2},-\frac{p^2-1}{3p^2},\frac13,\frac13,\frac13,\frac13\}$. The $\Gamma_p$ are pairwise
+non-isomorphic.
+\end{theorem}
+
+\begin{proof}
+$A$ and $B$ have determinant $1$ and trace $-1$, so $X^2+X+1$ annihilates them; an eigenvalue $1$ would force $3=0$ in $\F_p$. So $A$, $A^2$,
+$B$, $B^2$ act without fixed points, and every non-trivial torsion element of $\Delta$ is conjugate to one of $a,a^2,b,b^2$. Next
+$AB=-\begin{pmatrix}1&-2\\0&1\end{pmatrix}$, so $U=(AB)^2=\begin{pmatrix}1&-4\\0&1\end{pmatrix}$ is a non-trivial upper unitriangular
+matrix; $AUA^{-1}$ is unipotent and fixes $Ae_1=e_2$, so it is a non-trivial lower unitriangular matrix. Their powers give all elementary
+matrices, so $\langle A,B\rangle=\SL_2(\F_p)$, which is transitive on $V\smallsetminus0$. Since $k(C_3*C_3)=5$, Lemma~\ref{lem:splitext} gives
+$k(\Gamma_p)=6$. The identity term is $\chi(\Gamma_p)=\chi(\Delta)/p^2=-1/(3p^2)$; for $0\ne v\in V$, $C_\Gamma(v)$ has index $p^2-1$, giving
+$(p^2-1)\chi(\Gamma_p)$; and $C_\Gamma((0,a))=\langle(0,a)\rangle$, giving $1/3$ for each of the four order-$3$ classes. The maximal finite
+subgroups have order $3p^2$.
+\end{proof}
+
+\begin{remark}
+(a) The sum is $-\frac13+\frac43=1=1-b_1$, as it must be. The same construction with $\Delta=\SL_2(\Z)$ acting on $\F_p^2$ gives infinitely many
+groups with $k=9$, and $\Gamma_p*C_2$ gives infinitely many with $k=7$ and trivial finite radical.
+(b) For abelian $V$ the fixed-point-free hypothesis is also necessary for bounded $k$ as $|V|\to\infty$ with $\Delta$ fixed: the coset $Vs$
+contributes at least $|\coker(1-s)|/|C_\Delta(s)|$ classes. With a rank-one kernel the fusion group is a subgroup of the abelian group
+$(\Z/n)^\times$ and is generated by elements of bounded order, which is why vertex-by-vertex arguments suggest finiteness; with the rank-two
+kernel two elements of order $3$ generate the non-abelian group $\SL_2(\F_p)$.
+(c) The least $k$ with infinitely many groups (with $b_1=0$) is therefore $4$, $5$ or $6$. In the term $-1/(3p^2)=\chi(\Gamma_p)$ the multiset
+$M(\Gamma_p)$ determines $p$; whether a fixed multiset $M$ is realized by only finitely many groups is open.
+\end{remark}
+
+\begin{remark}[status]
+Proposition~\ref{prop:classgraph} is a reformulation of Brown's identity in the setting of graphs of groups
+\cite[IX.7]{Brown1982book}. We found no literature on inverse problems for Brown's equation, on Proposition~\ref{prop:frobenius}, or on
+Theorem~\ref{thm:landau}, but our search was limited.
+\end{remark}
+
+\subsection{Arithmetic examples (known)}\label{sec:modular-examples}
+All statements in this subsection are classical; we record them because they show how arithmetic enters Brown's equation.
+
+\emph{Congruence subgroups.} For $\Gamma\le\PSL_2(\Z)$ of index $\mu$ acting on the Serre tree, Brown's equation reads
+$2-2g-\eps_\infty=-\mu/6+\eps_2/2+2\eps_3/3$, which is the genus formula for $X(\Gamma)$; for $\Gamma_0(N)$, $\eps_2=\prod_{p\mid
+N}(1+(\frac{-4}{p}))$ if $4\nmid N$ and $\eps_3=\prod_{p\mid N}(1+(\frac{-3}{p}))$ if $9\nmid N$. Since $\eps_2,\eps_3\le2^{\omega(N)}$ while
+$\mu\ge N$, for almost all $N$ the Brown equation of $\Gamma_0(N)$ has the single term $-\mu/6$.
+
+\emph{Kronecker--Hurwitz.} The class number relation $\sum_{t^2\le4n}H(4n-t^2)=2\sigma(n)-\sum_{d\mid n}\min(d,n/d)$ with $H(0)=-\frac1{12}$
+is, at $n=1$, Brown's equation of $\SL_2(\Z)$: $2H(0)+2H(3)+H(4)=-\frac16+\frac23+\frac12=1$, where $t=\pm2$ are $\pm I$ with
+$\chi(\SL_2(\Z))=-\frac1{12}$, and $t=\pm1$, $t=0$ are the elliptic classes weighted by $1/|C_\Gamma(\gamma)|$. For general $n$ the same sum runs over
+conjugacy classes of integer matrices of determinant $n$, the fixed points of the Hecke correspondence $T_n$ (Hurwitz's proof; the
+Eichler--Selberg trace formula at weight $2$). At $n=p$, Deuring's correspondence turns it into the mass formula
+$\sum_{E/\F_p}1/|\Aut_{\F_p}E|=p$.
+
+\emph{Ogg's primes.} For $p\ge5$, Brown's equation of the Fricke group $\Gamma_0(p)^+$ (with $\chi=-(p+1)/12$, one cusp, $\eps_2/2$ and $\eps_3/2$
+elliptic points from $X_0(p)$ and $\nu$ new elliptic points of order $2$, the fixed points of $W_p$, counted by class numbers) gives
+$g^+=(g_0(p)+1)/2-\nu/4$. With Deuring's counts of supersingular $j$-invariants this becomes $g^+=(n_p-s_p)/2$, where $n_p$ is the number of
+supersingular $j\in\overline\F_p$ and $s_p$ the number in $\F_p$. So $X_0(p)^+$ has genus $0$ if and only if all supersingular $j$-invariants
+lie in $\F_p$: Ogg's observation \cite{Ogg1974}, whose fifteen primes are those dividing the order of the Monster. In Egyptian form, genus $0$
+means that $1=-\frac{p+1}{12}+\frac{\eps_2}4+\frac{\eps_3}3+\frac\nu2$.
+
+\emph{Brown 1974.} For $\SL_2(\mathcal O_K)$, $K$ totally real, Brown \cite[\S9.1]{Brown1974} obtained
+$\tilde\chi(\SL_2(\mathcal O_K))=2\zeta_K(-1)+\sum_{(H)}(1-2/|H|)$ over conjugacy classes of maximal finite subgroups, whose number involves
+class numbers of CM extensions of $K$. Which lattices in semisimple groups have a Brown equation with non-negative terms, i.e.\ an honest
+Egyptian fraction, is the arithmetic version of our question (Section~\ref{sec:open}).
+
+Brown's equation is assembled from the class equations of the finite cell stabilizers by a purely formal alternating sum. This
+suggests asking which of the properties of class equations used so far are properties of groups at all,
+and which belong to a more general formalism in which \eqref{eq:egypt} also holds. The next section answers this for the
+formalism of fusion categories.

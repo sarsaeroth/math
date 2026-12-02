@@ -1,0 +1,34 @@
+% ---------------------------------------------------------------------
+% Part II: Egyptian fractions with restricted denominators
+% Driver file.  Included from preprint.tex by \input{partII}.
+% Citation keys are prefixed "II:" (see refs_partII.bib); labels are
+% prefixed "II:" as well.
+% Packages assumed: amsmath, amssymb, amsthm, booktabs, hyperref.
+% ---------------------------------------------------------------------
+
+% Theorem-type environments: define only those not already defined by
+% the main document, so that Part II can be included unchanged.
+\makeatletter
+\@ifundefined{theorem}{\theoremstyle{plain}\newtheorem{theorem}{Theorem}[section]}{}
+\@ifundefined{lemma}{\theoremstyle{plain}\newtheorem{lemma}[theorem]{Lemma}}{}
+\@ifundefined{proposition}{\theoremstyle{plain}\newtheorem{proposition}[theorem]{Proposition}}{}
+\@ifundefined{corollary}{\theoremstyle{plain}\newtheorem{corollary}[theorem]{Corollary}}{}
+\@ifundefined{conjecture}{\theoremstyle{plain}\newtheorem{conjecture}[theorem]{Conjecture}}{}
+\@ifundefined{definition}{\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}}{}
+\@ifundefined{remark}{\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}}{}
+\theoremstyle{plain}
+\makeatother
+
+% Local macros (names chosen to avoid clashes with Part I).
+\providecommand{\IIe}{\mathrm{e}}
+\newcommand{\IIsig}{\sigma}
+\newcommand{\IISig}{\Sigma}
+\newcommand{\IIstatus}[1]{\par\smallskip\noindent\textit{Status.} #1\par\smallskip}
+
+\part{Egyptian fractions with restricted denominators}
+\label{II:part}
+
+\input{partII_intro}
+\input{partII_gapfree}
+\input{partII_sphenic}
+\input{partII_a255305}

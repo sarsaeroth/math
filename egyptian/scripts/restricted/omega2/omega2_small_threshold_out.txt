@@ -1,0 +1,7 @@
+gamma_G = 1.178881e-06
+primes in (23,100000]: pools only 4.770689e-05;  per-prime min(pool, window) 4.277504e-05  (3090 primes use the window)
+  omega2_small_window_1e5_3e5.txt: 1.190580e-05
+  omega2_small_window_3e5_3e6.txt: 5.309192e-06
+  omega2_small_window_3e6_1e7.txt: 4.062074e-07
+  omega2_small_ehtail_1e7.txt: 7.408747e-05
+ell_inf <= 1.356626e-04

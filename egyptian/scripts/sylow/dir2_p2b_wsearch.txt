@@ -1,0 +1,12 @@
+p 2 bound 600 #values 300
+{'base': 163, 'D1': 2, 'M': 0, 'baseD1': 0, 'baseM': 0}
+[]
+p 3 bound 400 #values 75
+{'base': 4, 'D1': 1, 'M': 0, 'baseD1': 0, 'baseM': 0}
+[]
+p 5 bound 300 #values 21
+{'base': 0, 'D1': 0, 'M': 0, 'baseD1': 0, 'baseM': 0}
+[]
+p 7 bound 300 #values 14
+{'base': 0, 'D1': 1, 'M': 0, 'baseD1': 0, 'baseM': 0}
+[]

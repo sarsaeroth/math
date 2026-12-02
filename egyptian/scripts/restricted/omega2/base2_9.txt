@@ -1,0 +1,2 @@
+built L10
+omega=2 n=9: sigma=201097530280, block starts at 19190711774, lo/sigma=0.09543, normalized=0.09569

@@ -1,0 +1,22 @@
+3^3: groups 5 profiles 2 2-gen profiles 2 only-from->=3-gen 0 shared 1
+  2-gen k values: [ 11, 27 ]
+  non-2-gen-only k values: [  ]
+3^4: groups 15 profiles 3 2-gen profiles 3 only-from->=3-gen 0 shared 2
+  2-gen k values: [ 17, 33, 81 ]
+  non-2-gen-only k values: [  ]
+3^5: groups 67 profiles 8 2-gen profiles 7 only-from->=3-gen 1 shared 4
+  2-gen k values: [ 19, 35, 51, 99, 243 ]
+  non-2-gen-only k values: [ 83 ]
+3^6: groups 504 profiles 19 2-gen profiles 11 only-from->=3-gen 8 shared 8
+  2-gen k values: [ 41, 57, 89, 105, 153, 297, 729 ]
+  non-2-gen-only k values: [ 41, 57, 73, 89, 105, 121, 249 ]
+5^3: groups 5 profiles 2 2-gen profiles 2 only-from->=3-gen 0 shared 1
+  2-gen k values: [ 29, 125 ]
+  non-2-gen-only k values: [  ]
+5^4: groups 15 profiles 3 2-gen profiles 3 only-from->=3-gen 0 shared 2
+  2-gen k values: [ 49, 145, 625 ]
+  non-2-gen-only k values: [  ]
+7^3: groups 5 profiles 2 2-gen profiles 2 only-from->=3-gen 0 shared 1
+  2-gen k values: [ 55, 343 ]
+  non-2-gen-only k values: [  ]
+7^4 unavailable

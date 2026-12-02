@@ -1,0 +1,2 @@
+built 11.063081502914429
+omega=2 n=8: sigma=6166988769, block starts at 740082854, lo/sigma=0.12001, normalized=0.11439

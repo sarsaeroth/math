@@ -1,0 +1,6 @@
+groups: 114802
+Theorem B (|G|_p=p): (p-nilpotent, count<n/p): {(True, True): 22028, (False, False): 93746}  failures: 0 []
+Test F (normal => cntF<|P|): (normal, pass): {(False, False): 87828, (True, True): 145515, (False, True): 18651}  violations: 0 []
+Lemma H (N_q>|G|/2 => q-nilpotent): q-nilpotent counts {True: 31134}  failures: []
+|P|=p^2 criterion (N_p | n, v_p(N_p)=2, F): (normal, criterion): {(False, False): 3664, (True, True): 14664, (False, True): 6}  mismatches: 6 [(540, 44, 2), (540, 49, 2), (540, 100, 2), (900, 60, 2), (900, 128, 2), (924, 23, 2)]
+   non-normal passing the base test (N_p | n, v_p(N_p)=2) without F: 8 [(180, 7, 2), (180, 27, 2), (540, 44, 2), (540, 49, 2), (540, 100, 2), (900, 60, 2), (900, 128, 2), (924, 23, 2)]

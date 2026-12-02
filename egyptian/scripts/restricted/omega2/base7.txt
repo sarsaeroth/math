@@ -1,0 +1,1 @@
+n=7: sigma=2057205252, block starts at 20805840, lo/sigma=0.010114, lo/P (normalized)=0.003216, e3=0.31798

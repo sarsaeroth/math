@@ -1,0 +1,9 @@
+W1 done, nonnormal so far 1198
+W2 done, nonnormal so far 3507
+W3 done, nonnormal so far 3610
+W4 done, nonnormal so far 4988
+W5 done, nonnormal so far 4998
+W6 done, nonnormal so far 5121
+W7 done, nonnormal so far 5129
+W8 done, nonnormal so far 5135
+DONE

@@ -1,0 +1,1 @@
+done 1001..5000 groups 5082 collisions 578 mixed 0 cases(v_p>=2) 1156 FP-M 0 P2-fail 0

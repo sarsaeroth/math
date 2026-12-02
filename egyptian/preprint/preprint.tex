@@ -1,0 +1,147 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.6cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{enumitem}
+\usepackage{xurl}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=green!35!black,urlcolor=blue!50!black]{hyperref}
+
+\setlist{itemsep=1pt,topsep=3pt}
+\setlength{\emergencystretch}{3em}
+\newcommand{\file}[1]{\path{#1}}
+
+% ---------------------------------------------------------------------------
+% File layout.  Part I (this file and sec_*.tex, refs.bib) and Part II
+% (partII.tex, partII_*.tex, refs_partII.bib) are mathematically independent.
+% partII.tex is the Part II driver; it starts with its own \part{...} heading
+% and \input's its partII_*.tex files.  Section numbers continue from Part I.
+% Part II's bibliography entries are in refs_partII.bib; both .bib files are
+% read by \bibliography.
+% ---------------------------------------------------------------------------
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Zp}{\mathbb{Z}_p}
+\newcommand{\Qp}{\mathbb{Q}_p}
+\newcommand{\Zhat}{\widehat{\mathbb{Z}}}
+\newcommand{\Syl}{\operatorname{Syl}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Out}{\operatorname{Out}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\PSL}{\operatorname{PSL}}
+\newcommand{\PGL}{\operatorname{PGL}}
+\newcommand{\Stab}{\operatorname{Stab}}
+\newcommand{\Fix}{\operatorname{Fix}}
+\newcommand{\Irr}{\operatorname{Irr}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\defi}{\operatorname{def}}
+\newcommand{\nor}{\trianglelefteq}
+\newcommand{\CE}{\mathcal{F}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\fg}{\mathfrak{g}}
+\newcommand{\eps}{\varepsilon}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{introthm}{Theorem}
+\renewcommand{\theintrothm}{\Alph{introthm}}
+\newtheorem*{namedthm}{\namedthmtitle}
+\newcommand{\namedthmtitle}{}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+% A named theorem in the introduction: \begin{named}{Theorem W} ... \end{named}
+\newenvironment{named}[1]{\renewcommand{\namedthmtitle}{#1}\begin{namedthm}}{\end{namedthm}}
+
+% Part II starts on a new page; section numbering continues.
+\newcommand{\PartIIsetup}{\clearpage}
+
+\title{What the class equation remembers:\\ unit fractions from finite, compact and discrete groups}
+\author{}
+\date{1 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Dividing the class equation of a finite group $G$ by $|G|$ writes $1=\sum_i1/|C_G(x_i)|$ as a sum of unit fractions, one for
+each conjugacy class. We ask what this Egyptian fraction remembers about $G$. Landau's theorem, that only finitely many groups
+have a given number of classes, is the prototype of an answer, and Cossey, Hawkes and Mann showed that the fraction knows
+whether $G$ is nilpotent. We follow the question through four settings.
+For finite groups we ask, one prime at a time, whether the fraction knows that a Sylow subgroup $P$ is normal. It does when
+$|G|_p\le p\,|Z(G)|_p$, when $|G|=p^aq$, when $|G|_2=4$, and in several cases with $|P|=p^2$; for abelian $P$ the question
+becomes whether the fraction detects that the elements of $p'$ class size form a subgroup.
+In one structured family, the Galois groups of tame extensions of $\Q_p$ (split metacyclic groups $C_e\rtimes_rC_f$), the
+inverse problem can be solved completely: the fraction determines exactly the function $\delta\mapsto m\cdot\gcd(r^\delta-1,e)$,
+and we classify all coincidences.
+Galois groups are profinite, and for a compact group the class equation becomes the decomposition of Haar measure over the
+conjugacy classes. Its atoms are $\mu(x^G)=|\det(1-\Ad x\,|\,\fg)|_v/|C_G(x)|$ for compact Lie groups over $\R$ and over $\Q_p$,
+and in general $1/(|C_G(x)|\,\iota(x))$ with a ``ghost centralizer'' $\iota(x)$ counting stable fixed points. The remaining mass,
+the deficit, is computed for $p$-adic analytic groups, compact Lie groups and profinite completions of crystallographic groups,
+where it equals $1-\prod(1-1/d_i)$ when the point group is a reflection group with degrees $d_i$. The deficit of an infinite
+compact group is always positive, a measure-theoretic form of the theorem of Jaikin-Zapirain and Nikolov that such a group has
+uncountably many classes.
+For discrete groups the Haar equation is often empty, and Brown's formula $\sum\chi(C_\Gamma(\gamma))=\chi(\Gamma\backslash X)$
+takes its place. For crystallographic groups the Haar and Brown equations are the values at $s=0$ and $s=1$ of one finite
+Dirichlet-type sum, and Landau's finiteness fails for virtually free groups: $\F_p^2\rtimes(C_3*C_3)$ has six torsion classes
+for every prime $p\ge5$.
+Finally we look beyond groups: the class equation determines neither the degree equation nor the rank of the Drinfeld double
+$D(G)$, and two of its classical congruences fail for fusion categories.
+
+Part~II is an independent companion on Egyptian fractions with restricted denominators. We prove Li's gap-free floor
+conjecture for sums of distinct $1/(pq)$, with rate $p_N^{-1/8}\log\log p_N$ (pending independent verification of one lemma),
+show that the least number of distinct reciprocals of products of three distinct primes summing to $1$ lies between $4{,}544$
+and $4{,}799$, and compute the term $a(9)=12{,}965{,}534{,}147$ of OEIS A255305 together with a formula for the corresponding
+Frobenius number. Several of the elementary finite arguments in both parts are formalised in Lean~4.
+\end{abstract}
+
+\tableofcontents
+
+\part{Class equations}\label{part:I}
+
+\input{sec_intro}
+\input{sec_prelim}
+\input{sec_sylow}
+\input{sec_tame}
+\input{sec_compact}
+\input{sec_discrete}
+\input{sec_beyond}
+\input{sec_open}
+
+% ---------------------------------------------------------------------------
+% Part II (restricted denominators).
+% ---------------------------------------------------------------------------
+\IfFileExists{partII.tex}{\PartIIsetup\input{partII}}{}
+
+% ---------------------------------------------------------------------------
+\appendix
+\input{sec_appPS}
+\input{sec_computations}
+\input{sec_lean}
+
+\bibliographystyle{plain}
+\bibliography{refs,refs_partII}
+
+\end{document}

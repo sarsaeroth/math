@@ -1,0 +1,9 @@
+  gamma_G(37) = 212/P_37             2.856859e-11
+  pools (37,1e7]                     1.238384e-07
+  structured (1e7,1e9]               2.469262e-07
+  Balandraud windows (1e9,1e11]      3.634923e-06
+  Balandraud analytic > 1e11         5.593410e-07
+  DdS-H windows (1e9,1e11]           5.141161e-06
+  DdS-H analytic > 1e11              7.910271e-07
+ell_inf (Balandraud tail) <= 4.565058e-06   < 5e-6: True
+ell_inf (DdS-H tail only) <= 6.302982e-06   < 7e-6: True

@@ -1,0 +1,9 @@
+orders 2..500 (non-prime-power, skipping [ 256, 384 ]): 13435 groups; 10780 groups share their class equation with an earlier group of same order
+SylNormal: differing pairs 0; first fail
+pNilp: differing pairs 0; first fail
+SylAbelian: differing pairs 0; first fail
+SylCyclic: differing pairs 7510; first [ 12, 1, 4, [ [ 1, 2 ], [ 2, 2 ], [ 3, 2 ] ] ]
+Supersolvable: differing pairs 0; first fail
+Solvable: differing pairs 0; first fail
+DerivedLength: differing pairs 0; first fail
+ExpG: differing pairs 69477; first [ 12, 1, 4, [ [ 1, 2 ], [ 2, 2 ], [ 3, 2 ] ] ]
