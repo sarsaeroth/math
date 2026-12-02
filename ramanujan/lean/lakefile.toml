@@ -1,0 +1,18 @@
+name = "RamanujanLean"
+version = "0.1.0"
+defaultTargets = ["RamanujanLean"]
+
+[leanOptions]
+pp.unicode.fun = true
+relaxedAutoImplicit = false
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.37.0-rc1"
+
+[[lean_lib]]
+name = "RamanujanLean"
+srcDir = "."
+roots = ["Andrews", "B3T1", "B3T1N1", "B3T1N2", "B3T1N3", "Bailey", "BaileyLemmas", "BasePairs", "C3T1", "C3T1A1", "C3T1A3", "C3T1B2", "Congruence5", "Congruence7", "Durfee", "DurfeeC", "Euler", "F0", "F0C", "F0C2", "F0C3", "F0C4", "FiniteJacobi", "Gauss", "Jacobi", "NahmB3A1", "NahmC3A1", "NahmF2", "PairP1", "PairP2", "PairP3", "QCV", "TadpoleB3", "TripleProduct", "UVC", "WChain"]

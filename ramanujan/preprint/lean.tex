@@ -1,0 +1,156 @@
+%============================================================================
+\section{Formal verification}\label{sec:lean}
+%============================================================================
+
+All the identities of Theorems~A--D, the companions of Proposition~\ref{prop:companions}, the machinery
+they rest on, and Ramanujan's congruences modulo $5$ and $7$ are formalized in Lean~4 with Mathlib. The
+exceptions are the single-product form of $f^C_{(0,-1,2)}$ and the modularity corollaries, which go through
+eta quotients (Section~\ref{sec:notlean}). The files are in the directory \file{lean/} of the accompanying
+repository, a flat Lake project (module names are file names) of $36$ modules plus \file{Axioms.lean}, about $12\,000$ lines in all, which
+builds with Lean \texttt{v4.37.0-rc1} and the pinned Mathlib. All theorem names below are in the namespace
+\lean{Ramanujan.QSeries} unless they carry another prefix.
+
+\subsection{Method}
+
+All identities are stated in $\Z[[X]]$ with the coefficientwise topology, with $X=p=q^{1/2}$ for the $A_1$ and
+$(B_3,T_1)$ cases and $X=q$ for $(C_3,T_1)$. Four devices carry the proofs.
+
+\paragraph{Finite identities by certificates.} Every finite identity, such as $q$-Chu--Vandermonde, the
+finite Cauchy identity or the terminating ${}_6\phi_5$ sums, is proved by induction from a first-order
+recurrence whose WZ-type certificate was found by computer algebra and is checked in Lean by \texttt{ring}.
+For the base Bailey pairs this required a change of statement. The specialized finite identities behind
+(P1)--(P3) have no first-order certificate, because the ${}_6\phi_5$ parameter $b=-t^{-n}$ moves with the length of
+the sum. So we formalized the terminating very-well-poised ${}_6\phi_5$ with one parameter tending to $0$ and
+one parameter $c$ kept \emph{free}, for $a=1$ (identity (I1)) and $a=t$ (identity (I3)):
+\begin{align*}
+  \sum_{r\le N}\frac{w_r\prod_{i<r}(c-t^i)}{(t;t)_{N-r}(t;t)_{N+r}(tc;t)_r}&=\frac{c^N}{(t;t)_N(tc;t)_N},
+  \qquad w_0=1,\ w_r=1+t^r,\\
+  \sum_{k\le N}\frac{(1-t^{2k+1})\prod_{i<k}(c-t^i)}{(t;t)_{N-k}(t;t)_{N+k+1}(t^2c;t)_k}&=\frac{c^N}{(t;t)_N(t^2c;t)_N}.
+\end{align*}
+These do have first-order certificates. Specializing $c=-t^n$ gives (P2) and (P3), and (I1) in base $X^4$ with
+$c=x^{2M+1}$ gives (P1) for both parities of $n$. The base $t$ is any power series with $t^2=X^2$, so (P2) and
+(P3) hold at $t=p$ for $(B_3,T_1)$ and at $t=-q$ for $(C_3,T_1)$ with one proof.
+
+\paragraph{Infinite identities by uniqueness.} An identity between infinite sums or products is proved by
+deforming a parameter, deriving a first-order functional recursion for both sides (again from a
+certificate), and applying a uniqueness lemma: if $D_i=U_iD_{i+1}$ and $X^i\mid D_i$ for all $i$, then $D_0=0$.
+In this way Andrews' summations (Ba) and (Ga) are proved once, for an \emph{arbitrary} power-series
+parameter, rather than once per specialization; one certificate then serves all six single sums of
+Section~\ref{sec:aone}, including imaginary parameters such as $b=ip$.
+
+\paragraph{Twisted Bailey pairs.} Lemma~\ref{lem:moves}(B) multiplies $\beta$ by $x^{-n}$, which is not a power
+series. We therefore work with \emph{twisted} pairs, in which $\beta'_n=x^{-n}\beta_n$ and $\alpha'_n=x^{-n}\gamma_n$ are
+recorded through $\beta$ and $\gamma$, prove Lemmas~B and~C in this form, and prove that one chain step turns a
+twisted pair into an ordinary one. Lemma~A, Bailey's lemma and the chain step are proved for pairs
+relative to $a=X^s$ in base $X^d$.
+
+\paragraph{Durfee normalizations.} The functions $f_m(x^{-c})$ in the proof of Lemma~\ref{lem:durfee} are not power
+series. The formal Durfee lemma is proved for $g_m(c)=q^{m^2+c^2}f_m(Q^{-c})$, $m\in\Z$, which are, via the
+recursion $F_m(c+1)=q^{2c+1}F_m(c)+F_{m+1}(c)$ satisfied by both sides; in base $x=q$, where $x^{1/2}$ is not
+available, the normalization is $x^{\lceil(m^2+c^2)/2\rceil}$. The reductions~\eqref{eq:c3uv}
+and~\eqref{eq:b3even} split the $(n_1,n_2)$ sum into diagonals $m=n_1-n_2\in\Z$ by an injective map
+$\N^2\to\Z\times\N$; where the Durfee step produces an extra factor $q$ (or $q^{\pm n_3}$), the statement is proved
+for $q\cdot f$ and the factor is cancelled at the end.
+
+\subsection{Faithfulness}
+
+Each main theorem has a fully explicit version (the plain name; a variant with suffix \lean{_ip} uses the
+library's product notation). The explicit versions use only \texttt{HasSum} over $\N^3$ of the Nahm summand,
+finite and infinite products written out with $\prod$ and $\prod'$, \texttt{Ring.inverse} for denominators,
+and series written as \texttt{tsum}. Exponents are integers converted with \texttt{.toNat}, and a separate
+lemma shows that they are non-negative, so the conversion loses nothing. For the $(B_3,T_1)$ theorems the
+value at $-p$ is written \texttt{rescale (-1)}; for instance \lean{b3t1_B0} states
+\begin{gather*}
+  2(p^4;p^4)_\infty\sum_{n\in\N^3}\frac{p^{2(2n_1^2+2n_2^2+n_3^2-2n_1n_2-2n_2n_3)}}{(p^4;p^4)_{n_1}(p^4;p^4)_{n_2}(p^2;p^2)_{n_3}}=G(p)+G(-p),\\
+  G(p)=(-p;p^2)^3_\infty(p^4,p^5,p^9;p^9)_\infty,
+\end{gather*}
+which, since $(p^4;p^4)_\infty$ is even in $p$, is exactly the statement that $f^B_0$ is the even part of $g_4$. The
+$(C_3,T_1)$ theorems state $(q;q)_\infty f^C_B$ as the two-term expression of Theorem~\ref{thm:C3T1}, with the
+theta functions $\Theta_a(-q)$ written as sums over $n\ge0$ and $n<0$; \lean{c3t1_B0_phiPsi} also gives the
+$\varphi U+\Psi V$ form with $\varphi$, $\Psi$ as sums over $\Z$. Multipliability of every infinite product is proved;
+if a product failed to be multipliable, \texttt{tprod} would return $1$, and the statement would be false
+rather than vacuous.
+
+\subsection{Statements and axioms}
+
+\begin{center}
+{\small
+\begin{tabular}{@{}>{\raggedright}p{0.35\linewidth}>{\raggedright}p{0.33\linewidth}>{\raggedright\arraybackslash}p{0.26\linewidth}@{}}
+\toprule
+Paper & Lean name & File\\
+\midrule
+Gaussian binomials, $q$-binomial theorem & \lean{Ramanujan.qbinom} & \file{lean/Gauss.lean}\\
+Finite triple product and its derivative & \lean{Ramanujan.finite_jacobi} & \file{lean/FiniteJacobi.lean}\\
+Jacobi's identity for $(q;q)_\infty^3$ & \lean{Ramanujan.WithPiTopology.tprod_one_sub_X_pow_pow_three} & \file{lean/Jacobi.lean}\\
+$5\mid p(5n+4)$ & \lean{Ramanujan.ramanujan_congr_five} & \file{lean/Congruence5.lean}\\
+$7\mid p(7n+5)$ & \lean{Ramanujan.ramanujan_congr_seven} & \file{lean/Congruence7.lean}\\
+\midrule
+(Eu), shifted Euler products & \lean{euler}, \lean{shiftedEuler} & \file{lean/Euler.lean}\\
+(Ba), (Ga), arbitrary parameter & \lean{andrewsBailey}, \lean{andrewsGauss} & \file{lean/Andrews.lean}\\
+\textbf{Theorem~\ref{thm:C3A1}} (product form) & \lean{nahm_C3A1}, \lean{nahm_C3A1_cleared} & \file{lean/NahmC3A1.lean}\\
+\textbf{Theorem~\ref{thm:B3A1}} & \lean{nahm_B3A1} & \file{lean/NahmB3A1.lean}\\
+\textbf{Proposition~\ref{prop:companions}} (1), (2) & \lean{nahm_C3A1_F2}, \lean{nahm_B3A1_F2} & \file{lean/NahmF2.lean}\\
+\midrule
+Jacobi's triple product; $\varphi(p)=(-p;p^2)^2_\infty(p^2;p^2)_\infty$ & \lean{jacobiTripleProduct}, \lean{gauss_phi} & \file{lean/TripleProduct.lean}\\
+$q$-Chu--Vandermonde~\eqref{eq:cv} & \lean{qChuVandermonde} & \file{lean/QCV.lean}\\
+Cauchy/Durfee identity & \lean{cauchy}, \lean{durfee} & \file{lean/Bailey.lean}\\
+Lemma~\ref{lem:durfee}, base $q^2$; base $q$ & \lean{durfee_general}; \lean{durfeeC_general} & \file{lean/Durfee.lean}, \file{lean/DurfeeC.lean}\\
+Bailey pairs, lemma~\eqref{eq:bailey}, chain step & \lean{IsBaileyPair}, \lean{bailey_lemma}, \lean{baileyPair_chain} & \file{lean/Bailey.lean}\\
+Lemma~\ref{lem:moves}(A) & \lean{baileyPair_shift} & \file{lean/Bailey.lean}\\
+Lemma~\ref{lem:moves}(B), (C); twisted chain step & \lean{baileyPair_B}, \lean{baileyPairTw_C}, \lean{baileyPairTw_chain} & \file{lean/BaileyLemmas.lean}\\
+${}_6\phi_5$ identities (I1), (I3) & \lean{sixPhiFive_one}, \lean{sixPhiFive_t} & \file{lean/BasePairs.lean}, \file{lean/PairP3.lean}\\
+Lemma~\ref{lem:base}: (P1), (P2), (P3) & \lean{pairP1}, \lean{pairP2}, \lean{pairP3} & \file{lean/PairP1.lean}, \file{lean/PairP2.lean}, \file{lean/PairP3.lean}\\
+\bottomrule
+\end{tabular}}
+\end{center}
+
+\begin{center}
+{\small
+\begin{tabular}{@{}>{\raggedright}p{0.35\linewidth}>{\raggedright}p{0.33\linewidth}>{\raggedright\arraybackslash}p{0.26\linewidth}@{}}
+\toprule
+Paper & Lean name & File\\
+\midrule
+Durfee reduction~\eqref{eq:b3even}, $B=0$ & \lean{f0_durfee} & \file{lean/F0.lean}\\
+Theorem~\ref{thm:W}: $W_{0,0}$ & \lean{W00_product} (also \lean{b3t1_doubleSum}) & \file{lean/WChain.lean}\\
+Theorem~\ref{thm:W}: $W_{2,2}$; $W_{0,2}$; $W_{0,-2}$ & \lean{W22_product}; \lean{W02_product}; \lean{W0m2_product} & \file{lean/B3T1N1.lean}, \file{lean/B3T1N2.lean}, \file{lean/B3T1N3.lean}\\
+\textbf{Theorem~\ref{thm:B3T1}}, $N_4=f^B_0$ & \lean{b3t1_B0} & \file{lean/B3T1.lean}\\
+\textbf{Theorem~\ref{thm:B3T1}}, $N_1$ & \lean{b3t1_N1} & \file{lean/B3T1N1.lean}\\
+\textbf{Theorem~\ref{thm:B3T1}}, $N_2$ & \lean{b3t1_N2} & \file{lean/B3T1N2.lean}\\
+\textbf{Theorem~\ref{thm:B3T1}}, $f^B_{(-2,2,-1)}$ and $N_3$ & \lean{b3t1_N3m}, \lean{b3t1_N3} & \file{lean/B3T1N3.lean}\\
+\midrule
+Durfee reduction~\eqref{eq:c3uv}, $B=(0,0,0)$, $(-1,1,0)$, $(1,-1,2)$, $(0,-1,2)$ & \lean{f0C3_durfee}, \lean{f0D_durfee}, \lean{f0E_durfee}, \lean{f0F_durfee} & \file{lean/F0C.lean}, \file{lean/F0C2.lean}, \file{lean/F0C3.lean}, \file{lean/F0C4.lean}\\
+$U_0$, $V_0$ (Proposition~\ref{prop:chain} and Table~\ref{tab:pairs}) & \lean{U_product}, \lean{V_product} & \file{lean/UVC.lean}\\
+\textbf{Theorem~\ref{thm:C3T1}}, $a=4$ ($B=0$) & \lean{c3t1_B0}, \lean{c3t1_B0_phiPsi} & \file{lean/C3T1.lean}\\
+\textbf{Theorem~\ref{thm:C3T1}}, $a=2$ ($B=(-1,1,0)$) & \lean{c3t1_B2} & \file{lean/C3T1B2.lean}\\
+\textbf{Theorem~\ref{thm:C3T1}}, $a=1$ ($B=(1,-1,2)$) & \lean{c3t1_a1} & \file{lean/C3T1A1.lean}\\
+\textbf{Theorem~\ref{thm:C3T1}}, $a=3$ ($B=(0,-1,2)$), two-term form & \lean{c3t1_a3} & \file{lean/C3T1A3.lean}\\
+\bottomrule
+\end{tabular}}
+\end{center}
+
+\medskip
+The file \file{lean/Axioms.lean} imports all modules and prints the axioms of $106$ theorems, among them all
+those in the table; each reports exactly \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+A search of all files for \texttt{sorry}, \texttt{admit}, \texttt{axiom}, \texttt{native\_decide},
+\texttt{implemented\_by}, \texttt{extern} and \texttt{unsafe} finds nothing. The same conventions
+(\texttt{Ring.inverse}, \texttt{tprod}, \texttt{HasSum} in the coefficientwise topology) are used in Mizuno's
+formalization of the Kanade--Russell identities, audited in Appendix~\ref{app:kr}.
+
+\subsection{What is not formalized}\label{sec:notlean}
+
+\begin{itemize}
+\item The collapse of the two-term formula for $f^C_{(0,-1,2)}$ to the single product
+\[
+  3(q^3;q^3)^2_\infty(q^6;q^6)_\infty/((q;q)^2_\infty(q^2;q^2)_\infty).
+\]
+Its proof is a valence argument on $X_0(12)$, outside the
+power-series methods used here.
+\item The passage from product forms to eta quotients and all modularity statements: the second formula of
+Theorem~\ref{thm:C3A1}, the normalization in Theorem~\ref{thm:B3A1}, and Corollaries~\ref{cor:C3T1}
+and~\ref{cor:B3T1}.
+\item The numerical results: the unproved companions of Table~\ref{tab:companions},
+Observation~\ref{obs:b3a1} and Observation~\ref{obs:sl2} (Proposition~\ref{prop:irred} is a finite statement
+about explicit matrices, but it depends on the observation).
+\item The asymptotic results of Section~\ref{sec:asymptotics} and the results on the Rogers--Ramanujan continued
+fraction in Section~\ref{sec:rrcf}.
+\end{itemize}

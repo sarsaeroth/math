@@ -1,0 +1,162 @@
+%============================================================================
+\section{Asymptotics and the families \texorpdfstring{$(C_r,A_1)$}{(Cr,A1)}, \texorpdfstring{$(B_r,A_1)$}{(Br,A1)}}\label{sec:asymptotics}
+%============================================================================
+
+The simplest shadow of the vector-valued picture is the growth of a Nahm sum as $q\to1^-$. For the
+tadpole pairs we read it off from the closed formulas. For the $A_1$ families we can compute it for every
+rank, although modularity is known only at rank three, and the result, the $B\leftrightarrow C$ swap, is the main
+evidence for Conjecture~\ref{conj:allrank}.
+
+\subsection{Effective central charges}
+
+Let $f(q)=\sum_nq^{\frac12n^{\mathsf T}Mn+b^{\mathsf T}n}/\prod_i(q^{d_i};q^{d_i})_{n_i}$ with $M$ positive
+definite, so that all terms are positive for $0<q<1$. The standard saddle-point analysis of Nahm sums
+\cite{Nahm,Zagier} gives
+\[
+  \log f(e^{-\varepsilon})\sim\frac{\pi^2\ceff}{6\varepsilon}\qquad(\varepsilon\to0^+),
+\]
+where $\ceff$, the \emph{effective central charge}, is computed as follows. The saddle-point
+equations
+\[
+  1-w_i^{d_i}=\prod_jw_j^{M_{ij}}\qquad(1\le i\le r)
+\]
+have a unique solution in $(0,1)^r$, because the exponent of the summand is strictly concave in the
+continuous variables, and
+\[
+  \ceff=\frac{6}{\pi^2}\sum_i\frac1{d_i}\,L\bigl(1-w_i^{d_i}\bigr),
+\]
+where $L(z)=\Li(z)+\frac12\log z\log(1-z)$ is Rogers' dilogarithm, $L(1)=\pi^2/6$. The quadratic and
+logarithmic terms cancel exactly, by $\Li(1)-\Li(z)=L(1-z)+\frac12\log z\log(1-z)$. Two consequences
+are worth stating. First, the linear term does not enter, so \emph{all companions of a sum have the
+same $\ceff$}. Second, for the $A_1$ families, which are series in $p=q^{1/2}$, the value in $q$ is
+twice the value in $p$. As checks, the formula gives $\frac25$ for the Rogers--Ramanujan sum, $\frac{15}8$
+for $(C_3,A_1)$, which is the growth of the product in Theorem~\ref{thm:C3A1}, and $\frac32$ for
+$(B_3,A_1)$, the growth of the companion $4(-q;q)^3_\infty$ of Proposition~\ref{prop:companions}.
+
+For $Y=A_1$ the effective central charge can be computed for every rank.
+
+\begin{theorem}[proved here]\label{thm:ceffB}
+For every $r\ge2$, $\ceff(B_r,A_1)=r/2$. The saddle point is $w_k=1/\sqrt{k+1}$, $k=1,\dots,r$.
+\end{theorem}
+
+\begin{proof}
+The saddle-point equations reduce to $1-1/(k+1)^2=k(k+2)/(k+1)^2$. The value reduces to the identity
+\[
+  \sum_{k=2}^rL(1/k^2)+2L\bigl(1/(r+1)\bigr)=L(1),
+\]
+which we prove by induction on $r$. The base case is $2L(\frac12)=L(1)$. The induction step is the
+two-term identity $L(x^2)=2L(x)-2L(x/(1+x))$ at $x=1/(r+1)$, which follows from Abel's duplication
+formula and Landen's identity; the logarithmic terms are checked by hand.
+\end{proof}
+
+\begin{theorem}[proved here]\label{thm:ceffC}
+For every $r\ge2$, $\ceff(C_r,A_1)=r(2r-1)/(2(r+1))$. With $\theta=\pi/(2r+2)$ the saddle point is
+$w_k=\sin\theta/\sin((k+1)\theta)$ for $k<r$ and $w_r=\sqrt{\sin\theta}$.
+\end{theorem}
+
+\begin{proof}
+The saddle-point equations follow from
+$\sin^2((k+1)\theta)-\sin^2\theta=\sin(k\theta)\sin((k+2)\theta)$ and $\sin(r\theta)=\cos\theta$. The value
+follows from Kirillov's identity \cite{Kirillov}
+\[
+  \sum_{j=1}^nL\Bigl(\frac{\sin^2(\pi/(n+3))}{\sin^2((j+1)\pi/(n+3))}\Bigr)=\frac{2n}{n+3}L(1)
+\]
+at $n=2r-1$, folded by the symmetry $j\leftrightarrow2r-j$; the middle term $j=r$ is $L(\sin^2\theta)$.
+\end{proof}
+
+Both closed forms were also checked numerically to $80$ digits for $r=2,\dots,30$.
+Table~\ref{tab:ceff} compares $\ceff$ with the Sun--Wang central charge $c$; the difference
+$h_{\min}=(c-\ceff)/24$ is the smallest conformal weight one expects in the corresponding
+non-unitary theory.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}lccc l@{}}
+\toprule
+Sum & $\ceff$ & $c$ (Sun--Wang) & $h_{\min}=(c-\ceff)/24$ & status of $\ceff$\\
+\midrule
+$(C_r,A_1)$ & $\frac{r(2r-1)}{2(r+1)}$ & $r$ & $\frac{r}{16(r+1)}$ & proved here\\[1ex]
+$(B_r,A_1)$ & $\frac r2$ & $\frac{r(2r-1)}{r+1}$ & $\frac{r(r-1)}{16(r+1)}$ & proved here\\[1ex]
+$(C_3,T_1)$ & $\frac53$ & $\frac83$ & $\frac1{24}$ & proved here (Theorem~\ref{thm:C3T1})\\[1ex]
+$(B_3,T_1)$ & $\frac43$ & $\frac{10}3$ & $\frac1{12}$ & $80$ digits; matches Theorem~\ref{thm:B3T1}\\[1ex]
+$(G_2,T_1)$ & $\frac89$ & $\frac83$ & $\frac2{27}$ & follows from \cite{Xia}\\
+\bottomrule
+\end{tabular}
+\caption{Effective central charges.}
+\label{tab:ceff}
+\end{table}
+
+For the tadpole cases the saddle points are algebraic numbers in $\Q(\cos\frac\pi9)$. For $(C_3,T_1)$,
+$3w_1^3-3w_1+1=0$, $3w_2^3-9w_2^2+6w_2-1=0$ and $w_3^6+6w_3^4+3w_3^2-1=0$; for $(B_3,T_1)$ and $(G_2,T_1)$
+the number $2\sin(\pi/18)$, a root of $x^3-3x+1$, appears. The rational values $\frac53$, $\frac43$,
+$\frac89$ agree with the saddle-point formula to $80$ digits. They are exact consequences of it only
+together with the corresponding dilogarithm identities. For $(G_2,T_1)$ that identity follows from
+Xia's product formulas. For $(C_3,T_1)$ it now follows from Theorem~\ref{thm:C3T1}: since the
+linear term does not change $\ceff$, the effective central charge is the growth of the product
+$3(q^3;q^3)^2_\infty(q^6;q^6)_\infty/((q;q)^2_\infty(q^2;q^2)_\infty)$, which is
+$2+\frac12-\frac23-\frac16=\frac53$. For $(B_3,T_1)$, the growth of $g_4$ in Theorem~\ref{thm:B3T1} as
+$p\to1$ is $3\cdot\frac14-\frac13+\frac14=\frac23$ in $p$, that is $\frac43$ in $q$, in agreement with the
+saddle value.
+
+\paragraph{The $B\leftrightarrow C$ swap.} Theorems~\ref{thm:ceffB} and~\ref{thm:ceffC} give
+\[
+  \ceff(C_r,A_1)=\tfrac12c(B_r,A_1),\qquad \ceff(B_r,A_1)=\tfrac12c(C_r,A_1)\qquad(r\ge2),
+\]
+and Table~\ref{tab:ceff} shows the same for the tadpole pair: $\ceff(C_3,T_1)=\frac53=\frac12c(B_3,T_1)$ and
+$\ceff(B_3,T_1)=\frac43=\frac12c(C_3,T_1)$. The effective central charge of each family is half the Sun--Wang
+central charge of its Langlands dual. Section~\ref{sec:swap} explains this: the $S$-transform of one family is
+the other family at $\tau/2$ (Observation~\ref{obs:sl2} for $(3,T_1)$, Observation~\ref{obs:b3a1} for
+$(3,A_1)$), and Conjecture~\ref{conj:allrank} extends the explanation to every rank.
+
+\subsection{The families \texorpdfstring{$(C_r,A_1)$}{(Cr,A1)} and \texorpdfstring{$(B_r,A_1)$}{(Br,A1)}}
+
+Sun and Wang list $(A_1,B_r)$, $(A_1,C_r)$, $(T_1,C_r)$ and others as infinite families, but not
+$(B_r,A_1)$ or $(C_r,A_1)$. These are the Nahm duals of $(A_1,B_r)$ and $(A_1,C_r)$, the families of
+Andrews and of Bressoud. The
+arbitrary-rank families of Du, Ji, Shen and Xu \cite{DJSX} have inverse-Cartan-type matrices and are
+different sums (for instance, $\det AD=2$ against our $\frac12$ at $r=3$). Their central charges are
+\[
+  c(C_r,A_1)=r=c(D_{r+1},A_1),\qquad c(B_r,A_1)=\frac{r(2r-1)}{r+1}=c(A_{2r-1},A_1),
+\]
+an $A_1$-slot analogue of the folding remark of Sun and Wang, with the Langlands-dual pairings
+$C_r\leftrightarrow D_{r+1}$ and $B_r\leftrightarrow A_{2r-1}$. This suggests that the $(C_r,A_1)$ theory
+sits inside the $\mathfrak{so}(2r+2)_2/\mathfrak u(1)^{r+1}$ parafermions and the $(B_r,A_1)$ theory
+inside $\mathfrak{su}(2r)_2/\mathfrak u(1)^{2r-1}$. The naive guess $f(C_r,A_1)=f(D_{r+1},A_1)$ is false.
+
+Modularity of these families for $r\ge4$ is open. We record the numerical data, all to $p^{159}$ for
+$r=2,\dots,6$, as a starting point.
+
+\paragraph{Half-integral parts.} The part of $f(C_r,A_1)$ with half-integral powers of $q$ is a single
+product for $r=3,4,5$, with leading coefficient $r(r-1)$ and period $2r+2=h(C_r)+2$:
+
+\begin{center}
+\begin{tabular}{@{}cll@{}}
+\toprule
+$r$ & exponents $a_n$ of $\prod(1-q^n)^{-a_n}$, one period & eta form\\
+\midrule
+$3$ & $3,1,3,1,3,1,3,0$ & $(q^2;q^2)^2(q^8;q^8)/(q;q)^3$\\
+$4$ & $5,1,5,1,4,1,5,1,5,0$ & $(q^2;q^2)^4(q^5;q^5)/(q;q)^5$\\
+$5$ & $7,2,5,1,7,1,7,1,5,2,7,0$ & $(q^2;q^2)^5(q^3;q^3)^2(q^4;q^4)/((q;q)^7(q^6;q^6))$\\
+$6$ & not a product & \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Their growth rates are $\frac{15}8$, $\frac{14}5$ and $\frac{15}4$, exactly the values of
+Theorem~\ref{thm:ceffC}; an eta-quotient candidate at $r=6$ would need growth $\frac{33}7$, hence a
+level divisible by $7$, consistent with the period $14$. For $(B_4,A_1)$ the half-integral part is a
+single generalized eta quotient with pattern $4,0,3,2,2,2,3,0,4,0$ of period $10$. The integral parts
+are not single products for $r\ge4$ in either family.
+
+\paragraph{Negative results.} The product $f\cdot(q;q)^r_\infty$ is sparse for $r=2,3$, as for a lattice
+theta series, but dense for $r\ge4$. There is no decomposition $f=E_1+cp^kE_2$ into two eta quotients
+of level $20$ with exponents at most $7$ in absolute value, or of level $40$ with exponents at most
+$4$, and none for the integral part at levels $10$, $20$, $40$; the search recovered the known
+$(C_3,A_1)$ decomposition as a control.
+
+\paragraph{Why the rank-three proof does not extend.} For $r\ge4$ the Euler collapse leaves a sum over
+$\lfloor r/2\rfloor\ge2$ nodes, and the inner sums, such as
+$\sum_jp^{3j^2+aj}(-p^{2k+1};p^2)_j/(p^2;p^2)_{2j}$, have a quadratic exponent $3j^2$ against a single
+Pochhammer factor, and are not instances of (Ba) or (Ga). A proof will need Bailey-pair or
+Bailey-lattice machinery, as in Wang and Wang's work on the inverse Cartan matrix of type $D_r$
+\cite{WangWangD}, or a constant-term argument tied to the dual identity.

@@ -1,0 +1,214 @@
+%============================================================================
+\section{Introduction}\label{sec:intro}
+%============================================================================
+
+The two Rogers--Ramanujan identities say that the $q$-series
+$\sum_{n\ge0}q^{n^2}/(q;q)_n$ and $\sum_{n\ge0}q^{n^2+n}/(q;q)_n$ are infinite products, and
+hence, after multiplication by suitable powers of $q$, modular functions. Nahm turned this into a
+question about quadratic forms \cite{Nahm,Zagier}. For a positive definite symmetric matrix
+$A\in\Q^{r\times r}$, a vector $B\in\Q^r$ and a scalar $C\in\Q$, put
+\[
+  f_{A,B,C}(q)=\sum_{n\in\N^r}\frac{q^{\frac12 n^{\mathsf T}An+n^{\mathsf T}B+C}}{(q;q)_{n_1}\cdots(q;q)_{n_r}} .
+\]
+For which $(A,B,C)$ is $f_{A,B,C}$ modular? Nahm's conjecture relates the answer to torsion in the
+Bloch group, and the asymptotics of $f_{A,B,C}$ near $q=1$ are governed by Rogers' dilogarithm at
+the solution of a system of algebraic equations \cite{Nahm,Zagier}. Zagier's search in ranks two and
+three \cite{Zagier}, and the extension by Mizuno to sums with denominators $(q^{d_i};q^{d_i})_{n_i}$,
+produced long lists of modular triples, many of which have since been proved
+\cite{WangWang112,WangWang122,MilasWang,CaoWang}.
+
+Sun and Wang \cite{SunWang} recently organized a large part of this landscape by pairs of Dynkin
+diagrams. To a pair $(X,Y)$ of types $A,B,C,D,E,F,G$ or the tadpole $T$, they attach the matrix
+$A=C(X)\otimes C(Y)^{-1}$, built from the Cartan matrices, and the symmetrizer
+$D=D(X)\otimes D(Y)$, and they conjecture that the generalized Nahm sum
+\[
+  f_{A,B,C,D}(q)=\sum_{n\in\N^r}\frac{q^{\frac12n^{\mathsf T}ADn+n^{\mathsf T}B+C}}
+  {\prod_i(q^{d_i};q^{d_i})_{n_i}}
+\]
+is modular for $B=0$ and an explicit $C=-c(X,Y)/24$ (Section~\ref{sec:background}). This contains
+the Rogers--Ramanujan identities (the pair $(A_1,T_1)$) and, through the pairs $(T_1,G_2)$ and
+$(G_2,T_1)$, the mod-$9$ Kanade--Russell identities and their duals. Of the $35$ pairs of rank at most
+three, Sun and Wang list seven as open:
+\[
+  (T_1,G_2),\ (G_2,T_1),\ (T_3,A_1),\ (C_3,A_1),\ (C_3,T_1),\ (B_3,A_1),\ (B_3,T_1).
+\]
+Shi and Wang settled $(T_3,A_1)$ \cite{ShiWang}. Xia settled $(T_1,G_2)$ and $(G_2,T_1)$
+\cite{Xia}, as part of his proof of the mod-$9$ Kanade--Russell identities, which Mizuno proved
+independently for the three symmetric cases \cite{Mizuno}. The four cases of types $C_3$ and $B_3$
+remained open. We settle all four. The point of the paper, though, is less the four cases separately than how they fit
+together: numerically, the $C_3$ and $B_3$ sums are two halves of one vector-valued modular object, in which
+the modular transformation $\tau\mapsto-1/\tau$ carries the $(C_3,Y)$ functions to the $(B_3,Y)$ functions at
+$\tau/2$, and back.
+
+\subsection*{The main theorems}
+
+Throughout, $p=q^{1/2}$ and $Q=q^2$,
+\[
+  \varphi(q)=\sum_{m\in\Z}q^{m^2},\qquad \Psi(q)=\sum_{m\in\Z}q^{m^2+m},\qquad
+  \Theta_a(P)=(P^a,P^{9-a},P^9;P^9)_\infty\quad(a=1,2,3,4),
+\]
+so that $\Theta_3(P)=(P^3;P^3)_\infty$, and the $\Theta_a$ are, up to $\eta$, the characters of the Virasoro minimal
+model $M(2,9)$. Theorems~A--D are proved here. Every sum-to-product or sum-to-theta identity in them is
+also formally verified in Lean~4 with Mathlib (Section~\ref{sec:lean}); the exceptions are the single-product
+form of $f^C_{(0,-1,2)}$ in Theorem~C and the modularity statements, which go through eta quotients. As a
+further check, every identity was compared with the defining triple sums as power series, to the orders
+listed in Section~\ref{sec:verification} (between $q^{69}$ and $q^{299}$).
+
+\begin{theoremA}[$(C_3,A_1)$; Theorem~\ref{thm:C3A1}]
+\begin{align*}
+  f_{C_3,A_1}(q)&:=\sum_{n\in\N^3}\frac{q^{\frac12(n_1^2+n_2^2+2n_3^2-n_1n_2-2n_2n_3)}}
+  {(q;q)_{n_1}(q;q)_{n_2}(q^2;q^2)_{n_3}}\\
+  &=\frac{(-p;p)_\infty^2}{(-p^8;p^8)_\infty}+4p\,(-p^2;p^2)_\infty^3(-p^4;p^4)_\infty(-p^8;p^8)_\infty ,\\
+  q^{-1/8}f_{C_3,A_1}(q)&=\frac{\eta(4\tau)^6}{\eta(\tau)^3\eta(8\tau)^3}
+  +6\,\frac{\eta(2\tau)^2\eta(8\tau)}{\eta(\tau)^3}.
+\end{align*}
+\end{theoremA}
+
+\begin{theoremB}[$(B_3,A_1)$; Theorem~\ref{thm:B3A1}]
+\begin{multline*}
+  f_{B_3,A_1}(q):=\sum_{n\in\N^3}\frac{q^{n_1^2+n_2^2+\frac12n_3^2-n_1n_2-n_2n_3}}
+  {(q^2;q^2)_{n_1}(q^2;q^2)_{n_2}(q;q)_{n_3}}\\
+  =\frac{(-p;p^2)_\infty(-p^2;p^4)_\infty(-p^3,-p^5;p^8)_\infty}{(p^2;p^4)_\infty}
+  +2p\,\frac{(-p;p^2)_\infty(-p^4;p^4)_\infty(-p,-p^7;p^8)_\infty}{(p^4;p^8)_\infty^2},
+\end{multline*}
+and $q^{-5/32}f_{B_3,A_1}$ is a sum of two generalized eta quotients of weight $0$.
+\end{theoremB}
+
+\begin{theoremC}[$(C_3,T_1)$; Theorem~\ref{thm:C3T1} and Corollary~\ref{cor:C3T1}]
+Let
+\[
+  f^C_B(q)=\sum_{n\in\N^3}\frac{q^{n_1^2+n_2^2+2n_3^2-n_1n_2-2n_2n_3+B\cdot n}}{(q;q)_{n_1}(q;q)_{n_2}(q^2;q^2)_{n_3}}.
+\]
+For the four linear terms predicted by Sun--Wang duality,
+\begin{center}
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+$a$ & $B_a$ & $s_a$ & $a'$ & $s'_a$ & $C_a$\\
+\midrule
+$1$ & $(1,-1,2)$ & $2$ & $2$ & $0$ & $\frac59$\\
+$2$ & $(-1,1,0)$ & $1$ & $4$ & $0$ & $\frac29$\\
+$3$ & $(0,-1,2)$ & $0$ & $3$ & $0$ & $\frac13$\\
+$4$ & $(0,0,0)$ & $0$ & $1$ & $1$ & $-\frac19$\\
+\bottomrule
+\end{tabular}
+\end{center}
+we have
+\[
+  (q;q)_\infty f^C_{B_a}(q)=q^{s_a}(-q;q^2)^3_\infty\,\Theta_a(q^4)+2q^{s'_a}(-q^2;q^2)^3_\infty\,\Theta_{a'}(-q),
+\]
+and $q^{C_a}f^C_{B_a}$ is a modular function of weight $0$. In particular $q^{-1/9}f^C_0$ is modular, as Sun and Wang
+conjectured, and
+\[
+  f^C_{(0,-1,2)}(q)=3\,\frac{(q^3;q^3)_\infty^2(q^6;q^6)_\infty}{(q;q)_\infty^2(q^2;q^2)_\infty}.
+\]
+\end{theoremC}
+
+\begin{theoremD}[$(B_3,T_1)$; Theorem~\ref{thm:B3T1} and Corollary~\ref{cor:B3T1}]
+Let
+\[
+  f^B_B(q)=\sum_{n\in\N^3}\frac{q^{2n_1^2+2n_2^2+n_3^2-2n_1n_2-2n_2n_3+B\cdot n}}{(q^2;q^2)_{n_1}(q^2;q^2)_{n_2}(q;q)_{n_3}},\qquad
+  g_c(p)=\frac{(-p;p^2)_\infty^3\,\Theta_c(p)}{(p^4;p^4)_\infty}.
+\]
+Then
+\begin{align*}
+  f^B_{(0,0,0)}&=\text{even part of }g_4, & f^B_{(0,0,1)}&=\text{even part of }g_1,\\
+  f^B_{(2,-2,1)}&=p^{-1}\cdot\text{odd part of }g_2, & f^B_{(-2,2,-1)}-f^B_{(2,-2,1)}&=p^{-1}\cdot\text{odd part of }g_3,
+\end{align*}
+as functions of $p=q^{1/2}$. In particular $f^B_0(q)=\frac12[g_4(q^{1/2})+g_4(-q^{1/2})]$, and $q^{-5/36}f^B_0$ is a modular
+function, as Sun and Wang conjectured. The other three functions, multiplied by $q^{7/36}$, $q^{19/36}$ and
+$q^{5/12}$, are modular as well.
+\end{theoremD}
+
+The two families match term by term: four functions each, indexed by the four theta functions $\Theta_c$.
+They are related much more closely than that. Neither family is closed under $\mathrm{SL}_2(\Z)$, and the
+missing functions are the other family.
+
+\begin{resultE}[numerically verified to $38$ digits; Section~\ref{sec:sl2}]
+The four $(C_3,T_1)$ functions $q^{C_a}f^C_{B_a}$, together with the two $2$-dissection halves of each of the
+four $(B_3,T_1)$ functions at $\tau/2$, span a $12$-dimensional $\mathrm{SL}_2(\Z)$-invariant space, on which $S$ and
+$T$ act by explicit matrices of the form $S_3\otimes S_9$ and $T_3\otimes T_9$; here $(S_9)_{aa'}=\frac23\sin(8\pi aa'/9)$
+is a Galois conjugate of the $M(2,9)$ $S$-matrix and $(S_3,T_3)$ is the modular data of the cubes of Weber's
+functions. The same holds with the roles of $C_3$ and $B_3$ exchanged. Both representations are
+irreducible (this part is proved, given the rest).
+\end{resultE}
+
+Result~E explains an observation that otherwise looks accidental. The effective central charge
+$\ceff$, the exponential growth rate of a Nahm sum as $q\to1$, is half the Sun--Wang central charge of the
+\emph{other} family: $\ceff(C_3,T_1)=\frac53=\frac12c(B_3,T_1)$ and $\ceff(B_3,T_1)=\frac43=\frac12c(C_3,T_1)$. The
+growth as $q\to1$ is controlled by the $S$-image, and the $S$-image of one family is the other family at
+$\tau/2$. For $Y=A_1$ we prove the same swap, $\ceff(C_r,A_1)=\frac12c(B_r,A_1)$ and
+$\ceff(B_r,A_1)=\frac12c(C_r,A_1)$, for every rank $r$, and at rank three we find the $(B_3,A_1)$ sum as a
+dissection piece of the $S$-image of the $(C_3,A_1)$ eta quotient (numerically). This leads to
+Conjecture~\ref{conj:allrank}: for $Y\in\{A_1,T_1\}$ and every $r$, the $\mathrm{SL}_2(\Z)$-closure of the $(C_r,Y)$
+sums contains the $(B_r,Y)$ sums at $\tau/2$, and conversely.
+
+\subsection*{The method}
+
+The two $A_1$ cases yield to a short argument. In both, the leaf nodes of the Dynkin diagram carry
+Euler-type sums, $\sum_nz^nx^{n(n-1)/2}/(x;x)_n=(-z;x)_\infty$, so the triple sum collapses to a single sum over
+the middle node. Splitting that sum by parity gives two single sums, and each is an instance of one of
+Andrews' $q$-analogues of the summation theorems of Bailey and of Gauss \cite{Andrews73}.
+
+For the tadpole cases there is no Euler collapse, since every node now carries a sum of
+Rogers--Ramanujan type. Instead, two of the three nodes form an $A_2$ block, $n_1^2-n_1n_2+n_2^2$, and a
+Durfee-rectangle argument (Lemma~\ref{lem:durfee}) evaluates it against any linear coupling as a finite
+combination of the theta functions $\sum_mq^{m^2+km}$. For $(C_3,T_1)$, grouping by the parity of $k$ gives
+$(q;q)_\infty f=\varphi\cdot U+\Psi\cdot V$ with two double sums $U$ and $V$. The $q$-Chu--Vandermonde sum and Euler's
+identity put every such double sum in the form of one step of the Bailey chain
+(Proposition~\ref{prop:chain}), and all the Bailey pairs needed come from \emph{three} evaluations of the
+terminating very-well-poised ${}_6\phi_5$ sum, moved between the parameters $a=1$, $x$, $x^2$ by three short
+lemmas (Section~\ref{sec:pairs}). Bailey's lemma and Jacobi's triple product finish each proof.
+
+For $(B_3,T_1)$ the same reduction goes through, but $U$ and $V$ are not products, and no single Bailey
+step produces them. The resolution is that $U$ and $V$ are not the natural objects: they are the even and
+odd parts, in $p=q^{1/2}$, of the single double sum
+\[
+  W(p)=\sum_{k,j\ge0}\frac{p^{k^2+2j^2}(-p^2;p^2)_{k+j}}{(p^4;p^4)_k(p^4;p^4)_j},
+\]
+which is a product (Theorem~\ref{thm:W}) and yields to the same three base pairs. The same pairs serve both
+families, at $t=q^{1/2}$ for $B_3$ and $t=-q$ for $C_3$; Result~E explains why the parity split is structural
+for $C_3$ and a dissection for $B_3$: the $C_3$ functions sit at the two width-one cusps of $\Gamma_0(4)$, the
+$B_3$ functions at its width-four cusp.
+
+\subsection*{Further results}
+
+\paragraph{Exact asymptotics.} We prove $\ceff(C_r,A_1)=r(2r-1)/(2(r+1))$ and $\ceff(B_r,A_1)=r/2$ for every rank
+$r\ge2$, with explicit saddle points and the dilogarithm identities of Kirillov \cite{Kirillov} and of Abel and
+Landen (Theorems~\ref{thm:ceffB} and~\ref{thm:ceffC}). These are the swap formulas quoted above. Modularity of
+the families $(C_r,A_1)$ and $(B_r,A_1)$ for $r\ge4$ remains open; Section~\ref{sec:asymptotics} records the
+numerical data.
+
+\paragraph{The Rogers--Ramanujan continued fraction.} The last part of the paper turns to another
+descendant of Ramanujan's $q$-series, the values of his continued fraction at singular moduli. We prove Campbell's conjecture \cite{Campbell}
+\[
+  R^5\bigl(e^{-\pi\sqrt{16/15}}\bigr)=\sqrt{a^2+1}-a,\qquad
+  a=\tfrac14\bigl(8472+4875\sqrt3-3770\sqrt5-2175\sqrt{15}\bigr),
+\]
+by passing through the $\Gamma_0(5)$ Hauptmodul and the class polynomial $H_{-240}$
+(Theorem~\ref{thm:campbell}). The same pipeline gives exact minimal polynomials of $R$, $R^5$ and the
+Hauptmodul at $q=e^{-\pi\sqrt r}$ for $r=1,\dots,80$ and seven rational values of $r$, and the degrees that occur are
+explained by how $5$ splits in $\Q(\sqrt D)$ (Theorem~\ref{thm:degree}).
+
+\paragraph{Formal verification.} The identities of Theorems~A--D, with the exceptions just mentioned, the two
+proved $A_1$ companions, and the whole machinery behind them are formalized in Lean~4 with Mathlib, using only
+the standard axioms (Section~\ref{sec:lean}). This includes Andrews' summations with an arbitrary parameter,
+the Bailey lemma and chain with Lemmas~A--C, the general Durfee lemma, Jacobi's triple product,
+$q$-Chu--Vandermonde, and the terminating ${}_6\phi_5$ sums behind the three base pairs. Ramanujan's congruences
+$p(5n+4)\equiv0\pmod5$ and $p(7n+5)\equiv0\pmod7$, with Jacobi's identity for $(q;q)_\infty^3$, are formalized as well;
+we found no earlier formalization of them.
+
+\subsection*{Organization}
+
+Section~\ref{sec:background} fixes notation and collects the tools. Section~\ref{sec:aone} treats the $A_1$
+cases and their companions, Section~\ref{sec:tone} the tadpole cases, and Section~\ref{sec:sl2} the
+vector-valued picture that joins the $C_3$ and $B_3$ families. Section~\ref{sec:asymptotics} is about
+asymptotics, Section~\ref{sec:rrcf} about the Rogers--Ramanujan continued fraction, and
+Sections~\ref{sec:lean} and~\ref{sec:verification} about formal and computational verification.
+Section~\ref{sec:discussion} lists open problems. Appendix~\ref{app:other} reports two further checks: an
+audit of Mizuno's Lean proof of the Kanade--Russell identities, and a numerical confirmation of the
+identity from page~335 of the lost notebook in Ramanujan's order of summation.
+
+Every statement carries its status. ``Proved'' means proved in the literature and cited; ``proved here''
+means a complete proof is given in this paper; ``numerically verified'' means that the two sides agree as
+power series to the stated order, or numerically to the stated precision, and that we have no proof;
+``conjecture'' is used for statements we expect to be true but have tested only indirectly.
