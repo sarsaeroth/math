@@ -1,0 +1,84 @@
+%============================================================================
+\section{Discussion: what a proof would have to contain}\label{sec:disc}
+%============================================================================
+
+\subsection{What the results say together}
+
+Section~\ref{sec:trans} shows that the transcendence method that produced Theorem~\ref{thm:disj}
+always leaves one unknown free, and identifies it: it is the value $\delta(z)$ of a function of
+Gevrey order $+1$ at its irregular singular point, and in motivic terms it is the single class
+$[M(\gamma)]$. Section~\ref{sec:approx} shows that explicit approximation schemes with moderate
+growth cannot have remainders of factorial smallness, and Proposition~\ref{prop:genfun} identifies
+the generating function of the remainders in the two families where we can compute it: it is the
+same function $\delta(w)$, at the same point. Section~\ref{sec:laplace} shows that for $\delta$
+itself the open statement is a transfer from the archimedean place to the finite places, and that
+the explicit forms on the two sides of the Laplace transform occupy opposite corners.
+
+The identification of the two obstacles is proved only inside the classes that the statements
+name. As a description of ``every route'' it is an induction over the routes that we examined
+(Appendix~\ref{app:other} lists the others). An unrestricted no-go statement cannot be proved
+without proving the irrationality of $\gamma$. For example, the statement ``no sequence $p_n/q_n$
+of rationals whose numerators and denominators satisfy a linear recurrence with polynomial
+coefficients approximates $\gamma$ with error $e^{-cn\log n}$'' fails if $\gamma=a/b$, for
+$q_n=b\,n!$ and $p_n=a\,n!+1$. A no-go theorem must therefore be stated for a class that is
+defined without reference to the value of $\gamma$, as Theorems~\ref{thm:nogo} and~\ref{thm:L1}
+are.
+
+\subsection{Requirements}
+
+A proof of $\gamma\notin\Q$ would have to contain at least one of the following.
+
+\medskip\noindent\textbf{An approximation scheme outside Table~\ref{tab:tri}, or one that beats the
+factorial.} By Corollary~\ref{cor:barrier} a moderate-growth scheme needs common denominators $D_n$
+with $D_n<n!/K^n$ infinitely often for every $K$, and, by Remark~\ref{rem:subseq}, smallness along
+that subsequence. We tested the explicit families for hidden common factors and found none
+(Appendix~\ref{app:other}). Certificates of non-vanishing by positivity with integer coefficients are
+excluded by Corollary~\ref{cor:stab}; for the divided-power lattice the question is open
+(Remark~\ref{rem:dp}). A scheme of $G$-type would place $\gamma$ in $\Frac\bG$, against expectation;
+the literature on Ap\'ery limits of quantum differential equations records that $\gamma$, which is
+the coefficient of $c_1$ in the Gamma class, does not arise there~\cite{Gal}.
+
+\medskip\noindent\textbf{A transcendence theorem at Gevrey order $+1$ at the archimedean place.}
+Fischler and Rivoal's Conjecture~1 states that $\bE\cap\mathbf D=\Qbar$, where $\mathbf D$ is the set
+of Borel--Laplace sums of \Ecyr-functions at algebraic points~\cite{FR24}. It implies that $\gamma$
+is transcendental: if $\gamma\in\Qbar$, then $\delta=e(\Ein(1)-\gamma)$ lies in $\bE\cap\mathbf D$, so
+$\delta\in\Qbar$, against Rivoal's theorem. By Proposition~\ref{prop:gc} a proof cannot proceed
+through radii of convergence, place by place: the hypothesis changes only the growth of a series
+with factorial denominators. We examined the Siegel--Shidlovskii method in the form given by
+Adamczewski and Faverjon~\cite{AF}. Its algebraic and formal steps carry over to
+\Ecyr-functions; the step that fails is the smallness of the Pad\'e remainders at the evaluation
+point, which for \Ecyr-functions holds at the finite places and fails at infinity. This is the
+same mismatch of places as in Section~\ref{sec:stieltjes}.
+
+\medskip\noindent\textbf{``Baker with $\gamma$''.} By Corollary~\ref{cor:baker} this is one instance
+of a linear period conjecture. Baker's method and W\"ustholz's analytic subgroup theorem work on
+commutative algebraic groups, where the exponential map is a homomorphism; the periods of
+$M(\gamma)$ are integrals of $e^{-xy}$, and no algebraic group is known whose exponential map
+produces them. The function that carries $\gamma$ as $a^z$ carries $\log a$ is $1/\Gamma(1+z)$, which
+satisfies no algebraic differential equation (H\"older), so the zero estimates of the method have
+nothing to act on.
+
+\medskip\noindent\textbf{A use of the hypothesis.} If $\gamma\in\Q$, then $\delta$ is the value at
+$1$ of an $E$-function with rational coefficients, and every unconditional theorem on such values
+applies to it; Proposition~\ref{prop:exponent} is the first instance. A contradiction would need an
+unconditional property of the real number $\delta$ that no such value can have. The known
+unconditional facts about $\delta$ are $p$-adic~\cite{MZ} or come from the Stieltjes forms, whose
+quality is far below what an irrationality exponent $2$ allows.
+
+\subsection{Open questions}
+
+\begin{enumerate}
+\item Is there a subsequence version of Corollary~\ref{cor:barrier} in the class of
+Proposition~\ref{prop:suff}?
+\item Determine the generating functions of the approximations to $\gamma$ of
+Aptekarev~\cite{Apt}, Rivoal~\cite{Riv09} and Van Assche--Wolfs~\cite{VAW}. Do they satisfy the growth
+hypothesis of Theorem~\ref{thm:nogo}?
+\item Determine the sharp constant in Theorem~\ref{thm:L1}. Is it below $e$?
+\item Is $\Ext^1(\Q(-1),\Q(0))=k^*\otimes\Q$ in Nori's non-effective category $\Mcl(k)$? This would
+make the periods in Proposition~\ref{prop:ext} equal to $c\gamma+\log a$ and give the converse of
+Corollary~\ref{cor:baker}.
+\item Is the transfer~\eqref{eq:T} known for any divergent series whose Borel sum at $1$ is
+rational without a functional reason?
+\item Construct an explicit family of forms for $\delta$ with archimedean error $o(1)$ and growing
+$p$-adic depth (Proposition~\ref{prop:criterion}), or show that a natural class contains none.
+\end{enumerate}

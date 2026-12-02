@@ -1,0 +1,51 @@
+%============================================================================
+\section{Computations}\label{app:comp}
+%============================================================================
+
+All computational statements in the paper are labelled as such. The scripts are in the directory
+\file{scripts/} of the accompanying repository. They are short Python programs (standard library,
+\texttt{mpmath}, \texttt{sympy}); those marked ``exact'' use integer or rational arithmetic only.
+No theorem of the paper depends on a computation, with one exception: the thresholds $200$ and $32$
+in Corollaries~\ref{cor:stab} and~\ref{cor:delta} are evaluations of explicit rational numbers.
+
+\medskip
+{\small
+\begin{tabular}{@{}>{\raggedright}p{0.35\linewidth}p{0.57\linewidth}@{}}
+\toprule
+Script & What it computes or checks\\
+\midrule
+\file{scripts/dir2/rivoal_forms.py}, \file{scripts/dir2/dets.py}, \file{scripts/dir2/tau.py} &
+Rivoal's forms in $1,e^{-1},\Ein(1)$ (exact); their sizes and heights; the constant of
+Remark~\ref{rem:const}\\
+\file{scripts/open/mahler_check.py} & the relations for congruent exponents in
+Theorem~\ref{thm:mahler} to $400$ digits; no polynomial relation of degree $\le2$ and small height
+among eight of the numbers of the theorem at $z=1$\\
+\file{scripts/dir19v/checks19.py} & exact: $f_{1,0}(-1)=1$; the thresholds $200$ and $32$; the
+moments of Proposition~\ref{prop:padic} at $p=2,3$; the pairings in the proof of
+Theorem~\ref{thm:L1}\\
+\file{scripts/dir16/checks16.py} & exact: vanishing moments and sup bounds of the test functions
+of Theorem~\ref{thm:L1} for $N\le9$; Theorem~\ref{thm:lattice}(a),(b) for small $n$; the collapses
+of Appendix~\ref{app:other}\\
+\file{scripts/dir17/check17.py} & Proposition~\ref{prop:genfun}(i), first $13$ coefficients\\
+\file{scripts/dir18/nogo_check.py} & the values $|\varepsilon_n|^{1/n}$ of Example~\ref{ex:stieltjes}\\
+\file{scripts/dir19/stieltjes_check.py} & exact: the smallest $M$ from which $(n!)^2\mid B_nS_M-A_n$,
+for $n\le13$; it equals $2n-1$ for $2\le n\le13$ except $n=6$, where it is $9$\\
+\texttt{scripts/dir9/pade\_places.py}, \file{scripts/dir9/pade_c.py},
+\file{scripts/dir9/pade_div2.py} & sizes of $B_n$ and $\varepsilon_n$; exact divisibility of
+$B_nS_M-A_n$ by $(n!)^2$ for $n\le60$\\
+\file{scripts/dir9/cf_depth.py} & Table~\ref{tab:corners}\\
+\file{scripts/dir9/ar_depth.py}, \file{scripts/dir9/ar_common.py} & Table~\ref{tab:ar} (exact)\\
+\file{scripts/dir12/cor33.py}, \file{scripts/dir12/lambda_rep.py} & the moments $I_n$ and the three
+identities of Proposition~\ref{prop:padic} modulo $p^N$ for $p=3,5,7,11$\\
+\file{scripts/dir12/wp_gamma.py} & Table~\ref{tab:lll} (exact lattice reduction); agreement of
+Shapiro's series with Morita's definition of $\Gamma_p$\\
+\file{scripts/dir14/fourier_psi.py} & Proposition~\ref{prop:lattice-sum}(i),(ii) to $30$ digits\\
+\file{scripts/dir15/checks15.py} & Proposition~\ref{prop:lattice-sum}(iii),
+Proposition~\ref{prop:mobius}, and the truncation errors quoted in Section~\ref{sec:pi}\\
+\file{scripts/dir3/laguerre_log.py}, \file{scripts/dir3/reg_hankel.py} & Table~\ref{tab:hankel} and
+the regularised lattice functional of Appendix~\ref{app:other}\\
+\file{scripts/dir4/pil_saving.py}, \file{scripts/open/vaw_saving.py} & Table~\ref{tab:saving} (exact)\\
+\file{scripts/dir11/twopoint.py}, \file{scripts/dir11/same_as_pade.py} & the collapse of the
+two-point construction of Appendix~\ref{app:other}\\
+\bottomrule
+\end{tabular}}

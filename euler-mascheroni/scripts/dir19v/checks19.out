@@ -1,0 +1,22 @@
+C1a: item 1 exceptional point. f_{1,0}(-1) = int_0^1 t e^t dt = sum 1/(n!(n+2))
+   1 - partial sum = 1.9701319568021682e-84
+C1b: quadrature 1.0
+   general: int_0^1 t^a e^{-zt} dt = a!/z^{a+1} (1 - e^{-z} e_a(z)), test a=3, z=0.7
+   diff -1.176642294524262398113237256496876777113e-40
+C6: thresholds
+   Thm16.1 bound >1 at N=200: True 1.340273085222063  at N=199: False 0.4849108022333424
+   first N>=74 with bound>1: 200
+   bound increasing for N>=74: True ; N=73->74: True
+   any N<200 with bound>1: []
+   Cor16.5 bound >1 first at N = 32 ; N<=31 with bound>1: []
+C5: Shapiro Cor 3.3 and Prop 12.1 at p=2 (and p=3 as control)
+   p=2: (n, v_p(I_n - predicted)) = [(1, 107), (2, 105), (3, 107), (4, 106), (5, 112), (6, 107), (8, 108), (9, 114)]
+   p=2: v_p(Lambda(C/(1+z)) - W_p) = 105 ; v_p(Lambda(C)-1) = 110
+   p=2: min over k<=K of v_p(C_k) + k/(p-1) - k(p-1)/p^2 = 0.0
+   p=3: (n, v_p(I_n - predicted)) = [(1, 67), (2, 67), (3, 67), (4, 71), (5, 70), (6, 67), (8, 70), (9, 68)]
+   p=3: v_p(Lambda(C/(1+z)) - W_p) = 66 ; v_p(Lambda(C)-1) = 66
+   p=3: min over k<=K of v_p(C_k) + k/(p-1) - k(p-1)/p^2 = 0.0
+C6b: Theorem 16.1 pairings, N=2 and N=3 (exact via Mellin moments of h)
+   N=2: moments k<N: [Fraction(0, 1), Fraction(0, 1)]  top/(N!^3/2^{N+1}) = 1
+   N=3: moments k<N: [Fraction(0, 1), Fraction(0, 1), Fraction(0, 1)]  top/(N!^3/2^{N+1}) = 1
+   N=5: moments k<N: [Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1)]  top/(N!^3/2^{N+1}) = 1

@@ -1,0 +1,27 @@
+C1: test functions of Theorem A (c=2); exact moments via int x^m e^{-2x} = m!/2^(m+1),
+    int x^m log x e^{-2x} = m!(H_m - g)/2^(m+1) with g = gamma + log 2 kept symbolic
+  N=1: vanishing True; top0-diff 0; <x^N,ht>=0; <x^N log x,ht>-diff 0; sup|h0 e^x|/(N!^2 36^N)=0.027778; sup|ht e^x|/(5(N+1)N!^2 36^N)=0.007717
+  N=2: vanishing True; top0-diff 0; <x^N,ht>=0; <x^N log x,ht>-diff 0; sup|h0 e^x|/(N!^2 36^N)=0.002437; sup|ht e^x|/(5(N+1)N!^2 36^N)=0.00086583
+  N=3: vanishing True; top0-diff 0; <x^N,ht>=0; <x^N log x,ht>-diff 0; sup|h0 e^x|/(N!^2 36^N)=0.00027918; sup|ht e^x|/(5(N+1)N!^2 36^N)=0.00010795
+  N=4: vanishing True; top0-diff 0; <x^N,ht>=0; <x^N log x,ht>-diff 0; sup|h0 e^x|/(N!^2 36^N)=3.5157e-5; sup|ht e^x|/(5(N+1)N!^2 36^N)=1.426e-5
+  N=6: vanishing True; top0-diff 0; <x^N,ht>=0; <x^N log x,ht>-diff 0; sup|h0 e^x|/(N!^2 36^N)=6.4268e-7; sup|ht e^x|/(5(N+1)N!^2 36^N)=2.7466e-7
+  N=9: vanishing True; top0-diff 0; <x^N,ht>=0; <x^N log x,ht>-diff 0; sup|h0 e^x|/(N!^2 36^N)=1.8908e-9; sup|ht e^x|/(5(N+1)N!^2 36^N)=8.3911e-10
+C2: threshold N0 = least N with N!/(10(N+1)72^N) > 1 for all larger N
+  first N with bound > 1: 200  (bound increasing from N=72 on)
+C3: Fact 1, B_n W - A_n = n! sum_{k>=n} (-1)^(k+n) C(k,n) k!  (mod (M+1)!), and (n!)^2-divisibility
+  all n<12: True
+C4: Hankel determinants of e^{-t}/(1+t) dt are linear in delta = superfactorial^2 * Pade form
+  n<=6: True
+C5: n! * int e^-t t^n/(1+t)^(n+1) dt = B_n delta - A_n
+  n=0: 0.596347362323194  0.596347362323194
+  n=1: 0.192694724646388  0.192694724646388
+  n=2: 0.174431536262359  0.174431536262359
+  n=3: 0.275810318988599  0.275810318988599
+  n=4: 0.636598725547562  0.636598725547562
+  n=5: 1.95302215165804  1.95302215165804
+  n=6: 7.52129768120743  7.52129768120743
+C6: x log x - x + 1 >= 0 has integral 1 - gamma: 0.422784335098467 0.422784335098467
+C7: delta-analogue, sup_t |D^N[t^N e^{-4t}]| (1+t) e^t / (N! 3^N) <= 1
+  N=2: 0.11111
+  N=4: 0.012346
+  N=6: 0.0013717

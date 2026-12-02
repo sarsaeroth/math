@@ -1,0 +1,8 @@
+I n=  10 lnL=     19.7 lnQ=    38.3 log g/log(n!d_n)= 0.229 ln g=    5.3 ln(n!d_n/den(F1))=   5.3 ln(n!/den(F2))=   3.9 r=-0.5135 r_sav=-0.4361
+I n=  20 lnL=     59.2 lnQ=    90.6 log g/log(n!d_n)= 0.011 ln g=    0.7 ln(n!d_n/den(F1))=   0.7 ln(n!/den(F2))=   4.1 r=-0.6536 r_sav=-0.6509
+I n=  40 lnL=    142.2 lnQ=   199.4 log g/log(n!d_n)= 0.023 ln g=    3.4 ln(n!d_n/den(F1))=   3.4 ln(n!/den(F2))=   6.0 r=-0.7131 r_sav=-0.7081
+I n=  60 lnL=    244.3 lnQ=   320.3 log g/log(n!d_n)= 0.026 ln g=    6.3 ln(n!d_n/den(F1))=   6.3 ln(n!/den(F2))=   8.1 r=-0.7629 r_sav=-0.7581
+I n=  80 lnL=    351.2 lnQ=   447.0 log g/log(n!d_n)= 0.014 ln g=    4.8 ln(n!d_n/den(F1))=   4.8 ln(n!/den(F2))=  10.6 r=-0.7857 r_sav=-0.7834
+I n= 100 lnL=    455.4 lnQ=   570.3 log g/log(n!d_n)= 0.016 ln g=    7.4 ln(n!d_n/den(F1))=   7.4 ln(n!/den(F2))=  10.8 r=-0.7985 r_sav=-0.7959
+I n= 140 lnL=    696.5 lnQ=   844.2 log g/log(n!d_n)= 0.017 ln g=   11.5 ln(n!d_n/den(F1))=  11.5 ln(n!/den(F2))=  10.4 r=-0.8250 r_sav=-0.8226
+I n= 200 lnL=   1069.8 lnQ=  1264.9 log g/log(n!d_n)= 0.005 ln g=    5.4 ln(n!d_n/den(F1))=   5.4 ln(n!/den(F2))=  14.9 r=-0.8457 r_sav=-0.8451

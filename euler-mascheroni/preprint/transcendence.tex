@@ -1,0 +1,448 @@
+%============================================================================
+\section{The transcendence side: disjunctions with one free unknown}\label{sec:trans}
+%============================================================================
+
+We use the Siegel--Shidlovskii theorem in the following form~\cite[Ch.~4]{Shid},~\cite{Beu06}. Let
+$f_1,\dots,f_n$ be $E$-functions that satisfy a system $y'=Ay$ with $A\in M_n(\Qbar(z))$, and let
+$\xi\in\Qbar^*$ not be a pole of $A$. Then
+\[
+\trdeg_\Q\Q\bigl(f_1(\xi),\dots,f_n(\xi)\bigr)=\trdeg_{\C(z)}\C(z)\bigl(f_1,\dots,f_n\bigr).
+\]
+We also use the theorem of Ostrowski and Kolchin~\cite{Ost,Kol}: let $L\subset M$ be differential
+fields of characteristic $0$ with the same field of constants $\mathcal C$, and let
+$T_1,\dots,T_m\in M$ have derivatives in $L$. Then $T_1,\dots,T_m$ are algebraically dependent over
+$L$ if and only if some nontrivial $\mathcal C$-linear combination of them lies in $L$. All our
+fields consist of functions meromorphic on a domain of $\C$, so the constants are $\C$.
+
+\subsection{Several points at once}
+
+\begin{theorem}\label{thm:multi}
+Let $z_1,\dots,z_m$ be distinct nonzero algebraic numbers, and let $r$ be the rank of the group
+$\Z z_1+\dots+\Z z_m$. Then
+\[
+\trdeg_\Q\Q\bigl(e^{z_i},\ \Ein(z_i)\ :\ i\le m\bigr)=m+r .
+\]
+\end{theorem}
+
+\begin{proof}
+Put $u_i(z)=e^{-z_iz}$ and $v_i(z)=\Ein(z_iz)$. Together with $y_0=1$ these $E$-functions satisfy
+$y_0'=0$, $u_i'=-z_iu_i$, $v_i'=(y_0-u_i)/z$, a system whose only singularity is $z=0$. By the
+Siegel--Shidlovskii theorem at $\xi=1$ it suffices to show that the $u_i$ and $v_i$ generate a field
+of transcendence degree $m+r$ over $\C(z)$.
+
+\emph{Exponentials.} Let $\mu_1,\dots,\mu_r$ be a basis of $\Z z_1+\dots+\Z z_m$ and
+$t_j=e^{\mu_jz}$. The $t_j$ are algebraically independent over $\C(z)$, and
+$F:=\C(z)(u_1,\dots,u_m)=\C(z)(t_1,\dots,t_r)$. Each $u_i$ is a Laurent monomial $t^{\alpha_i}$, and
+the exponents $\alpha_i\in\Z^r$ are distinct and nonzero.
+
+\emph{Primitives of Laurent polynomials.} We claim: if $f\in F$ and $f'\in\C(z)[t^{\pm1}]$, then
+$f\in\C(z)[t^{\pm1}]$. The derivation maps $\C(z)[t]$ to itself and preserves the multidegree of
+each monomial. Let $p\in\C(z)[t]$ be irreducible, not a monomial, and suppose that $p$ divides the
+denominator of $f$ to the order $e\ge1$. If $p\nmid p'$, then $f'$ has a pole of order $e+1$ along
+$p$, which is excluded. If $p\mid p'$, then $p'=cp$ with $c\in\C(z)$, and two distinct monomials
+$a_\alpha t^\alpha$, $a_\beta t^\beta$ of $p$ give
+$(a_\alpha/a_\beta)'=\bigl((\beta-\alpha)\cdot\mu\bigr)\,a_\alpha/a_\beta$ with
+$(\beta-\alpha)\cdot\mu\ne0$. But $y'=\kappa y$ has no nonzero solution in $\C(z)$ when
+$\kappa\ne0$. This proves the claim.
+
+\emph{The $v_i$.} Suppose $f=\sum c_iv_i\in F$ with $c_i\in\C$. Then
+$f'=\sum_ic_i(1-u_i)/z$ is a Laurent polynomial, so $f=\sum_\alpha f_\alpha t^\alpha$ with
+$f_\alpha\in\C(z)$. The coefficient of $t^{\alpha_i}=u_i$ gives $f_{\alpha_i}'-z_if_{\alpha_i}=-c_i/z$.
+If $f_{\alpha_i}$ has a pole of order $k\ge1$ at $0$, the left side has a pole of order $k+1\ge2$
+there; if it is regular at $0$, the left side is regular and $c_i=0$. So all $c_i$ vanish. By the
+Ostrowski--Kolchin theorem the $v_i$ are algebraically independent over $F$, and
+$\trdeg_{\C(z)}F=r$.
+\end{proof}
+
+\begin{corollary}\label{cor:multi}
+Let $z_1,\dots,z_m\in\Qbar\setminus(-\infty,0]$ be distinct. Then
+\[
+\trdeg_\Q\Q\bigl(\gamma+\log z_i,\ \delta(z_i)\ :\ i\le m\bigr)\ge m .
+\]
+Consequently, if $\ell=\trdeg_\Q\Q(\log z_1,\dots,\log z_m)$, then at most $1+\ell$ of the numbers
+$\delta(z_1),\dots,\delta(z_m)$ are algebraic.
+\end{corollary}
+
+\begin{proof}
+By~\eqref{eq:R}, $\Ein(z_i)\in\Q(e^{z_i},x_i,y_i)$ with $x_i=\gamma+\log z_i$ and
+$y_i=\delta(z_i)$. So $\trdeg\Q(e^{z_i},x_i,y_i:i\le m)\ge m+r$ by Theorem~\ref{thm:multi}, while
+$\trdeg\Q(e^{z_i}:i\le m)=r$ by the Lindemann--Weierstrass theorem. This gives the first statement.
+The field $\Q(x_i,y_i)$ is contained in $\Q(\gamma,\log z_i,\delta(z_i))$, of transcendence degree
+at most $1+\ell+t$ with $t=\trdeg\Q(\delta(z_i):i\le m)$. Hence $t\ge m-1-\ell$.
+\end{proof}
+
+For $m=1$ and $z_1=1$ this is Rivoal's theorem $\trdeg\Q(\gamma,\delta)\ge1$. Table~\ref{tab:points}
+lists other choices. We did not find Theorem~\ref{thm:multi} or the following corollary stated in
+the literature (we searched \cite{Riv12,Lag,Pow25,Pow25b}); the proof is routine differential
+algebra.
+
+\begin{corollary}\label{cor:powers}
+For every $m\ge2$, at most two of the numbers $\delta(1),\delta(2),\delta(4),\dots,\delta(2^m)$ are
+algebraic. The same holds for the numbers $\delta(\zeta)$, where $\zeta$ runs over any finite set
+of roots of unity other than $-1$.
+\end{corollary}
+
+\begin{proof}
+In the first case all logarithms lie in $\Q\log2$, in the second in $\Q\pi i$. So $\ell\le1$.
+\end{proof}
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Points & Conclusion of Corollary~\ref{cor:multi} & Excess\\
+\midrule
+$z=1$ \cite{Riv12} & $\trdeg\Q(\gamma,\delta)\ge1$ & $1$\\
+$z_i=2^{i-1}$, $i\le m$ & $\trdeg\Q(\gamma,\log2,\delta(1),\dots,\delta(2^{m-1}))\ge m$ & $2$\\
+$z_i=i$, $i\le m$ & $\trdeg\Q(\gamma,\ \log p\ (p\le m),\ \delta(1),\dots,\delta(m))\ge m$ & $1+\pi(m)$\\
+$z_i$ roots of unity $\ne-1$ & $\trdeg\Q(\gamma,\pi i,\delta(z_1),\dots,\delta(z_m))\ge m$ & $2$\\
+\bottomrule
+\end{tabular}
+\caption{Specialisations of Corollary~\ref{cor:multi}. ``Excess'' is the number of unknowns in the
+field minus the proved transcendence degree. In the third row $p$ runs over primes and $\pi(m)$ is
+their number.}\label{tab:points}
+\end{table}
+
+\begin{proposition}[the ceiling of the method]\label{prop:ceiling}
+In Corollary~\ref{cor:multi} with $m\ge2$ one always has $\ell\ge1$. So the bound ``at most
+$1+\ell$ of the $\delta(z_i)$ are algebraic'' is never better than ``at most two'', and it equals
+``at most two'' exactly when $\ell=1$, for example when the $z_i$ are powers of one number or roots
+of unity.
+\end{proposition}
+
+\begin{proof}
+If $\ell=0$, every $\log z_i$ is algebraic. By the Hermite--Lindemann theorem $e^{\beta}$ is
+transcendental for algebraic $\beta\ne0$, so $\log z_i=0$ and $z_i=1$ for all $i$. This contradicts
+$m\ge2$.
+\end{proof}
+
+Each point contributes one new $E$-value $\Ein(z_i)$ and at least one new unknown $\delta(z_i)$. The
+count never closes: in every row of Table~\ref{tab:points} the number of unknowns exceeds the
+proved transcendence degree, and the single point $z=1$ gives the smallest excess, namely one. There are
+exact relations inside the family: if $\sum c_j=0$ and $\prod z_j^{c_j}=1$ with $c_j\in\Z$,
+then~\eqref{eq:R} gives $\sum c_je^{-z_j}\delta(z_j)=\sum c_j\Ein(z_j)$, for example
+\[
+E_1(1)+E_1(4)-2E_1(2)=\Ein(1)+\Ein(4)-2\Ein(2)\in\bE .
+\]
+They are what Corollary~\ref{cor:powers} exploits, and Proposition~\ref{prop:ceiling} says that they
+cannot isolate a single value.
+
+\subsection{Mahler's 1968 statement, corrected}
+
+Mahler~\cite{Mah68} stated without proof, in the form quoted by Rivoal~\cite[\S7]{Riv12}, that for
+$z\in\Q^*$ any finite number of the integrals
+\[
+f_{\alpha,k}(z)=\int_0^1t^\alpha(\log t)^ke^{-zt}\dd t\qquad(\alpha\in\Q,\ \alpha>-1,\ k\in\Z_{\ge0})
+\]
+are algebraically independent over $\Q$. As quoted this is false. Integration by parts ties the
+exponents $\alpha$ and $\alpha+1$, and $f_{1,0}(-1)=\int_0^1te^t\dd t=1$. The following theorem is
+the correct statement. Its case $(\alpha,k)=(0,1)$ contains $\Ein$:
+$\Ein(z)=-zf_{0,1}(z)$.
+
+\begin{theorem}\label{thm:mahler}
+Let $A\subset\Q_{>-1}$ be a finite set whose elements are pairwise incongruent modulo $\Z$, and let
+$K\ge0$. Consider the functions $f_{\alpha,k}$ for $\alpha\in A$ and $0\le k\le K$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item The functions $e^z$ and $f_{\alpha,k}(z)$, with $f_{\alpha_0,0}$ omitted if $A$ contains an
+integer $\alpha_0$, are algebraically independent over $\C(z)$; and
+$f_{\alpha_0,0}\in\Q(z,e^{-z})$.
+\item For every $z\in\Qbar^*$,
+\[
+\trdeg_\Q\Q\bigl(e^z,\ f_{\alpha,k}(z)\ :\ \alpha\in A,\ k\le K\bigr)=1+|A|(K+1)-[A\cap\Z\ne\emptyset].
+\]
+\item For $z\in\Qbar^*$ the $|A|(K+1)$ numbers $f_{\alpha,k}(z)$ are algebraically independent
+over $\Q$, except when $A$ contains an integer $\alpha_0\ge1$ with
+$\sum_{i\le\alpha_0}z^i/i!=0$. In that case $f_{\alpha_0,0}(z)=\alpha_0!/z^{\alpha_0+1}$, and the
+remaining numbers together with $e^z$ are algebraically independent. For $z\in\Q^*$ the exception
+occurs only for $\alpha_0=1$, $z=-1$.
+\end{enumerate}
+If $A$ is allowed to contain two elements that are congruent modulo $\Z$, all three statements
+fail.
+\end{theorem}
+
+The proof occupies the rest of this subsection. Put $\beta=\alpha+1$, $B=A+1\subset\Q_{>0}$, and
+\[
+g_{\beta,k}(z)=\sum_{n\ge0}\frac{z^n}{n!\,(n+\beta)^{k+1}},\qquad\text{so that}\qquad
+f_{\alpha,k}(z)=(-1)^kk!\,g_{\beta,k}(-z).
+\]
+The $g_{\beta,k}$ are $E$-functions. With $\theta=z\,\frac{d}{dz}$ they satisfy
+\begin{equation}\label{eq:gsys}
+\theta g_{\beta,0}=-\beta g_{\beta,0}+e^z,\qquad \theta g_{\beta,k}=-\beta g_{\beta,k}+g_{\beta,k-1}\quad(k\ge1),
+\end{equation}
+a homogeneous linear system for the vector $(e^z,g_{\beta,k})$ whose only singularity is $z=0$. Let
+$N$ be a common denominator of the elements of $B$, let $F=\C(z^{1/N},e^z)$, and let
+\[
+h_{\beta,k}=z^\beta g_{\beta,k},\qquad\text{so that}\qquad \theta h_{\beta,k}=h_{\beta,k-1},\quad
+h_{\beta,-1}:=z^\beta e^z\in F .
+\]
+All these are functions on the slit plane $\C\setminus(-\infty,0]$, and we use the derivation
+$\theta$. Let $M$ be the field generated over $F$ by all $h_{\beta,k}$. Analytic continuation once
+around $0$ induces an automorphism $\sigma$ of $M$ that commutes with $\theta$:
+\[
+\sigma(z^{1/N})=e^{2\pi i/N}z^{1/N},\qquad \sigma(e^z)=e^z,\qquad \sigma(h_{\beta,k})=e^{2\pi i\beta}h_{\beta,k},
+\]
+because the $g_{\beta,k}$ are entire. In particular $\sigma^N$ is the identity on $M$.
+
+\begin{lemma}\label{lem:log}
+The function $\log z$ is not algebraic over $M$.
+\end{lemma}
+
+\begin{proof}
+Continuation $Nj$ times around $0$ fixes every element of $M$ and sends $\log z$ to
+$\log z+2\pi iNj$. A polynomial over $M$ that vanishes at $\log z$ would vanish at all these
+functions.
+\end{proof}
+
+\begin{lemma}\label{lem:prim}
+Let $L\subset M$ be a differential subfield, and let $T_1,\dots,T_s\in M$ be algebraically
+independent over $L$ with $\theta T_i\in L$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item If $R\in L(T)$ and $\theta R\in L[T]$, then $R\in L[T]$.
+\item If $R\in L[T]$ and $\theta R=\ell+\sum_ic_iT_i$ with $\ell\in L$ and $c_i\in\C$, then
+$R=r_0+\sum_i\rho_iT_i$ with $r_0\in L$ and $\rho_i\in\C$, and all $c_i$ are zero.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) The derivation $\theta$ maps $L[T]$ to itself and does not raise the total degree. Let
+$p\in L[T]$ be irreducible of positive degree, normalised so that its leading monomial in a
+degree-compatible order has coefficient $1$. Then the leading monomial of $\theta p$ is smaller, so
+$p\mid\theta p$ would force $\theta p=0$. That is impossible: $p$ would be a constant, hence in
+$\C$. So $p\nmid\theta p$, and if $p$ divided the denominator of $R$ to the order $e\ge1$, then
+$\theta R$ would have a pole of order $e+1$ along $p$.
+
+(b) Write $R=\sum_mr_mT^m$ and let $d$ be its total degree. Suppose $d\ge2$. For $|m|=d$ the
+coefficient of $T^m$ in $\theta R$ is $\theta r_m$, which must vanish; so $r_m\in\C$. For $|m'|=d-1$
+the coefficient of $T^{m'}$ in $\theta R$ is
+\[
+\theta r_{m'}+\sum_i(m'_i+1)\,r_{m'+e_i}\,\theta T_i=\theta\Bigl(r_{m'}+\sum_i(m'_i+1)\,r_{m'+e_i}T_i\Bigr),
+\]
+and it is a constant $c$ (zero if $d\ge3$, one of the $c_i$ if $d=2$). Since $\theta\log z=1$, the
+function in brackets equals $c\log z+c'$ with $c'\in\C$. Lemma~\ref{lem:log} gives $c=0$, and then
+the independence of the $T_i$ over $L$ gives $r_{m'+e_i}=0$ for all $i$. Every $m$ with $|m|=d$ has
+the form $m'+e_i$, so the part of degree $d$ vanishes, a contradiction. Hence $d\le1$ and
+$R=r_0+\sum r_iT_i$. The coefficient of $T_i$ in $\theta R$ is $\theta r_i=c_i$, so
+$r_i=c_i\log z+\rho_i$ with $\rho_i\in\C$, and Lemma~\ref{lem:log} gives $c_i=0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:mahler}]
+\emph{An integer exponent.} If $\beta_0=\alpha_0+1\in B\cap\Z$, repeated integration by parts gives
+\begin{equation}\label{eq:f0}
+f_{\alpha_0,0}(z)=\frac{\alpha_0!}{z^{\alpha_0+1}}\Bigl(1-e^{-z}\sum_{i\le\alpha_0}\frac{z^i}{i!}\Bigr),
+\qquad h_{\beta_0,0}=c_0-c_0e^z\sum_{i<\beta_0}\frac{(-z)^i}{i!},\quad c_0=(-1)^{\beta_0}(\beta_0-1)!\ne0 .
+\end{equation}
+So $f_{\alpha_0,0}\in\Q(z,e^{-z})$ and $h_{\beta_0,0}\in F$.
+
+\emph{Reduction.} The $h_{\beta,k}$ and the $g_{\beta,k}$ generate the same field over
+$\C(z^{1/N})$, and $F$ is algebraic over $\C(z,e^z)$, which has transcendence degree $1$ over
+$\C(z)$. So (i) is equivalent to: the functions $h_{\beta,k}$ with $(\beta,k)\ne(\beta_0,0)$ are
+algebraically independent over $F$. We prove this level by level. Let $F_k$ be the field generated
+over $F$ by the $h_{\beta,j}$ with $j<k$.
+
+\emph{Level $0$.} The $h_{\beta,0}$ with $\beta\in B\setminus\Z$ have derivatives in $F$. Suppose
+that $\sum c_\beta h_{\beta,0}\in F$ with some $c_\beta\ne0$. The decomposition
+$F=\bigoplus_{j<N}z^{j/N}\C(z,e^z)$ is the decomposition of $F$ into eigenspaces of $\sigma$, and the
+$h_{\beta,0}$ are eigenvectors with pairwise distinct eigenvalues, because the $\beta$ are
+incongruent modulo $\Z$. Projecting onto one eigenspace gives $g_{\beta,0}=S\in\C(z,e^z)$ for some
+$\beta\notin\Z$, with $\theta S+\beta S=e^z$. The pole-order argument in the proof of
+Theorem~\ref{thm:multi} (with $r=1$ and $t=e^z$) applies to $\theta S+\beta S$, because the term
+$\beta S$ has smaller pole order along $p$ than $\theta S$; so $S=\sum_ja_je^{jz}$ with
+$a_j\in\C(z)$, and the coefficient of $e^z$ gives $za_1'+(z+\beta)a_1=1$. A rational solution has
+no pole at $\infty$ and vanishes there, and its expansion $a_1=\sum_{j\ge1}s_jz^{-j}$ must satisfy
+$s_1=1$ and $s_{j+1}=(j-\beta)s_j$. For $\beta\notin\Z$ this series diverges. So the $h_{\beta,0}$ with
+$\beta\notin\Z$ are algebraically independent over $F$ by the Ostrowski--Kolchin theorem.
+
+\emph{Level $k\ge1$.} Assume that the functions of levels below $k$ (without $h_{\beta_0,0}$) are
+algebraically independent over $F$. Let $T$ be the family of the $h_{\gamma,k-1}$, without
+$h_{\beta_0,0}$ if $k=1$; these are algebraically independent over $L=F_{k-1}$, have derivatives in
+$L$, and $F_k=L(T)$. Suppose $R:=\sum_\beta c_\beta h_{\beta,k}\in F_k$. Then
+$\theta R=\sum_\beta c_\beta h_{\beta,k-1}=\ell+\sum_{\gamma}c_\gamma T_\gamma$, where $\ell=0$ unless
+$k=1$ and $\beta_0$ exists, in which case $\ell=c_{\beta_0}h_{\beta_0,0}\in F$. By
+Lemma~\ref{lem:prim}, $c_\gamma=0$ for every $\gamma$ with $h_{\gamma,k-1}\in T$, and
+$R=r_0+\sum\rho_\gamma T_\gamma$. This leaves only the coefficient $c_{\beta_0}$ at level $k=1$. There
+$c_{\beta_0}h_{\beta_0,1}=r_0+\sum_{\gamma\notin\Z}\rho_\gamma h_{\gamma,0}$ with $r_0\in F$. The left
+side is fixed by $\sigma$ and the $h_{\gamma,0}$ have eigenvalues $\ne1$, so projection onto the
+invariants gives $c_{\beta_0}h_{\beta_0,1}=S\in\C(z,e^z)$ with
+$\theta S=c_{\beta_0}h_{\beta_0,0}$. By the claim in the proof of Theorem~\ref{thm:multi}, $S=\sum_ja_je^{jz}$ with $a_j\in\C(z)$, and by~\eqref{eq:f0} the
+coefficient of $e^{0}$ gives $\theta a_0=c_{\beta_0}c_0$. A rational function $a_0$ with constant
+$\theta a_0$ is constant, so $c_{\beta_0}=0$. Hence level $k$ is algebraically independent over
+$F_k$, and (i) follows by induction.
+
+\emph{Values.} (ii) follows from (i), the first formula in~\eqref{eq:f0}, and the
+Siegel--Shidlovskii theorem applied to the system~\eqref{eq:gsys} at the point $-z$.
+
+For (iii), if $A\cap\Z=\emptyset$ there is nothing to prove. Let $\alpha_0\in A\cap\Z$ and
+$e_n(z)=\sum_{i\le n}z^i/i!$. If $e_{\alpha_0}(z)\ne0$, then $e^{-z}\in\Qbar(f_{\alpha_0,0}(z))$
+by~\eqref{eq:f0}, so the $f_{\alpha,k}(z)$ generate a field of transcendence degree $|A|(K+1)$ and
+are independent. If $e_{\alpha_0}(z)=0$, then $f_{\alpha_0,0}(z)=\alpha_0!/z^{\alpha_0+1}$ is
+algebraic, and the remaining $|A|(K+1)-1$ numbers together with $e^z$ have transcendence degree
+$|A|(K+1)$. Since $e_0=1$, the exception needs $\alpha_0\ge1$. For $z\in\Q^*$ and $n\ge2$ the
+polynomial $n!\,e_n$ is monic with integer coefficients, so a rational root $m$ is an integer. A
+prime $p\mid n$ divides all coefficients $n!/i!$ with $i<n$, hence $p\mid m$. For $i\ge1$ the term
+$(n!/i!)m^i$ then has $p$-adic valuation at least $v_p(n!)+i-v_p(i!)>v_p(n!)$, while the term with
+$i=0$ has valuation exactly $v_p(n!)$. So the sum cannot vanish, and only $e_1(-1)=0$ remains.
+
+\emph{Congruent exponents.} Integration by parts gives $h_{\beta+1,0}=z^\beta e^z-\beta h_{\beta,0}$,
+a relation over $F$ between two functions that (i) would declare independent.
+\end{proof}
+
+\begin{remark}
+The incongruence hypothesis is used only at level $0$; above it, Lemma~\ref{lem:log} does the work.
+The theorem depends only on the Siegel--Shidlovskii theorem. It gives Rivoal's application
+\cite[\S7]{Riv12} unconditionally. Like Theorem~\ref{thm:multi}, it leaves one unknown free: each
+identity that produces $\gamma$ from the $f_{\alpha,k}$ also produces a value of a function of the
+type of $\delta(z)$. We did not find the theorem in the literature.
+\end{remark}
+
+\subsection{Exponents under the hypothesis}
+
+Fischler and Rivoal~\cite[Theorem~1]{FR25} proved: if $f\in\Q[[z]]$ is an $E$-function and $r\in\Q$,
+then either $f(r)\in\Q$, or for every $\varepsilon>0$ there is $c>0$ with
+$|f(r)-p/q|\ge c\,q^{-2-\varepsilon}$ for all $p/q$. Since every real irrational has
+$\mu\ge2$, an irrational value $f(r)$ has $\mu(f(r))=2$.
+
+\begin{proposition}\label{prop:exponent}
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item If $\gamma\in\Q$, then $\delta$ and $\delta/e$ are irrational with irrationality exponent
+exactly $2$.
+\item If $\delta\in\Q$, then $\gamma$ is irrational with irrationality exponent exactly $2$.
+\item Hence $\mu(\delta)>2$ or $\mu(\delta/e)>2$ implies $\gamma\notin\Q$, and $\mu(\gamma)>2$ implies
+$\delta\notin\Q$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+If $\gamma=c\in\Q$, then by~\eqref{eq:R} $\delta=f(1)$ with $f(z)=e^z(\Ein(z)-c)$ and
+$\delta/e=g(1)$ with $g(z)=\Ein(z)-c$; both are $E$-functions in $\Q[[z]]$. The number $\delta$ is
+irrational by Theorem~\ref{thm:disj}, and $\delta/e$ is irrational because $\Ein(1)$ is
+(Theorem~\ref{thm:multi} with $m=1$). If $\delta=c\in\Q$, then $\gamma=\Ein(1)-ce^{-1}$ is the value
+at $1$ of $\Ein(z)-ce^{-z}$ and is irrational by Theorem~\ref{thm:disj}.
+\end{proof}
+
+\begin{remark}[the product strategy]\label{rem:product}
+One might combine simultaneous approximations $(Q;P_1,P_2)$ to $(e^{-1},\Ein(1))$, with errors
+$\varepsilon_i$, and approximations $A/B$ to $\delta$:
+\[
+QB\gamma-(P_2B-P_1A)=B(\varepsilon_2-\varepsilon_1\delta)-P_1(B\delta-A).
+\]
+Both terms must tend to $0$. Rivoal's measure $|p+qe^{-1}+r\Ein(1)|\ge cH^{-2-\varepsilon}$
+\cite[(4.2)]{Riv12} and Khintchine's transference give $\max|\varepsilon_i|\ge Q^{-1/2-\varepsilon'}$,
+so $B\le Q^{1/2+\varepsilon'}$ and then $|\delta-A/B|\le B^{-3+\varepsilon''}$. So the strategy needs
+$\mu(\delta)\ge3$, which by Proposition~\ref{prop:exponent} already implies $\gamma\notin\Q$ with no
+$E$-function input. It is therefore no easier than proving $\mu(\delta)>2$, a property that almost
+no real number has.
+\end{remark}
+
+\subsection{The motivic picture: \texorpdfstring{$\gamma$}{gamma} is the only new class}
+
+Fres\'an and Jossen~\cite{FJ} construct a $\Q$-linear tannakian category $\Mexp(k)$ of exponential
+motives over a field $k\subseteq\C$. It contains Nori's category $\Mcl(k)$ of (classical) mixed
+motives as a full subcategory. They define the \emph{Euler--Mascheroni motive} $M(\gamma)$
+\cite[Def.~12.8.2]{FJ}, a two-dimensional quotient of $H^2(\mathbb{A}^2,\{xy(x-1)(y-1)=0\},xy)$, and
+prove that it is a non-split extension of $\Q(-1)$ by $\Q(0)$ with period matrix
+$\bigl(\begin{smallmatrix}1&\gamma\\0&2\pi i\end{smallmatrix}\bigr)$ \cite[Prop.~12.8.7]{FJ}. This
+has the shape of the Kummer motive of $a\in k^*$, whose period matrix is
+$\bigl(\begin{smallmatrix}1&\log a\\0&2\pi i\end{smallmatrix}\bigr)$. The next proposition says that
+$M(\gamma)$ is the only new extension of this shape. Fres\'an and Jossen derive the same
+decomposition from their Conjecture~5.3.2; the point here is that the conjecture is not needed. We
+did not find the unconditional statement in~\cite{FJ}.
+
+\begin{proposition}\label{prop:ext}
+Let $k\subseteq\C$ be a field, and let $M(\gamma)$ be base-changed to $k$. Assume the following
+statements of~\cite{FJ}:
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item Theorem~5.1.1: the functor $\iota:\Mcl(k)\to\Mexp(k)$ is fully faithful and exact;
+\item Theorem~6.5.1 (theorem of the fixed part): every $M\in\Mexp(k)$ has a subobject $M_0$ in the
+image of $\iota$ whose perverse realisation is the largest trivial subobject of that of $M$;
+\item Example~2.3.17: $\dim_\Q\Ext^1_{\Perv}(E(0),E(0))=1$, where $E(0)$ is the unit object of the
+target $\Perv$ of the perverse realisation;
+\item Proposition~12.8.7, together with the description of the fibres of the Hodge realisation of
+$M(\gamma)$ in its proof.
+\end{enumerate}
+Then the perverse realisation induces an exact sequence of $\Q$-vector spaces
+\[
+0\longrightarrow\Ext^1_{\Mcl(k)}(\Q(-1),\Q(0))\longrightarrow\Ext^1_{\Mexp(k)}(\Q(-1),\Q(0))
+\longrightarrow\Q\longrightarrow0,
+\]
+and the class of $M(\gamma)$ maps to a generator. Equivalently, every extension of $\Q(-1)$ by
+$\Q(0)$ in $\Mexp(k)$ is the Baer sum of a classical extension and a rational multiple of
+$[M(\gamma)]$; its extension period is $c\gamma+p_0$ modulo $k+2\pi i\,\Q$, with $c\in\Q$ and $p_0$
+the period of an extension in $\Mcl(k)$.
+\end{proposition}
+
+\begin{proof}
+The perverse realisation $R:\Mexp(k)\to\Perv$ is exact and faithful, and it sends every classical
+motive to a trivial object, that is, a direct sum of copies of $E(0)$. So it induces a $\Q$-linear
+map
+\[
+\rho:\Ext^1_{\Mexp(k)}(\Q(-1),\Q(0))\longrightarrow\Ext^1_{\Perv}(E(0),E(0))\cong\Q .
+\]
+
+\emph{Kernel.} Trivial objects are semisimple, so classical extensions lie in $\ker\rho$.
+Conversely let $\rho([M])=0$. Then $R(M)$ is trivial, and (b) gives a classical $M_0\hookrightarrow M$
+with $R(M_0)=R(M)$. A faithful exact functor reflects zero objects, so the cokernel vanishes and
+$M_0\cong M$. By (a) the two structure maps of the extension are morphisms of $\Mcl(k)$, and the
+sequence is exact there because $\iota$ is exact and faithful. So $[M]$ comes from
+$\Ext^1_{\Mcl(k)}$. The map from $\Ext^1_{\Mcl(k)}$ is injective, since a splitting in $\Mexp(k)$ is
+a morphism between classical objects.
+
+\emph{Image.} It suffices that $\rho([M(\gamma)])\ne0$. If it were zero, $M(\gamma)$ would be
+classical by the previous paragraph. But the fibres of the Hodge realisation of $M(\gamma)$,
+described in the proof of \cite[Prop.~12.8.7]{FJ}, are not all isomorphic (the extension splits exactly over
+the roots of unity), whereas the family attached to a classical motive is constant.
+
+The statement on periods follows, because the extension period is additive for the Baer sum and is
+defined modulo $k+2\pi i\,\Q$.
+\end{proof}
+
+\begin{remark}[what the proposition rests on]\label{rem:ext-caveats}
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item \emph{Exponential motives} is an unpublished monograph, and the version we used is a draft.
+Theorem~6.5.1 rests on its Theorem~6.4.1 and on a further paper of the same authors.
+\item The non-triviality of the perverse realisation of $M(\gamma)$ is asserted in the proof of
+\cite[Cor.~12.8.12]{FJ}; the argument above derives it from (b) and (d).
+\item The decomposition as a direct sum is a choice of splitting; only the exact sequence is
+canonical.
+\item To replace $p_0$ by $\log a$, $a\in k^*$, one needs
+$\Ext^1_{\Mcl(k)}(\Q(-1),\Q(0))=k^*\otimes\Q$ in Nori's non-effective category. Ayoub and
+Barbieri-Viale~\cite{ABV} prove the corresponding statement for effective homological Nori
+motives. We did not find the passage to the non-effective category in the sources we read, and we
+do not use it.
+\item The proposition concerns one $\Ext$ group. It excludes a different rank-two constant to
+attack in place of $\gamma$. It does not exclude a larger motive in which the partner of $\gamma$
+would be controlled; we know no candidate.
+\end{enumerate}
+No transcendence statement follows from Proposition~\ref{prop:ext}.
+\end{remark}
+
+For Kummer motives the linear relations among periods are known: this is Baker's theorem, and
+Huber and W\"ustholz~\cite{HW} prove the corresponding statement for all $1$-motives. The analogue
+for the $\Ext$ group of Proposition~\ref{prop:ext} is the following.
+
+\begin{conjecture}[$\mathrm{LEPC}_1$]\label{conj:lepc}
+Let $M_1,\dots,M_s$ be extensions of $\Q(-1)$ by $\Q(0)$ in $\Mexp(\Qbar)$ whose classes are
+$\Q$-linearly independent in $\Ext^1$. Then $1$, $2\pi i$ and the extension periods of
+$M_1,\dots,M_s$ are linearly independent over $\Qbar$.
+\end{conjecture}
+
+\begin{corollary}\label{cor:baker}
+Assume the statements \textup{(a)--(d)} of Proposition~\ref{prop:ext}. Then Conjecture~\ref{conj:lepc}
+implies ``Baker's theorem with $\gamma$'': for multiplicatively independent
+$a_1,\dots,a_s\in\Qbar^*$ the numbers $1,2\pi i,\gamma,\log a_1,\dots,\log a_s$ are linearly
+independent over $\Qbar$.
+\end{corollary}
+
+\begin{proof}
+The Kummer motives $K(a_j)$ are classical, so their classes lie in $\ker\rho$, and
+$\rho([M(\gamma)])\ne0$. The classes $[K(a_j)]$ are $\Q$-linearly independent: a relation would give
+a $\Q$-linear relation among the $\log a_j$ modulo $\Qbar+2\pi i\,\Q$, against Baker's theorem. So
+$[M(\gamma)],[K(a_1)],\dots,[K(a_s)]$ are independent, and the conjecture applies.
+\end{proof}
+
+The converse implication would need the identification in
+Remark~\ref{rem:ext-caveats}(4), and we do not claim it. In the conclusion of
+Corollary~\ref{cor:baker} everything except the coefficient of $\gamma$ is Baker's theorem. So in
+this weight the linear period conjecture for exponential motives reduces to one statement about
+one number. This is the motivic form of the one free unknown: the Siegel--Shidlovskii theorem
+controls the rank-three motive of which $M(\gamma)$ is a quotient, and it sees $\gamma$ only in the
+combination $\gamma+\delta/e$.

@@ -1,0 +1,117 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.6cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=green!35!black,urlcolor=blue!50!black]{hyperref}
+
+\setlist{itemsep=1pt,topsep=3pt}
+\setlength{\emergencystretch}{3em}
+\DeclareRobustCommand{\file}[1]{\path{#1}}
+\DeclareRobustCommand{\lean}[1]{\path{#1}}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Qbar}{\overline{\mathbb{Q}}}
+\newcommand{\cQ}{\mathcal{Q}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\bE}{\mathbf{E}}
+\newcommand{\bG}{\mathbf{G}}
+\DeclareMathOperator{\trdeg}{tr.deg}
+\DeclareMathOperator{\Ein}{Ein}
+\DeclareMathOperator{\Ci}{Ci}
+\DeclareMathOperator{\Si}{Si}
+\DeclareMathOperator{\Ext}{Ext}
+\DeclareMathOperator{\Frac}{Frac}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\rk}{rank}
+\DeclareMathOperator{\Res}{Res}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\Mexp}{\mathbf{M}^{\exp}}
+\newcommand{\Mcl}{\mathbf{M}}
+\newcommand{\Perv}{\mathbf{Perv}_0}
+% the Cyrillic letter used by Andr\'e and Fischler--Rivoal for Gevrey order +1
+\font\cyrten=wncyr10 scaled 1095
+\newcommand{\Ecyr}{\mbox{\cyrten\char"03}}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Euler's constant and Gompertz's constant:\\
+a formal proof of the disjunction,\\ and why the known methods stop there}
+\author{}
+\date{1 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The only unconditional irrationality statement that involves Euler's constant $\gamma$ is the
+theorem of Aptekarev and Rivoal: $\gamma$ and Gompertz's constant
+$\delta=\int_0^\infty e^{-t}/(1+t)\dd t$ are not both rational. We give a machine-checked proof of
+this theorem in Lean~4 with Mathlib.
+
+We then ask why every known method stops at the disjunction. Two mechanisms lie behind all
+attempts, and we show that each is rigid.
+\begin{itemize}
+\item Transcendence theorems of Siegel--Shidlovskii type produce disjunctions with one free
+unknown. We prove a multi-point theorem for the exponential integral, a corrected form of an
+unproved claim of Mahler from 1968, and the statement that at most two of
+$\delta(1),\delta(2),\delta(4),\dots$ are algebraic, where $\delta(z)=\int_0^\infty e^{-t}/(t+z)\dd t$;
+we show that ``at most two'' is the ceiling of the method. On the motivic side we show, from
+theorems of Fres\'an and Jossen, that the class of $\gamma$ spans the non-classical part of the
+relevant $\Ext^1$ group of exponential motives.
+\item Explicit approximation schemes meet a factorial barrier. We prove that a scheme whose
+generating functions have moderate growth at infinity either is eventually exact or has
+remainders that are not $O(K^n/n!)$ for any $K$; the hypothesis covers the Stieltjes forms for
+$\delta$ and the Fischler--Rivoal approximations to $\gamma$. We also prove that forms certified by
+positivity of an integrand with integer coefficients cannot be small in degree $200$ or more.
+\end{itemize}
+Finally we argue that the two obstacles are one obstacle, seen from the two sides of the Laplace
+transform, and that $\delta$ lives on both sides. The statement ``$\delta\ne c$'' is equivalent to an
+instance of a conjecture of Fischler and Rivoal and to an archimedean-to-$p$-adic transfer; the
+Stieltjes forms are a basis of the lattice of forms that agree with the $p$-adic sums of Euler's
+series modulo $(n!)^2$. Computations, labelled as such, show that the explicit forms that are small
+at the archimedean place have no $p$-adic depth, and conversely.
+
+None of this proves that $\gamma$ is irrational. The paper records what a proof would have to
+contain.
+\end{abstract}
+
+\tableofcontents
+
+\input{intro}
+\input{disjunction}
+\input{transcendence}
+\input{approximation}
+\input{laplace}
+\input{discussion}
+
+\appendix
+\input{lean}
+\input{computations}
+\input{other}
+
+\bibliographystyle{plain}
+\bibliography{refs}
+
+\end{document}

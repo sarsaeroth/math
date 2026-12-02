@@ -1,0 +1,113 @@
+%============================================================================
+\section{Other approaches tested, and why they fail}\label{app:other}
+%============================================================================
+
+Each paragraph records one approach, the test that was made, and the reason for the failure. The
+computational parts are labelled.
+
+\paragraph{Hankel determinants.} Fauzan's proof of the irrationality of $\zeta(5)$~\cite{Fau}, as
+described and extended by Fischler, Lai, Sprang and Zudilin~\cite{FLSZ}, uses Hankel determinants
+of a linear functional on polynomials. The gain has two sources: the denominators of the
+functional are uniform in the degree of the polynomial, and the weight is a rational function with
+zeros on the lattice that carries the measure. For $\gamma$ the natural functional is
+$P\mapsto\int_0^\infty P(x)e^{-x}\log x\dd x$, with moments $k!(H_k-\gamma)$. In the basis $x^i/i!$
+its Hankel determinant is $D_m=\det\bigl[\binom{i+j}{i}(H_{i+j}-\gamma)\bigr]_{i,j<m}$, a product of
+eigenvalues of the compression of multiplication by $\log x$; the factorial allowance of the method
+equals the Laguerre Hankel determinant exactly and wins nothing, while the denominators $d_{i+j}$
+depend on the degree. Table~\ref{tab:hankel} shows the result. The other natural functional, the
+regularised sum $\sum_{t\ge1}R(t)P(t)$ with $R(t)=n!/(t(t+1)\cdots(t+n))$, contains $\gamma$ only
+through divergent moments, whose regularisation brings Bernoulli numbers of factorial size; the
+test quantity grows there as well (\file{scripts/dir3/reg_hankel.py}). For $\delta$, the Hankel
+determinants of the moments $\int_0^\infty e^{-t}t^m(1+t)^{-1}\dd t=(-1)^m(\delta-S_{m-1})$ are linear
+in $\delta$ and equal $\pm\bigl(\prod_{k<n-1}k!^2\bigr)\varepsilon_{n-1}$ (verified exactly for
+$n\le6$): they are the Stieltjes forms times a superfactorial.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$m$ & $\log_{10}|D_m|$ & $\log_{10}$ of the denominator bound & $\log_{10}|D_m|$ needed for a proof\\
+\midrule
+$5$ & $0.04$ & $10.2$ & $<-10.2$\\
+$10$ & $2.26$ & $52.4$ & $<-52.4$\\
+$20$ & $6.34$ & $236.4$ & $<-236.4$\\
+$40$ & $16.39$ & $992.9$ & $<-992.9$\\
+$80$ & $39.26$ & $4067.1$ & $<-4067.1$\\
+\bottomrule
+\end{tabular}
+\caption{Computational (\file{scripts/dir3/laguerre_log.py}). Hankel determinants of the functional
+$\int Pe^{-x}\log x\dd x$.}\label{tab:hankel}
+\end{table}
+
+\paragraph{A hidden common factor in the known forms.} Hessami Pilehrood and Hessami
+Pilehrood~\cite{HP10} proved a saving in the denominators of Rivoal's forms~\cite{Riv09}, from
+$n!^2$ to $n!\,d_n$. We tested whether a further common factor $g_n=\gcd(Q_n,P_n)$ exists in the
+integer forms $Q_n\gamma-P_n$ of three families (Table~\ref{tab:saving}). None was found: the common
+factor is at most $n!^{0.03}$, and in each family the integer forms grow. Even a saving of a full
+$n!$ would not suffice, because the relative errors of Table~\ref{tab:schemes} are sub-exponential.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}llrr@{}}
+\toprule
+Family & $n$ & $\log|Q_n\gamma-P_n|$ & $\log g_n/\log n!$\\
+\midrule
+$Q_n=d_n\sum_k\binom nk^2k!$ \cite{HP13} & $100$ & $+342.6$ & $0.016$\\
+ & $300$ & $+1378.9$ & $0.011$\\
+$Q_n=d_n\sum_k\binom nk^3k!$ & $100$ & $+331.0$ & $0.012$\\
+ & $300$ & $+1347.4$ & $0.005$\\
+Van Assche--Wolfs \cite[Prop.~2.5]{VAW} & $100$ & $+455.4$ & $0.016^{*}$\\
+ & $200$ & $+1069.8$ & $0.005^{*}$\\
+\bottomrule
+\end{tabular}
+\caption{Computational, exact arithmetic (\file{scripts/dir4/pil_saving.py},
+\file{scripts/open/vaw_saving.py}). Natural logarithms. ${}^{*}$Relative to $\log(n!\,d_n)$.}\label{tab:saving}
+\end{table}
+
+\paragraph{Vacca's series and $q$-logarithms.} Vacca's formula
+$\gamma=\sum_{n\ge1}(-1)^n\lfloor\log_2n\rfloor/n$ contains no factorial. Sondow and
+Zudilin~\cite{SZ} built small linear forms from it. After multiplication by a common
+denominator the forms lie in $\Z+\Z\gamma+\sum_k\Z\,\ln_2(1+k/2^n)$, where $\ln_2$ denotes the
+$q$-logarithm at $q=2$; so the number of extra constants grows like $2^n$, and the outcome is a
+rationality criterion, not a theorem. The Pad\'e version has the same defect: the
+moments $\int_0^1x^jf(x)\dd x/(x(1+x))$ of $f=\sum_kx^{2^k}$ are $\pm\gamma$ plus sums of the
+constants $\sum_{k\ge1}1/(2^k+i)$.
+
+\paragraph{Kronecker limit formulas.} For a quadratic field $K$ with character $\chi$ the constant
+term of $\zeta_K$ at $s=1$ is $\gamma L(1,\chi)+L'(1,\chi)$. In Kronecker's first limit formula, and
+in Zagier's formula for real quadratic fields with its evaluation through the Herglotz
+function~\cite{RZ}, the modular or Herglotz content is $L'(1,\chi)$; the constant $\gamma$ comes
+from the factor $\zeta(s)$ and is the same on both sides. These formulas therefore carry no
+information about $\gamma$.
+
+\paragraph{Baker's theorem together with Siegel--Shidlovskii.} By Gauss's digamma theorem
+$\psi(a/q)+\gamma$ lies in $\Qbar+\Qbar\pi+\sum\Qbar\log\Qbar^*$, and Baker's theorem gives results
+such as that of Murty and Saradha~\cite{MS10}: at most one Euler--Lehmer constant is algebraic.
+These use differences, in which $\gamma$ cancels. Under the hypothesis $\gamma\in\Qbar$,
+Corollary~\ref{cor:multi} becomes $\trdeg\Qbar(\log z_i,\delta(z_i))\ge m$, which the $m$ numbers
+$\delta(z_i)$ can satisfy alone. A contradiction would need an upper bound, that is, algebraic
+relations among the $\delta(z_i)$ and logarithms, and Baker's method bounds linear forms only from
+below and does not reach $\delta(z)$. A Baker-type auxiliary function built on $1/\Gamma(1+z)$ fails
+for the reason given in Section~\ref{sec:disc}: derivatives of order $k$ at the integers bring in
+$\zeta(2),\dots,\zeta(k)$, so only bounded multiplicity is available, and bounded multiplicity cannot
+compensate the factorial heights of the values.
+
+\paragraph{Function fields.} Over $\mathbb{F}_q[T]$ strong transcendence theorems are available
+for $t$-motives, so one may look for an analogue of $\gamma$ of exponential type. We found none.
+Thakur's analogue~\cite{Tha}, the constant term of the logarithmic derivative of his Gamma
+function, is the value $\zeta_C(1)$ of the Carlitz zeta function, which equals a Carlitz logarithm;
+its transcendence is known (Anderson and Thakur; see~\cite[\S9.1]{Wal}). The reason for the collapse is that $\sum1/n$ over monic
+polynomials converges, so the product for the Gamma function needs no convergence factors and no
+regularisation constant appears. The other candidates we examined reduce to Carlitz periods, to
+$\log q$, or to the classical $\gamma$ itself.
+
+\paragraph{Two-sided Pad\'e forms for $\delta$.} The regularised moment functional of $e^{-t}\dd t$
+on Laurent polynomials, $L(t^k)=k!$ for $k\ge0$ and
+$L(t^{-k})=(-1)^{k-1}(H_{k-1}-\gamma)/(k-1)!$ for $k\ge1$ (Hadamard finite part), has factorial
+moments on one side and $E$-type moments on the other, and $\delta=L(1/(1+t))$ expands on both sides.
+We imposed vanishing conditions on both sides on a form $L(t^{-s}P(t)/(1+t))$. Removing $\gamma$
+exactly forces $t^s\mid P$, the remaining conditions are Laguerre orthogonality, and the form is the
+Stieltjes form $v_{s+u}$ (confirmed in all cases computed, \file{scripts/dir11/same_as_pade.py}). A
+form for $\delta$ alone that is free of $\gamma$ has no content on the $E$-function side. The same
+holds for the Taylor coefficients at $z=1$ of the Borel sum of $\sum(-1)^kk!z^k$: they equal
+$(-1)^n\varepsilon_n/n!$, that is, again the Stieltjes forms.

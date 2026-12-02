@@ -1,0 +1,477 @@
+%============================================================================
+\section{One obstacle, seen from the two sides of the Laplace transform}\label{sec:laplace}
+%============================================================================
+
+The Laplace transform exchanges series with coefficients $a_n/n!$ ($E$-functions) and series with
+coefficients $n!\,a_n$ (\Ecyr-functions). The first kind is small at the archimedean place and has
+no $p$-adic meaning at a point such as $1$: $\sum(-1)^k/k!$ diverges in every $\Q_p$. The second kind
+diverges at the archimedean place and converges $p$-adically. The constant $\delta$ is present on
+both sides:
+\begin{align*}
+\delta&=\sum_{j\ge0}\frac{H_j-\gamma}{j!}&&\text{(a convergent series; equivalent to \eqref{eq:R} at $z=1$)},\\
+\delta&=\text{Borel sum of }\sum_{k\ge0}(-1)^kk!,&&W_p:=\sum_{k\ge0}(-1)^kk!\in\Z_p\quad\text{for every prime $p$}.
+\end{align*}
+On the first side $\delta$ is paired with $\gamma$; this is the free unknown of
+Section~\ref{sec:trans}. On the second side its approximations carry a factorial; this is the
+barrier of Section~\ref{sec:approx}. In this section we make the connection precise for $\delta$, and
+we record what we could and could not find that lives on both sides. We write
+$S_n=\sum_{k\le n}(-1)^kk!$.
+
+The results of Sections~\ref{sec:transfer}--\ref{sec:padic} concern $\delta$, not $\gamma$. The
+irrationality of $\delta$ alone would not imply that of $\gamma$. The link to $\gamma$ is
+Proposition~\ref{prop:exponent} and the fact that $\gamma\in\Q$ holds if and only if
+$\delta=e\,\Ein(1)-ce$ for some $c\in\Q$.
+
+\subsection{The Fischler--Rivoal conjecture for \texorpdfstring{$\delta$}{delta} is a transfer between places}\label{sec:transfer}
+
+For an \Ecyr-function $f$ and a direction $\theta$ that is not anti-Stokes, $f_\theta(1)$ denotes the
+Borel--Laplace sum of $f$ at $1$ in the direction $\theta$. Fischler and Rivoal
+\cite[Conjecture~2]{FR24} conjecture: \emph{if $f$ is an \Ecyr-function and
+$\theta\in(-\pi/2,\pi/2)$ is such that $f_\theta(1)=0$, then $f(z)/(z-1)$ is an \Ecyr-function.} This
+is the analogue for Gevrey order $+1$ of a lemma of Andr\'e and Beukers on $E$-functions, and it
+implies that $\delta$ is transcendental \cite[Cor.~1]{FR24}. Ferguson~\cite[Theorem~2]{Fer} had
+proved earlier that a weaker form of the conjecture implies $\delta\notin\Q$.
+
+For $c\in\Q$ let $h_c(z)=\sum_{k\ge0}(-1)^kk!\,z^k-c$. The Borel transform of the series is
+$1/(1+t)$, whose only pole is at $-1$; so $\theta=0$ is admissible and the sum of $h_c$ at $1$ is
+$\delta-c$. Call a set $X$ of primes \emph{thin} if $\sum_{p\in X}\log p/(p-1)<\infty$.
+
+\begin{proposition}\label{prop:transfer}
+Let $c\in\Q$. The following are equivalent:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $h_c(z)/(z-1)$ is an \Ecyr-function, that is, $g_c(t):=\sum_{n\ge0}(c-S_n)\,t^n/n!$ is a
+$G$-function;
+\item the set $\{p:W_p\ne c\}$ is thin.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+The coefficient of $z^n$ in $h_c(z)/(z-1)$ is $c-S_n$. The series $g_c$ is holonomic and
+$|c-S_n|/n!$ is bounded, so (i) is equivalent to the condition on denominators: the common
+denominator $\Delta_n$ of the coefficients $(c-S_m)/m!$, $m\le n$, is at most $C^n$. Write $c=a/b$
+and $X=\{p:W_p\ne c\}$.
+
+(ii)$\Rightarrow$(i). For $p\notin X$ we have $bS_m-a=-b\sum_{k>m}(-1)^kk!$ in $\Z_p$, of valuation
+at least $v_p((m+1)!)$, so $p$ contributes to $\Delta_n$ at most through $b$. For $p\in X$ and
+$m\le n$ the $p$-part of the denominator of $(c-S_m)/m!$ is at most $p^{v_p(b)+v_p(n!)}$, and
+$v_p(n!)\le n/(p-1)$. Hence $\Delta_n\le b\exp\bigl(n\sum_{p\in X}\log p/(p-1)\bigr)$.
+
+(i)$\Rightarrow$(ii). For $p\in X$ the valuation $v_p(bS_n-a)$ equals the constant
+$v_p(b(W_p-c))$ for large $n$, and $v_p(n!)\ge n/(p-1)-\log_p(n+1)-1$. So for every finite
+$Y\subseteq X$, $\Delta_n\ge\exp\bigl(n\sum_{p\in Y}\log p/(p-1)-O_Y(\log n)\bigr)$, and
+$\Delta_n\le C^n$ forces $\sum_{p\in Y}\log p/(p-1)\le\log C$.
+\end{proof}
+
+\begin{corollary}[cf.\ Ferguson~\cite{Fer}]\label{cor:transfer}
+Condition \textup{(ii)} holds for no $c\in\Q$. Hence $h_c(z)/(z-1)$ is never an \Ecyr-function, and
+the instance of the Fischler--Rivoal conjecture for $h_c$ and $\theta=0$ is equivalent to
+$\delta\ne c$. In particular the conjecture implies $\delta\notin\Q$.
+\end{corollary}
+
+\begin{proof}
+Matala-aho and Zudilin~\cite[Theorem~1, with $\xi=1$]{MZ} prove: if $P$ is a set of primes with
+$\limsup_n4^nn!\prod_{p\in P}|n!|_p^2=0$, then some $W_p$ with $p\in P$ is irrational or two of them
+differ. If $X$ were thin with $\kappa=\sum_{p\in X}\log p/(p-1)$, its complement $P$ would satisfy
+$\prod_{p\in P}|n!|_p=(n!)^{-1}\prod_{p\in X}p^{v_p(n!)}\le e^{\kappa n}/n!$, and the quantity above
+would be at most $(4e^{2\kappa})^n/n!\to0$. This contradicts $W_p=c$ on $P$.
+\end{proof}
+
+So for $\delta$ the content of the conjecture is the following \emph{transfer}:
+\begin{equation}\label{eq:T}
+\textup{(T)}\qquad \delta=c\in\Q\ \Longrightarrow\ W_p=c\ \text{ for all primes $p$ outside a thin set.}
+\end{equation}
+By Corollary~\ref{cor:transfer}, (T) for a given $c$ is logically the same as $\delta\ne c$.
+Proposition~\ref{prop:transfer} is thus not a stronger statement than $\delta\notin\Q$. Its value is
+that it exhibits $\delta\notin\Q$ as an instance of a principle that carries an archimedean equality
+to $p$-adic ones; Andr\'e poses the archimedean question in \cite[Rem.~3.4]{And2}. Every theorem we
+found in this area goes in the other direction, from $p$-adic hypotheses \cite{And2,BCY,MZ}. We did
+not find the equivalence of Proposition~\ref{prop:transfer} in the literature.
+
+The next statement explains why methods that read radii of convergence cannot use the hypothesis
+$\delta=c$.
+
+\begin{proposition}\label{prop:gc}
+For every $c\in\C$ and $|t|<1$,
+\[
+g_c(t)=-(\delta-c)\,e^t+\delta(1+t)-\frac1{1+t}.
+\]
+Its radius of convergence at the archimedean place is $1$ for every $c$. At a prime $p$ it is $1$
+if $W_p=c$ and $p^{-1/(p-1)}$ otherwise.
+\end{proposition}
+
+\begin{proof}
+From $\delta'(z)=\delta(z)-1/z$ one gets $\delta^{(n)}(1)=\delta-S_{n-1}$ for $n\ge1$ by induction.
+So $\delta(1+t)=\delta e^t-\sum_{n\ge1}S_{n-1}t^n/n!$, and differentiating,
+$\sum_{n\ge0}S_nt^n/n!=\delta e^t-\delta(1+t)+1/(1+t)$. Since $\delta(z)=-e^z\log z+(\text{entire})$,
+the function $g_c$ has a logarithmic branch point at $t=-1$ for every $c$. The $p$-adic statement
+follows from $|c-S_n|_p=|(n+1)!|_p\cdot|1-(n+2)+\cdots|_p$ if $W_p=c$, and
+$|c-S_n|_p=|c-W_p|_p$ for large $n$ otherwise.
+\end{proof}
+
+So the hypothesis $\delta=c$ deletes the entire term $(\delta-c)e^t$ and enlarges no domain of
+convergence at any place. It changes only the growth of $g_c$ on $[0,\infty)$. For an $E$-function
+$f$, the hypothesis $f(1)=0$ removes a pole of $f(z)/(z-1)$; for an \Ecyr-function at a prime $p$,
+the hypothesis $W_p=c$ enlarges the $p$-adic disc. At the archimedean place of an \Ecyr-function
+there is no such event.
+
+\subsection{The Stieltjes forms are a lattice basis}\label{sec:stieltjes}
+
+Let $B_n$ and $A_n$ be defined by
+\[
+X_{n+2}=2(n+2)X_{n+1}-(n+1)^2X_n,\qquad B_0=1,\ B_1=2,\qquad A_0=0,\ A_1=1 .
+\]
+Then $B_n=n!\,L_n(-1)=\sum_k\binom nk\,n!/k!$, and $A_n/B_n$ are the convergents of Stieltjes's
+continued fraction for $\delta$ \cite{Apt,MZ}. Put $v_n=(B_n,A_n)$ and $\varepsilon_n=B_n\delta-A_n$
+as in Example~\ref{ex:stieltjes}; the integrals $n!\int_0^\infty e^{-x}L_n(x)(1+x)^{-1}\dd x$ satisfy
+the same recurrence, by the three-term recurrence of the Laguerre polynomials and their
+orthogonality to constants, so the two definitions of $A_n$ agree.
+
+\begin{theorem}\label{thm:lattice}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $B_nA_{n+1}-B_{n+1}A_n=(n!)^2$ for all $n\ge0$.
+\item In $\Z_p$, for every prime $p$,
+\[
+B_nW_p-A_n=\sum_{k\ge n}(-1)^{k+n}\,(n!)^2\binom kn^2(k-n)!\,.
+\]
+At finite level, $(n!)^2$ divides $B_nS_M-A_n$ for every $M\ge2n-1$.
+\item For $M\ge2n+1$, the lattice
+$\mathcal L_n=\{(q,p)\in\Z^2:\ p\equiv qS_M\pmod{(n!)^2}\}$ has the basis $v_n,v_{n+1}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) By the recurrence the determinant $\Delta_n$ satisfies $\Delta_{n+1}=(n+1)^2\Delta_n$, and
+$\Delta_0=1$.
+
+(b) Let $L$ be the linear functional on $\Z[t]$ with $L(t^k)=k!$, and $P=n!\,L_n(t)$. Write
+$P(t)=B_n+(1+t)r(t)$ with $r\in\Z[t]$; then $A_n=-L(r)$, because
+$\varepsilon_n=\int_0^\infty e^{-t}P(t)(1+t)^{-1}\dd t$. Multiply by $\sum_{k<K}(-t)^k$ and apply $L$:
+\[
+\sum_{k<K}(-1)^kL(t^kP)=B_nS_{K-1}-A_n-(-1)^KL(t^Kr).
+\]
+By Rodrigues's formula $L(t^kP)=(-1)^n\binom kn\,n!\,k!=(-1)^n(n!)^2\binom kn^2(k-n)!$, which is $0$ for
+$k<n$. The last term is divisible by $K!$, hence by $(n!)^2$ when $K\ge2n$, and it tends to $0$ in
+$\Z_p$ as $K\to\infty$.
+
+(c) Both vectors lie in $\mathcal L_n$ by (b), and their determinant equals the index of
+$\mathcal L_n$ in $\Z^2$ by (a).
+\end{proof}
+
+Parts (a), the finite form of (b), and (c) are formalized (Appendix~\ref{app:lean}). The exponent $2$
+matches the factor $|n!|_p^2$ in the condition of Matala-aho and Zudilin. By Perron's asymptotics for
+Laguerre polynomials, $B_n=n!\,e^{2\sqrt n(1+o(1))}$ and $\varepsilon_n=n!\,e^{-2\sqrt n(1+o(1))}$
+\cite{Apt}; numerically $\log\varepsilon_n-\log n!+2\sqrt n=0.354,\,0.278,\,0.171,\,0.099,\,0.044$ at
+$n=5,10,20,30,40$ (computed, \texttt{scripts/dir9/pade\_places.py}). So height times error is about
+$(n!)^2$, the determinant of $\mathcal L_n$: the Stieltjes forms sit on the Minkowski hyperbola of
+the lattice of forms with their own $p$-adic depth, at its \emph{balanced} point. They are optimal
+for the divisibility that they have. Their defect is that the error is of the size of the height
+and not small.
+
+What a proof of (T) through explicit forms would need is the opposite end of the hyperbola.
+
+\begin{proposition}[a criterion]\label{prop:criterion}
+Let $P$ be a set of primes. Suppose that for infinitely many $n$ there are integers $q_n,p_n$ with
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $v_p(q_nW_p-p_n)\ge v_p(n!)$ for every $p\in P$ with $p\le n$;
+\item $|q_n\delta-p_n|\to0$;
+\item $v_p(q_n)=o(v_p(n!))$ for each fixed $p\in P$.
+\end{enumerate}
+Then $\delta=a/b\in\Q$ implies $W_p=a/b$ for all $p\in P$. If moreover
+$\limsup_n4^nn!\prod_{p\in P}|n!|_p^2=0$, then $\delta\notin\Q$.
+\end{proposition}
+
+\begin{proof}
+If $\delta=a/b$, then $|aq_n-bp_n|=b|q_n\delta-p_n|<1$ for large $n$, so $p_n/q_n=a/b$. Then
+$q_n(W_p-a/b)=q_nW_p-p_n$ has valuation at least $v_p(n!)$, and
+$v_p(W_p-a/b)\ge v_p(n!)-v_p(q_n)\to\infty$. The last sentence is \cite[Theorem~1]{MZ}.
+\end{proof}
+
+Conditions (a) and (b) together are free: by Minkowski's theorem the lattice defined by (a) contains
+a nonzero point with $|q|\le D/\eta$ and $|q\delta-p|\le\eta$, where $D=\prod_{p\in P}p^{v_p(n!)}$. All
+the difficulty is in (c). If $\delta=a/b$ and $W_p\ne a/b$ for some $p\in P$, every such point lies on
+the line $\Z(b,a)$ with $q$ divisible by most of the $p$-part of $D$; so the existence of points
+with (c) cannot be shown by counting, and an explicit construction is required. The condition of
+Matala-aho and Zudilin holds if and only if $\log D\ge\frac12\log n!+n\log2+\omega(1)$; so $P$ must
+carry just over half of $n!$, and the archimedean accuracy that is needed in (b) is only $o(1)$.
+
+\subsection{Two corners (computational evidence)}\label{sec:corners}
+
+Define the \emph{depth} of a pair $(q,p)\in\Z^2$ as the largest $n$ with $p\equiv qS_n\pmod{n!}$,
+that is, the largest $n$ such that $p/q$ agrees with every $W_p$ to the order $v_p(n!)$. A random
+pair has depth at least $n$ with probability $1/n!$. The Stieltjes pair $v_n$ satisfies the stronger congruence modulo $(n!)^2$, and its archimedean
+error tends to infinity. We computed
+the depth of the two explicit families that are small at the archimedean place.
+
+\medskip\noindent\emph{Continued-fraction convergents.} For the first $1500$ convergents $p/q$ of the
+regular continued fraction of $\delta$ (denominators up to $774$ digits; script
+\file{scripts/dir9/cf_depth.py}) the depths are distributed as in Table~\ref{tab:corners}.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+$n$ & $1$ & $2$ & $3$ & $4$ & $5$ & $6$\\
+\midrule
+number of convergents of depth exactly $n$ & $1000$ & $373$ & $103$ & $16$ & $6$ & $1$\\
+observed frequency of depth $\ge n$ & $1$ & $0.333$ & $0.084$ & $0.015$ & $0.0047$ & $0.0007$\\
+random pairs, $1/n!$ & $1$ & $0.5$ & $0.167$ & $0.042$ & $0.0083$ & $0.0014$\\
+\bottomrule
+\end{tabular}
+\caption{Computational. $p$-adic depth of the first $1500$ continued-fraction convergents of
+$\delta$. No convergent has depth above $6$.}\label{tab:corners}
+\end{table}
+
+The convergents are, if anything, less compatible with the $W_p$ than random pairs. Best
+approximations carry no hidden $p$-adic structure.
+
+\medskip\noindent\emph{The forms behind Theorem~\ref{thm:disj}.} By~\eqref{eq:R} the forms of
+Proposition~\ref{prop:forms} read
+$I_n=c^{(1)}_n+c^{(E)}_n\gamma+e^{-1}\bigl(c^{(e)}_n+c^{(E)}_n\delta\bigr)$. Their $\delta$-part is the
+pair $(q,p)=(d_nc^{(E)}_n,-d_nc^{(e)}_n)$. Let $X_n=d_nc^{(e)}_n+d_nc^{(E)}_nW$ with
+$W=S_{599}$, and $g_n=\gcd(d_nc^{(e)}_n,d_nc^{(E)}_n)$. Table~\ref{tab:ar} (script
+\file{scripts/dir9/ar_depth.py}) shows that after removal of the trivial common factor $g_n$ the
+divisibility of $X_n$ by factorials is negligible.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$n$ & $\dfrac{\log\gcd(X_n,(4n)!^2)}{\log n!}$ & same, after removing $g_n$ & $\dfrac{\log g_n}{\log n!}$\\
+\midrule
+$5$ & $1.727$ & $0.872$ & $0.855$\\
+$10$ & $1.347$ & $0.542$ & $0.805$\\
+$15$ & $0.729$ & $0.092$ & $0.637$\\
+$20$ & $0.526$ & $0.000$ & $0.526$\\
+$25$ & $0.509$ & $0.077$ & $0.433$\\
+$30$ & $0.457$ & $0.022$ & $0.435$\\
+$40$ & $0.365$ & $0.010$ & $0.355$\\
+\bottomrule
+\end{tabular}
+\caption{Computational. $p$-adic depth of the $\delta$-part of the forms of
+Proposition~\ref{prop:forms}.}\label{tab:ar}
+\end{table}
+
+This is expected: $\delta$ enters these forms only through the archimedean identity~\eqref{eq:R},
+and neither $e^{-1}$ nor $\gamma$ has a counterpart in $\Q_p$ that the coefficients could know
+about. Table~\ref{tab:two} summarises the situation.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}p{0.34\linewidth}p{0.26\linewidth}p{0.30\linewidth}@{}}
+\toprule
+Family & Archimedean error & $p$-adic depth\\
+\midrule
+Stieltjes forms $v_n$ & $\approx n!\,e^{-2\sqrt n}\to\infty$ & $(n!)^2$ at all primes (Theorem~\ref{thm:lattice})\\
+continued-fraction convergents & $\to0$ & random (Table~\ref{tab:corners})\\
+$\delta$-part of the forms of Section~\ref{sec:disj} & $\to0$, with $\gamma$ adjoined & none (Table~\ref{tab:ar})\\
+needed in Proposition~\ref{prop:criterion} & $\to0$ & $\to\infty$ on primes carrying more than half of $n!$\\
+\bottomrule
+\end{tabular}
+\caption{The two corners. The first row is proved; the second and third are computational.}\label{tab:two}
+\end{table}
+
+Constructions on the $E$-function side give smallness at infinity and no depth; constructions on the
+side of the factorial series give depth and no smallness. Proposition~\ref{prop:criterion} asks for
+one family with both. Every lattice vector of $\mathcal L_n$, including the short ones, is an
+integer combination of $v_n$ and $v_{n+1}$, so such vectors exist; what is missing is an explicit
+family, and the natural explicit combinations are circular: by the identity
+$\det(v_n,v_k)v_{n+1}-\det(v_{n+1},v_k)v_n=(n!)^2v_k$, approximating the ratio
+$\varepsilon_{n+1}/\varepsilon_n$ through a later convergent $v_k$ returns $(n!)^2v_k$. Several
+other constructions for $\delta$ alone collapse to the $v_n$ (Appendix~\ref{app:other}).
+
+\subsection{The \texorpdfstring{$p$}{p}-adic side: one functional, three values}\label{sec:padic}
+
+At the archimedean place $\delta=\int e^{-t}(1+t)^{-1}\dd t$ and $\gamma=-\int e^{-t}\log t\dd t$ are
+values of one functional, and~\eqref{eq:R} relates them. We looked for a $p$-adic analogue. The
+counterpart of $\gamma$ is $\Gamma_p'(0)$, where $\Gamma_p$ is Morita's $p$-adic Gamma function. Let
+\[
+D(z)=\exp\Bigl(z+\frac{z^p}{p}\Bigr)=\sum_{k\ge0}B^{*}_kz^k,\qquad C(z)=\frac1{D(z)},
+\]
+and for a power series $h=\sum h_mz^m$ put
+$\Lambda(h)=\sum_{a\ge1}(-1)^ap^{a-1}(a-1)!\,h_{ap-1}$.
+
+\begin{proposition}\label{prop:padic}
+Let $p$ be a prime, and let $g=\sum g_mz^m\in\Q_p[[z]]$ satisfy
+$v_p(g_m)\ge(c-\frac1{p-1})m-c_0$ for some $c>0$ and $c_0\ge0$. Then $\sum_mg_m\,m!$ and
+$\Lambda(gC)$ converge in $\Q_p$ and are equal. In particular, for every prime $p$,
+\[
+1=\Lambda(C),\qquad W_p=\Lambda\Bigl(\frac{C(z)}{1+z}\Bigr),
+\]
+and for odd $p$, $\Gamma_p'(0)=\Lambda\bigl((C(z)-1)/z\bigr)$.
+\end{proposition}
+
+\begin{proof}
+Let $\kappa=(p-1)/p^2$. Dwork's exponential $\vartheta(y)=D(\pi y)$, $\pi^{p-1}=-p$, has coefficients of
+valuation at least $\kappa k$ (Dwork; see~\cite{Rob}); so $v_p(B^*_k)\ge(\kappa-\frac1{p-1})k$. Power
+series with constant term $1$ and coefficients of valuation at least $\kappa k$ form a group under
+multiplication, so the coefficients $C_k$ of $C$ satisfy the same bound.
+
+\emph{Moments of $D$.} Write $L(\sum f_mz^m)=\sum f_mm!$ when the terms tend to $0$ in $\Q_p$, and
+$I_n=L(z^{n-1}D)=\sum_kB^*_k(n+k-1)!$ for $n\ge1$. Since
+$v_p((n+k-1)!)\ge(n+k-1)/(p-1)-\log_p(n+k)-1$, the terms of $I_n$ have valuation at least
+$\kappa k+(n-1)/(p-1)-\log_p(n+k)-1$, which tends to infinity with $n+k$. So $I_n$ converges, and
+$I_n\to0$ as $n\to\infty$. The functional satisfies $L(f')=L(f)-f(0)$, and $D'=(1+z^{p-1})D$. Taking
+$f=D$ gives $I_p=-1$. Taking $f=z^mD$ with $m\ge1$ gives $I_{m+p}=-mI_m$. Hence
+\[
+I_{ap}=(-1)^ap^{a-1}(a-1)!\quad(a\ge1),\qquad I_m=0\quad(p\nmid m),
+\]
+the second because $I_m=\pm I_{m+Np}/(m(m+p)\cdots(m+(N-1)p))$ with a unit denominator and
+$I_{m+Np}\to0$. For odd $p$ these are the formulas of Shapiro~\cite[Cor.~3.3]{Sha}; the argument
+above covers $p=2$.
+
+\emph{The identity.} Put $h=gC$, so that $g=Dh$ and $v_p(h_m)\ge(c'-\frac1{p-1})m-c_0$ with
+$c'=\min(c,\kappa)$. Then $\sum_mg_mm!=\sum_{m,k}h_mB^*_k(m+k)!$, a double series whose terms have
+valuation at least $c'(m+k)-\log_p(m+k+1)-c_0-1$. They tend to $0$, so the series may be summed in
+any order, and summing over $k$ first gives $\sum_mh_mI_{m+1}=\Lambda(h)$.
+
+\emph{Special cases.} $g=1$ and $g=1/(1+z)$ satisfy the hypothesis. For $g=(D-1)/z$ we have
+$g_m=B^*_{m+1}$ and $gC=(1-C)/z$, and $\sum_{k\ge1}B^*_k(k-1)!=-\Gamma_p'(0)$ for odd $p$ by
+\cite[Cor.~3.4]{Sha}.
+\end{proof}
+
+So $1$, $W_p$ and $\Gamma_p'(0)$ are values of the same functional $\Lambda$ on three explicit
+series, and $\Lambda$ reads only the coefficients of index $\equiv-1\pmod p$. A linear relation
+$a+bW_p+c\,\Gamma_p'(0)=0$ is one identity $\Lambda\bigl(aC+bC/(1+z)+c(C-1)/z\bigr)=0$, and nothing in
+the structure forces it. We tested for such a relation by exact lattice reduction modulo $p^N$
+(Table~\ref{tab:lll}, script \file{scripts/dir12/wp_gamma.py}; the three identities of
+Proposition~\ref{prop:padic} were also checked modulo $p^N$ in
+\file{scripts/dir12/lambda_rep.py}).
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$p$ & $N$ & $\log_{10}p^N$ & digits of a generic shortest vector, $\approx p^{N/3}$ & digits of the vector found\\
+\midrule
+$3$ & $300$ & $143$ & $47.7$ & $47.3$\\
+$5$ & $200$ & $140$ & $46.6$ & $46.4$\\
+$7$ & $170$ & $144$ & $47.9$ & $47.6$\\
+$11$ & $140$ & $146$ & $48.6$ & $48.4$\\
+\bottomrule
+\end{tabular}
+\caption{Computational. Shortest integer vectors $(a,b,c)$ with
+$a+bW_p+c\,\Gamma_p'(0)\equiv0\pmod{p^N}$. In each case the shortest vector has the size expected
+for three unrelated $p$-adic numbers.}\label{tab:lll}
+\end{table}
+
+So for $p=3,5,7,11$ there is no relation with integer coefficients of fewer than about $46$ digits.
+We found no $p$-adic counterpart of~\eqref{eq:R}. There is a structural reason to expect none: the
+archimedean identity comes from the shift $t\mapsto t+1$, which extracts $e=\exp(1)$, whereas the
+$p$-adic exponential values with arithmetic meaning come from Dwork's exponential at the parameter
+$\pi$, and in the variable $y=z/\pi$ the pole of $1/(1+z)$ lies at $|y|=p^{1/(p-1)}$, outside the disc
+$|y|<p^{(p-1)/p^2}$ on which $\vartheta$ converges. We did not find Proposition~\ref{prop:padic} in
+the literature on $\Gamma_p$ that we consulted \cite{Sha,BPS}.
+
+\subsection{Values at multiples of \texorpdfstring{$2\pi i$}{2 pi i}}\label{sec:pi}
+
+The factor $e^{-z}$ in~\eqref{eq:R} is the price that the $E$-function side charges for $\delta(z)$.
+At $z=2\pi ik$ it equals $1$, and $\delta(2\pi ik)=E_1(2\pi ik)$. For $m>0$,
+\[
+\delta(\pm2\pi im)=-\Ci(2\pi m)\pm i\bigl(\Si(2\pi m)-\tfrac\pi2\bigr),
+\]
+with the cosine and sine integrals. These numbers have a classical structure.
+
+\begin{proposition}\label{prop:lattice-sum}
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item For $k\in\Z\setminus\{0\}$,
+$\displaystyle\delta(2\pi ik)=-\int_0^1\psi(1+a)\,e^{-2\pi ika}\dd a$, where $\psi=\Gamma'/\Gamma$.
+\item For $x>0$, with symmetric summation,
+$\displaystyle\sum_{d\ne0}\delta(2\pi idx)=\log x-\psi(x)-\frac1{2x}$. In particular
+\[
+\sum_{k\ge1}\Ci(2\pi k)=\frac14-\frac\gamma2 .
+\]
+\item For $q\ge2$, $1\le k\le q-1$ and $\zeta=e^{-2\pi ik/q}$, with symmetric summation,
+\[
+\sum_{n\in\Z}\delta\bigl(2\pi i(k+nq)\bigr)=-\log(1-\zeta)-\sum_{b=1}^{q-1}\frac{\zeta^b}{b}-\frac1{2q}.
+\]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) Rotating the contour gives $\delta(2\pi ik)=\int_0^\infty e^{-2\pi iks}(1+s)^{-1}\dd s$. Split
+$[0,\infty)$ at the integers, $s=n+a$, and use $\psi(1+a)=-\gamma+\sum_{n\ge0}\bigl(\frac1{n+1}-\frac1{n+1+a}\bigr)$;
+the constants integrate to $0$ against $e^{-2\pi ika}$.
+
+(ii) and (iii) Start from the partial fraction expansion
+$1/(1-e^{-u})=\frac12+\sum_{n\in\Z}1/(u+2\pi in)$ (symmetric), whose symmetric partial sums are
+bounded uniformly on each set $\{t+iy_0:t\ge0\}$ with $y_0\notin2\pi\Z$, and after removal of the
+term $n=0$ also for $y_0=0$. For (iii) put $u=t+2\pi ik/q$ and integrate against $e^{-qt}$:
+$\int_0^\infty e^{-qt}(1-\zeta e^{-t})^{-1}\dd t=\sum_{b\ge q}\zeta^b/b$, because $\zeta^q=1$, and
+$\int_0^\infty e^{-qt}(t+2\pi ik/q+2\pi in)^{-1}\dd t=\delta(2\pi i(k+nq))$. For (ii) use Binet's
+formula $\psi(x)=\log x+\int_0^\infty e^{-xs}\bigl(\frac1s-\frac1{1-e^{-s}}\bigr)\dd s$ and
+$\int_0^\infty e^{-xs}(s+2\pi in)^{-1}\dd s=\delta(2\pi inx)$. The last formula is the real part at
+$x=1$.
+\end{proof}
+
+The right side of (iii) lies in $\Qbar+\Qbar\pi+\sum\Qbar\log\Qbar^*$, the set to which Baker's
+theorem applies, and by Gauss's digamma theorem so does the right side of (ii) for rational $x$,
+up to the summand $\gamma$. So \emph{infinite}
+lattice sums of the family $\delta(2\pi ik)$ are accessible and produce $\gamma$ and logarithms,
+while nothing is known about a single value or a finite combination: we found no theorem on the
+arithmetic nature of $\Si(\pi)$, $\Si(2\pi)$ or $\Ci(2\pi)$. The relation can be inverted.
+
+\begin{proposition}\label{prop:mobius}
+For every integer $k\ge1$,
+\[
+\Ci(2\pi k)=\frac12\sum_{n\ge1}\mu(n)\Bigl(\psi(nk)-\log(nk)+\frac1{2nk}\Bigr)
+=\frac12\sum_{n\ge1}\mu(n)\Bigl(H_{nk}-\gamma-\log(nk)-\frac1{2nk}\Bigr).
+\]
+\end{proposition}
+
+\begin{proof}
+Put $a(k)=-2\Ci(2\pi k)$ and $\beta(x)=\log x-\psi(x)-1/(2x)$. Proposition~\ref{prop:lattice-sum}(ii)
+gives $\sum_{n\ge1}a(nk)=\beta(k)$. Since $a(k)=O(k^{-2})$, the double series
+$\sum_{m,n}|a(mnk)|\le\sum_jd(j)|a(jk)|$ converges, and M\"obius inversion gives
+$a(k)=\sum_n\mu(n)\beta(nk)$. The second form uses $\psi(N)=H_N-\gamma-1/N$.
+\end{proof}
+
+There is an analogous formula for $\frac\pi2-\Si(2\pi k)$ as a M\"obius series, twisted by the
+character modulo $4$, of tails of Leibniz's series for $\pi/4$. Each term of
+Proposition~\ref{prop:mobius} lies in $\Q+\Q\gamma+\Q\log(nk)$. So the numbers $\Ci(2\pi k)$ and
+the ``Baker with $\gamma$'' numbers of Corollary~\ref{cor:baker} are transforms of each other, by
+series that are infinite in both directions. The series do not place $\Ci(2\pi k)$ in a finitely
+generated module: the formal coefficient of $\gamma$ is $\sum\mu(n)$. Both propositions were checked
+numerically (scripts \file{scripts/dir14/fourier_psi.py}, \file{scripts/dir15/checks15.py}); we did
+not find Proposition~\ref{prop:mobius} in the literature, and it may be folklore.
+
+\medskip\noindent\emph{Why the natural routes are closed.} Two approaches to a single value suggest
+themselves.
+
+The first approximates the integral in Proposition~\ref{prop:lattice-sum}(i) by the trapezoid rule
+with step $1/q$. By Poisson summation that sum equals the progression sum of part (iii) exactly, so
+\[
+\delta(2\pi ik)=\Bigl[-\log(1-\zeta)-\sum_{b<q}\frac{\zeta^b}{b}-\frac1{2q}\Bigr]-\sum_{n\ne0}\delta\bigl(2\pi i(k+nq)\bigr),
+\]
+with a single logarithm. Expanding the neighbours by their Euler series and truncating optimally
+gives a polynomial in $\pi i$ of degree $D\approx2\pi q$, with coefficients of logarithmic height
+at least a constant times $q\log q$, and an error of size about $e^{-2\pi q}$ (the error and the
+degrees were confirmed numerically for $q\le5$, \file{scripts/dir15/checks15.py}).
+
+The second works at the point $2\pi ik$ with constructions of Siegel's type. Here
+$\Ein'(2\pi ik)=0$, and for $j\ge2$ the derivative $\Ein^{(j)}(2\pi ik)$ is a polynomial in
+$1/(2\pi ik)$ of exact degree $j-1$. So auxiliary forms of order $n$ have coefficients of degree
+growing with $n$ in $\pi$, and one must replace Liouville's inequality by a transcendence measure
+for $\pi$.
+
+\begin{lemma}[box principle]\label{lem:box}
+For all integers $D,H\ge1$ there is a nonzero $P\in\Z[x]$ with $\deg P\le D$, coefficients of
+absolute value at most $H$, and $|P(\pi)|\le(D+1)\pi^DH^{-D}$.
+\end{lemma}
+
+\begin{proof}
+The $(H+1)^{D+1}$ polynomials with coefficients in $\{0,\dots,H\}$ take values at $\pi$ in an
+interval of length $(D+1)H\pi^D$. Two of them differ by at most
+$(D+1)H\pi^D/((H+1)^{D+1}-1)\le(D+1)\pi^DH^{-D}$.
+\end{proof}
+
+By the lemma, a lower bound for $|P(\pi)|$ that holds for all polynomials of degree $D$ and height
+$H$ cannot exceed $e^{-D\log H}$ up to the factor $(D+1)\pi^D$. In the first approach $D\log H$ is of
+order $q^2\log q$ while the precision is only $e^{-2\pi q}$. In the second, a form of order $n$ in
+$m$ functions has height $e^{O(n\log n)}$ and size about $e^{-(m-1)n\log n}$, so a degree $d$ in $\pi$
+already costs $d\cdot n\log n$ and one needs $d\le m-1$, whereas the degree grows with $n$. In both
+cases the deficit is there for the best conceivable transcendence measure of $\pi$, and not only for
+the best known one, which is that of Nesterenko and Waldschmidt~\cite[Theorem~2]{NW}:
+$|P(\pi)|\ge\exp\bigl(-2\cdot10^6\,d(\log L+d\log d)(1+\log d)\bigr)$ for $P$ of degree at most $d$
+and length at most $L$. This closes the approaches that go through a general lower bound for
+polynomials in $\pi$. It is a statement about those methods; it does not show that the values
+$\delta(2\pi ik)$ are inaccessible.

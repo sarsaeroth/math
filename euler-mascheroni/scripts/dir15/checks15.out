@@ -1,0 +1,28 @@
+C1  sum_{n in Z} delta(2 pi i (k+nq)) = -log(1-zeta) - sum_{b<q} zeta^b/b - 1/(2q),  zeta=e^{-2 pi i k/q}
+   q,k 3 1 |diff| 6.16297582203915472977912941627e-32
+   q,k 5 2 |diff| 2.66241268818522756171496770312e-31
+   q,k 7 6 |diff| 7.79001119059541029587388072005e-31
+C2  sum_{d!=0} delta(2 pi i d x) = log x - psi(x) - 1/(2x)
+   x 2.0 |diff| 1.23259516440783094595582588325e-32
+   x 0.333333333333333333333333333333 |diff| 9.86076131526264756764660706603e-32
+   x 2.5 |diff| 3.69778549322349283786747764976e-32
+C3  Ci(2 pi k) = (1/2) sum_n mu(n) [psi(nk) - log(nk) + 1/(2nk)]   (terms O(n^-2); N=20000)
+   k 1 series/2 - Ci = -0.00000000288567114089412195525909374112  (expected size ~1/(12 N k^2) = 4.166666666666667e-06 )
+   k 2 series/2 - Ci = -7.21417785351701421465729087563e-10  (expected size ~1/(12 N k^2) = 1.0416666666666667e-06 )
+C4  pi/2 - Si(2 pi k) = sum_{m odd} mu(m) chi_{-4}(m) T(2mk),  T(M)=sum_{l>=M} (-1)^l/(2l+1)
+   k 1 series - (pi/2 - Si) = 2.92414060927668446104407811474e-10  (terms O(m^-3); Nm=400)
+C5  sum_k d(k) Ci(2 pi k) = (1+gamma-log(2 pi))/4, via sum_m beta(m), beta(m)=log m - psi(m) - 1/(2m)
+   sum beta(m) - (log(2pi)-1-gamma)/2 = 2.46519032881566189191165176651e-32
+   direct K=3000 (+tail est.) - closed form = -0.0000000375343629251218989571001526544
+C6  note 13 contour formula: sum c_k Ein(2 pi i k), c=(1,1,-2) at k=(1,4,2)
+   target (0.0118959365037994583352192354318 - 0.0350395900456259148268820603578j)
+   as written (1/2πi, principal branch): (0.161636208539458085647148603082 + 0.0j)  |diff| 0.153785311196741334964474306594
+   corrected (no prefactor, arg in (-2π,0)): (0.0118959365037994583352192354316 - 0.0350395900456259148268820603578j)  |diff| 2.18247890493052854311470169059e-31
+C7  Euler-Maclaurin truncation of the neighbour sum: best error vs e^{-2 pi (q-k)}
+   q,k 2 1  best |err| 9.559e-07 at J=7 (pi-degree 13);  e^{-2pi(q-k)} = 1.867e-03, e^{-2pi q} = 3.487e-06
+   q,k 3 1  best |err| 3.397e-09 at J=7 (pi-degree 13);  e^{-2pi(q-k)} = 3.487e-06, e^{-2pi q} = 6.512e-09
+   q,k 4 1  best |err| 5.999e-12 at J=12 (pi-degree 23);  e^{-2pi(q-k)} = 6.512e-09, e^{-2pi q} = 1.216e-11
+   q,k 5 1  best |err| 1.011e-14 at J=15 (pi-degree 29);  e^{-2pi(q-k)} = 1.216e-11, e^{-2pi q} = 2.271e-14
+C8  sum_k (-1)^k C(K,k) k^(M+1) delta(2 pi i k) = i^M (M+1)!/(2 pi)^(M+1) * int_0^inf (1-e^{-2 pi y})^K/(1-iy)^(M+2) dy
+   K,M 6 2 |diff| 3.867380344514363279696519236660885440907e-41 |form| 0.005931345410232404507703923309335060852046
+   K,M 9 4 |diff| 1.775160777079557088944125832761128793781e-37 |form| 0.001287688929010490081881964247443391231101
