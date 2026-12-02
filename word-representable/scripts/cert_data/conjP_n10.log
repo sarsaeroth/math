@@ -1,0 +1,58 @@
+progress 10 {'WR_nocert': 12908, 'cert': 7907, '3col': 19185}
+progress 10 {'WR_nocert': 26580, 'cert': 13038, '3col': 40382}
+progress 10 {'WR_nocert': 42533, 'cert': 17293, '3col': 60174}
+progress 10 {'WR_nocert': 58606, 'cert': 21234, '3col': 80160}
+progress 10 {'WR_nocert': 74679, 'cert': 24058, '3col': 101263}
+progress 10 {'WR_nocert': 89763, 'cert': 26173, '3col': 124064}
+progress 10 {'WR_nocert': 103731, 'cert': 28460, '3col': 147809}
+progress 10 {'WR_nocert': 115653, 'cert': 31143, '3col': 173204}
+progress 10 {'WR_nocert': 131490, 'cert': 34095, '3col': 194415}
+progress 10 {'WR_nocert': 145934, 'cert': 38353, '3col': 215713}
+progress 10 {'WR_nocert': 160886, 'cert': 43522, '3col': 235592}
+progress 10 {'WR_nocert': 174174, 'cert': 50081, '3col': 255745}
+progress 10 {'WR_nocert': 190255, 'cert': 54856, '3col': 274889}
+progress 10 {'WR_nocert': 203044, 'cert': 63770, '3col': 293186}
+progress 10 {'WR_nocert': 221241, 'cert': 68830, '3col': 309929}
+progress 10 {'WR_nocert': 237096, 'cert': 71222, '3col': 331682}
+progress 10 {'WR_nocert': 251691, 'cert': 73720, '3col': 354589}
+progress 10 {'WR_nocert': 267172, 'cert': 77576, '3col': 375252}
+progress 10 {'WR_nocert': 281272, 'cert': 81462, '3col': 397266}
+progress 10 {'WR_nocert': 298099, 'cert': 85378, '3col': 416523}
+progress 10 {'WR_nocert': 316549, 'cert': 87346, '3col': 436105}
+progress 10 {'WR_nocert': 335275, 'cert': 90479, '3col': 454246}
+progress 10 {'WR_nocert': 352705, 'cert': 94828, '3col': 472467}
+progress 10 {'WR_nocert': 371637, 'cert': 97988, '3col': 490375}
+progress 10 {'WR_nocert': 387501, 'cert': 101659, '3col': 510840}
+progress 10 {'WR_nocert': 403943, 'cert': 106133, '3col': 529924}
+progress 10 {'WR_nocert': 421651, 'cert': 109321, '3col': 549028}
+progress 10 {'WR_nocert': 434965, 'cert': 113429, '3col': 571606}
+progress 10 {'WR_nocert': 449432, 'cert': 118236, '3col': 592332}
+progress 10 {'WR_nocert': 465197, 'cert': 122291, '3col': 612512}
+progress 10 {'WR_nocert': 481621, 'cert': 124338, '3col': 634041}
+progress 10 {'WR_nocert': 498326, 'cert': 127403, '3col': 654271}
+progress 10 {'WR_nocert': 515955, 'cert': 130535, '3col': 673510}
+progress 10 {'WR_nocert': 530459, 'cert': 134996, '3col': 694545}
+progress 10 {'WR_nocert': 543781, 'cert': 142788, '3col': 713431}
+progress 10 {'WR_nocert': 559640, 'cert': 149398, '3col': 730962}
+progress 10 {'WR_nocert': 575243, 'cert': 155640, '3col': 749117}
+progress 10 {'WR_nocert': 589894, 'cert': 159516, '3col': 770590}
+progress 10 {'WR_nocert': 608612, 'cert': 165438, '3col': 785950}
+progress 10 {'WR_nocert': 631372, 'cert': 168384, '3col': 800244}
+progress 10 {'WR_nocert': 651008, 'cert': 172684, '3col': 816308}
+progress 10 {'WR_nocert': 673571, 'cert': 176888, '3col': 829541}
+progress 10 {'WR_nocert': 693996, 'cert': 183707, '3col': 842297}
+progress 10 {'WR_nocert': 708798, 'cert': 190756, '3col': 860446}
+progress 10 {'WR_nocert': 722340, 'cert': 192844, '3col': 884816}
+progress 10 {'WR_nocert': 736892, 'cert': 194359, '3col': 908749}
+progress 10 {'WR_nocert': 746512, 'cert': 196922, '3col': 936566}
+progress 10 {'WR_nocert': 759246, 'cert': 199049, '3col': 961705}
+progress 10 {'WR_nocert': 772293, 'cert': 202500, '3col': 985207}
+progress 10 {'WR_nocert': 785410, 'cert': 205937, '3col': 1008653}
+progress 10 {'WR_nocert': 799686, 'cert': 209302, '3col': 1031012}
+progress 10 {'WR_nocert': 811100, 'cert': 214468, '3col': 1054431, 'COUNTEREXAMPLE': 1}
+progress 10 {'WR_nocert': 818152, 'cert': 232569, '3col': 1069277, 'COUNTEREXAMPLE': 2}
+progress 10 {'WR_nocert': 829214, 'cert': 240432, '3col': 1090351, 'COUNTEREXAMPLE': 3}
+progress 10 {'WR_nocert': 839060, 'cert': 250875, '3col': 1110058, 'COUNTEREXAMPLE': 7}
+progress 10 {'WR_nocert': 848154, 'cert': 263311, '3col': 1128528, 'COUNTEREXAMPLE': 7}
+progress 10 {'WR_nocert': 853386, 'cert': 272850, '3col': 1136630, 'COUNTEREXAMPLE': 11}
+DONE 10 {'WR_nocert': 853386, 'cert': 272850, '3col': 1136630, 'COUNTEREXAMPLE': 11} counterexamples 11

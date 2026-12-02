@@ -1,0 +1,80 @@
+\section{Good colourings and height}\label{sec:colourings}
+
+To prove that a graph is word-representable we exhibit an orientation, and the simplest orientations come from colourings.
+Let $c\colon V\to\{0,1,2,3\}$ be a proper colouring.
+A $4$-cycle $v_0v_1v_2v_3$ is \emph{bad} if $c(v_i)\equiv c(v_0)+i\pmod 4$ for all $i$, or $c(v_i)\equiv c(v_0)-i$ for all $i$, and $\{v_0,\dots,v_3\}$ does not span a $K_4$.
+Equivalently, a bad cycle is rainbow and its two diagonals carry the pairs $\{0,2\}$ and $\{1,3\}$.
+The colouring is \emph{good} if it has no bad $4$-cycle.
+
+\begin{lemma}\label{lem:A}
+If $c$ is a good colouring, then orienting $u\to v$ whenever $c(u)<c(v)$ is semi-transitive.
+\end{lemma}
+\begin{proof}
+Colours strictly increase along directed paths, so the orientation is acyclic and every directed path has at most four vertices.
+A shortcut would be a path coloured $0\to1\to2\to3$ with the closing arc $0\to3$ that is not transitive, and that is a bad $4$-cycle.
+\end{proof}
+
+Conversely, a semi-transitive orientation in which every directed path has at most four vertices, i.e.\ of \emph{height} at most $4$, comes from a good colouring: colour each vertex by the number of vertices on the longest directed path ending at it, minus one.
+So good colourings are exactly height-$4$ semi-transitive orientations.
+In the language of Section~\ref{sec:circulation}, the colouring is a map to $K_4$, and the three $4$-cycles of $K_4$ correspond to the three ways of pairing the colours into diagonals; only the pairing $\{0,2\},\{1,3\}$ carries circulation.
+
+The pairings explain the typical obstruction to height $4$.
+If a configuration forces rainbow $4$-cycles realizing all three pairings, then one of them is bad.
+
+\begin{proposition}\label{prop:eared}
+Let $S$ be the graph formed by a triangle $smt$ with a $K_4$ on each of its edges, the three $K_4$'s pairwise meeting only in a vertex of the triangle.
+Then $S$ is word-representable and has no semi-transitive orientation of height $4$.
+\end{proposition}
+\begin{proof}
+Word-representability: SAT, or an explicit height-$5$ orientation.
+For the lower bound, use the following fact.
+\begin{quote}
+\emph{If $u,v$ are non-adjacent and both adjacent to all of a triangle $abc$, then in a semi-transitive orientation either $u$ and $v$ occupy the same position relative to $a,b,c$, or one of them is a source and the other a sink of the five vertices.}
+\end{quote}
+Indeed, if a triangle vertex $m$ lies strictly between them, say $u\to m\to v$, then a triangle vertex before $u$ or after $v$ completes a shortcut.
+
+Now name the triangle $s\to m\to t$ with $s\to t$, and let the ears be $\{s,m,p,p'\}$, $\{m,t,q,q'\}$ and $\{s,t,w,w'\}$.
+\begin{itemize}
+\item By the fact, both $w$ and $w'$ lie between $s$ and $t$, say $s\to w\to w'\to t$.
+\item The tips $p,p'$ are not between $s$ and $m$, and $q,q'$ are not between $m$ and $t$.
+\end{itemize}
+Every remaining placement creates a directed path on five vertices:
+\begin{itemize}
+\item a tip preceding $s$ gives $p\to s\to w\to w'\to t$;
+\item a tip following $t$ gives $s\to w\to w'\to t\to q$;
+\item otherwise $q\to q'\to m\to p\to p'$.
+\end{itemize}
+\end{proof}
+
+Height $4$ fails even without $K_4$'s: by Theorem~\ref{thm:height}, heights are unbounded on $K_4$-free planar graphs.
+Exhaustive search finds the first $K_4$-free examples needing height $5$ on ten vertices, with nine triangles.
+Good colourings therefore cannot characterize planar word-representability in general.
+They do, however, characterize it for graphs with few triangles, and the key tool is the following reduction.
+A colouring of a plane graph is \emph{face-tame} if every face sees at most three colours.
+
+\begin{lemma}[core reduction]\label{lem:core}
+Let $G$ be a $K_4$-free plane graph, and let $K\subseteq G$ be a $2$-connected subgraph containing every triangle of $G$, all of whose faces have length at most $5$.
+If $K$ has a face-tame good colouring, then so does $G$, and $G$ is word-representable.
+\end{lemma}
+
+\begin{proof}
+Let $f$ be a face of $K$, let $H_f$ be the part of $G$ drawn in the closure of $f$, and let $P_f$ be the set of colours on $\partial f$.
+\begin{itemize}
+\item A chord of $\partial f$ would create a triangle outside $K$, so $H_f$ has no chord and no triangle other than $\partial f$.
+\item If $|f|\ge4$, the Gimbel--Thomassen theorem \cite{GT97} says a triangle-free plane graph whose outer cycle has length at most $5$ is not critical for $3$-colouring with respect to that cycle. Hence $c|_{\partial f}$ extends to $H_f$ using the colours of $P_f$ (plus one more if $|P_f|=2$).
+\item If $f$ is a triangle, use the Gr\"unbaum--Aksenov theorem and permute colours.
+\end{itemize}
+Let $C=pqrs$ be a $4$-cycle of $G$.
+\begin{itemize}
+\item If $C\subseteq K$, it is not bad because $c$ is good on $K$.
+\item If $C$ lies in one closed face, it sees at most three colours.
+\item Otherwise, up to relabelling, $p$ is inside a face $f$, the vertices $q,s$ lie on $\partial f$, and $r$ lies outside the closure of $f$.
+  \begin{itemize}
+  \item $q$ and $s$ are non-adjacent (else $pqs$ is a new triangle), so they have a common neighbour $m$ on $\partial f$.
+  \item If $c(q)=c(s)$, the cycle is not rainbow.
+  \item Otherwise $|P_f|=3$ and $c(p)=c(m)$, since both equal the unique colour of $P_f\setminus\{c(q),c(s)\}$.
+  \item Likewise $c(r)=c(r')$ for $r'=r$ if $r\in K$, and otherwise for the corresponding vertex $r'$ of the face containing $r$.
+  \end{itemize}
+  So $C$ is coloured like the closed walk $qmsr'$ of $K$, which is degenerate or a $4$-cycle of $K$. In either case it is not bad.
+\end{itemize}
+\end{proof}

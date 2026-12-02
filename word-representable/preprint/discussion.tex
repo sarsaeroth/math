@@ -1,0 +1,31 @@
+\section{Open problems}\label{sec:discussion}
+
+The results above settle planar graphs with at most four triangles completely, and graphs with five triangles whenever a four-triangle core exists.
+They also show what a full characterization must cope with: long tight cycles, unbounded height, and obstructions that no bounded-length certificate detects.
+We close with the questions we consider most promising.
+
+\begin{enumerate}
+\item \textbf{Near-triangulations.} Is a near-triangulation word-representable exactly when it has no parity certificate?
+\begin{itemize}
+\item Every non-word-representable near-triangulation with at most $13$ vertices has one, and the eleven planar exceptions are not near-triangulations.
+\item In a near-triangulation every inner face is a triangle of charge $\pm1$, so the bounds of Theorem~\ref{thm:B} plausibly follow from the parity condition.
+\item A proof would give an independent proof of the Roy--Hariharasubramanian characterization, and polynomial-time recognition by linear algebra.
+\end{itemize}
+\item \textbf{Few triangles.} Is a planar graph with at most six triangles word-representable exactly when it has no parity certificate?
+\begin{itemize}
+\item This holds for at most four triangles by Theorem~\ref{thm:four}.
+\item It holds in all computed cases up to $11$ vertices, and it fails at seven triangles ($G_2$).
+\item It would settle the remaining five-triangle case without any classification of $4$-critical graphs with five triangles.
+\end{itemize}
+\item \textbf{Complexity.} Is recognizing word-representable planar graphs NP-hard?
+\begin{itemize}
+\item The known hardness proof uses triangle-free graphs, which are all word-representable in the planar case.
+\item Proposition~\ref{prop:xp} gives an XP algorithm in the charge rank.
+\item Are planar graphs of bounded charge rank characterized by some natural structural parameter?
+\item The fan-sun graphs show how charges can be forced over long distances, which is the kind of gadget a hardness proof would need.
+\end{itemize}
+\item \textbf{Height.} Do word-representable near-triangulations have bounded semi-transitive height?
+Theorem~\ref{thm:height} rules this out for planar graphs in general, but no near-triangulation with at most $11$ vertices needs height $6$.
+\item \textbf{Minimal obstructions.} Is $G_j$ minimal for all $j$? It is for $j\le5$.
+Which charge-rank-one graphs are minimal obstructions?
+\end{enumerate}

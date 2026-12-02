@@ -1,0 +1,27 @@
+\section{Formalization}\label{sec:lean}
+
+The combinatorial core of the paper is formalized in Lean~4 with Mathlib, in the Lake project \file{lean/} (library \texttt{WordRepresentable}).
+\begin{itemize}
+\item The project has no \texttt{sorry}, no \texttt{native\_decide} and no new axioms.
+\item The file \file{lean/Axioms.lean} prints the axioms of the $96$ main theorems. Each uses only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}, or a subset.
+\item Word-representability enters only through semi-transitive orientations: the equivalence of Halld\'orsson, Kitaev and Pyatkin is cited, not formalized.
+\end{itemize}
+
+\paragraph{Formalized.}
+\begin{itemize}
+\item \emph{Circulations and obstructions.} The parity and both bounds of Lemma~\ref{lem:cyclebound} in a semi-transitive orientation, the necessity half of Theorem~\ref{thm:B}, the parity certificate (Theorem~\ref{thm:parity}), Corollary~\ref{cor:sun} with no inducedness or triangle-count hypotheses, and odd wheels (Proposition~\ref{prop:wheel}).
+\item \emph{The families.} The non-representability of $G_j$ for every $j\ge1$ (Theorem~\ref{thm:fansun}), and the lower bound of Theorem~\ref{thm:height} for every $j$. The latter goes via a general tight-cycle lemma.
+\item \emph{Colourings.} Lemma~\ref{lem:A}, the construction lemmas~\ref{lem:B}--\ref{lem:Dprime} (patches in an abstract bipartite form), the Moser spindle case of Lemma~\ref{lem:E}, and the combinatorial core of Lemma~\ref{lem:G}.
+\item \emph{Extension.} Proposition~\ref{prop:extension} and its five-triangle variant with an apex, as abstract lemmas. Their hypotheses are exactly the consequences of planarity and of the cited extension theorems used in the proofs.
+\item \emph{Lemma~\ref{lem:F}.} The complete local case analysis, kernel-checked by \texttt{decide}: all admissible base colourings and placements of the diamond-expansion and quasi-edge models, the tip chords, and the two $K_4$-based graphs in all six embeddings. For the last, each face list is certified to be a spherical face system.
+\end{itemize}
+
+\paragraph{Not formalized.}
+\begin{itemize}
+\item Plane embeddings, faces, and the theorems of Borodin et al., Gimbel--Thomassen, Gr\"unbaum--Aksenov and Aksenov. These enter the formal statements only as hypotheses, so Theorems~\ref{thm:four} and~\ref{thm:five} are not single formal statements.
+\item The sufficiency halves of Lemma~\ref{lem:cyclebound} and Theorem~\ref{thm:B}. These need integer difference constraints and the splitting of the cycle lattice, which are not in Mathlib.
+\item The positive half of Theorem~\ref{thm:height} and the depth statement of Theorem~\ref{thm:fansun}.
+\item The general case of Lemma~\ref{lem:E}, the induction in Lemma~\ref{lem:G}, and the persistence and patch-transfer steps of Lemma~\ref{lem:F}.
+\item The computations of Section~\ref{sec:computation}.
+\end{itemize}
+The repository README maps each statement of the paper to its Lean name.

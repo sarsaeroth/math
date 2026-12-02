@@ -1,0 +1,92 @@
+\section{Five triangles}\label{sec:five}
+
+With five triangles there are two kinds of non-$3$-colourable planar graphs.
+\begin{itemize}
+\item Some $4$-critical subgraph has only four of the triangles. This subgraph is then a $\Pl$ graph, and the fifth triangle lies outside it.
+\item Every $4$-critical subgraph uses all five triangles. This is the case of the wheel $W_5$, and no description of these critical graphs is known.
+\end{itemize}
+We settle the first case.
+
+\begin{theorem}\label{thm:five}
+Let $G$ be a planar graph with exactly five triangles that has a $4$-critical subgraph with only four triangles.
+Then $G$ is word-representable if and only if it contains no $3$-sun quadrangulation.
+\end{theorem}
+
+If $G$ contains a $3$-sun quadrangulation, then an edge from a tip to the opposite central vertex, or a $K_4$ on a patch face, would create at least two further triangles.
+So Corollary~\ref{cor:sun} applies.
+
+For the converse, fix an embedding and a $4$-critical $K\subseteq G$ with four triangles. $K$ is not a $3$-sun quadrangulation, by hypothesis.
+The fifth triangle $T_5$ lies in the closure of a face $f_0$ of $K$, and there are three possibilities.
+
+\begin{enumerate}
+\item[(o)] $T_5$ shares no edge with $\partial f_0$, or $f_0$ is a $4$-face.
+Then every $3$-colouring of $\partial f_0$ extends inside $f_0$.
+For a triangular $f_0$ this follows from Gr\"unbaum--Aksenov. Otherwise it follows from Aksenov's theorem, in the form quoted in \cite{BDKLY14}: a plane graph that is critical with respect to an outer cycle $C$ with $|C|\le5$, and has exactly one triangle $T\ne C$, has $|C|=5$ and $T$ sharing an edge with $C$.
+\item[(d)] $T_5=c_1c_2p$ shares exactly the edge $c_1c_2$ with $\partial f_0$, and $p$ lies inside $f_0$.
+\item[(e)] $T_5=c_1c_2c_3$ uses a chord $c_1c_3$ of a $5$-face $f_0$.
+Each common neighbour of $c_1$ and $c_3$ yields a triangle with the chord, so $c_2$ is their only common neighbour in $K$.
+A chord of a $4$-face would create two triangles, so it cannot occur.
+\end{enumerate}
+
+\begin{lemma}[adapted colourings]\label{lem:F}
+For every placement of $T_5$, $K$ has a face-tame good colouring $c$ with the following properties.
+\begin{itemize}
+\item[(F1)] In case (d) with $|f_0|=5$, the colour used only once on $\partial f_0$ is not at the vertex opposite $c_1c_2$.
+\item[(F2)] In case (d), every vertex $r\notin\partial f_0$ of $K$ adjacent to both $c_1$ and $c_2$ has a colour that appears on $\partial f_0$, or $c(c_1)-c(c_2)\not\equiv2\pmod 4$.
+\item[(E)] In case (e), $c(c_1)\ne c(c_3)$, and $c$ is good on $K+c_1c_3$.
+\end{itemize}
+\end{lemma}
+
+\begin{proof}[Proof of Theorem~\ref{thm:five} from Lemma~\ref{lem:F}]
+\emph{Case (e).} The graph $K+c_1c_3$ contains all five triangles. The chord splits $f_0$ into $T_5$ and a $4$-face, and both see at most three colours. So Lemma~\ref{lem:core} applies with core $K+c_1c_3$.
+
+\emph{Cases (o) and (d).} Extend $c$ into the faces as in Lemma~\ref{lem:core}.
+\begin{itemize}
+\item In case (d), Aksenov's theorem says the only non-extendable $3$-colourings of a $5$-cycle $c_1\dots c_5$ with the triangle on $c_1c_2$ satisfy $c(c_1)=c(c_3)$ and $c(c_2)=c(c_5)$. That is, the once-used colour sits at $c_4$, and (F1) excludes this.
+\item The analysis of $4$-cycles in the proof of Lemma~\ref{lem:core} goes through unchanged, with one new kind of cycle: $p\,c_1\,r\,c_2$ through the apex $p$, where $c_1c_2r$ is a triangle of $K$.
+\item The apex $p$ receives the third colour $\delta$ of $\partial f_0$. If $c(r)=\delta$ a colour repeats. Otherwise the cycle is rainbow with diagonals $\{c(c_1),c(c_2)\}$ and $\{\delta,c(r)\}$, and (F2) says it is not bad.
+\end{itemize}
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{lem:F}]
+We fix the colouring of Lemma~\ref{lem:E} and use its remaining freedom at a single step of the construction.
+
+\emph{Triangular faces and patch faces.}
+\begin{itemize}
+\item If $c_1c_2$ lies in two triangles $c_1c_2c_3$ and $c_1c_2r$ of $K$, then $c_1c_3c_2r$ is a $4$-cycle not spanning a $K_4$. Its goodness gives (F2) automatically. (For $K=K_4$, choose a labelling in which $c_1,c_2$ are not opposite colours.)
+\item In a patch face the only edges lying in triangles have the form $x\,t$, with $t$ the tip between $x$ and $y$. Choosing $\alpha=c(y)$ in Lemma~\ref{lem:D} gives (F2).
+\end{itemize}
+
+\emph{Persistence.} Before patches are inserted, every $5$-face is created at a single step, a diamond expansion or a quasi-edge, and is never modified afterwards. This is because later steps replace only diamond edges, whose two faces are triangles. Moreover:
+\begin{itemize}
+\item Old colours never change.
+\item Later steps create no triangle containing an old edge, so every vertex $r$ relevant to (F2) already exists when $f_0$ is created.
+\item Later steps create no $4$-cycle through a chord $c_1c_3$ as in (e). A new vertex is adjacent only to the endpoints of the replaced edge and to other new vertices, and is never adjacent to both endpoints. Such a cycle would therefore force $\{c_1,c_3\}$ to be the replaced diamond edge, whose two apexes remain common neighbours, contradicting uniqueness of $c_2$.
+\item Every relevant vertex lies in a bounded \emph{local model} of the creating step: the new vertices together with the four old vertices $x,y,w,w'$ of the diamond (respectively $q,r,w_1,w_2$). Every valid chord has a new endpoint, and common neighbours of the relevant pairs of old vertices are triangle apexes, which the perfect-matching structure of Lemma~\ref{lem:G} confines to the model.
+\end{itemize}
+
+\emph{Local verification.}
+For each local model, the following was checked exhaustively:
+\begin{itemize}
+\item for every proper colouring of its old vertices in which the old $4$-cycle $xwyw'$ (respectively $qw_1rw_2$) is not bad;
+\item and every placement on a new face;
+\item some choice of colours for the new vertices is proper, keeps all new faces face-tame and all new $4$-cycles good, and satisfies (F1)--(F2) or (E).
+\end{itemize}
+There are $40$ base colourings in each of the diamond-expansion and quasi-edge models.
+The Moser spindle is the diamond-expansion model on a rainbow base.
+The two $K_4$-based $\Plf$ graphs were checked directly in each of their six embeddings, which differ by flipping quasi-edges across their $2$-cuts.
+These checks are formalized (Section~\ref{sec:lean}).
+
+\emph{Patches.} Replacing $v$ by a patch with the colouring of Lemma~\ref{lem:D} maps each placement to a placement before patching, with identical colours: tips map to $v$.
+\begin{itemize}
+\item The vertex $r$ in (F2) for an edge at a tip $t$ between $x$ and $y$ is $y$, the image of the triangle $xyv$.
+\item A $4$-cycle through a chord that meets the patch repeats $\beta$ or $\alpha$, or contains exactly one $B$-vertex. Replacing that vertex by $v$ gives a $4$-cycle of the same colours before patching.
+\end{itemize}
+The only placements without a valid preimage are \emph{tip chords}: a chord from $c_1$ to a tip $t$, where before patching $c_1$ was also adjacent to the third neighbour of $v$.
+For these we use Lemma~\ref{lem:Dprime}. A typical case is a diamond $x\,a\,b\,z$ with $z$ patched and the chord $x\,t$ for $t$ between $a$ and $y$: choose $c(a)=c(y)$ at the expansion step and give $t$ the colour of the apex $w$.
+The tip-chord configurations of the local models were verified exhaustively in the same way. None occur in the quasi-edge model or the $K_4$-based graphs.
+Patches sit on non-adjacent vertices, so these transfers compose.
+\end{proof}
+
+A consistency check follows from the proof: no planar graph with five triangles can contain both a non-exceptional four-triangle core and a $3$-sun quadrangulation.
+This holds in the exhaustive data up to ten vertices (Section~\ref{sec:computation}).

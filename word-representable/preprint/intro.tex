@@ -1,0 +1,83 @@
+\section{Introduction}\label{sec:intro}
+
+A graph $G$ is \emph{word-representable} if there is a word $w$ over the alphabet $V(G)$ in which two letters $x\neq y$ alternate exactly when $xy\in E(G)$ \cite{KitaevLozin15,Kitaev17}.
+Halld\'orsson, Kitaev and Pyatkin \cite{HKP16} reduced the notion to orientations.
+An orientation is \emph{semi-transitive} if it is acyclic and has no \emph{shortcut}: a directed path $v_1\to v_2\to\dots\to v_k$ with $k\ge4$ and an arc $v_1\to v_k$, in which some arc $v_i\to v_j$ ($i<j$) is missing.
+A graph is word-representable if and only if it has a semi-transitive orientation.
+Every $3$-colourable graph is therefore word-representable: orient each edge from the smaller colour to the larger.
+Recognition is NP-complete in general \cite{Kitaev17}.
+
+Planar graphs are a natural test case: they are $4$-colourable, so the question is exactly which non-$3$-colourable planar graphs admit a semi-transitive orientation.
+Characterizing the word-representable planar graphs is posed as an open problem in Kitaev's survey \cite{Kitaev17}.
+The answer is known in two special cases:
+\begin{itemize}
+\item Glen \cite{Glen16} showed that a $K_4$-free near-triangulation is word-representable if and only if it is $3$-colourable.
+\item Roy and Hariharasubramanian \cite{RH26} recently announced a forbidden-induced-subgraph characterization of all near-triangulations, with a sketched proof.
+\end{itemize}
+By the Gr\"unbaum--Aksenov theorem \cite{Grunbaum63,Aksenov74}, a planar graph with at most three triangles is $3$-colourable, and hence word-representable.
+So the triangles are where the difficulty lies, and this paper approaches the planar problem by the number of triangles.
+
+\paragraph{Circulation functionals.}
+Our first observation is structural and holds for all graphs.
+View an orientation as a vector $\omega\in\{\pm1\}^E$, and evaluate it on cycles: the \emph{circulation} $\omega(C)$ is the number of forward arcs of $C$ minus the number of backward arcs.
+Lemma~\ref{lem:cyclebound} rewrites semi-transitivity as a bound on circulations.
+Theorem~\ref{thm:B} shows that the circulations determine everything: $G$ is word-representable exactly when the cycle lattice $Z_1(G)$ carries an integer functional with the right parities and bounds.
+Such a functional must vanish on every $4$-cycle that does not span a $K_4$. This gives a \emph{parity certificate} of non-representability that can be found by linear algebra (Theorem~\ref{thm:parity}).
+It explains, by one argument:
+\begin{itemize}
+\item odd wheels;
+\item the neighbourhood condition of Kitaev and Pyatkin;
+\item all $51$ minimal non-word-representable planar graphs with at most nine vertices;
+\item every non-word-representable near-triangulation with at most $13$ vertices;
+\item the obstruction behind our main theorem: $K_4$ with a vertex replaced by a quadrangulated hexagonal disk.
+\end{itemize}
+
+\paragraph{Few triangles.}
+Our main result settles the first level at which obstructions appear.
+\begin{definition}
+A \emph{$3$-sun arrangement} is a set of four triangles spanning six vertices, one of which shares a distinct edge with each of the other three.
+A \emph{patch} is a plane disk bounded by a hexagon all of whose inner faces are $4$-faces.
+A \emph{$3$-sun quadrangulation} is a plane graph obtained from $K_4$ by replacing one vertex, with neighbours $x,y,z$, by a patch bounded by $xz'yx'zy'$.
+\end{definition}
+
+\begin{theorem}[Theorem~\ref{thm:four}]\label{thm:intro-four}
+For a planar graph $G$ with at most four triangles, the following are equivalent:
+\begin{enumerate}[label=(\roman*)]
+\item $G$ is word-representable;
+\item $G$ has a good $4$-colouring (Section~\ref{sec:colourings});
+\item $G$ contains no $3$-sun quadrangulation;
+\item $G$ is $3$-colourable, or its triangles do not form a $3$-sun arrangement.
+\end{enumerate}
+Moreover, word-representability of such graphs is decidable in linear time.
+\end{theorem}
+
+The non-representable direction is the parity certificate.
+For the other direction we construct \emph{good} $4$-colourings: proper colourings in which no $4$-cycle not spanning a $K_4$ is coloured $0,1,2,3$ in cyclic order. Their colour order is semi-transitive.
+A non-$3$-colourable planar graph with four triangles contains a planar $4$-critical subgraph with the same four triangles.
+Borodin, Dvo\v{r}\'ak, Kostochka, Lidick\'y and Yancey \cite{BDKLY14} described all such subgraphs.
+We colour them inductively along that description, controlling the colours seen on each face, and extend the colouring into the faces with the Gimbel--Thomassen theorem \cite{GT97}.
+Theorem~\ref{thm:five} carries the method one triangle further: for planar graphs with five triangles whose $4$-critical subgraphs have only four, the $3$-sun quadrangulations are again the only obstructions.
+
+\paragraph{Limits.}
+The method stops at a definite point, and the circulation picture shows why.
+\begin{itemize}
+\item A fan-sun family $G_j$ of $K_4$-free planar graphs (Theorem~\ref{thm:fansun}) is not word-representable, yet every family of constraints coming from cycles of length at most $j+2$ can be satisfied simultaneously. So no characterization by cycles of bounded length exists.
+\item Deleting one vertex from $G_j$ gives word-representable graphs whose semi-transitive orientations need directed paths on $\lfloor j/2\rfloor+2$ vertices (Theorem~\ref{thm:height}). Colourings with a bounded number of colours therefore cannot capture planar word-representability in general.
+\item The parity certificate is not complete for planar graphs: there are exactly eleven minimal exceptions on ten vertices, the first of them being $G_2$.
+\end{itemize}
+On the algorithmic side, word-representability is decidable in time $n^{O(r)}$, where $r$ is the rank of $Z_1(G)$ modulo the $4$-cycles (Proposition~\ref{prop:xp}).
+
+\paragraph{Verification.}
+\begin{itemize}
+\item We audited the Roy--Hariharasubramanian list exhaustively against all $5{,}453{,}199$ near-triangulations with at most $13$ vertices and found no counterexample (Section~\ref{sec:computation}).
+\item Every claim that rests on a finite case analysis was checked by machine.
+\item The combinatorial core of the paper is formalized in Lean~4 with Mathlib, using only the standard axioms (Section~\ref{sec:lean}). This covers the cycle bounds, the parity certificate and its consequences, the fan-sun family, the colouring lemmas, the abstract face-extension arguments and the local case analysis behind Theorem~\ref{thm:five}.
+\end{itemize}
+
+\paragraph{Organization.}
+\begin{itemize}
+\item Section~\ref{sec:circulation} develops circulation functionals, and Section~\ref{sec:families} constructs the fan-sun families.
+\item Section~\ref{sec:colourings} introduces good colourings and their limits.
+\item Sections~\ref{sec:four} and~\ref{sec:five} prove the four- and five-triangle theorems.
+\item Section~\ref{sec:computation} reports the computations, Section~\ref{sec:lean} the formalization, and Section~\ref{sec:discussion} open problems.
+\end{itemize}

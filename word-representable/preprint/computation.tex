@@ -1,0 +1,73 @@
+\section{Computations}\label{sec:computation}
+
+All computations below test stated claims. None of them is used in a proof, except the finite local verifications of Lemma~\ref{lem:F}, which are also formalized.
+\begin{itemize}
+\item Plane graphs were generated with \texttt{plantri} \cite{BM07}.
+\item Word-representability was decided by a SAT encoding of semi-transitive orientations, in which reachability variables replace explicit paths. It agreed with a path-based encoding on $16{,}027$ test graphs.
+\end{itemize}
+The scripts are in \file{scripts/}.
+
+\paragraph{The Roy--Hariharasubramanian list.}
+Roy and Hariharasubramanian \cite{RH26} claim that a near-triangulation is word-representable if and only if it contains none of $14$ graphs and four infinite families as induced subgraphs.
+Their proof is sketched, so we tested the claim on every $2$-connected near-triangulation with at most $13$ vertices.
+The figure was reconstructed from the vector data of their paper, each dotted chain being read as a fan.
+The family members up to $13$ vertices give $24$ patterns.
+
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$n$ & near-triangulations & word-representable & non-WR, contain a listed graph & counterexamples\\
+\midrule
+6--9 & 2{,}340 & 1{,}051 & 1{,}289 & 0\\
+10 & 12{,}633 & 3{,}509 & 9{,}124 & 0\\
+11 & 87{,}466 & 15{,}964 & 71{,}502 & 0\\
+12 & 633{,}015 & 75{,}017 & 557{,}998 & 0\\
+13 & 4{,}717{,}745 & 358{,}672 & 4{,}359{,}073 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The characterization therefore holds for all $5{,}453{,}199$ near-triangulations with at most $13$ vertices.
+Three presentational points emerged:
+\begin{itemize}
+\item each infinite family is non-representable only for one parity of the path length;
+\item two of the listed graphs are not minimal;
+\item two families share their eight-vertex member.
+\end{itemize}
+
+\paragraph{Graphs with few triangles.}
+The following were all computed exhaustively over $2$-connected plane graphs.
+\begin{itemize}
+\item The minimal non-word-representable planar graphs with exactly four triangles number $1,0,1,2,3$ for $n=7,\dots,11$. All are $3$-sun quadrangulations.
+\item For non-$3$-colourable plane graphs with four triangles and $n\le10$ ($1{,}587$ embeddings), word-representability, the existence of a good colouring, and the existence of a good colouring with a one-vertex colour class all coincide.
+\item With five triangles and $n\le10$, word-representability and good-colourability coincide.
+\begin{itemize}
+\item When a four-triangle core exists, non-representability is equivalent to containing a $3$-sun quadrangulation, as Theorem~\ref{thm:five} predicts. No graph has cores of both kinds.
+\item When every core has five triangles, there are $86$ word-representable and $411$ non-representable embeddings for $n=10$.
+\end{itemize}
+\item Lemma~\ref{lem:F} was cross-checked by SAT on $9{,}074$ placements in $70$ constructed $\Pl$ graphs.
+\end{itemize}
+
+\paragraph{Height.}
+\begin{itemize}
+\item The near-triangulations that are word-representable but need height $5$ number $2$ for $n=9$ and $13$ for $n=10$. All contain $K_4$ and at least $13$ triangles; the smallest is the graph of Proposition~\ref{prop:eared}.
+\item Among all $2$-connected plane graphs with $10$ vertices, exactly two $K_4$-free embeddings, with nine triangles each, are word-representable of height $5$.
+\item No word-representable near-triangulation with at most $11$ vertices needs height $6$.
+\end{itemize}
+
+\paragraph{Parity certificates.}
+\begin{itemize}
+\item Every non-word-representable graph in the following classes has a parity certificate:
+\begin{itemize}
+\item all connected graphs with at most $7$ vertices ($26$ graphs);
+\item the $51$ minimal non-word-representable planar graphs with at most $9$ vertices;
+\item the $24$ listed patterns;
+\item hence every non-word-representable near-triangulation with at most $13$ vertices.
+\end{itemize}
+\item Among $2$-connected plane graphs with $10$ vertices, $272{,}850$ of the $272{,}861$ non-representable embeddings have certificates.
+\begin{itemize}
+\item The exceptions come from eleven minimal graphs, all $K_4$-free with $7$ to $11$ triangles and charge rank $1$.
+\item In nine of them a pentagon is forced to carry charge $\pm3$; in two, one triangle is forced to carry three times the charge of another.
+\end{itemize}
+\item With at most six triangles, every non-representable plane graph with at most $11$ vertices has a certificate ($45{,}507$ embeddings).
+\end{itemize}
